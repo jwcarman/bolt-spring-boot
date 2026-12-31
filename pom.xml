@@ -21,6 +21,15 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Plugin versions, the ci and release profiles, and the release metadata (developers,
+         license) come from the shared parent. -->
+    <parent>
+        <groupId>org.jwcarman</groupId>
+        <artifactId>oss-parent</artifactId>
+        <version>1.3.0</version>
+        <relativePath/>
+    </parent>
+
     <groupId>org.jwcarman.slack</groupId>
     <artifactId>bolt-spring-boot</artifactId>
     <version>0.1.0-SNAPSHOT</version>
@@ -30,22 +39,6 @@
     <description>Spring Boot starter for Slack Bolt Java SDK with annotation-driven handler registration</description>
     <url>https://github.com/jwcarman/bolt-spring-boot</url>
     <inceptionYear>2026</inceptionYear>
-
-    <developers>
-        <developer>
-            <id>jwcarman</id>
-            <name>James Carman</name>
-        </developer>
-    </developers>
-
-    <licenses>
-        <license>
-            <name>Apache 2</name>
-            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
-            <distribution>repo</distribution>
-            <comments>A business-friendly OSS license</comments>
-        </license>
-    </licenses>
 
     <scm>
         <url>https://github.com/jwcarman/bolt-spring-boot</url>
@@ -61,45 +54,23 @@
     </modules>
 
     <properties>
-        <java.version>21</java.version>
+        <java.release>21</java.release>
 
         <!-- Dependency Versions -->
         <spring-boot.version>4.0.5</spring-boot.version>
         <slack-sdk.version>1.48.0</slack-sdk.version>
         <junit-bom.version>6.0.3</junit-bom.version>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <required.maven.version>3.8</required.maven.version>
 
         <!-- Suppress Maven 4.0.0 future compatibility warnings -->
         <maven.project.sourceRoots.warningsDisabled>true</maven.project.sourceRoots.warningsDisabled>
 
-        <!-- Plugin Versions -->
-        <compiler.plugin.version>3.15.0</compiler.plugin.version>
-        <dependency.plugin.version>3.10.0</dependency.plugin.version>
-        <enforcer.plugin.version>3.6.2</enforcer.plugin.version>
-        <failsafe.plugin.version>3.5.5</failsafe.plugin.version>
-        <gpg.plugin.version>3.2.8</gpg.plugin.version>
-        <jacoco.plugin.version>0.8.14</jacoco.plugin.version>
-        <javadoc.plugin.version>3.12.0</javadoc.plugin.version>
-        <sonar.plugin.version>5.5.0.6356</sonar.plugin.version>
-        <sonatype.plugin.version>0.10.0</sonatype.plugin.version>
-        <source.plugin.version>3.4.0</source.plugin.version>
-        <surefire.plugin.version>3.5.5</surefire.plugin.version>
-        <spotless.plugin.version>3.4.0</spotless.plugin.version>
+        <!-- Plugin versions oss-parent does not manage -->
         <google-java-format.version>1.35.0</google-java-format.version>
-        <license.plugin.version>5.0.0</license.plugin.version>
-
-        <!-- License Header Configuration -->
-        <license.owner>James Carman</license.owner>
 
         <!-- SonarCloud Configuration -->
         <sonar.organization>jwcarman</sonar.organization>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.projectKey>jwcarman_bolt-spring-boot</sonar.projectKey>
-        <sonar.coverage.exclusions>bolt-spring-boot-example/**</sonar.coverage.exclusions>
-
-        <!-- JaCoCo argLine -->
-        <jacocoArgLine></jacocoArgLine>
     </properties>
 
     <dependencyManagement>
@@ -134,6 +105,11 @@
                 <version>${slack-sdk.version}</version>
             </dependency>
             <dependency>
+                <groupId>com.slack.api</groupId>
+                <artifactId>slack-app-backend</artifactId>
+                <version>${slack-sdk.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.jwcarman.slack</groupId>
                 <artifactId>bolt-spring-boot-annotations</artifactId>
                 <version>${project.version}</version>
@@ -148,76 +124,11 @@
 
     <build>
         <plugins>
-            <plugin>
-                <artifactId>maven-enforcer-plugin</artifactId>
-                <version>${enforcer.plugin.version}</version>
-                <executions>
-                    <execution>
-                        <id>enforce-versions</id>
-                        <goals><goal>enforce</goal></goals>
-                        <configuration>
-                            <rules>
-                                <requireMavenVersion>
-                                    <version>${required.maven.version}</version>
-                                </requireMavenVersion>
-                                <requireJavaVersion>
-                                    <version>${java.version}</version>
-                                </requireJavaVersion>
-                            </rules>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>${compiler.plugin.version}</version>
-                <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <version>${dependency.plugin.version}</version>
-                <executions>
-                    <execution>
-                        <goals><goal>properties</goal></goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>${surefire.plugin.version}</version>
-                <configuration>
-                    <argLine>@{jacocoArgLine}</argLine>
-                </configuration>
-            </plugin>
-            <plugin>
-                <artifactId>maven-failsafe-plugin</artifactId>
-                <version>${failsafe.plugin.version}</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>integration-test</goal>
-                            <goal>verify</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <forkedProcessExitTimeoutInSeconds>30</forkedProcessExitTimeoutInSeconds>
-                    <argLine>@{jacocoArgLine}</argLine>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.sonarsource.scanner.maven</groupId>
-                <artifactId>sonar-maven-plugin</artifactId>
-                <version>${sonar.plugin.version}</version>
-            </plugin>
+            <!-- oss-parent runs spotless:check in validate; this library also pins
+                 google-java-format and checks unused imports and import order. -->
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
                 <artifactId>spotless-maven-plugin</artifactId>
-                <version>${spotless.plugin.version}</version>
                 <configuration>
                     <java>
                         <googleJavaFormat>
@@ -230,160 +141,7 @@
                         </importOrder>
                     </java>
                 </configuration>
-                <executions>
-                    <execution>
-                        <phase>validate</phase>
-                        <goals><goal>check</goal></goals>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>
-
-    <profiles>
-        <profile>
-            <id>ci</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.jacoco</groupId>
-                        <artifactId>jacoco-maven-plugin</artifactId>
-                        <version>${jacoco.plugin.version}</version>
-                        <configuration>
-                            <propertyName>jacocoArgLine</propertyName>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <id>prepare-agent</id>
-                                <goals><goal>prepare-agent</goal></goals>
-                            </execution>
-                            <execution>
-                                <id>report</id>
-                                <goals><goal>report</goal></goals>
-                                <configuration>
-                                    <formats><format>XML</format></formats>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <profile>
-            <id>release</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.sonatype.central</groupId>
-                        <artifactId>central-publishing-maven-plugin</artifactId>
-                        <version>${sonatype.plugin.version}</version>
-                        <extensions>true</extensions>
-                        <configuration>
-                            <publishingServerId>central</publishingServerId>
-                            <tokenAuth>true</tokenAuth>
-                            <autoPublish>true</autoPublish>
-                        </configuration>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-source-plugin</artifactId>
-                        <version>${source.plugin.version}</version>
-                        <executions>
-                            <execution>
-                                <id>attach-sources</id>
-                                <phase>verify</phase>
-                                <goals><goal>jar-no-fork</goal></goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>${javadoc.plugin.version}</version>
-                        <executions>
-                            <execution>
-                                <id>attach-javadocs</id>
-                                <phase>verify</phase>
-                                <goals><goal>jar</goal></goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-gpg-plugin</artifactId>
-                        <version>${gpg.plugin.version}</version>
-                        <executions>
-                            <execution>
-                                <id>sign-artifacts</id>
-                                <phase>verify</phase>
-                                <goals><goal>sign</goal></goals>
-                            </execution>
-                        </executions>
-                        <configuration>
-                            <gpgArguments>
-                                <arg>--pinentry-mode</arg>
-                                <arg>loopback</arg>
-                            </gpgArguments>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <profile>
-            <id>license</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>com.mycila</groupId>
-                        <artifactId>license-maven-plugin</artifactId>
-                        <version>${license.plugin.version}</version>
-                        <configuration>
-                            <properties>
-                                <owner>${license.owner}</owner>
-                            </properties>
-                            <licenseSets>
-                                <licenseSet>
-                                    <inlineHeader><![CDATA[Copyright © ${year} ${owner}
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.]]></inlineHeader>
-                                    <excludes>
-                                        <exclude>**/README</exclude>
-                                        <exclude>**/README.md</exclude>
-                                        <exclude>src/test/resources/**</exclude>
-                                        <exclude>src/main/resources/**</exclude>
-                                        <exclude>LICENSE</exclude>
-                                        <exclude>.github/**</exclude>
-                                        <exclude>**/*.txt</exclude>
-                                        <exclude>**/*.sh</exclude>
-                                        <exclude>**/*.md</exclude>
-                                        <exclude>docs/**</exclude>
-                                    </excludes>
-                                </licenseSet>
-                            </licenseSets>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <goals>
-                                    <goal>check</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
 </project>
