@@ -1,0 +1,2182 @@
+classPath:
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer, hash: 95506668, hierarchicalHash: 5b150ec}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, hash: 2813291330,
+  hierarchicalHash: a7af6b42}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$AnnotatedOnlyHandlers,
+  hash: 2885967390, hierarchicalHash: 153b3c960}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$MixedHandlers,
+  hash: 2107399555, hierarchicalHash: 1254bc8c5}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$ProgrammaticCustomizerConfig,
+  hash: 1567790251, hierarchicalHash: 10521ffed}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$TestHandlers,
+  hash: 2123002021, hierarchicalHash: 12639dbe7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration, hash: 2427797952,
+  hierarchicalHash: 90b541c0}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OAuthConfiguration,
+  hash: 1440256688, hierarchicalHash: e68dd470}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$SingleTeamConfiguration,
+  hash: 3815245013, hierarchicalHash: 1741d4695}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, hash: 3007426478,
+  hierarchicalHash: b341afae}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest$CustomizerConfig,
+  hash: 19499729, hierarchicalHash: b46b3a7f}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest, hash: 4196048716,
+  hierarchicalHash: fa1a9f4c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationException, hash: 2837618052,
+  hierarchicalHash: a9229d84}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties, hash: 1046414429, hierarchicalHash: 3e5f045d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest, hash: 2590452828,
+  hierarchicalHash: 9a672c5c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest$Config, hash: 301646689,
+  hierarchicalHash: ac61efbd}
+- {name: org.jwcarman.slack.bolt.autoconfigure.TestRequests, hash: 662504098, hierarchicalHash: 277d02a2}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.AttachmentAction, hash: 2862713255,
+  hierarchicalHash: aaa189a7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.BlockAction, hash: 1823376737,
+  hierarchicalHash: 6cae8561}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.BlockSuggestion, hash: 1915128061,
+  hierarchicalHash: 722688fd}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.DialogCancellation, hash: 1060145943,
+  hierarchicalHash: 3f308b17}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.DialogSubmission, hash: 3744958929,
+  hierarchicalHash: df3789d1}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.DialogSuggestion, hash: 3572730313,
+  hierarchicalHash: d4f389c9}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.Event, hash: 2726664102,
+  hierarchicalHash: a28597a6}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.GlobalShortcut, hash: 234063919,
+  hierarchicalHash: df3882f}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.Message, hash: 884703825,
+  hierarchicalHash: 34bb8251}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.MessageShortcut, hash: 2527758617,
+  hierarchicalHash: 96aa8919}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.SlackController, hash: 4019894305,
+  hierarchicalHash: ef9ab821}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.SlashCommand, hash: 3904996933,
+  hierarchicalHash: e8c18645}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.ViewClosed, hash: 1044481207,
+  hierarchicalHash: 3e4184b7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.ViewSubmission, hash: 1376356451,
+  hierarchicalHash: '52098863'}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ActionId, hash: 291604927,
+  hierarchicalHash: 116189bf}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ActionValue, hash: 98533656,
+  hierarchicalHash: 5df8118}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.Block, hash: 758090462,
+  hierarchicalHash: 2d2f8ade}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ChannelId, hash: 146177834,
+  hierarchicalHash: 8b67f2a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.CommandText, hash: 465928490,
+  hierarchicalHash: 1bc5812a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.MessageText, hash: 717979958,
+  hierarchicalHash: 2acb8136}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ResponseUrl, hash: 1718452582,
+  hierarchicalHash: 666d8166}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.TeamId, hash: 785022144,
+  hierarchicalHash: 2eca7cc0}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.TriggerId, hash: 1262780256,
+  hierarchicalHash: 4b447f60}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.UserId, hash: 1760066800,
+  hierarchicalHash: 68e87cf0}
+- {name: org.jwcarman.slack.bolt.autoconfigure.annotations.bind.UserName, hash: 207584924,
+  hierarchicalHash: c5f7e9c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBinding, hash: 376132202,
+  hierarchicalHash: 166b526a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, hash: 3790110343,
+  hierarchicalHash: e1e87e87}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest$TestBean,
+  hash: 2034294291, hierarchicalHash: 15b295c9a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.JsonMethodBinding, hash: 688784446,
+  hierarchicalHash: 3f7956a8}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBinding, hash: 3874259523,
+  hierarchicalHash: e6ec8243}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactory, hash: 2743005067,
+  hierarchicalHash: a37eef8b}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, hash: 2589253004,
+  hierarchicalHash: 9a54dd8c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest$TestBean,
+  hash: 3921089494, hierarchicalHash: 1840bf162}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.ResponseMethodBinding, hash: 3788449780,
+  hierarchicalHash: f83a7a5e}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.StringMethodBinding, hash: 3467125763,
+  hierarchicalHash: e513766d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.VoidMethodBinding, hash: 657137199,
+  hierarchicalHash: 3d967099}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBinding,
+  hash: 3265451158, hierarchicalHash: c2a2d496}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest,
+  hash: 4031234772, hierarchicalHash: f047c2d4}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBinding, hash: 2557266451,
+  hierarchicalHash: 986cca13}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBinding$FieldBinding,
+  hash: 1841631232, hierarchicalHash: 10631da13}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+  hash: 2774227951, hierarchicalHash: a55b5bef}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$ActionIdForm,
+  hash: 610928409, hierarchicalHash: c9c56308}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$DateForm,
+  hash: 3516976643, hierarchicalHash: 176fc29f2}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$FileField,
+  hash: 428479892, hierarchicalHash: bee57183}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$FirstNameForm,
+  hash: 2264521112, hierarchicalHash: 12c553587}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$ListField,
+  hash: 2644118747, hierarchicalHash: 142f568ca}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$RichTextField,
+  hash: 122092595, hierarchicalHash: aca25822}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$SelectForm,
+  hash: 2980172772, hierarchicalHash: 156fd2fd3}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$SimpleForm,
+  hash: 1123543571, hierarchicalHash: e8534602}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$SingleField,
+  hash: 3701593208, hierarchicalHash: 181fd3067}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$TypedForm,
+  hash: 2819944373, hierarchicalHash: 14d704ba4}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBinding,
+  hash: 3572609957, hierarchicalHash: d4f1b3a5}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
+  hash: 147405703, hierarchicalHash: 8c93b87}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBinding,
+  hash: 3101780487, hierarchicalHash: b8e16a07}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest,
+  hash: 1245527424, hierarchicalHash: 4a3d3d80}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBinding,
+  hash: 3848803165, hierarchicalHash: e568135d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest,
+  hash: 469072341, hierarchicalHash: 1bf579d5}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBinding, hash: 2242469080,
+  hierarchicalHash: 85a95cd8}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory, hash: 4132589222,
+  hierarchicalHash: f6524ea6}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+  hash: 1877116321, hierarchicalHash: 6fe285a1}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest$SimpleForm,
+  hash: 382196043, hierarchicalHash: 86aa5eec}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBinding,
+  hash: 2338574733, hierarchicalHash: 8b63d18d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest,
+  hash: 253017811, hierarchicalHash: f14bed3}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBinding, hash: 1328982289,
+  hierarchicalHash: 4f36a911}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest,
+  hash: 1188579937, hierarchicalHash: 46d84a61}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBinding,
+  hash: 1927401282, hierarchicalHash: 72e1cf42}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest,
+  hash: 3490013263, hierarchicalHash: d005604f}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBinding, hash: 3497307033,
+  hierarchicalHash: d074ab99}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest,
+  hash: 3636349725, hierarchicalHash: d8be4b1d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBinding, hash: 1561311223,
+  hierarchicalHash: 5d0fb7f7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest,
+  hash: 59276727, hierarchicalHash: 3887db7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.Methods, hash: 2874383864, hierarchicalHash: ab539df8}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest, hash: 1497518226,
+  hierarchicalHash: '59425092'}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest$TestBean, hash: 3170872342,
+  hierarchicalHash: 11641fca8}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.Types, hash: 2823536318, hierarchicalHash: a84bbebe}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest, hash: 2276318969,
+  hierarchicalHash: 87addef9}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest$ThrowingRecord, hash: 857129058,
+  hierarchicalHash: bac49f5b}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest$ValidRecord, hash: 2331618520,
+  hierarchicalHash: 112a78bd1}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizer,
+  hash: 1067332931, hierarchicalHash: 3f9e3543}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizer$HandlerRegistrar,
+  hash: 2731394043, hierarchicalHash: e26bf93e}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
+  hash: 3688733742, hierarchicalHash: dbdd9c2e}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$MixedSignatureSlashCommandHandler,
+  hash: 1009334352, hierarchicalHash: 11806d47e}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$SuccessfulSlashCommandHandler,
+  hash: 2620883189, hierarchicalHash: 178151d23}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestAttachmentActionHandler,
+  hash: 1382721335, hierarchicalHash: '12e484365'}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestBlockActionHandler,
+  hash: 1870039415, hierarchicalHash: 14b5425a5}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestBlockSuggestionHandler,
+  hash: 1089891, hierarchicalHash: dbee3d91}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestDialogCancellationHandler,
+  hash: 2295245593, hierarchicalHash: 164ac4747}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestDialogSubmissionHandler,
+  hash: 940746247, hierarchicalHash: 113f04235}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestDialogSuggestionHandler,
+  hash: 1731045136, hierarchicalHash: 1430b433e}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestEventHandler,
+  hash: 3177254499, hierarchicalHash: 1993eaa91}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestGlobalShortcutHandler,
+  hash: 4267547910, hierarchicalHash: 1da3b3934}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestMessageHandler,
+  hash: 119538641, hierarchicalHash: e2fd9fff}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestMessageShortcutHandler,
+  hash: 1074766507, hierarchicalHash: 11bed3ed9}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestSlashCommandHandler,
+  hash: 2336005679, hierarchicalHash: 1671a3a5d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestViewClosedHandler,
+  hash: 2892926288, hierarchicalHash: 1884c297e}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$TestViewSubmissionHandler,
+  hash: 1788255921, hierarchicalHash: 146743adf}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$ThrowingEventHandler,
+  hash: 3505195486, hierarchicalHash: 1accaa60c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$ThrowingMessageHandler,
+  hash: 2681404835, hierarchicalHash: 17bb099d1}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest$ThrowingSlashCommandHandler,
+  hash: 1244892812, hierarchicalHash: 126112aba}
+files:
+- name: AbstractMethodBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBinding
+    mutants:
+    - line: 44
+      method: <init>
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]/[method:rejectsMethodWithWrongReturnType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 44
+      method: <init>
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]/[method:responseMethodBindingPassesThroughResponse()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 58
+      method: invoke
+      methodDesc: (Ljava/lang/Object;Lcom/slack/api/bolt/context/Context;)Lcom/slack/api/bolt/response/Response;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]/[method:responseMethodBindingPassesThroughResponse()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+- name: ActionValueParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBinding
+    mutants:
+    - line: 25
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest]/[method:throwsForUnsupportedRequest()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest]
+    - line: 25
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [47]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest]/[method:extractsFromBlockAction()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest]
+- name: AnnotationDrivenAppCustomizer.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizer
+    mutants:
+    - line: 99
+      method: customize
+      methodDesc: (Lcom/slack/api/bolt/App;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMixedSignatureSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 101
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMixedSignatureSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 102
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterEventFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 103
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterBlockActionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 104
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterBlockSuggestionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 105
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterGlobalShortcutFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 106
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMessageShortcutFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 107
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [42]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterViewSubmissionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 108
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [48]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterViewClosedFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 109
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMessageFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 110
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [60]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterDialogSubmissionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 111
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [66]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterDialogSuggestionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 112
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [72]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterDialogCancellationFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 113
+      method: lambda$customize$0
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [78]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterAttachmentActionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 118
+      method: registerSlashCommands
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMixedSignatureSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 130
+      method: registerEvents
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterEventFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 141
+      method: registerBlockActions
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterBlockActionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 153
+      method: registerBlockSuggestions
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterBlockSuggestionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 165
+      method: registerGlobalShortcuts
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterGlobalShortcutFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 177
+      method: registerMessageShortcuts
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMessageShortcutFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 189
+      method: registerViewSubmissions
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterViewSubmissionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 201
+      method: registerViewsClosed
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterViewClosedFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 213
+      method: registerMessages
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMessageFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 224
+      method: registerDialogSubmissions
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterDialogSubmissionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 236
+      method: registerDialogSuggestions
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterDialogSuggestionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 248
+      method: registerDialogCancellations
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterDialogCancellationFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 260
+      method: registerAttachmentActions
+      methodDesc: (Lcom/slack/api/bolt/App;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterAttachmentActionFromAnnotatedMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 277
+      method: lambda$scanAndRegister$0
+      methodDesc: (Ljava/lang/Class;Ljava/lang/reflect/Method;)Ljava/lang/annotation/Annotation;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMixedSignatureSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 278
+      method: scanAndRegister
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Class;Lorg/jwcarman/slack/bolt/autoconfigure/registrar/AnnotationDrivenAppCustomizer$HandlerRegistrar;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMixedSignatureSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 285
+      method: lambda$scanAndRegister$1
+      methodDesc: (Ljava/lang/Class;Ljava/lang/Object;Lorg/jwcarman/slack/bolt/autoconfigure/registrar/AnnotationDrivenAppCustomizer$HandlerRegistrar;Ljava/lang/reflect/Method;Ljava/lang/annotation/Annotation;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]/[method:shouldRegisterMixedSignatureSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+- name: BlockParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBinding
+    mutants:
+    - line: 61
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 61
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsForUnsupportedRequestType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 73
+      method: lambda$resolve$0
+      methodDesc: ()Ljava/lang/IllegalArgumentException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenBlockNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 79
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [75]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:handlesStaticSelect()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 79
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [75]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 83
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [100]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[test-template:handlesSingleValueInputType(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 89
+      method: buildFieldBindings
+      methodDesc: (Ljava/lang/Class;Lorg/springframework/core/convert/ConversionService;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 90
+      method: lambda$buildFieldBindings$0
+      methodDesc: (Lorg/springframework/core/convert/ConversionService;Ljava/lang/reflect/RecordComponent;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/BlockParameterBinding$FieldBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 142
+      method: extractValue
+      methodDesc: (Lcom/slack/api/model/view/ViewState$Value;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [175]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[test-template:handlesSingleValueInputType(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 142
+      method: extractValue
+      methodDesc: (Lcom/slack/api/model/view/ViewState$Value;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [272]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[test-template:handlesSingleValueInputType(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 163
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 163
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolveNameReturnsEmptyWhenNoMatch()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 164
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 167
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:bindsWithConventionBasedBlockName()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 167
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolveNameReturnsEmptyWhenNoMatch()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 168
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:bindsWithConventionBasedBlockName()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 171
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolvesBySnakeCase()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 171
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolveNameReturnsEmptyWhenNoMatch()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 172
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolvesBySnakeCase()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 176
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [72]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolvesByCaseInsensitive()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 176
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [72]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolveNameReturnsEmptyWhenNoMatch()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 177
+      method: resolveName
+      methodDesc: (Ljava/lang/String;Ljava/util/Set;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [77]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolvesByCaseInsensitive()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 184
+      method: toKebabCase
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:bindsWithConventionBasedBlockName()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 188
+      method: toSnakeCase
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:resolvesBySnakeCase()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBinding$FieldBinding
+    mutants:
+    - line: 106
+      method: of
+      methodDesc: (Ljava/lang/reflect/RecordComponent;Lorg/springframework/core/convert/ConversionService;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/BlockParameterBinding$FieldBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 106
+      method: of
+      methodDesc: (Ljava/lang/reflect/RecordComponent;Lorg/springframework/core/convert/ConversionService;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/BlockParameterBinding$FieldBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsForUnsupportedRequestType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 107
+      method: of
+      methodDesc: (Ljava/lang/reflect/RecordComponent;Lorg/springframework/core/convert/ConversionService;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/BlockParameterBinding$FieldBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 115
+      method: resolve
+      methodDesc: (Ljava/util/Map;Ljava/lang/String;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[test-template:handlesSingleValueInputType(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 119
+      method: resolveFieldKey
+      methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 119
+      method: resolveFieldKey
+      methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:handlesUnknownInputType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 120
+      method: resolveFieldKey
+      methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenExplicitActionIdNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 120
+      method: resolveFieldKey
+      methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:bindsWithExplicitActionId()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 124
+      method: resolveFieldKey
+      methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:bindsWithExplicitActionId()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 126
+      method: resolveFieldKey
+      methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[test-template:handlesSingleValueInputType(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 129
+      method: lambda$resolveFieldKey$0
+      methodDesc: (Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:throwsWhenFieldNotFound()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 134
+      method: convert
+      methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [7]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 134
+      method: convert
+      methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:handlesNumberInputWithConversion()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 135
+      method: convert
+      methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[test-template:handlesSingleValueInputType(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+    - line: 137
+      method: convert
+      methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]/[method:handlesNumberInputWithConversion()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest]
+- name: ChannelIdParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBinding
+    mutants:
+    - line: 32
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest]/[method:throwsForUnsupportedRequest()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 32
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [127]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest]/[method:extractsFromSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+- name: CommandTextParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBinding
+    mutants:
+    - line: 25
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest]/[method:extractsFromSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 25
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest]/[method:extractsFromSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+- name: JsonMethodBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.method.JsonMethodBinding
+    mutants:
+    - line: 50
+      method: toResponse
+      methodDesc: (Lcom/slack/api/bolt/context/Context;Ljava/lang/Object;)Lcom/slack/api/bolt/response/Response;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]/[method:jsonMethodBindingSerializesToJson()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]
+- name: MessageTextParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBinding
+    mutants:
+    - line: 27
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest]/[method:throwsForUnsupportedRequest()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest]
+    - line: 27
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [95]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest]/[method:extractsFromMessageEvent()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest]
+    - line: 30
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest]/[method:extractsFromMessageEvent()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest]
+- name: MethodBindingFactory.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactory
+    mutants:
+    - line: 64
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsResponseMethodBinding()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 64
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsVoidMethodBinding()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 65
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsResponseMethodBinding()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 67
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsStringMethodBinding()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]
+    - line: 67
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsJsonMethodBindingForOtherReturnTypes()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]
+    - line: 68
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [47]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsStringMethodBinding()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]
+    - line: 70
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsVoidMethodBinding()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]
+    - line: 70
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsJsonMethodBindingForOtherReturnTypes()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]
+    - line: 71
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [63]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsVoidMethodBinding()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]
+    - line: 73
+      method: create
+      methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [73]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:createsJsonMethodBindingForOtherReturnTypes()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]
+- name: Methods.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.reflect.Methods
+    mutants:
+    - line: 41
+      method: invoke
+      methodDesc: (Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest]/[method:invokesPublicMethod()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+- name: ParameterBindingFactory.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory
+    mutants:
+    - line: 77
+      method: createBindings
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:returnsEmptyBindingsForNoParams()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 77
+      method: createBindings
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 78
+      method: createBindings
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:returnsEmptyBindingsForNoParams()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 82
+      method: createBindings
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 82
+      method: createBindings
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 86
+      method: createBindings
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [61]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 100
+      method: resolve
+      methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolveEmptyArrayReturnsEmptyArray()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 100
+      method: resolve
+      methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolveBindingsInOrder()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 101
+      method: resolve
+      methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolveEmptyArrayReturnsEmptyArray()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 104
+      method: resolve
+      methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolveBindingsInOrder()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 104
+      method: resolve
+      methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolveBindingsInOrder()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 107
+      method: resolve
+      methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [46]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolveBindingsInOrder()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 112
+      method: lambda$nullSafe$0
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:nullSafeReturnsZeroForPrimitiveIntWhenNull()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 112
+      method: nullSafe
+      methodDesc: (Ljava/lang/reflect/Parameter;Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:nullSafePassesThroughNonNullValue()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 117
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 117
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 118
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 120
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 120
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 121
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 123
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 123
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 124
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 126
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 126
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 127
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [51]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 129
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [58]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 129
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [58]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 130
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 132
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 132
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 133
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [77]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 135
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [84]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 135
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [84]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 136
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [90]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[test-template:resolvesAnnotationBinding(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 138
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [97]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesActionValueAnnotation()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 138
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [97]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 139
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [103]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 141
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [110]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesMessageTextAnnotation()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 141
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [110]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 142
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [116]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 144
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [123]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesBlockWithExplicitName()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 144
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [123]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 146
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [136]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 146
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [136]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 147
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [157]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+    - line: 149
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [165]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesRequestType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 149
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [165]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 150
+      method: lambda$resolveParameter$0
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesRequestType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 150
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [169]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesRequestType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 152
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [177]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesContextType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 152
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [177]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throwsForUnresolvableParameter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 153
+      method: lambda$resolveParameter$1
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesContextType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+    - line: 153
+      method: resolveParameter
+      methodDesc: (Ljava/lang/reflect/Parameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [181]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolvesContextType()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+- name: ResponseMethodBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.method.ResponseMethodBinding
+    mutants:
+    - line: 51
+      method: toResponse
+      methodDesc: (Lcom/slack/api/bolt/context/Context;Lcom/slack/api/bolt/response/Response;)Lcom/slack/api/bolt/response/Response;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]/[method:responseMethodBindingPassesThroughResponse()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+- name: ResponseUrlParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBinding
+    mutants:
+    - line: 30
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest]/[method:extractsFromDialogCancellation()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest]
+    - line: 30
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest]/[method:extractsFromDialogCancellation()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest]
+- name: SlackAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration
+    mutants:
+    - line: 68
+      method: parameterBindingFactory
+      methodDesc: (Lorg/springframework/beans/factory/ObjectProvider;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBindingFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:singleTeamModeCreatesAppBean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 81
+      method: methodBindingFactory
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBindingFactory;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBindingFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:singleTeamModeCreatesAppBean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 94
+      method: annotationDrivenAppCustomizer
+      methodDesc: (Lorg/springframework/context/ApplicationContext;Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBindingFactory;)Lorg/jwcarman/slack/bolt/autoconfigure/registrar/AnnotationDrivenAppCustomizer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 107
+      method: slackEventsServlet
+      methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/springframework/boot/web/servlet/ServletRegistrationBean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [17]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+  - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OAuthConfiguration
+    mutants:
+    - line: 164
+      method: appConfig
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lcom/slack/api/bolt/AppConfig;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [59]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:createsAppConfigBean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 187
+      method: lambda$slackApp$0
+      methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackAppCustomizer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 187
+      method: slackApp
+      methodDesc: (Lcom/slack/api/bolt/AppConfig;Ljava/util/List;)Lcom/slack/api/bolt/App;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [15]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 188
+      method: slackApp
+      methodDesc: (Lcom/slack/api/bolt/AppConfig;Ljava/util/List;)Lcom/slack/api/bolt/App;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:createsAppConfigBean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 201
+      method: slackOAuthServlet
+      methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/springframework/boot/web/servlet/ServletRegistrationBean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [28]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+  - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$SingleTeamConfiguration
+    mutants:
+    - line: 124
+      method: appConfig
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lcom/slack/api/bolt/AppConfig;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:singleTeamModeCreatesAppBean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 140
+      method: lambda$slackApp$0
+      methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackAppCustomizer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 140
+      method: slackApp
+      methodDesc: (Lcom/slack/api/bolt/AppConfig;Ljava/util/List;)Lcom/slack/api/bolt/App;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [13]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+    - line: 141
+      method: slackApp
+      methodDesc: (Lcom/slack/api/bolt/AppConfig;Ljava/util/List;)Lcom/slack/api/bolt/App;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:singleTeamModeCreatesAppBean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]
+- name: SlackProperties.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties
+    mutants:
+    - line: 56
+      method: getBotToken
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:bindsAllProperties()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest, org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 74
+      method: getClientId
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:bindsAllProperties()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 92
+      method: getClientSecret
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:bindsAllProperties()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 110
+      method: getSigningSecret
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:bindsAllProperties()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 128
+      method: getScope
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:bindsAllProperties()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 146
+      method: getUserScope
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:bindsAllProperties()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 164
+      method: getEventsPath
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:hasDefaults()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 182
+      method: getOauthInstallPath
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:hasDefaults()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 200
+      method: getOauthRedirectUriPath
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:hasDefaults()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 218
+      method: getOauthCompletionUrl
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:bindsAllProperties()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+    - line: 236
+      method: getOauthCancellationUrl
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:bindsAllProperties()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+- name: StringMethodBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.method.StringMethodBinding
+    mutants:
+    - line: 50
+      method: toResponse
+      methodDesc: (Lcom/slack/api/bolt/context/Context;Ljava/lang/String;)Lcom/slack/api/bolt/response/Response;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]/[method:stringMethodBindingReturnsOkResponse()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]
+- name: TeamIdParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBinding
+    mutants:
+    - line: 35
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest]/[method:extractsFromSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest]
+    - line: 35
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [163]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest]/[method:extractsFromSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest]
+- name: TriggerIdParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBinding
+    mutants:
+    - line: 30
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest]/[method:extractsFromGlobalShortcut()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest]
+    - line: 30
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest]/[method:extractsFromGlobalShortcut()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest]
+- name: Types.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.reflect.Types
+    mutants:
+    - line: 36
+      method: newRecord
+      methodDesc: (Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest]/[method:newRecordThrowsWhenConstructorFails()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest]
+    - line: 36
+      method: newRecord
+      methodDesc: (Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest]/[method:newRecordConstructsSuccessfully()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest]
+    - line: 39
+      method: newRecord
+      methodDesc: (Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest]/[method:newRecordConstructsSuccessfully()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
+        org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest]
+    - line: 75
+      method: nullValue
+      methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest]/[method:returnsFalseForBoolean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+- name: UserIdParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBinding
+    mutants:
+    - line: 35
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest]/[method:extractsFromBlockSuggestion()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest]
+    - line: 35
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [163]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest]/[method:extractsFromBlockSuggestion()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest]
+- name: UserNameParameterBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBinding
+    mutants:
+    - line: 35
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest]/[method:extractsFromSlashCommand()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest]
+    - line: 35
+      method: resolve
+      methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [163]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest]/[method:extractsFromGlobalShortcut()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
+        org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest]
+- name: VoidMethodBinding.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.method.VoidMethodBinding
+    mutants:
+    - line: 50
+      method: toResponse
+      methodDesc: (Lcom/slack/api/bolt/context/Context;Ljava/lang/Void;)Lcom/slack/api/bolt/response/Response;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]/[method:voidMethodBindingCallsCtxAck()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]
