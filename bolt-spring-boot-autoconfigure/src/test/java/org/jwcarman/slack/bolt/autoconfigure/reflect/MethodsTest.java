@@ -57,4 +57,14 @@ class MethodsTest {
         .isInstanceOf(SlackHandlerInvocationException.class)
         .hasRootCauseMessage("boom");
   }
+
+  @Test
+  void names_the_method_that_cannot_be_called() throws Exception {
+    // Protected, so only java.lang and subclasses may call it
+    Method method = Object.class.getDeclaredMethod("clone");
+    assertThatThrownBy(() -> Methods.invoke(String.class, bean, method, new Object[0]))
+        .isInstanceOf(SlackHandlerInvocationException.class)
+        .hasMessageContaining("clone")
+        .hasCauseInstanceOf(IllegalAccessException.class);
+  }
 }

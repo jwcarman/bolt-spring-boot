@@ -107,7 +107,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
   public void customize(App app) {
     var controllers =
         applicationContext.getBeansWithAnnotation(SlackController.class).values().stream()
-            .map(Controller::new)
+            .map(Controller::of)
             .toList();
     var registrar = new Registrar(controllers);
 
@@ -190,8 +190,8 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
 
   /** A controller bean and the class that declares its handlers, which a proxy may hide. */
   private record Controller(Object bean, Class<?> type) {
-    private Controller(Object bean) {
-      this(bean, AopProxyUtils.ultimateTargetClass(bean));
+    private static Controller of(Object bean) {
+      return new Controller(bean, AopProxyUtils.ultimateTargetClass(bean));
     }
 
     private <A extends Annotation> Map<Method, A> handlers(Class<A> annotationType) {

@@ -123,10 +123,10 @@ class AnnotationPlaceholdersTest {
       assertThat(registered(app, handlers))
           .singleElement()
           .satisfies(
-              pattern -> {
-                assertThat("/configured").matches(pattern);
-                assertThat("/fallback").doesNotMatch(pattern);
-              });
+              pattern ->
+                  assertThat(pattern.asMatchPredicate())
+                      .accepts("/configured")
+                      .rejects("/fallback"));
     }
   }
 
@@ -139,7 +139,7 @@ class AnnotationPlaceholdersTest {
 
       assertThat(registered(app, "slashCommandHandlers"))
           .singleElement()
-          .satisfies(pattern -> assertThat("/fallback").matches(pattern));
+          .satisfies(pattern -> assertThat(pattern.asMatchPredicate()).accepts("/fallback"));
     }
 
     @Test
@@ -161,7 +161,7 @@ class AnnotationPlaceholdersTest {
 
       assertThat(registered(app, "slashCommandHandlers"))
           .singleElement()
-          .satisfies(pattern -> assertThat("/dev-deploy").matches(pattern));
+          .satisfies(pattern -> assertThat(pattern.asMatchPredicate()).accepts("/dev-deploy"));
     }
   }
 
@@ -175,12 +175,10 @@ class AnnotationPlaceholdersTest {
       assertThat(app.messagePatterns)
           .singleElement()
           .satisfies(
-              pattern -> {
-                assertThat("bug 42").matches(pattern);
-                assertThat("issue 42").matches(pattern);
-                assertThat("bug 4").doesNotMatch(pattern);
-                assertThat("ticket 42").doesNotMatch(pattern);
-              });
+              pattern ->
+                  assertThat(pattern.asMatchPredicate())
+                      .accepts("bug 42", "issue 42")
+                      .rejects("bug 4", "ticket 42"));
     }
   }
 

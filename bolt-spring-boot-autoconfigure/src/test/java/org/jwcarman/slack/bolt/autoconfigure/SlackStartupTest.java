@@ -96,6 +96,18 @@ class SlackStartupTest {
     }
 
     @Test
+    void with_a_client_ID_but_no_client_secret_fail() {
+      runner
+          .withPropertyValues("slack.client-id=id")
+          .run(
+              context ->
+                  assertThat(context)
+                      .getFailure()
+                      .rootCause()
+                      .hasMessageContaining("slack.client-secret"));
+    }
+
+    @Test
     void with_a_blank_signing_secret_fail() {
       runner
           .withPropertyValues("slack.signing-secret=", BOT_TOKEN)

@@ -52,6 +52,7 @@ import com.slack.api.bolt.context.builtin.SlashCommandContext;
 import com.slack.api.bolt.request.RequestHeaders;
 import com.slack.api.bolt.request.builtin.EventRequest;
 import com.slack.api.model.event.AppMentionEvent;
+import com.slack.api.model.event.MessageEvent;
 import com.slack.api.model.event.ReactionAddedEvent;
 
 /** Which parameters a handler may declare, and what it gets for them. */
@@ -210,18 +211,35 @@ class HandlerParametersTest {
     }
   }
 
+  @SlackController
+  static class TextOfEvents {
+    @Event(AppMentionEvent.class)
+    void mentioned(@MessageText String text) {
+      RECEIVED.add("mention " + text);
+    }
+
+    @Event(MessageEvent.class)
+    void said(@MessageText String text) {
+      RECEIVED.add("message " + text);
+    }
+  }
+
   @Nested
   class An_event_handler {
 
     @Test
+    void receives_the_text_of_a_mention_and_of_a_message() throws Exception {
+      var app = app(TextOfEvents.class);
+
+      app.run(event("app_mention"));
+      app.run(event("message"));
+
+      assertThat(RECEIVED).containsExactly("mention hi", "message hi");
+    }
+
+    @Test
     void receives_the_user_team_and_channel() throws Exception {
-      app(Mentions.class)
-          .run(
-              new EventRequest(
-                  """
-                  {"type":"event_callback","team_id":"T1","event":{"type":"app_mention",\
-                  "text":"hi","channel":"C1","user":"U1","ts":"1.1"}}""",
-                  new RequestHeaders(Map.of())));
+      app(Mentions.class).run(event("app_mention"));
 
       assertThat(RECEIVED).containsExactly("U1", "T1", "C1");
     }
@@ -250,6 +268,15 @@ class HandlerParametersTest {
 
       assertThat(RECEIVED).containsExactly(null, null);
     }
+  }
+
+  private static EventRequest event(String type) {
+    return new EventRequest(
+        """
+        {"type":"event_callback","team_id":"T1","event":{"type":"%s",\
+        "text":"hi","channel":"C1","user":"U1","ts":"1.1"}}"""
+            .formatted(type),
+        new RequestHeaders(Map.of()));
   }
 
   private static App app(Class<?> controller) {

@@ -19,10 +19,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.IOException;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionStage;
 
 import org.aopalliance.intercept.MethodInterceptor;
 import org.junit.jupiter.api.BeforeEach;
@@ -46,13 +49,17 @@ import org.springframework.beans.factory.support.RootBeanDefinition;
 import org.springframework.context.support.GenericApplicationContext;
 import org.springframework.core.convert.support.DefaultConversionService;
 
+import com.slack.api.Slack;
+import com.slack.api.SlackConfig;
 import com.slack.api.bolt.App;
 import com.slack.api.bolt.AppConfig;
 import com.slack.api.bolt.request.RequestHeaders;
 import com.slack.api.bolt.request.builtin.EventRequest;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
+import com.slack.api.methods.SlackApiException;
 import com.slack.api.model.event.AppMentionEvent;
 import com.slack.api.model.event.MessageEvent;
+import com.sun.net.httpserver.HttpServer;
 
 /** Sends requests through Bolt to annotated handlers. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -298,6 +305,20 @@ class HandlerDispatchTest {
     }
   }
 
+  @SlackController
+  static class CallsSlack {
+    private final SlackConfig config = new SlackConfig();
+
+    CallsSlack(String url) {
+      config.setMethodsEndpointUrlPrefix(url);
+    }
+
+    @SlashCommand("/call")
+    void call() throws IOException, SlackApiException {
+      Slack.getInstance(config).methods("xoxb-test").authTest(request -> request);
+    }
+  }
+
   @Nested
   class An_exception_from_a_handler {
 
@@ -319,6 +340,26 @@ class HandlerDispatchTest {
       assertThatThrownBy(() -> app.run(request))
           .isExactlyInstanceOf(IOException.class)
           .hasMessage("io");
+    }
+
+    @Test
+    void passes_through_when_Slack_rejects_a_call() throws Exception {
+      var slack = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+      slack.createContext(
+          "/",
+          exchange -> {
+            exchange.sendResponseHeaders(500, -1);
+            exchange.close();
+          });
+      slack.start();
+      try {
+        var app = app(new CallsSlack("http:/" + slack.getAddress() + "/"));
+        var request = command("/call");
+
+        assertThatThrownBy(() -> app.run(request)).isExactlyInstanceOf(SlackApiException.class);
+      } finally {
+        slack.stop(0);
+      }
     }
 
     @Test
@@ -378,6 +419,14 @@ class HandlerDispatchTest {
     }
   }
 
+  @SlackController
+  static class StageReturn {
+    @SlashCommand("/stage")
+    CompletionStage<String> stage() {
+      return CompletableFuture.completedStage("done");
+    }
+  }
+
   @Nested
   class A_return_type_Slack_cannot_use {
 
@@ -409,6 +458,16 @@ class HandlerDispatchTest {
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("later")
           .hasMessageContaining("CompletableFuture");
+    }
+
+    @Test
+    void fails_at_startup_when_it_is_a_completion_stage() {
+      var controller = new StageReturn();
+
+      assertThatThrownBy(() -> app(controller))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("stage")
+          .hasMessageContaining("CompletionStage");
     }
   }
 
