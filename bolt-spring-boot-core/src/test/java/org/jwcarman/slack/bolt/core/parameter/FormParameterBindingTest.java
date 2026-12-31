@@ -18,6 +18,10 @@ package org.jwcarman.slack.bolt.core.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Set;
+
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
@@ -33,6 +37,101 @@ class FormParameterBindingTest {
 
   record Ticket(String title, Integer priority) {}
 
+  /** The inputs of a modal as Slack sent them. Slack made up the IDs such as {@code n4gLT}. */
+  private static final String SENT_BY_SLACK =
+      """
+      {
+        "hours": {
+          "from": {
+            "type": "timepicker",
+            "selected_time": "05:00"
+          },
+          "to": {
+            "type": "timepicker",
+            "selected_time": "08:00"
+          }
+        },
+        "title": {
+          "n4gLT": {
+            "type": "plain_text_input",
+            "value": "Test Title"
+          }
+        },
+        "priority-block": {
+          "hU+XQ": {
+            "type": "static_select",
+            "selected_option": {
+              "text": {
+                "type": "plain_text",
+                "text": "High",
+                "emoji": true
+              },
+              "value": "HIGH"
+            }
+          }
+        },
+        "due-date": {
+          "ol+T3": {
+            "type": "datepicker",
+            "selected_date": "2027-01-08"
+          }
+        },
+        "c5KHF": {
+          "how-many": {
+            "type": "number_input",
+            "value": "6"
+          }
+        },
+        "topics": {
+          "jYWnH": {
+            "type": "checkboxes",
+            "selected_options": [
+              {
+                "text": {
+                  "type": "plain_text",
+                  "text": "Hardware",
+                  "emoji": true
+                },
+                "value": "HARDWARE"
+              },
+              {
+                "text": {
+                  "type": "plain_text",
+                  "text": "Software",
+                  "emoji": true
+                },
+                "value": "SOFTWARE"
+              }
+            ]
+          }
+        },
+        "comments": {
+          "SUDcW": {
+            "type": "plain_text_input",
+            "value": "This is a comment!"
+          }
+        }
+      }""";
+
+  enum Priority {
+    HIGH
+  }
+
+  enum Topic {
+    HARDWARE,
+    SOFTWARE
+  }
+
+  record SentTicket(
+      String title,
+      @Block("priority-block") Priority priority,
+      LocalDate dueDate,
+      @ActionId("how-many") Integer count,
+      Set<Topic> topics,
+      String comments,
+      LocalTime from,
+      LocalTime to) {}
+
   record Name(String firstName) {}
 
   record NamedAction(@ActionId("the-title") String title) {}
@@ -46,6 +145,21 @@ class FormParameterBindingTest {
   record NamedBoth(@Block("b2") @ActionId("the-title") String title) {}
 
   static class NotARecord {}
+
+  @Test
+  void a_modal_as_Slack_sent_it_becomes_a_record() {
+    assertThat(bind(SentTicket.class, SENT_BY_SLACK))
+        .isEqualTo(
+            new SentTicket(
+                "Test Title",
+                Priority.HIGH,
+                LocalDate.of(2027, 1, 8),
+                6,
+                Set.of(Topic.HARDWARE, Topic.SOFTWARE),
+                "This is a comment!",
+                LocalTime.of(5, 0),
+                LocalTime.of(8, 0)));
+  }
 
   @Nested
   class A_component_gets {
