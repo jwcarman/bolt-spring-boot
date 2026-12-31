@@ -54,6 +54,7 @@
         <module>bolt-spring-boot-starter</module>
         <module>bolt-spring-boot-test</module>
         <module>bolt-spring-boot-examples</module>
+        <module>bolt-spring-boot-native-smoke</module>
     </modules>
 
     <properties>
