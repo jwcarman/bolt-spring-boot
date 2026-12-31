@@ -15,7 +15,12 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
@@ -37,6 +42,7 @@ import com.slack.api.bolt.App;
 import com.slack.api.bolt.AppConfig;
 import com.slack.api.bolt.jakarta_servlet.SlackAppServlet;
 import com.slack.api.bolt.jakarta_socket_mode.SocketModeApp;
+import com.sun.net.httpserver.HttpServer;
 
 /** Which way to Slack the properties and the class path select. */
 @ExtendWith(OutputCaptureExtension.class)
@@ -71,25 +77,50 @@ class SocketModeSelectionTest {
             });
   }
 
-  /** Has nobody listening in place of Slack. */
-  static class UnreachableSlack {
+  /** Answers in place of Slack, but with the URL of a WebSocket that nobody listens to. */
+  static class SlackWithoutWebSocket {
     @Bean
-    AppConfig appConfig() {
+    SlackServer slackServer() throws IOException {
+      var server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+      server.createContext(
+          "/apps.connections.open",
+          exchange -> {
+            try (exchange) {
+              var body = "{\"ok\": true, \"url\": \"ws://localhost:1\"}".getBytes(UTF_8);
+              exchange.getResponseHeaders().add("Content-Type", "application/json");
+              exchange.sendResponseHeaders(200, body.length);
+              exchange.getResponseBody().write(body);
+            }
+          });
+      server.start();
+      return new SlackServer(server);
+    }
+
+    @Bean
+    AppConfig appConfig(SlackServer slack) {
       var client = new SlackConfig();
-      client.setMethodsEndpointUrlPrefix("http://localhost:1/");
+      client.setMethodsEndpointUrlPrefix(
+          "http://localhost:%d/".formatted(slack.server().getAddress().getPort()));
       return AppConfig.builder().slack(Slack.getInstance(client)).build();
     }
   }
 
+  record SlackServer(HttpServer server) implements AutoCloseable {
+    @Override
+    public void close() {
+      server.stop(0);
+    }
+  }
+
   @Test
-  void the_application_does_not_start_when_it_cannot_reach_slack() {
-    web.withUserConfiguration(UnreachableSlack.class)
+  void the_application_does_not_start_when_the_WebSocket_does_not_open() {
+    web.withUserConfiguration(SlackWithoutWebSocket.class)
         .withPropertyValues(APP_TOKEN)
         .run(
             context ->
                 assertThat(context)
                     .getFailure()
-                    .hasStackTraceContaining("Could not connect to Slack in Socket Mode"));
+                    .hasStackTraceContaining("The WebSocket did not open"));
   }
 
   @Test

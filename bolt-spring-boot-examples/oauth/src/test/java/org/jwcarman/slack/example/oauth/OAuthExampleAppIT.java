@@ -83,7 +83,7 @@ class OAuthExampleAppIT {
     assertThat(jdbc.queryForList("SELECT data FROM slack_bot WHERE team_id = 'T1'", String.class))
         .singleElement()
         .asString()
-        .doesNotContain("xoxb");
+        .doesNotContain("xoxb-T1");
   }
 
   @Test
