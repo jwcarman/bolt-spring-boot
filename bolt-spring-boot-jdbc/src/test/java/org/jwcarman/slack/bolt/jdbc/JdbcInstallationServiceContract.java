@@ -26,7 +26,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.IntFunction;
-import java.util.stream.IntStream;
 
 import javax.sql.DataSource;
 
@@ -304,8 +303,9 @@ abstract class JdbcInstallationServiceContract {
 
       saveAtOnce(thread -> installer(null, prefix + thread, "U1"));
 
-      assertThat(IntStream.range(0, THREADS))
-          .allSatisfy(thread -> assertThat(service.findBot(null, prefix + thread)).isNotNull());
+      for (int thread = 0; thread < THREADS; thread++) {
+        assertThat(service.findBot(null, prefix + thread)).isNotNull();
+      }
     }
   }
 
