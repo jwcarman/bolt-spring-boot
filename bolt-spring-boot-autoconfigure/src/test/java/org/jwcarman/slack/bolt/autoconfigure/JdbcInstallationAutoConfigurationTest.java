@@ -95,6 +95,16 @@ class JdbcInstallationAutoConfigurationTest {
   }
 
   @Test
+  void does_nothing_when_a_bot_token_overrides_the_OAuth_credentials() {
+    oauth
+        .withPropertyValues(KEY)
+        .withPropertyValues("slack.bot-token=xoxb-test")
+        .run(
+            context ->
+                assertThat(context).hasNotFailed().doesNotHaveBean(InstallationService.class));
+  }
+
+  @Test
   void leaves_the_application_its_own_store() {
     oauth
         .withPropertyValues(KEY)

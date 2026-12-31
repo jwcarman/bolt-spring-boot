@@ -37,7 +37,7 @@ second instance can't see them, and a new container loses them.
 ### In your database
 
 Add `bolt-spring-boot-jdbc` to an application that has a `DataSource`, and installations are kept
-there. Any number of instances can share it.
+there. Any number of instances can share it. It is tested with PostgreSQL, MySQL and H2.
 
 ```xml
 <dependency>
@@ -78,6 +78,21 @@ application already uses Bulla, the store uses the same keys.
 To [change the key](https://jwcarman.org/bulla/concepts/key-rotation/), add the new one, name it in
 `bulla.seal.keys` and set the old one's `state` to `decrypt-only`. An installation moves to the new
 key when it is next saved, so keep the old key configured.
+
+Two kinds of application have to do more, or Bolt keeps using files on the local disk:
+
+- With several `DataSource` beans and none of them `@Primary`, the starter can't tell which to use.
+  Declare the store yourself:
+
+    ```java
+    @Bean
+    JdbcInstallationService installations(
+        @Qualifier("slack") DataSource dataSource, SlackProperties slack, Bulla bulla) {
+      return new JdbcInstallationService(dataSource, slack.clientId(), bulla);
+    }
+    ```
+
+- With [your own `App`](handlers.md#your-own-app) bean, give the store to it.
 
 The [OAuth example](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/oauth)
 puts all of this together.

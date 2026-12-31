@@ -18,14 +18,15 @@ package org.jwcarman.slack.bolt.test;
 import java.io.IOException;
 
 import org.jwcarman.slack.bolt.autoconfigure.SlackProperties;
-import org.jwcarman.slack.bolt.core.SlackAppCustomizer;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.Ordered;
-import org.springframework.core.annotation.Order;
 import org.springframework.core.env.Environment;
 
+import com.slack.api.Slack;
 import com.slack.api.bolt.App;
+import com.slack.api.bolt.AppConfig;
 
 /** The beans of {@link AutoConfigureMockSlack}. */
 @Configuration(proxyBeanMethods = false)
@@ -36,11 +37,30 @@ class MockSlackConfiguration {
     return new MockSlack();
   }
 
-  /** Comes first, so that the application's own customizers call the mock too. */
+  /**
+   * Points Bolt at the mock before any other bean gets the {@link App} or its configuration. A
+   * client keeps the URL it was created with, so later would be too late for one that a bean takes
+   * at startup.
+   */
   @Bean
-  @Order(Ordered.HIGHEST_PRECEDENCE)
-  SlackAppCustomizer mockSlackCustomizer(MockSlack slack) {
-    return app -> app.config().getSlack().getConfig().setMethodsEndpointUrlPrefix(slack.url());
+  static BeanPostProcessor mockSlackPostProcessor(ObjectProvider<MockSlack> slack) {
+    return new BeanPostProcessor() {
+      @Override
+      public Object postProcessAfterInitialization(Object bean, String beanName) {
+        switch (bean) {
+          case App app -> callMock(app.slack());
+          case AppConfig config -> callMock(config.getSlack());
+          default -> {
+            // Nothing else calls Slack through Bolt.
+          }
+        }
+        return bean;
+      }
+
+      private void callMock(Slack client) {
+        client.getConfig().setMethodsEndpointUrlPrefix(slack.getObject().url());
+      }
+    };
   }
 
   @Bean

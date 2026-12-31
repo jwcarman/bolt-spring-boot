@@ -17,20 +17,14 @@ package org.jwcarman.slack.bolt.jdbc;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.util.Properties;
-
 import javax.sql.DataSource;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.springframework.core.io.DefaultResourceLoader;
-import org.springframework.core.io.support.PropertiesLoaderUtils;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
-
-import liquibase.integration.spring.SpringLiquibase;
 
 /** The store in PostgreSQL, with the tables of the changelog that Migratory is told about. */
 @Testcontainers
@@ -46,22 +40,14 @@ class PostgresInstallationServiceIT extends JdbcInstallationServiceContract {
     dataSource =
         new DriverManagerDataSource(
             POSTGRES.getJdbcUrl(), POSTGRES.getUsername(), POSTGRES.getPassword());
-    var liquibase = new SpringLiquibase();
-    liquibase.setDataSource(dataSource);
-    liquibase.setResourceLoader(new DefaultResourceLoader());
-    liquibase.setChangeLog(migratoryDeclaration().getProperty("changelog"));
-    liquibase.afterPropertiesSet();
+    Changelog.runIn(dataSource);
   }
 
   @Test
   void the_declaration_for_migratory_names_the_migration() throws Exception {
-    assertThat(migratoryDeclaration())
+    assertThat(Changelog.migratoryDeclaration())
         .containsOnlyKeys("name", "changelog")
         .containsEntry("name", "slack-installations");
-  }
-
-  private static Properties migratoryDeclaration() throws Exception {
-    return PropertiesLoaderUtils.loadAllProperties("META-INF/migratory.properties");
   }
 
   @Override

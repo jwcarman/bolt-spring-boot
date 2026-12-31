@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Beans, controllers included, can inject the `App`
 - `bolt-spring-boot-jdbc`: keeps the installations of an app in OAuth mode in the application's
   database, encrypted by [Bulla](https://jwcarman.org/bulla/). Migratory or Liquibase can create its
-  tables, or an SQL script
+  tables, or an SQL script. It is tested with PostgreSQL, MySQL and H2
 - `bolt-spring-boot-test`: tests an application through Bolt without Slack. `@AutoConfigureMockSlack`
   adds a `SlackSender`, which sends signed commands, events and interactions, and a `MockSlack`, which
   records the calls to the Web API

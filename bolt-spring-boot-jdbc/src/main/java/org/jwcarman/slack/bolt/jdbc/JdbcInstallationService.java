@@ -29,6 +29,7 @@ import org.jwcarman.bulla.Opener;
 import org.jwcarman.bulla.Sealer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -58,6 +59,8 @@ public class JdbcInstallationService implements InstallationService {
 
   /** Stands for an absent ID, since a primary key cannot hold null. */
   private static final String NONE = "none";
+
+  private static final int MAX_RETRIES = 5;
 
   private static final String BOT_KEY = "client_id = ? AND enterprise_id = ? AND team_id = ?";
   private static final String INSTALLER_KEY = BOT_KEY + " AND user_id = ?";
@@ -232,30 +235,41 @@ public class JdbcInstallationService implements InstallationService {
   }
 
   /**
-   * Saves in one transaction. When another instance inserts the same row first, the database
-   * rejects the insert and, in PostgreSQL, the whole transaction, so all of it is tried again: by
-   * then the row is there to update. A save writes at most two rows, so it can lose this race
-   * twice.
+   * Saves in one transaction, and tries all of it again when another save gets in the way. That
+   * happens in two ways. Another instance inserts the same row first, so the insert is rejected; by
+   * the next try the row is there to update. Or the database ends one of two transactions that wait
+   * for each other.
    */
   private void save(Runnable writes) {
-    for (int lost = 0; lost < 2; lost++) {
+    for (int retry = 0; ; retry++) {
       try {
         transaction.executeWithoutResult(status -> writes.run());
         return;
-      } catch (DuplicateKeyException e) {
-        log.debug("Another instance saved the same Slack installation, trying again", e);
+      } catch (DuplicateKeyException | ConcurrencyFailureException e) {
+        if (retry == MAX_RETRIES) {
+          throw e;
+        }
+        log.debug("Another save got in the way of this Slack installation, trying again", e);
       }
     }
-    transaction.executeWithoutResult(status -> writes.run());
   }
 
+  /**
+   * Looks for the row before updating it. In MySQL an update that finds no row locks the gap where
+   * the row belongs, and saves of different installations then block each other's inserts. The row
+   * can still be deleted in between, so an update that finds nothing is followed by an insert.
+   */
   private <K extends Key> void write(Table<K> table, K key, Object installation) {
     var arguments = new ArrayList<Object>();
     arguments.add(table.sealer().seal(key, JsonOps.toJsonString(installation)).text());
     arguments.addAll(Arrays.asList(key.columns()));
-    if (jdbc.update(table.update(), arguments.toArray()) == 0) {
+    if (!exists(table, key) || jdbc.update(table.update(), arguments.toArray()) == 0) {
       jdbc.update(table.insert(), arguments.toArray());
     }
+  }
+
+  private <K extends Key> boolean exists(Table<K> table, K key) {
+    return !jdbc.queryForList(table.select(), key.columns()).isEmpty();
   }
 
   private <K extends Key, T> Optional<T> read(Table<K> table, K key, Class<T> type) {

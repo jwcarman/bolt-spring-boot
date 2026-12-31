@@ -20,6 +20,9 @@ description: Every slack.* property, its default and the mode it applies to.
 `slack.bot-token`, `slack.signing-secret` and `slack.client-secret` are secrets. Pass them as
 environment variables (`SLACK_BOT_TOKEN` and so on) rather than committing them.
 
+Quote the client ID if you write it in YAML: `client-id: "1234567890.1234567890123"`. Without the
+quotes YAML reads it as a number and changes it. Environment variables don't have this problem.
+
 ## Logging
 
 At `DEBUG`, `org.jwcarman.slack.bolt.core` logs each handler as it is registered.
