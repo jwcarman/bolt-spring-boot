@@ -15,7 +15,7 @@
  */
 package org.jwcarman.slack.example.oauth;
 
-import org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer;
+import org.jwcarman.slack.bolt.core.SlackAppCustomizer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;

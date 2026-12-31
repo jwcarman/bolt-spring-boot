@@ -17,8 +17,8 @@ package org.jwcarman.slack.bolt.test;
 
 import java.io.IOException;
 
-import org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer;
 import org.jwcarman.slack.bolt.autoconfigure.SlackProperties;
+import org.jwcarman.slack.bolt.core.SlackAppCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;

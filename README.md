@@ -73,7 +73,8 @@ install](bolt-spring-boot-examples/oauth) through OAuth.
 | Module | Artifact | Purpose |
 |---|---|---|
 | Annotations | `bolt-spring-boot-annotations` | Annotation definitions and `@SlackController` stereotype |
-| Autoconfigure | `bolt-spring-boot-autoconfigure` | Auto-configuration, handler scanning, servlet registration |
+| Core | `bolt-spring-boot-core` | Handler scanning, parameter binding and registration with Bolt, without Spring Boot |
+| Autoconfigure | `bolt-spring-boot-autoconfigure` | Auto-configuration, properties, servlet registration |
 | JDBC | `bolt-spring-boot-jdbc` | Optional: keeps OAuth installations in your database, encrypted |
 | Starter | `bolt-spring-boot-starter` | Dependency aggregator (add this to your project) |
 | Test | `bolt-spring-boot-test` | Optional, for tests: sends your app signed requests, with a mock in place of Slack |

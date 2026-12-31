@@ -7,5 +7,5 @@ server:
 
 logging:
   level:
-    org.jwcarman.slack.bolt.autoconfigure: DEBUG
+    org.jwcarman.slack.bolt.core: DEBUG
     com.slack.api.bolt: DEBUG

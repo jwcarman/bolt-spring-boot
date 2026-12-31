@@ -19,7 +19,8 @@ in use. The rules an agent needs:
   expression, the others an ID or command name. All but `@Event` resolve `${property:default}`
   placeholders (not in 0.3.0 or earlier).
 - Up to 0.3.0 the annotation packages were `org.jwcarman.slack.bolt.autoconfigure.annotations` and
-  its `bind` subpackage.
+  its `bind` subpackage, and `SlackAppCustomizer` was in `org.jwcarman.slack.bolt.autoconfigure`. It is
+  now in `org.jwcarman.slack.bolt.core`.
 - The parameter annotations are in the `annotation.bind` package. `@UserId`, `@TeamId`,
   `@ChannelId`, `@UserName`, `@TriggerId` and `@ResponseUrl` work where the request has the value;
   the first three also work in `@Event` and `@Message` handlers. An unsupported combination stops

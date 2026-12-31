@@ -48,7 +48,8 @@ Java 25 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
 |---|---|
 | `bolt-spring-boot-starter` | What an application adds: the auto-configuration, Bolt and the web starter |
 | `bolt-spring-boot-annotations` | The annotations alone, for a library that defines handlers without the auto-configuration |
-| `bolt-spring-boot-autoconfigure` | The auto-configuration, handler scanning and servlet registration |
+| `bolt-spring-boot-core` | Handler scanning, parameter binding and registration with Bolt, without Spring Boot |
+| `bolt-spring-boot-autoconfigure` | The auto-configuration, properties and servlet registration |
 | `bolt-spring-boot-jdbc` | Optional: keeps the installations of an OAuth app in your database, encrypted |
 | `bolt-spring-boot-test` | Optional, for tests: sends the application signed requests, with a mock in place of Slack |
 
