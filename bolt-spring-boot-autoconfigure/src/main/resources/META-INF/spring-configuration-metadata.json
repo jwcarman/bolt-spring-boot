@@ -1,0 +1,80 @@
+{
+  "groups": [
+    {
+      "name": "slack",
+      "type": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "slack.bot-token",
+      "type": "java.lang.String",
+      "description": "Secret: the bot token (xoxb-...) for single-team mode. When set, the app runs in single-team mode; otherwise the client ID and secret select OAuth mode.",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
+      "name": "slack.client-id",
+      "type": "java.lang.String",
+      "description": "Slack app client ID (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
+      "name": "slack.client-secret",
+      "type": "java.lang.String",
+      "description": "Secret: the Slack app client secret (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
+      "name": "slack.events-path",
+      "type": "java.lang.String",
+      "description": "Servlet path for events, interactivity and slash commands.",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "defaultValue": "/slack/events"
+    },
+    {
+      "name": "slack.oauth-cancellation-url",
+      "type": "java.lang.String",
+      "description": "URL to redirect to after a cancelled or failed installation (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
+      "name": "slack.oauth-completion-url",
+      "type": "java.lang.String",
+      "description": "URL to redirect to after a successful installation (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
+      "name": "slack.oauth-install-path",
+      "type": "java.lang.String",
+      "description": "Servlet path that starts an installation (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "defaultValue": "/slack/install"
+    },
+    {
+      "name": "slack.oauth-redirect-uri-path",
+      "type": "java.lang.String",
+      "description": "Servlet path of the OAuth redirect callback (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "defaultValue": "/slack/oauth_redirect"
+    },
+    {
+      "name": "slack.scope",
+      "type": "java.lang.String",
+      "description": "Comma-separated bot token scopes to request (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
+      "name": "slack.signing-secret",
+      "type": "java.lang.String",
+      "description": "Secret: the signing secret that verifies requests come from Slack. Required in both modes; without it the auto-configuration is off.",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
+      "name": "slack.user-scope",
+      "type": "java.lang.String",
+      "description": "Comma-separated user token scopes to request (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    }
+  ]
+}

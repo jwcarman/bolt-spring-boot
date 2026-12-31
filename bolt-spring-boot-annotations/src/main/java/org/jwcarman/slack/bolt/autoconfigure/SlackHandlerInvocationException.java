@@ -15,12 +15,16 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure;
 
+import java.io.Serial;
+
 /**
  * Thrown when a Slack handler method cannot be invoked via reflection. This wraps {@link
  * IllegalAccessException} and {@link java.lang.reflect.InvocationTargetException} that occur during
  * handler dispatch.
  */
 public class SlackHandlerInvocationException extends RuntimeException {
+
+  @Serial private static final long serialVersionUID = 1L;
 
   /**
    * Creates a new exception with the given message and cause.

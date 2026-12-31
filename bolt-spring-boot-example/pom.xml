@@ -22,27 +22,36 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.5</version>
-        <relativePath/>
+        <groupId>org.jwcarman.slack</groupId>
+        <artifactId>bolt-spring-boot</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
     </parent>
 
-    <groupId>org.jwcarman.slack</groupId>
     <artifactId>bolt-spring-boot-example</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
     <name>Bolt Spring Boot - Example</name>
     <description>Example Slack app demonstrating the Bolt Spring Boot starter</description>
 
     <properties>
-        <java.version>21</java.version>
+        <!-- Never published: the shared publish workflow deploys every module, so the Central
+             plugin leaves this one out, and it makes no SBOM for the GitHub release to pick up. -->
+        <skipPublishing>true</skipPublishing>
+        <cyclonedx.skip>true</cyclonedx.skip>
+        <!-- Declares its dependencies through starters, the way an application does, so
+             dependency:analyze does not apply. -->
+        <mdep.analyze.skip>true</mdep.analyze.skip>
+        <maven.javadoc.skip>true</maven.javadoc.skip>
+        <maven.source.skip>true</maven.source.skip>
+        <skipPitest>true</skipPitest>
+        <sonar.coverage.exclusions>**/*</sonar.coverage.exclusions>
+        <!-- As spring-boot-starter-parent sets it: Spring resolves arguments by parameter name -->
+        <maven.compiler.parameters>true</maven.compiler.parameters>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.slack</groupId>
             <artifactId>bolt-spring-boot-starter</artifactId>
-            <version>0.1.0-SNAPSHOT</version>
+            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -56,6 +65,15 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <id>repackage</id>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
