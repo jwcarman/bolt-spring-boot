@@ -39,7 +39,7 @@ in use. The rules an agent needs:
 
 - [Getting Started](https://jwcarman.org/bolt-spring-boot/guides/getting-started/index.md): the dependency, creating the Slack app, both modes, a first handler
 - [Configuration](https://jwcarman.org/bolt-spring-boot/guides/configuration/index.md): every `slack.*` property
-- [Deployment](https://jwcarman.org/bolt-spring-boot/guides/deployment/index.md): Spring Security rules, context paths, storing OAuth installations, in a database with `bolt-spring-boot-jdbc`
+- [Deployment](https://jwcarman.org/bolt-spring-boot/guides/deployment/index.md): Spring Security rules, context paths, storing OAuth installations, in a database with `bolt-spring-boot-jdbc`, native images
 
 ## Writing handlers
 

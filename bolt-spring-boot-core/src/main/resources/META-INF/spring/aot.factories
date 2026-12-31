@@ -1,0 +1,4 @@
+org.springframework.aot.hint.RuntimeHintsRegistrar=\
+org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints
+org.springframework.beans.factory.aot.BeanRegistrationAotProcessor=\
+org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessor

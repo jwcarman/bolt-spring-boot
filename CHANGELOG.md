@@ -25,8 +25,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `bolt-spring-boot-test`: tests an application through Bolt without Slack. `@AutoConfigureMockSlack`
   adds a `SlackSender`, which sends signed commands, events and interactions, also as for an
   organization-wide installation, and a `MockSlack`, which records the calls to the Web API
+- Applications can be compiled to GraalVM native images: the library brings the hints for handlers and
+  for Bolt's own classes
 - An example app for OAuth, next to the one for a single workspace in `bolt-spring-boot-examples`
-- A deployment guide: Spring Security, context paths and storing installations
+- A deployment guide: Spring Security, context paths, storing installations and native images
 
 ### Changed
 
