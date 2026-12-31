@@ -15,9 +15,9 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
+import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
-import java.lang.reflect.Parameter;
-import java.util.Optional;
+import java.util.Map;
 
 import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
@@ -29,12 +29,12 @@ import org.jwcarman.slack.bolt.annotation.bind.TeamId;
 import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
 import org.jwcarman.slack.bolt.annotation.bind.UserId;
 import org.jwcarman.slack.bolt.annotation.bind.UserName;
-import org.jwcarman.slack.bolt.autoconfigure.reflect.Types;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.annotation.AnnotatedMethod;
 import org.springframework.core.convert.ConversionService;
 
 import com.slack.api.bolt.context.Context;
+import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
 /**
  * Factory that creates {@link ParameterBinding} arrays for handler methods by inspecting parameter
@@ -49,6 +49,18 @@ public class ParameterBindingFactory {
 
   /** Shared empty parameters constant, returned when resolving an empty bindings array. */
   public static final Object[] EMPTY_PARAMETERS = new Object[0];
+
+  private static final Map<Class<? extends Annotation>, RequestValueBinding> REQUEST_VALUES =
+      Map.of(
+          UserId.class, new UserIdParameterBinding(),
+          UserName.class, new UserNameParameterBinding(),
+          TeamId.class, new TeamIdParameterBinding(),
+          ChannelId.class, new ChannelIdParameterBinding(),
+          TriggerId.class, new TriggerIdParameterBinding(),
+          ResponseUrl.class, new ResponseUrlParameterBinding(),
+          CommandText.class, new CommandTextParameterBinding(),
+          ActionValue.class, new ActionValueParameterBinding(),
+          MessageText.class, new MessageTextParameterBinding());
 
   private final ConversionService conversionService;
 
@@ -84,8 +96,7 @@ public class ParameterBindingFactory {
     var bindings = new ParameterBinding[parameterCount];
     for (int i = 0; i < parameters.length; i++) {
       var parameter = parameters[i];
-      bindings[i] =
-          nullSafe(parameter.getParameter(), resolveParameter(parameter, requestType, contextType));
+      bindings[i] = resolveParameter(parameter, requestType, contextType);
     }
     return bindings;
   }
@@ -111,52 +122,67 @@ public class ParameterBindingFactory {
     return parameters;
   }
 
-  static ParameterBinding nullSafe(Parameter parameter, ParameterBinding original) {
-    var nullValue = Types.nullValue(parameter.getType());
-    return (request, ctx) -> Optional.ofNullable(original.resolve(request, ctx)).orElse(nullValue);
-  }
-
   private <R, C extends Context> ParameterBinding resolveParameter(
       MethodParameter parameter, Class<R> requestType, Class<C> contextType) {
-    if (parameter.hasParameterAnnotation(UserId.class)) {
-      return new UserIdParameterBinding();
+    for (var entry : REQUEST_VALUES.entrySet()) {
+      if (parameter.hasParameterAnnotation(entry.getKey())) {
+        return requestValue(parameter, entry.getKey(), entry.getValue(), requestType);
+      }
     }
-    if (parameter.hasParameterAnnotation(UserName.class)) {
-      return new UserNameParameterBinding();
-    }
-    if (parameter.hasParameterAnnotation(TeamId.class)) {
-      return new TeamIdParameterBinding();
-    }
-    if (parameter.hasParameterAnnotation(ChannelId.class)) {
-      return new ChannelIdParameterBinding();
-    }
-    if (parameter.hasParameterAnnotation(TriggerId.class)) {
-      return new TriggerIdParameterBinding();
-    }
-    if (parameter.hasParameterAnnotation(ResponseUrl.class)) {
-      return new ResponseUrlParameterBinding();
-    }
-    if (parameter.hasParameterAnnotation(CommandText.class)) {
-      return new CommandTextParameterBinding();
-    }
-    if (parameter.hasParameterAnnotation(ActionValue.class)) {
-      return new ActionValueParameterBinding();
-    }
-    if (parameter.hasParameterAnnotation(MessageText.class)) {
-      return new MessageTextParameterBinding();
-    }
-    if (parameter.hasParameterAnnotation(Block.class)) {
-      Block block = parameter.getParameterAnnotation(Block.class);
-      String blockName =
-          block.value().isEmpty() ? parameter.getParameter().getName() : block.value();
+    var block = parameter.getParameterAnnotation(Block.class);
+    if (block != null) {
+      if (!ViewSubmissionRequest.class.equals(requestType)) {
+        throw unsupported(parameter, Block.class, requestType);
+      }
+      var blockName = block.value().isEmpty() ? parameter.getParameter().getName() : block.value();
       return new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService);
     }
-    if (requestType.isAssignableFrom(parameter.getParameterType())) {
+    if (accepts(parameter, requestType)) {
       return (request, ctx) -> request;
     }
-    if (contextType.isAssignableFrom(parameter.getParameterType())) {
+    if (accepts(parameter, contextType)) {
       return (request, ctx) -> ctx;
     }
-    throw new IllegalArgumentException("Unable to bind to parameter " + parameter.getParameter());
+    throw new IllegalArgumentException(
+        String.format(
+            "Unable to bind to parameter %s of %s: it is not annotated, and is neither the %s nor"
+                + " the %s.",
+            parameter.getParameter(),
+            parameter.getMethod(),
+            requestType.getSimpleName(),
+            contextType.getSimpleName()));
+  }
+
+  private static ParameterBinding requestValue(
+      MethodParameter parameter,
+      Class<? extends Annotation> annotationType,
+      RequestValueBinding binding,
+      Class<?> requestType) {
+    if (!binding.supports(requestType)) {
+      throw unsupported(parameter, annotationType, requestType);
+    }
+    if (!parameter.getParameterType().isAssignableFrom(String.class)) {
+      throw new IllegalArgumentException(
+          String.format(
+              "The @%s parameter of %s must be a String, not %s.",
+              annotationType.getSimpleName(),
+              parameter.getMethod(),
+              parameter.getParameterType().getSimpleName()));
+    }
+    return binding;
+  }
+
+  /** {@code Object} accepts everything, so it says nothing about what the handler wants. */
+  private static boolean accepts(MethodParameter parameter, Class<?> argumentType) {
+    var type = parameter.getParameterType();
+    return !Object.class.equals(type) && type.isAssignableFrom(argumentType);
+  }
+
+  private static IllegalArgumentException unsupported(
+      MethodParameter parameter, Class<? extends Annotation> annotationType, Class<?> requestType) {
+    return new IllegalArgumentException(
+        String.format(
+            "The @%s parameter of %s has no value: a %s does not have one.",
+            annotationType.getSimpleName(), parameter.getMethod(), requestType.getSimpleName()));
   }
 }

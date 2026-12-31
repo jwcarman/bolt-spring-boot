@@ -15,18 +15,17 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
+import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
+
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
 
 /** Extracts the action value from a block action request. */
-public final class ActionValueParameterBinding implements ParameterBinding {
+public final class ActionValueParameterBinding extends RequestValueBinding {
 
-  @Override
-  public String resolve(Object request, Object context) {
-    return switch (request) {
-      case BlockActionRequest r -> r.getPayload().getActions().get(0).getValue();
-      default ->
-          throw new IllegalArgumentException(
-              "@ActionValue not supported for " + request.getClass().getSimpleName());
-    };
+  /** Creates the binding. */
+  public ActionValueParameterBinding() {
+    super(
+        ActionValue.class,
+        from(BlockActionRequest.class, r -> r.getPayload().getActions().get(0).getValue()));
   }
 }

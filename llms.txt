@@ -20,15 +20,16 @@ in use. The rules an agent needs:
   placeholders (not in 0.3.0 or earlier).
 - Up to 0.3.0 the annotation packages were `org.jwcarman.slack.bolt.autoconfigure.annotations` and
   its `bind` subpackage.
-- The parameter annotations are in the `annotation.bind` package. `@UserId`, `@UserName`, `@TeamId`,
-  `@ChannelId`, `@TriggerId` and `@ResponseUrl` do not work in `@Event` or `@Message` handlers, and
-  an unsupported combination throws `IllegalArgumentException` when the handler is called, not at
-  startup. In event handlers take `EventsApiPayload<E>` and read the event.
+- The parameter annotations are in the `annotation.bind` package. `@UserId`, `@TeamId`,
+  `@ChannelId`, `@UserName`, `@TriggerId` and `@ResponseUrl` work where the request has the value;
+  the first three also work in `@Event` and `@Message` handlers. An unsupported combination stops
+  startup. A value missing from a request is `null`.
 - Return `void` to acknowledge, `String` for a text response, `Response` for full control. Any other
   type is acknowledged as JSON.
 - `@Block("block-id")` binds a modal's input block to a record in a `@ViewSubmission` handler. A
   component's name matches an action ID as written, in kebab case, in snake case, or ignoring case;
-  `@ActionId` names one exactly. Checkboxes, radio buttons and date-time pickers are not supported.
+  `@ActionId` names one exactly. An input left empty is `null`,
+  an empty collection, or zero for a primitive.
 - Test handlers by calling them as plain methods; there is no test helper module.
 
 ## Setup

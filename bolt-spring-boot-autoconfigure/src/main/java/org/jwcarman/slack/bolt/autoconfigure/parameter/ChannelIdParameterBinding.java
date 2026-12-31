@@ -15,6 +15,9 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
+import org.jwcarman.slack.bolt.annotation.bind.ChannelId;
+
+import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.request.builtin.AttachmentActionRequest;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
 import com.slack.api.bolt.request.builtin.BlockSuggestionRequest;
@@ -25,22 +28,23 @@ import com.slack.api.bolt.request.builtin.MessageShortcutRequest;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 
 /** Extracts the channel ID from the Slack request. */
-public final class ChannelIdParameterBinding implements ParameterBinding {
+public final class ChannelIdParameterBinding extends RequestValueBinding {
 
-  @Override
-  public String resolve(Object request, Object context) {
-    return switch (request) {
-      case SlashCommandRequest r -> r.getPayload().getChannelId();
-      case BlockActionRequest r -> r.getPayload().getChannel().getId();
-      case MessageShortcutRequest r -> r.getPayload().getChannel().getId();
-      case DialogSubmissionRequest r -> r.getPayload().getChannel().getId();
-      case DialogSuggestionRequest r -> r.getPayload().getChannel().getId();
-      case DialogCancellationRequest r -> r.getPayload().getChannel().getId();
-      case AttachmentActionRequest r -> r.getPayload().getChannel().getId();
-      case BlockSuggestionRequest r -> r.getPayload().getChannel().getId();
-      default ->
-          throw new IllegalArgumentException(
-              "@ChannelId not supported for " + request.getClass().getSimpleName());
-    };
+  /** Creates the binding. */
+  public ChannelIdParameterBinding() {
+    super(
+        ChannelId.class,
+        from(SlashCommandRequest.class, r -> r.getPayload().getChannelId()),
+        from(BlockActionRequest.class, r -> r.getPayload().getChannel(), part -> part.getId()),
+        from(MessageShortcutRequest.class, r -> r.getPayload().getChannel(), part -> part.getId()),
+        from(DialogSubmissionRequest.class, r -> r.getPayload().getChannel(), part -> part.getId()),
+        from(DialogSuggestionRequest.class, r -> r.getPayload().getChannel(), part -> part.getId()),
+        from(
+            DialogCancellationRequest.class,
+            r -> r.getPayload().getChannel(),
+            part -> part.getId()),
+        from(AttachmentActionRequest.class, r -> r.getPayload().getChannel(), part -> part.getId()),
+        from(BlockSuggestionRequest.class, r -> r.getPayload().getChannel(), part -> part.getId()),
+        fromEvent(EventContext::getChannelId));
   }
 }

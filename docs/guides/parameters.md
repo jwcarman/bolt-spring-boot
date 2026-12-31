@@ -16,20 +16,20 @@ The annotations are in `org.jwcarman.slack.bolt.annotation.bind`.
 
 ## Which handler supports which
 
-| | `@UserId` `@UserName` `@TeamId` | `@ChannelId` | `@TriggerId` | `@ResponseUrl` |
-|---|:-:|:-:|:-:|:-:|
-| `@SlashCommand` | ✓ | ✓ | ✓ | ✓ |
-| `@BlockAction` | ✓ | ✓ | ✓ | ✓ |
-| `@BlockSuggestion` | ✓ | ✓ | | |
-| `@GlobalShortcut` | ✓ | | ✓ | |
-| `@MessageShortcut` | ✓ | ✓ | ✓ | ✓ |
-| `@ViewSubmission` | ✓ | | ✓ | |
-| `@ViewClosed` | ✓ | | | |
-| `@DialogSubmission` | ✓ | ✓ | | ✓ |
-| `@DialogSuggestion` | ✓ | ✓ | | |
-| `@DialogCancellation` | ✓ | ✓ | | ✓ |
-| `@AttachmentAction` | ✓ | ✓ | ✓ | ✓ |
-| `@Event`, `@Message` | | | | |
+| | `@UserId` `@TeamId` | `@UserName` | `@ChannelId` | `@TriggerId` | `@ResponseUrl` |
+|---|:-:|:-:|:-:|:-:|:-:|
+| `@SlashCommand` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `@BlockAction` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `@BlockSuggestion` | ✓ | ✓ | ✓ | | |
+| `@GlobalShortcut` | ✓ | ✓ | | ✓ | |
+| `@MessageShortcut` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `@ViewSubmission` | ✓ | ✓ | | ✓ | |
+| `@ViewClosed` | ✓ | ✓ | | | |
+| `@DialogSubmission` | ✓ | ✓ | ✓ | | ✓ |
+| `@DialogSuggestion` | ✓ | ✓ | ✓ | | |
+| `@DialogCancellation` | ✓ | ✓ | ✓ | | ✓ |
+| `@AttachmentAction` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `@Event`, `@Message` | ✓ | | ✓ | | |
 
 Three more read one kind of request each:
 
@@ -39,9 +39,11 @@ Three more read one kind of request each:
 | `@ActionValue` | `@BlockAction` | The value of the first action |
 | `@MessageText` | `@Message`, and `@Event` for `MessageEvent` and `AppMentionEvent` | The message's text |
 
-!!! warning "Unsupported combinations fail when the handler is called"
-    Startup does not check them: the first request throws an `IllegalArgumentException`. In an
-    `@Event` or `@Message` handler, take the payload and read the user and channel from the event.
+The parameter has to be a `String`. An annotation the handler's request does not support, or a
+parameter the starter cannot fill, stops the application from starting.
+
+A value the request leaves out is `null`: a button in a modal, for example, has no channel. The user,
+team and channel of an event are the ones Bolt finds in it, and not every event has all three.
 
 ## A modal's fields
 
@@ -79,13 +81,20 @@ public record ContactForm(
 | Input | Value |
 |---|---|
 | plain text, URL, email, number | `String` |
-| date picker, time picker | `String` |
-| static or external select | `String`, the option's value |
-| static or external multi-select | `List<String>` |
+| date picker | `String` or `LocalDate` |
+| time picker | `String` or `LocalTime` |
+| date-time picker | `Instant`, or a number type for seconds since the epoch |
+| static or external select, radio buttons | `String`, the option's value |
+| static or external multi-select, checkboxes | `List<String>`, the options' values |
 | user, conversation or channel select | `String`, the ID |
 | user, conversation or channel multi-select | `List<String>` |
 | rich text, file | Bolt's own model types |
 
 Spring's `ConversionService` turns the value into the component's type, such as `String` to
-`Integer`. Other inputs, including checkboxes, radio buttons and date-time pickers, are not
-supported yet and throw an `IllegalArgumentException`; read them from the `ViewSubmissionRequest`.
+`Integer`, or a list of option values to a `Set` of enum constants.
+
+### Empty inputs
+
+An optional input that the user left empty is `null`, or an empty collection where several values are
+possible. A primitive component gets `0` or `false`, so use `Integer` rather than `int` to tell an
+empty number from zero.

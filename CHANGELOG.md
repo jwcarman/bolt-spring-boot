@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Descriptions for every `slack.*` property in the configuration metadata, shown by IDEs
 - Releases carry a CycloneDX SBOM for each module and SLSA build provenance
 
+- `@UserId`, `@TeamId` and `@ChannelId` work in `@Event` and `@Message` handlers
+- `@Block` records can hold radio buttons, checkboxes and date-time pickers, and collections of
+  converted values such as `Set<Priority>`
+
 ### Changed
 
 - **Breaking:** the annotations moved from `org.jwcarman.slack.bolt.autoconfigure.annotations` to
@@ -26,15 +30,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   are. Any other checked exception is the direct cause of the `SlackHandlerInvocationException`.
 - These now stop the application from starting, instead of failing later or being ignored: two
   handlers for the same command, ID, event or pattern; a `@ViewSubmission` handler that returns a
-  `String`; a handler that returns a primitive or asynchronous type.
+  `String`; a handler that returns a primitive or asynchronous type; a parameter annotation the
+  handler's request does not support; a `@Block` parameter that is not a record.
 
 ### Fixed
 
 - Controllers and handler methods that are not public work
 - Controllers behind a JDK proxy work, and annotations on the parameters of interface methods count
 - An `@Event(MessageEvent.class)` handler no longer hides `@Message` handlers
-- The documentation no longer says that `@UserId` and the other universal parameter annotations work
-  in every handler: they do not work in `@Event` or `@Message` handlers
+- An input left empty in a modal is `null`, an empty collection or zero in a `@Block` record, instead
+  of failing the submission
+- `LocalDate` and `LocalTime` components of a `@Block` record no longer depend on how the
+  application formats dates
+- `@Block` records do not have to be public
+- `@ChannelId` and the other parameter annotations give `null` when a request lacks the value, as a
+  button in a modal lacks a channel, instead of failing
 
 ## [0.3.0] - 2026-04-04
 

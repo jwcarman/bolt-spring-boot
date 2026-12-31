@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.reflect.Method;
-import java.lang.reflect.Parameter;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -39,8 +38,12 @@ import org.jwcarman.slack.bolt.annotation.bind.UserName;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 import org.springframework.core.convert.support.DefaultConversionService;
 
+import com.slack.api.app_backend.events.payload.EventsApiPayload;
+import com.slack.api.bolt.context.builtin.ActionContext;
+import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.context.builtin.SlashCommandContext;
 import com.slack.api.bolt.context.builtin.ViewSubmissionContext;
+import com.slack.api.bolt.request.builtin.BlockActionRequest;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
@@ -112,10 +115,6 @@ class ParameterBindingFactoryTest {
     // Reflection target
   }
 
-  void primitiveIntMethod(@UserId int userId) {
-    // Reflection target
-  }
-
   public record SimpleForm(String title) {}
 
   void blockWithExplicitName(@Block("my-block") SimpleForm form) {
@@ -158,7 +157,7 @@ class ParameterBindingFactoryTest {
   void resolvesActionValueAnnotation() throws Exception {
     Method method = getClass().getDeclaredMethod("actionValueMethod", String.class);
     ParameterBinding[] bindings =
-        factory.createBindings(method, SlashCommandRequest.class, SlashCommandContext.class);
+        factory.createBindings(method, BlockActionRequest.class, ActionContext.class);
     assertThat(bindings).hasSize(1);
   }
 
@@ -166,7 +165,7 @@ class ParameterBindingFactoryTest {
   void resolvesMessageTextAnnotation() throws Exception {
     Method method = getClass().getDeclaredMethod("messageTextMethod", String.class);
     ParameterBinding[] bindings =
-        factory.createBindings(method, SlashCommandRequest.class, SlashCommandContext.class);
+        factory.createBindings(method, EventsApiPayload.class, EventContext.class);
     assertThat(bindings).hasSize(1);
   }
 
@@ -253,34 +252,5 @@ class ParameterBindingFactoryTest {
     var req = TestRequests.slashCommand("user_id=U999&team_id=T999");
     Object[] result = ParameterBindingFactory.resolve(bindings, req, null);
     assertThat(result).containsExactly("U999", "T999");
-  }
-
-  // --- nullSafe wrapper tests ---
-
-  @Test
-  void nullSafeReturnsNullForReferenceTypeWhenNull() throws Exception {
-    Method method = getClass().getDeclaredMethod("userIdMethod", String.class);
-    Parameter parameter = method.getParameters()[0];
-    ParameterBinding original = (req, ctx) -> null;
-    ParameterBinding wrapped = ParameterBindingFactory.nullSafe(parameter, original);
-    assertThat(wrapped.resolve(null, null)).isNull();
-  }
-
-  @Test
-  void nullSafeReturnsZeroForPrimitiveIntWhenNull() throws Exception {
-    Method method = getClass().getDeclaredMethod("primitiveIntMethod", int.class);
-    Parameter parameter = method.getParameters()[0];
-    ParameterBinding original = (req, ctx) -> null;
-    ParameterBinding wrapped = ParameterBindingFactory.nullSafe(parameter, original);
-    assertThat(wrapped.resolve(null, null)).isEqualTo(0);
-  }
-
-  @Test
-  void nullSafePassesThroughNonNullValue() throws Exception {
-    Method method = getClass().getDeclaredMethod("userIdMethod", String.class);
-    Parameter parameter = method.getParameters()[0];
-    ParameterBinding original = (req, ctx) -> "U123";
-    ParameterBinding wrapped = ParameterBindingFactory.nullSafe(parameter, original);
-    assertThat(wrapped.resolve(null, null)).isEqualTo("U123");
   }
 }
