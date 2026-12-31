@@ -53,6 +53,12 @@ class MockSlackTest {
   }
 
   @Test
+  void a_token_can_name_an_organization() throws Exception {
+    assertThat(call("auth.test", "xoxb-E42", "text/plain", ""))
+        .contains("\"enterprise_id\": \"E42\"", "\"is_enterprise_install\": true");
+  }
+
+  @Test
   void a_form_becomes_parameters() throws Exception {
     call("chat.update", "xoxb-1", "application/x-www-form-urlencoded", "text=a%26b&ts=1.1&thread=");
 

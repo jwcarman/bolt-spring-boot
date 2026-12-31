@@ -89,7 +89,7 @@ status and body of the application's reply.
 | `interaction(json)` | every other interaction, such as `@ViewClosed` |
 
 Requests come from user `U1` in channel `C1` of workspace `T1`. `asUser`, `inChannel` and `inTeam`
-return a sender for another one.
+return a sender for another one, and `inEnterprise` one for an organization-wide installation.
 
 ### Calls to Slack
 
@@ -109,6 +109,12 @@ slack.answer("views.open", """
 Save an installation for the workspace in the application's `InstallationService`, with the bot token
 `xoxb-` and the workspace's ID, such as `xoxb-T4`. The mock takes that token to belong to `T4`. Then
 send from there with `sender.inTeam("T4")`.
+
+For an app installed for a whole Enterprise organization, save an installation with an enterprise ID,
+no team ID and the token `xoxb-E1`, and send with `sender.inEnterprise("E1")`. Slack's requests differ
+then: a click, for example, has no `team`. The sender follows what Slack sent to an app in a real
+organization for commands, clicks, mentions and the uninstallation; shortcuts and modals follow the
+same pattern.
 
 Both examples have such a test:
 [single-team](https://github.com/jwcarman/bolt-spring-boot/blob/main/bolt-spring-boot-examples/single-team/src/test/java/org/jwcarman/slack/example/ExampleAppIT.java)

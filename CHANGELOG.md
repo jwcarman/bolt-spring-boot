@@ -23,8 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   database, encrypted by [Bulla](https://jwcarman.org/bulla/). Migratory or Liquibase can create its
   tables, or an SQL script. It is tested with PostgreSQL, MySQL and H2
 - `bolt-spring-boot-test`: tests an application through Bolt without Slack. `@AutoConfigureMockSlack`
-  adds a `SlackSender`, which sends signed commands, events and interactions, and a `MockSlack`, which
-  records the calls to the Web API
+  adds a `SlackSender`, which sends signed commands, events and interactions, also as for an
+  organization-wide installation, and a `MockSlack`, which records the calls to the Web API
 - An example app for OAuth, next to the one for a single workspace in `bolt-spring-boot-examples`
 - A deployment guide: Spring Security, context paths and storing installations
 
@@ -69,6 +69,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Fixed
 
+- `@TeamId` has the workspace, not `null`, for interactions and events when the app is installed for a
+  whole Enterprise organization
 - The OAuth install and redirect pages work under a servlet context path
 - With the properties of both modes set, the application starts, in single-team mode
 - An application with several `ConversionService` beans starts

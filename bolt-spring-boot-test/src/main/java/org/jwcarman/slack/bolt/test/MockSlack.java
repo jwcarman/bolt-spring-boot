@@ -37,8 +37,8 @@ import com.sun.net.httpserver.HttpServer;
  * Stands in for Slack's Web API. It accepts every call the application makes and remembers it.
  *
  * <p>Bolt asks Slack which workspace a bot token belongs to before it runs a handler. Here, the
- * token {@code xoxb-T2} belongs to the workspace {@code T2}, and every token that does not name a
- * workspace this way belongs to {@link SlackSender#DEFAULT_TEAM_ID}.
+ * token {@code xoxb-T2} belongs to the workspace {@code T2}, the token {@code xoxb-E2} to the whole
+ * organization {@code E2}, and every other token to {@link SlackSender#DEFAULT_TEAM_ID}.
  */
 public final class MockSlack implements AutoCloseable {
 
@@ -47,6 +47,7 @@ public final class MockSlack implements AutoCloseable {
 
   private static final String AUTH_TEST = "auth.test";
   private static final Pattern WORKSPACE_TOKEN = Pattern.compile("xoxb-(T[A-Z0-9]+)");
+  private static final Pattern ORGANIZATION_TOKEN = Pattern.compile("xoxb-(E[A-Z0-9]+)");
 
   private final List<SlackApiCall> calls = new CopyOnWriteArrayList<>();
   private final Map<String, String> answers = new ConcurrentHashMap<>();
@@ -135,6 +136,13 @@ public final class MockSlack implements AutoCloseable {
   private static String defaultAnswer(String method, String token) {
     if (!AUTH_TEST.equals(method)) {
       return "{\"ok\": true}";
+    }
+    var organization = ORGANIZATION_TOKEN.matcher(Objects.toString(token, ""));
+    if (organization.matches()) {
+      return """
+          {"ok": true, "team_id": "%1$s", "enterprise_id": "%1$s", "is_enterprise_install": true,
+           "user_id": "UBOT", "bot_id": "BBOT"}"""
+          .formatted(organization.group(1));
     }
     var workspace = WORKSPACE_TOKEN.matcher(Objects.toString(token, ""));
     return "{\"ok\": true, \"team_id\": \"%s\", \"user_id\": \"UBOT\", \"bot_id\": \"BBOT\"}"

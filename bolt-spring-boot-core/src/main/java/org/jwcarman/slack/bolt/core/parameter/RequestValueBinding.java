@@ -59,7 +59,17 @@ abstract class RequestValueBinding implements ParameterBinding {
   }
 
   /** How to read the value from a request of one type and its context. */
-  record Reader(Class<?> requestType, BiFunction<Object, Object, String> value) {}
+  record Reader(Class<?> requestType, BiFunction<Object, Object, String> value) {
+
+    /** Reads the value from another part of the same request when this one does not have it. */
+    Reader or(Reader other) {
+      return new Reader(
+          requestType,
+          (request, context) ->
+              Optional.ofNullable(value.apply(request, context))
+                  .orElseGet(() -> other.value().apply(request, context)));
+    }
+  }
 
   static <R> Reader from(Class<R> requestType, Function<R, String> value) {
     return new Reader(requestType, (request, context) -> value.apply(requestType.cast(request)));
@@ -75,5 +85,11 @@ abstract class RequestValueBinding implements ParameterBinding {
   static Reader fromEvent(Function<EventContext, String> value) {
     return new Reader(
         EventsApiPayload.class, (request, context) -> value.apply((EventContext) context));
+  }
+
+  /** Reads the value from an event as Slack sent it. */
+  static Reader fromEventPayload(Function<EventsApiPayload<?>, String> value) {
+    return new Reader(
+        EventsApiPayload.class, (request, context) -> value.apply((EventsApiPayload<?>) request));
   }
 }

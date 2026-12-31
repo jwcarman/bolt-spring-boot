@@ -127,6 +127,24 @@ class OAuthExampleAppIT {
     assertThat(installations.findBot(null, "T3")).isNotNull();
   }
 
+  @Test
+  void an_organization_wide_installation_serves_its_workspaces_until_it_is_removed()
+      throws Exception {
+    var installer = new DefaultInstaller();
+    installer.setEnterpriseId("E1");
+    installer.setIsEnterpriseInstall(true);
+    installer.setInstallerUserId("U1");
+    installer.setBotAccessToken("xoxb-E1");
+    installations.saveInstallerAndBot(installer);
+    var workspace = sender.inEnterprise("E1").inTeam("T7");
+
+    assertThat(workspace.command("/hello-oauth").body())
+        .contains("Hello, <@U1>! Your workspace is T7.");
+
+    workspace.event("{\"type\": \"app_uninstalled\"}");
+    await().untilAsserted(() -> assertThat(installations.findBot("E1", "T7")).isNull());
+  }
+
   private void install(String teamId) throws Exception {
     var installer = new DefaultInstaller();
     installer.setTeamId(teamId);
