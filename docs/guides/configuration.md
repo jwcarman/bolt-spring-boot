@@ -22,4 +22,4 @@ environment variables (`SLACK_BOT_TOKEN` and so on) rather than committing them.
 
 ## Logging
 
-At `DEBUG`, `org.jwcarman.slack.bolt.autoconfigure` logs each handler as it is registered.
+At `DEBUG`, `org.jwcarman.slack.bolt.core` logs each handler as it is registered.

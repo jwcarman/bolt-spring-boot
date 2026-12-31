@@ -1,0 +1,189 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.slack.bolt.core.parameter;
+
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Method;
+import java.util.Map;
+
+import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
+import org.jwcarman.slack.bolt.annotation.bind.Block;
+import org.jwcarman.slack.bolt.annotation.bind.ChannelId;
+import org.jwcarman.slack.bolt.annotation.bind.CommandText;
+import org.jwcarman.slack.bolt.annotation.bind.MessageText;
+import org.jwcarman.slack.bolt.annotation.bind.ResponseUrl;
+import org.jwcarman.slack.bolt.annotation.bind.TeamId;
+import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
+import org.jwcarman.slack.bolt.annotation.bind.UserName;
+import org.springframework.core.MethodParameter;
+import org.springframework.core.annotation.AnnotatedMethod;
+import org.springframework.core.convert.ConversionService;
+
+import com.slack.api.bolt.context.Context;
+import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
+
+/**
+ * Factory that creates {@link ParameterBinding} arrays for handler methods by inspecting parameter
+ * annotations and types. The {@link ConversionService} converts the inputs of a modal to the types
+ * of a {@code @Block} record.
+ *
+ * @see ParameterBinding
+ */
+public class ParameterBindingFactory {
+
+  /** Shared empty bindings constant, returned when a method has no parameters. */
+  public static final ParameterBinding[] EMPTY_BINDINGS = new ParameterBinding[0];
+
+  /** Shared empty parameters constant, returned when resolving an empty bindings array. */
+  public static final Object[] EMPTY_PARAMETERS = new Object[0];
+
+  private static final Map<Class<? extends Annotation>, RequestValueBinding> REQUEST_VALUES =
+      Map.of(
+          UserId.class, new UserIdParameterBinding(),
+          UserName.class, new UserNameParameterBinding(),
+          TeamId.class, new TeamIdParameterBinding(),
+          ChannelId.class, new ChannelIdParameterBinding(),
+          TriggerId.class, new TriggerIdParameterBinding(),
+          ResponseUrl.class, new ResponseUrlParameterBinding(),
+          CommandText.class, new CommandTextParameterBinding(),
+          ActionValue.class, new ActionValueParameterBinding(),
+          MessageText.class, new MessageTextParameterBinding());
+
+  private final ConversionService conversionService;
+
+  /**
+   * Creates a new factory with the given conversion service.
+   *
+   * @param conversionService the conversion service for parameter type coercion
+   */
+  public ParameterBindingFactory(ConversionService conversionService) {
+    this.conversionService = conversionService;
+  }
+
+  /**
+   * Creates parameter bindings for the given handler method by inspecting each parameter's
+   * annotations and type.
+   *
+   * @param <R> the request type
+   * @param <C> the context type
+   * @param method the handler method to create bindings for
+   * @param requestType the expected request class
+   * @param contextType the expected context class
+   * @return an array of parameter bindings matching the method's parameters
+   * @throws IllegalArgumentException if a parameter cannot be bound
+   */
+  public <R, C extends Context> ParameterBinding[] createBindings(
+      Method method, Class<R> requestType, Class<C> contextType) {
+    var parameterCount = method.getParameterCount();
+    if (parameterCount == 0) {
+      return EMPTY_BINDINGS;
+    }
+    // Includes the annotations of the interface or superclass method this one implements.
+    var parameters = new AnnotatedMethod(method).getMethodParameters();
+    var bindings = new ParameterBinding[parameterCount];
+    for (int i = 0; i < parameters.length; i++) {
+      var parameter = parameters[i];
+      bindings[i] = resolveParameter(parameter, requestType, contextType);
+    }
+    return bindings;
+  }
+
+  /**
+   * Resolves an array of parameter bindings into concrete argument values for method invocation.
+   * This method is stateless and kept static for use by {@code AbstractMethodBinding}.
+   *
+   * @param parameterBindings the bindings to resolve
+   * @param request the current request object
+   * @param context the current context object
+   * @return an array of resolved parameter values
+   */
+  public static Object[] resolve(
+      ParameterBinding[] parameterBindings, Object request, Object context) {
+    if (parameterBindings.length == 0) {
+      return EMPTY_PARAMETERS;
+    }
+    var parameters = new Object[parameterBindings.length];
+    for (int i = 0; i < parameterBindings.length; i++) {
+      parameters[i] = parameterBindings[i].resolve(request, context);
+    }
+    return parameters;
+  }
+
+  private <R, C extends Context> ParameterBinding resolveParameter(
+      MethodParameter parameter, Class<R> requestType, Class<C> contextType) {
+    for (var entry : REQUEST_VALUES.entrySet()) {
+      if (parameter.hasParameterAnnotation(entry.getKey())) {
+        return requestValue(parameter, entry.getKey(), entry.getValue(), requestType);
+      }
+    }
+    var block = parameter.getParameterAnnotation(Block.class);
+    if (block != null) {
+      if (!ViewSubmissionRequest.class.equals(requestType)) {
+        throw unsupported(parameter, Block.class, requestType);
+      }
+      var blockName = block.value().isEmpty() ? parameter.getParameter().getName() : block.value();
+      return new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService);
+    }
+    if (accepts(parameter, requestType)) {
+      return (request, ctx) -> request;
+    }
+    if (accepts(parameter, contextType)) {
+      return (request, ctx) -> ctx;
+    }
+    throw new IllegalArgumentException(
+        String.format(
+            "Unable to bind to parameter %s of %s: it is not annotated, and is neither the %s nor"
+                + " the %s.",
+            parameter.getParameter(),
+            parameter.getMethod(),
+            requestType.getSimpleName(),
+            contextType.getSimpleName()));
+  }
+
+  private static ParameterBinding requestValue(
+      MethodParameter parameter,
+      Class<? extends Annotation> annotationType,
+      RequestValueBinding binding,
+      Class<?> requestType) {
+    if (!binding.supports(requestType)) {
+      throw unsupported(parameter, annotationType, requestType);
+    }
+    if (!parameter.getParameterType().isAssignableFrom(String.class)) {
+      throw new IllegalArgumentException(
+          String.format(
+              "The @%s parameter of %s must be a String, not %s.",
+              annotationType.getSimpleName(),
+              parameter.getMethod(),
+              parameter.getParameterType().getSimpleName()));
+    }
+    return binding;
+  }
+
+  /** {@code Object} accepts everything, so it says nothing about what the handler wants. */
+  private static boolean accepts(MethodParameter parameter, Class<?> argumentType) {
+    var type = parameter.getParameterType();
+    return !Object.class.equals(type) && type.isAssignableFrom(argumentType);
+  }
+
+  private static IllegalArgumentException unsupported(
+      MethodParameter parameter, Class<? extends Annotation> annotationType, Class<?> requestType) {
+    return new IllegalArgumentException(
+        String.format(
+            "The @%s parameter of %s has no value: a %s does not have one.",
+            annotationType.getSimpleName(), parameter.getMethod(), requestType.getSimpleName()));
+  }
+}

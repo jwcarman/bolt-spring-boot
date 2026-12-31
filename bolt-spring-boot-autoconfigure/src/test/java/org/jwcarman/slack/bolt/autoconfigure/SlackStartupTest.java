@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
@@ -37,6 +38,8 @@ import org.springframework.core.convert.support.DefaultConversionService;
 import com.slack.api.bolt.App;
 import com.slack.api.bolt.AppConfig;
 import com.slack.api.bolt.Initializer;
+import com.slack.api.bolt.request.RequestHeaders;
+import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.service.InstallationService;
 import com.slack.api.bolt.service.OAuthStateService;
 import com.slack.api.bolt.service.builtin.ClientOnlyOAuthStateService;
@@ -211,7 +214,9 @@ class SlackStartupTest {
               context -> {
                 assertThat(context).hasNotFailed().hasSingleBean(App.class);
                 var response =
-                    context.getBean(App.class).run(TestRequests.slashCommand("command=/own"));
+                    context
+                        .getBean(App.class)
+                        .run(new SlashCommandRequest("command=/own", new RequestHeaders(Map.of())));
                 assertThat(response.getBody()).contains("called");
               });
     }
@@ -273,7 +278,9 @@ class SlackStartupTest {
           .run(
               context -> {
                 var response =
-                    context.getBean(App.class).run(TestRequests.slashCommand("command=/own"));
+                    context
+                        .getBean(App.class)
+                        .run(new SlashCommandRequest("command=/own", new RequestHeaders(Map.of())));
                 assertThat(response.getBody()).contains("called");
               });
     }

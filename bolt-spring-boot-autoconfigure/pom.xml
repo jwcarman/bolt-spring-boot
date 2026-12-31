@@ -40,7 +40,7 @@
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.slack</groupId>
-            <artifactId>bolt-spring-boot-annotations</artifactId>
+            <artifactId>bolt-spring-boot-core</artifactId>
         </dependency>
         <dependency>
             <groupId>org.jwcarman.slack</groupId>
@@ -61,18 +61,6 @@
             <artifactId>bolt-jakarta-servlet</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.slack.api</groupId>
-            <artifactId>slack-api-client</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.slack.api</groupId>
-            <artifactId>slack-api-model</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.slack.api</groupId>
-            <artifactId>slack-app-backend</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot</artifactId>
         </dependency>
@@ -86,10 +74,6 @@
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
-            <artifactId>spring-aop</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
             <artifactId>spring-beans</artifactId>
         </dependency>
         <dependency>
@@ -99,10 +83,6 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.google.code.gson</groupId>
-            <artifactId>gson</artifactId>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -142,11 +122,6 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-params</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -191,11 +166,16 @@
                             </ignoredUnusedDeclaredDependencies>
                             <ignoredUsedUndeclaredDependencies combine.children="append">
                                 <ignoredUsedUndeclaredDependency>org.apache.tomcat.embed:tomcat-embed-core</ignoredUsedUndeclaredDependency>
-                                <!-- Only the tests use it. It arrives through spring-boot-starter-web. -->
+                                <!-- Only the tests use these. They arrive through spring-boot-starter-web and
+                                     bolt-spring-boot-core. -->
                                 <ignoredUsedUndeclaredDependency>org.springframework:spring-web</ignoredUsedUndeclaredDependency>
+                                <ignoredUsedUndeclaredDependency>org.jwcarman.slack:bolt-spring-boot-annotations</ignoredUsedUndeclaredDependency>
+                                <ignoredUsedUndeclaredDependency>com.google.code.gson:gson</ignoredUsedUndeclaredDependency>
                             </ignoredUsedUndeclaredDependencies>
                             <ignoredNonTestScopedDependencies combine.children="append">
                                 <ignoredNonTestScopedDependency>org.springframework:spring-web</ignoredNonTestScopedDependency>
+                                <ignoredNonTestScopedDependency>org.jwcarman.slack:bolt-spring-boot-annotations</ignoredNonTestScopedDependency>
+                                <ignoredNonTestScopedDependency>com.google.code.gson:gson</ignoredNonTestScopedDependency>
                             </ignoredNonTestScopedDependencies>
                         </configuration>
                     </execution>

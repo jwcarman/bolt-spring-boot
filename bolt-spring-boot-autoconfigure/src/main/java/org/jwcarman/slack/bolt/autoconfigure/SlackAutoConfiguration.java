@@ -15,9 +15,10 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure;
 
-import org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactory;
-import org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory;
-import org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizer;
+import org.jwcarman.slack.bolt.core.SlackAppCustomizer;
+import org.jwcarman.slack.bolt.core.method.MethodBindingFactory;
+import org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactory;
+import org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;

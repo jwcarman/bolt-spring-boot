@@ -15,7 +15,7 @@
  */
 package org.jwcarman.slack.example;
 
-import org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer;
+import org.jwcarman.slack.bolt.core.SlackAppCustomizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;

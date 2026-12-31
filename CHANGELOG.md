@@ -61,8 +61,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   handler's request does not support; a `@Block` parameter that is not a record;
   a blank `slack.signing-secret`; a signing secret with neither mode's credentials.
 - `SlackAppCustomizer` beans run once all beans exist, rather than while the `App` is created.
-- `SlackHandlerInvocationException` is in the `bolt-spring-boot-autoconfigure` jar, in the same package
-  as before, so that no package is split across jars. Each jar has an `Automatic-Module-Name`.
+- **Breaking:** handler scanning and parameter binding moved to a new module, `bolt-spring-boot-core`,
+  which the starter brings in and which does not need Spring Boot. `SlackAppCustomizer` and
+  `SlackHandlerInvocationException` are now in `org.jwcarman.slack.bolt.core`. To see handlers logged as
+  they are registered, set that package to `DEBUG`.
+- Each jar has an `Automatic-Module-Name`, and no package is split across jars.
 
 ### Fixed
 

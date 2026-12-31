@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Valid;
@@ -42,6 +43,8 @@ import org.springframework.validation.annotation.Validated;
 
 import com.slack.api.bolt.App;
 import com.slack.api.bolt.AppConfig;
+import com.slack.api.bolt.request.RequestHeaders;
+import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
 /** Spring's method validation applies to handlers as it does to any bean. */
@@ -49,6 +52,7 @@ import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 class ValidationTest {
 
   private static final List<Object> RECEIVED = new ArrayList<>();
+  private static final RequestHeaders NO_HEADERS = new RequestHeaders(Map.of());
 
   private final WebApplicationContextRunner runner =
       new WebApplicationContextRunner()
@@ -92,7 +96,7 @@ class ValidationTest {
     runner.run(
         context -> {
           var app = context.getBean(App.class);
-          app.run(TestRequests.slashCommand("command=/ticket&text=printer"));
+          app.run(new SlashCommandRequest("command=/ticket&text=printer", NO_HEADERS));
           app.run(ticket("\"Printer\""));
 
           assertThat(RECEIVED).containsExactly("printer", new Ticket("Printer"));
@@ -105,7 +109,7 @@ class ValidationTest {
     runner.run(
         context -> {
           var app = context.getBean(App.class);
-          var command = TestRequests.slashCommand("command=/ticket&text=x");
+          var command = new SlashCommandRequest("command=/ticket&text=x", NO_HEADERS);
           var submission = ticket("null");
 
           assertThatThrownBy(() -> app.run(command))
@@ -118,10 +122,11 @@ class ValidationTest {
   }
 
   private static ViewSubmissionRequest ticket(String title) {
-    return TestRequests.viewSubmission(
+    var payload =
         """
         {"user":{"id":"U1"},"view":{"callback_id":"ticket","state":{"values":{"ticket":{\
         "title":{"type":"plain_text_input","value":%s}}}}}}"""
-            .formatted(title));
+            .formatted(title);
+    return new ViewSubmissionRequest(payload, payload, NO_HEADERS);
   }
 }
