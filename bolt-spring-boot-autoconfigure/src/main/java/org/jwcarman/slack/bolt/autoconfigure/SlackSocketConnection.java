@@ -20,32 +20,44 @@ import java.util.concurrent.CompletableFuture;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.DisposableBean;
 import org.springframework.context.SmartLifecycle;
 
-import com.slack.api.bolt.jakarta_socket_mode.SocketModeApp;
+import com.slack.api.bolt.App;
+import com.slack.api.socket_mode.SocketModeClient;
 
 /**
- * Keeps the application connected to Slack in Socket Mode while its context runs. It connects last,
- * when every handler is registered, and disconnects first.
+ * Connects to Slack in Socket Mode once everything else has started. Before anything else stops, it
+ * waits for the running handlers and disconnects.
  */
-final class SlackSocketConnection implements SmartLifecycle {
+final class SlackSocketConnection implements SmartLifecycle, DisposableBean {
 
   private static final Logger log = LoggerFactory.getLogger(SlackSocketConnection.class);
 
   private final boolean enabled;
-  private final Callable<SocketModeApp> factory;
-  private SocketModeApp socket;
-  private CompletableFuture<Void> stopped;
+  private final App app;
+  private final int concurrency;
+  private final Callable<SocketModeClient> clientFactory;
+  private Connection current;
+
+  /** An open connection, until {@code closed} completes. */
+  private record Connection(
+      SocketModeClient client, SocketModeRequests requests, CompletableFuture<Void> closed) {}
 
   /**
    * Creates the connection without opening it.
    *
-   * @param enabled whether to connect when the context starts
-   * @param factory creates Bolt's side of the connection, once for each start
+   * @param enabled whether to connect at all
+   * @param app the application that handles the requests
+   * @param concurrency how many requests it handles at the same time
+   * @param clientFactory creates Slack's client, once for each start
    */
-  SlackSocketConnection(boolean enabled, Callable<SocketModeApp> factory) {
+  SlackSocketConnection(
+      boolean enabled, App app, int concurrency, Callable<SocketModeClient> clientFactory) {
     this.enabled = enabled;
-    this.factory = factory;
+    this.app = app;
+    this.concurrency = concurrency;
+    this.clientFactory = clientFactory;
   }
 
   @Override
@@ -54,59 +66,94 @@ final class SlackSocketConnection implements SmartLifecycle {
   }
 
   /**
-   * Connects to Slack.
+   * Connects to Slack. Over HTTP this does nothing: {@code ApplicationContext.start()} calls it
+   * whatever {@link #isAutoStartup()} says.
    *
-   * @throws IllegalStateException if that fails. Bolt itself only logs it when the WebSocket does
-   *     not open.
+   * @throws IllegalStateException if that fails. Slack's client itself only logs it when the
+   *     WebSocket does not open.
    */
   @Override
   public synchronized void start() {
+    if (!enabled) {
+      return;
+    }
     try {
-      socket = open(factory.call());
+      current = open(clientFactory.call());
     } catch (Exception e) {
       throw new IllegalStateException("Could not connect to Slack in Socket Mode", e);
     }
-    stopped = new CompletableFuture<>();
-    // Without a web server, Bolt's daemon threads alone would let the application exit
-    Thread.ofPlatform().name("slack-socket-mode").daemon(false).start(stopped::join);
+    // Without a web server, the daemon threads alone would let the application exit
+    Thread.ofPlatform().name("slack-socket-mode").daemon(false).start(current.closed()::join);
     log.info("Connected to Slack in Socket Mode");
   }
 
-  @Override
-  public synchronized void stop() {
-    close(socket);
-    socket = null;
-    stopped.complete(null);
-  }
-
-  @Override
-  public synchronized boolean isRunning() {
-    return socket != null;
-  }
-
-  private static SocketModeApp open(SocketModeApp socket) throws Exception {
+  private Connection open(SocketModeClient client) throws Exception {
+    var requests = new SocketModeRequests(app, concurrency);
+    var connection = new Connection(client, requests, new CompletableFuture<>());
     try {
-      socket.startAsync();
-      if (!socket.getClient().verifyConnection()) {
-        throw new IllegalStateException("The WebSocket did not open. Bolt has logged the cause.");
+      client.addWebSocketMessageListener(message -> requests.accept(message, client));
+      app.start();
+      client.connect();
+      if (!client.verifyConnection()) {
+        throw new IllegalStateException("The WebSocket did not open. Slack's client logged why.");
       }
-      return socket;
+      return connection;
     } catch (Exception e) {
-      close(socket);
+      close(connection);
       throw e;
     }
   }
 
-  /** Closes the client too, which otherwise keeps trying to reconnect. */
-  private static void close(SocketModeApp socket) {
+  /**
+   * Disconnects once the running handlers have replied. Spring waits for that as long as {@code
+   * spring.lifecycle.timeout-per-shutdown-phase} says.
+   */
+  @Override
+  public synchronized void stop(Runnable callback) {
+    var connection = current;
+    Thread.ofPlatform()
+        .name("slack-socket-mode-stop")
+        .daemon()
+        .start(
+            () -> {
+              connection.requests().awaitFinished();
+              stop(connection);
+              callback.run();
+            });
+  }
+
+  /** Disconnects at once. */
+  @Override
+  public synchronized void stop() {
+    stop(current);
+  }
+
+  /** Disconnects from handlers that took too long. */
+  @Override
+  public void destroy() {
+    stop();
+  }
+
+  @Override
+  public synchronized boolean isRunning() {
+    return current != null;
+  }
+
+  private synchronized void stop(Connection connection) {
+    if (connection != null && connection == current) {
+      current = null;
+      close(connection);
+    }
+  }
+
+  private void close(Connection connection) {
     try {
-      var client = socket.getClient();
-      socket.close();
-      if (client != null) {
-        client.close();
-      }
+      connection.client().close();
     } catch (Exception e) {
       log.warn("Could not close the connection to Slack", e);
     }
+    connection.requests().close();
+    app.stop();
+    connection.closed().complete(null);
   }
 }

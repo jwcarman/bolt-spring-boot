@@ -16,6 +16,7 @@
 package org.jwcarman.slack.bolt.autoconfigure;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.Map;
 
@@ -45,6 +46,7 @@ import org.springframework.test.context.TestPropertySource;
       "slack.oauth.redirect-uri-path=/custom/redirect",
       "slack.bot-token=xoxb-test-token",
       "slack.app-token=xapp-test-token",
+      "slack.socket-mode.concurrency=3",
       "slack.oauth.completion-url=https://example.com/done",
       "slack.oauth.cancellation-url=https://example.com/cancel"
     })
@@ -67,6 +69,7 @@ class SlackPropertiesTest {
     assertThat(properties.oauth().redirectUriPath()).isEqualTo("/custom/redirect");
     assertThat(properties.oauth().completionUrl()).isEqualTo("https://example.com/done");
     assertThat(properties.appToken()).isEqualTo("xapp-test-token");
+    assertThat(properties.socketMode().concurrency()).isEqualTo(3);
     assertThat(properties.botToken()).isEqualTo("xoxb-test-token");
     assertThat(properties.oauth().cancellationUrl()).isEqualTo("https://example.com/cancel");
   }
@@ -78,6 +81,7 @@ class SlackPropertiesTest {
             .bindOrCreate("slack", SlackProperties.class);
 
     assertThat(defaults.eventsPath()).isEqualTo("/slack/events");
+    assertThat(defaults.socketMode().concurrency()).isEqualTo(10);
     assertThat(defaults.oauth().installPath()).isEqualTo("/slack/install");
     assertThat(defaults.oauth().redirectUriPath()).isEqualTo("/slack/oauth_redirect");
   }
@@ -105,6 +109,13 @@ class SlackPropertiesTest {
         .isEqualTo(
             new SlackProperties.Oauth(
                 "commands", "identify", "/env/install", "/env/redirect", null, null));
+  }
+
+  @Test
+  void handles_at_least_one_request_at_a_time() {
+    assertThat(new SlackProperties.SocketMode(1).concurrency()).isEqualTo(1);
+    assertThatThrownBy(() -> new SlackProperties.SocketMode(0))
+        .hasMessageContaining("slack.socket-mode.concurrency");
   }
 
   @Test

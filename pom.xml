@@ -123,6 +123,11 @@
                 <version>${slack-sdk.version}</version>
             </dependency>
             <dependency>
+                <groupId>com.slack.api</groupId>
+                <artifactId>slack-jakarta-socket-mode-client</artifactId>
+                <version>${slack-sdk.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.glassfish.tyrus.bundles</groupId>
                 <artifactId>tyrus-standalone-client</artifactId>
                 <version>${tyrus.version}</version>

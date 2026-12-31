@@ -7,6 +7,7 @@ description: Every slack.* property, its default and when it applies.
 |---|---|---|---|
 | `slack.signing-secret` | | HTTP, required | Verifies that requests come from Slack |
 | `slack.app-token` | | Socket Mode, required | The app-level token, `xapp-...`. Setting it selects Socket Mode |
+| `slack.socket-mode.concurrency` | `10` | Socket Mode | How many requests to handle at the same time. Others wait, and Slack gives up on a request after three seconds |
 | `slack.events-path` | `/slack/events` | HTTP | Servlet path for events, commands and interactivity |
 | `slack.bot-token` | | single-team | The bot token, `xoxb-...` |
 | `slack.client-id` | | OAuth | The app's client ID |

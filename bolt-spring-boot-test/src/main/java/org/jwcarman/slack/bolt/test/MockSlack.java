@@ -146,11 +146,11 @@ public final class MockSlack implements AutoCloseable {
     return socket.isConnected();
   }
 
-  /** Through Socket Mode if the application is connected that way, otherwise over HTTP. */
+  /** Through Socket Mode if the application has connected that way, otherwise over HTTP. */
   SlackTransport transport(SlackTransport http) {
     return (type, payload) -> {
       // Only known when a request is sent: the application connects after this object is created
-      var transport = isConnected() ? socket : http;
+      var transport = socket.wasConnected() ? socket : http;
       return transport.send(type, payload);
     };
   }

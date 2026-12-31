@@ -29,6 +29,7 @@ import org.springframework.util.StringUtils;
  * @param clientId the app's client ID, which selects OAuth mode together with the client secret
  * @param clientSecret the app's client secret
  * @param eventsPath the servlet path for events, commands and interactivity, over HTTP
+ * @param socketMode how the app handles requests, in Socket Mode
  * @param oauth how workspaces install the app, in OAuth mode
  */
 @ConfigurationProperties("slack")
@@ -39,6 +40,7 @@ public record SlackProperties(
     String clientId,
     String clientSecret,
     @DefaultValue(DEFAULT_EVENTS_PATH) String eventsPath,
+    @DefaultValue SocketMode socketMode,
     @DefaultValue Oauth oauth) {
 
   /** Default path for the Slack events endpoint. */
@@ -51,7 +53,7 @@ public record SlackProperties(
   public static final String DEFAULT_OAUTH_REDIRECT_URI_PATH = "/slack/oauth_redirect";
 
   /** Whether Slack's requests arrive through a WebSocket that the application opens. */
-  boolean socketMode() {
+  boolean usesSocketMode() {
     return StringUtils.hasText(appToken);
   }
 
@@ -59,7 +61,22 @@ public record SlackProperties(
   @Override
   public String toString() {
     return "SlackProperties[socketMode=%s, eventsPath=%s, oauth=%s]"
-        .formatted(socketMode(), eventsPath, oauth);
+        .formatted(usesSocketMode(), eventsPath, oauth);
+  }
+
+  /**
+   * How the app handles requests in Socket Mode, bound from {@code slack.socket-mode.*}.
+   *
+   * @param concurrency how many requests to handle at the same time
+   */
+  public record SocketMode(@DefaultValue("10") int concurrency) {
+
+    /** Checks the values. */
+    public SocketMode {
+      if (concurrency < 1) {
+        throw new IllegalArgumentException("slack.socket-mode.concurrency must be at least 1");
+      }
+    }
   }
 
   /**
