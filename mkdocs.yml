@@ -36,9 +36,9 @@ exclude_docs: |
 theme:
   name: material
   custom_dir: docs/overrides
-  # Added with the logo (the oss-brand-kit skill):
-  # logo: assets/logo/{{mark}}-small-dark.svg
-  # favicon: assets/logo/favicon.svg
+  # The header is dark ink in both schemes, so it carries the mark for dark grounds.
+  logo: assets/logo/bubble-small-dark.svg
+  favicon: assets/logo/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -103,6 +103,7 @@ plugins:
 
 extra_css:
   - stylesheets/jwcarman.css
+  - stylesheets/bolt-spring-boot.css
 
 nav:
   - Home: index.md
