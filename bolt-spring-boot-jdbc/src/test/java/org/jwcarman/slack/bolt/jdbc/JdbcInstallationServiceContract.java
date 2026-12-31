@@ -23,6 +23,10 @@ import java.util.ArrayList;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.function.IntFunction;
+import java.util.stream.IntStream;
 
 import javax.sql.DataSource;
 
@@ -35,19 +39,24 @@ import org.jwcarman.bulla.Bulla;
 import org.jwcarman.bulla.config.KeyConfig;
 import org.jwcarman.bulla.error.RefusedException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.JdbcTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
+import com.slack.api.bolt.model.Installer;
 import com.slack.api.bolt.model.builtin.DefaultInstaller;
 
 /** What the store does in every database. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 abstract class JdbcInstallationServiceContract {
 
+  private static final int THREADS = 8;
+
   private static final KeyConfig OLD_KEY =
       KeyConfig.local("old", "old", "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=");
   private static final KeyConfig NEW_KEY =
       KeyConfig.local("new", "new", "QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVowMTIzNDU=");
 
-  private final Bulla bulla = Bulla.builder().key(OLD_KEY).build();
+  final Bulla bulla = Bulla.builder().key(OLD_KEY).build();
 
   private DataSource dataSource;
   private JdbcTemplate jdbc;
@@ -68,7 +77,7 @@ abstract class JdbcInstallationServiceContract {
     return new JdbcInstallationService(dataSource, clientId, bulla);
   }
 
-  private static DefaultInstaller installer(String enterprise, String team, String user) {
+  static DefaultInstaller installer(String enterprise, String team, String user) {
     var installer = new DefaultInstaller();
     installer.setEnterpriseId(enterprise);
     installer.setTeamId(team);
@@ -140,9 +149,9 @@ abstract class JdbcInstallationServiceContract {
     void does_not_open_in_the_row_of_another_workspace() {
       service.saveInstallerAndBot(installer(null, "T1", "U1"));
       service.saveInstallerAndBot(installer(null, "T2", "U1"));
-      jdbc.update(
-          "UPDATE slack_bot SET data = (SELECT data FROM slack_bot WHERE team_id = 'T1')"
-              + " WHERE team_id = 'T2'");
+      var data =
+          jdbc.queryForObject("SELECT data FROM slack_bot WHERE team_id = 'T1'", String.class);
+      jdbc.update("UPDATE slack_bot SET data = ? WHERE team_id = 'T2'", data);
 
       assertThatThrownBy(() -> service.findBot(null, "T2")).isInstanceOf(RefusedException.class);
     }
@@ -277,27 +286,65 @@ abstract class JdbcInstallationServiceContract {
 
   @Test
   void instances_can_save_the_same_installation_at_once() throws Exception {
-    var threads = 8;
-    try (var executor = Executors.newFixedThreadPool(threads)) {
-      for (int round = 0; round < 20; round++) {
-        var team = "T" + round;
-        var barrier = new CyclicBarrier(threads);
-        var saves = new ArrayList<Callable<Void>>();
-        for (int thread = 0; thread < threads; thread++) {
-          var user = "U" + thread % 2;
-          saves.add(
-              () -> {
-                barrier.await();
-                service.saveInstallerAndBot(installer(null, team, user));
-                return null;
+    for (int round = 0; round < 20; round++) {
+      var team = "T" + round;
+
+      saveAtOnce(thread -> installer(null, team, "U" + thread % 2));
+
+      assertThat(service.findBot(null, team)).isNotNull();
+      assertThat(service.findInstaller(null, team, "U0")).isNotNull();
+      assertThat(service.findInstaller(null, team, "U1")).isNotNull();
+    }
+  }
+
+  @Test
+  void different_workspaces_can_install_at_once() throws Exception {
+    for (int round = 0; round < 20; round++) {
+      var prefix = "T" + round + "-";
+
+      saveAtOnce(thread -> installer(null, prefix + thread, "U1"));
+
+      assertThat(IntStream.range(0, THREADS))
+          .allSatisfy(thread -> assertThat(service.findBot(null, prefix + thread)).isNotNull());
+    }
+  }
+
+  @Test
+  void a_save_survives_the_deletion_of_the_row_it_was_about_to_update() throws Exception {
+    service.saveInstallerAndBot(installer(null, "T1", "U1"));
+    var transaction = new TransactionTemplate(new JdbcTransactionManager(dataSource));
+    try (var executor = Executors.newSingleThreadExecutor()) {
+      var save =
+          transaction.execute(
+              status -> {
+                jdbc.update("DELETE FROM slack_bot");
+                var blocked =
+                    executor.submit(() -> service.saveInstallerAndBot(installer(null, "T1", "U1")));
+                assertThatThrownBy(() -> blocked.get(300, TimeUnit.MILLISECONDS))
+                    .isInstanceOf(TimeoutException.class);
+                return blocked;
               });
-        }
-        for (var save : executor.invokeAll(saves)) {
-          save.get();
-        }
-        assertThat(service.findBot(null, team)).isNotNull();
-        assertThat(service.findInstaller(null, team, "U0")).isNotNull();
-        assertThat(service.findInstaller(null, team, "U1")).isNotNull();
+      save.get();
+    }
+
+    assertThat(service.findBot(null, "T1")).isNotNull();
+  }
+
+  private void saveAtOnce(IntFunction<Installer> installers) throws Exception {
+    var barrier = new CyclicBarrier(THREADS);
+    var saves = new ArrayList<Callable<Void>>();
+    for (int thread = 0; thread < THREADS; thread++) {
+      var installer = installers.apply(thread);
+      saves.add(
+          () -> {
+            barrier.await();
+            service.saveInstallerAndBot(installer);
+            return null;
+          });
+    }
+    try (var executor = Executors.newFixedThreadPool(THREADS)) {
+      for (var save : executor.invokeAll(saves)) {
+        save.get();
       }
     }
   }

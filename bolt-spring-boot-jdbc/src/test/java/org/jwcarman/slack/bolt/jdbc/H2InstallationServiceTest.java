@@ -15,8 +15,14 @@
  */
 package org.jwcarman.slack.bolt.jdbc;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import javax.sql.DataSource;
 
+import org.junit.jupiter.api.Test;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.embedded.EmbeddedDatabase;
 import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;
 import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
@@ -33,5 +39,23 @@ class H2InstallationServiceTest extends JdbcInstallationServiceContract {
   @Override
   DataSource dataSource() {
     return DATABASE;
+  }
+
+  @Test
+  void gives_up_on_a_conflict_that_does_not_go_away() {
+    var database =
+        new EmbeddedDatabaseBuilder()
+            .generateUniqueName(true)
+            .setType(EmbeddedDatabaseType.H2)
+            .addScript("org/jwcarman/slack/bolt/jdbc/schema.sql")
+            .build();
+    new JdbcTemplate(database).execute("CREATE UNIQUE INDEX one_bot ON slack_bot (client_id)");
+    var service = new JdbcInstallationService(database, "client", bulla);
+    service.saveInstallerAndBot(installer(null, "T1", "U1"));
+    var second = installer(null, "T2", "U1");
+
+    assertThatThrownBy(() -> service.saveInstallerAndBot(second))
+        .isInstanceOf(DuplicateKeyException.class);
+    assertThat(service.findInstaller(null, "T2", "U1")).isNull();
   }
 }

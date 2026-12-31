@@ -41,10 +41,6 @@
             <artifactId>bolt-spring-boot-autoconfigure</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.jwcarman.slack</groupId>
-            <artifactId>bolt-spring-boot-core</artifactId>
-        </dependency>
-        <dependency>
             <groupId>com.slack.api</groupId>
             <artifactId>bolt</artifactId>
         </dependency>

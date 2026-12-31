@@ -26,6 +26,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnSingleCandidate;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Conditional;
 
 import com.slack.api.bolt.service.InstallationService;
 
@@ -38,9 +39,8 @@ import com.slack.api.bolt.service.InstallationService;
     before = SlackAutoConfiguration.class,
     afterName = "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration")
 @ConditionalOnClass(JdbcInstallationService.class)
-@ConditionalOnProperty(
-    prefix = "slack",
-    name = {"signing-secret", "client-id", "client-secret"})
+@ConditionalOnProperty(prefix = "slack", name = "signing-secret")
+@Conditional(SlackAutoConfiguration.OnOAuthMode.class)
 @ConditionalOnSingleCandidate(DataSource.class)
 @ConditionalOnMissingBean(InstallationService.class)
 @EnableConfigurationProperties(SlackProperties.class)

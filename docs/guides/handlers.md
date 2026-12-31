@@ -105,3 +105,19 @@ it has none yet in a constructor or a `@PostConstruct` method.
 An `AppConfig` bean replaces the one built from the `slack.*` properties. An `App` bean replaces both,
 and still gets the annotated handlers and the customizers. Either way `slack.signing-secret` has to be
 set, since that switches the starter on.
+
+In OAuth mode, an `App` of your own also has to be told where to keep the installations. The starter
+does that only for the `App` it creates: without the lines below, Bolt keeps the tokens in unencrypted
+files on the local disk, even with `bolt-spring-boot-jdbc` or an `InstallationService` bean in the
+application.
+
+```java
+@Bean
+App app(AppConfig config, InstallationService installations) {
+  return new App(config).asOAuthApp(true).service(installations);
+}
+```
+
+This needs an `AppConfig` bean of your own too, since an `App` bean replaces the starter's. Pass an
+`OAuthStateService` bean to `service` in the same way. If you only want to change the configuration,
+declare just the `AppConfig` bean: the starter's `App` then still gets both services.
