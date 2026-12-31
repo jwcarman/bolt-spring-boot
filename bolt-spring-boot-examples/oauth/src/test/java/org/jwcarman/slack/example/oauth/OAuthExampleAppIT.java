@@ -18,35 +18,33 @@ package org.jwcarman.slack.example.oauth;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
-import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.time.Instant;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
-import org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer;
+import org.jwcarman.slack.bolt.test.AutoConfigureMockSlack;
+import org.jwcarman.slack.bolt.test.MockSlack;
+import org.jwcarman.slack.bolt.test.SlackSender;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
-import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.context.annotation.Bean;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import com.slack.api.app_backend.SlackSignature;
 import com.slack.api.bolt.model.builtin.DefaultInstaller;
 import com.slack.api.bolt.service.InstallationService;
 
-/** The whole application over HTTP, with a fake in place of Slack. */
+/** The whole application over HTTP, with a mock in place of Slack. */
+@AutoConfigureMockSlack
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 @SpringBootTest(
     webEnvironment = WebEnvironment.RANDOM_PORT,
     properties = {
-      "SLACK_SIGNING_SECRET=" + OAuthExampleAppIT.SIGNING_SECRET,
+      "SLACK_SIGNING_SECRET=my-signing-secret",
       "SLACK_CLIENT_ID=my-client-id",
       "SLACK_CLIENT_SECRET=my-client-secret",
       "BULLA_LOCAL_KEY=MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=",
@@ -54,29 +52,22 @@ import com.slack.api.bolt.service.InstallationService;
     })
 class OAuthExampleAppIT {
 
-  static final String SIGNING_SECRET = "my-signing-secret";
-
-  /** Sends Bolt's calls to the fake instead of Slack. */
-  @TestConfiguration
-  static class UseFakeSlack {
-    @Bean
-    FakeSlack fakeSlack() throws IOException {
-      return new FakeSlack();
-    }
-
-    @Bean
-    SlackAppCustomizer callFakeSlack(FakeSlack slack) {
-      return app -> app.config().getSlack().getConfig().setMethodsEndpointUrlPrefix(slack.url());
-    }
-  }
-
   @LocalServerPort private int port;
+  @Autowired private SlackSender sender;
+  @Autowired private MockSlack slack;
   @Autowired private InstallationService installations;
   @Autowired private JdbcTemplate jdbc;
 
   @Test
   void the_install_page_links_to_Slack() throws Exception {
-    var response = send(request("/slack/install").GET());
+    HttpResponse<String> response;
+    try (var client = HttpClient.newHttpClient()) {
+      response =
+          client.send(
+              HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/slack/install"))
+                  .build(),
+              HttpResponse.BodyHandlers.ofString());
+    }
 
     assertThat(response.statusCode()).isEqualTo(200);
     assertThat(response.body())
@@ -100,16 +91,22 @@ class OAuthExampleAppIT {
     install("T4");
     install("T5");
 
-    assertThat(command("T4").body()).contains("Hello, <@U1>! Your workspace is T4.");
-    assertThat(command("T5").body()).contains("Hello, <@U1>! Your workspace is T5.");
+    assertThat(sender.inTeam("T4").command("/hello-oauth").body())
+        .contains("Hello, <@U1>! Your workspace is T4.");
+    assertThat(sender.inTeam("T5").command("/hello-oauth").body())
+        .contains("Hello, <@U1>! Your workspace is T5.");
   }
 
   @Test
-  void a_command_from_a_workspace_without_the_app_is_not_answered() throws Exception {
-    var response = command("T6");
+  void a_command_from_a_workspace_without_the_app_asks_the_user_to_install_it() {
+    var reply = sender.inTeam("T6").command("/hello-oauth");
 
-    assertThat(response.statusCode()).isEqualTo(401);
-    assertThat(response.body()).doesNotContain("Hello");
+    assertThat(reply.body()).isEmpty();
+    assertThat(slack.calls(MockSlack.RESPONSE_URL))
+        .singleElement()
+        .extracting(call -> call.parameter("text"))
+        .asString()
+        .contains("install");
   }
 
   @Test
@@ -117,17 +114,9 @@ class OAuthExampleAppIT {
     install("T2");
     install("T3");
 
-    // Without a final line break, which Bolt would drop before it checks the signature
-    var response =
-        send(
-            signed(
-                "application/json",
-                """
-                {"type": "event_callback", "team_id": "T2", "api_app_id": "A1",\
-                 "event": {"type": "app_uninstalled"}}\
-                """));
+    var reply = sender.inTeam("T2").event("{\"type\": \"app_uninstalled\"}");
 
-    assertThat(response.statusCode()).isEqualTo(200);
+    assertThat(reply.status()).isEqualTo(200);
     // Bolt answers first and deletes in the background
     await()
         .untilAsserted(
@@ -144,32 +133,5 @@ class OAuthExampleAppIT {
     installer.setInstallerUserId("U1");
     installer.setBotAccessToken("xoxb-" + teamId);
     installations.saveInstallerAndBot(installer);
-  }
-
-  private HttpResponse<String> command(String teamId) throws Exception {
-    return send(
-        signed(
-            "application/x-www-form-urlencoded",
-            "command=/hello-oauth&user_id=U1&team_id=" + teamId));
-  }
-
-  private HttpRequest.Builder signed(String contentType, String body) {
-    var timestamp = String.valueOf(Instant.now().getEpochSecond());
-    var signature = new SlackSignature.Generator(SIGNING_SECRET).generate(timestamp, body);
-    return request("/slack/events")
-        .header("Content-Type", contentType)
-        .header(SlackSignature.HeaderNames.X_SLACK_REQUEST_TIMESTAMP, timestamp)
-        .header(SlackSignature.HeaderNames.X_SLACK_SIGNATURE, signature)
-        .POST(HttpRequest.BodyPublishers.ofString(body));
-  }
-
-  private HttpRequest.Builder request(String path) {
-    return HttpRequest.newBuilder(URI.create("http://localhost:" + port + path));
-  }
-
-  private static HttpResponse<String> send(HttpRequest.Builder request) throws Exception {
-    try (var client = HttpClient.newHttpClient()) {
-      return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
-    }
   }
 }

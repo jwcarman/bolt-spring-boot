@@ -51,6 +51,7 @@
         <module>bolt-spring-boot-jdbc</module>
         <module>bolt-spring-boot-autoconfigure</module>
         <module>bolt-spring-boot-starter</module>
+        <module>bolt-spring-boot-test</module>
         <module>bolt-spring-boot-examples</module>
     </modules>
 
@@ -137,6 +138,11 @@
             <dependency>
                 <groupId>org.jwcarman.slack</groupId>
                 <artifactId>bolt-spring-boot-jdbc</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jwcarman.slack</groupId>
+                <artifactId>bolt-spring-boot-test</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

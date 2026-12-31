@@ -1,0 +1,315 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.slack.bolt.test;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+/**
+ * Sends requests to the application under test as Slack does: over HTTP, signed with the
+ * application's signing secret. Each method returns once the application has answered.
+ *
+ * <p>Requests come from the user {@link #DEFAULT_USER_ID} in the channel {@link
+ * #DEFAULT_CHANNEL_ID} of the workspace {@link #DEFAULT_TEAM_ID}, unless {@link #asUser}, {@link
+ * #inChannel} or {@link #inTeam} says otherwise. Those return a new sender and leave this one as it
+ * is.
+ */
+public final class SlackSender {
+
+  /** The workspace requests come from. */
+  public static final String DEFAULT_TEAM_ID = "T1";
+
+  /** The channel requests come from. */
+  public static final String DEFAULT_CHANNEL_ID = "C1";
+
+  /** The user requests come from. */
+  public static final String DEFAULT_USER_ID = "U1";
+
+  /** The name of the user requests come from. */
+  public static final String DEFAULT_USER_NAME = "user";
+
+  /** The trigger ID of every request that has one. */
+  public static final String TRIGGER_ID = "trigger-1";
+
+  private static final String CALLBACK_ID = "callback_id";
+  private static final String CHANNEL = "channel";
+  private static final String MESSAGE = "message";
+  private static final String TEXT = "text";
+  private static final String TYPE = "type";
+  private static final String TIMESTAMP = "1700000000.000100";
+
+  private final SlackEndpoint endpoint;
+  private final String responseUrl;
+  private final Sender sender;
+
+  private record Sender(String teamId, String channelId, String userId, String userName) {}
+
+  SlackSender(SlackEndpoint endpoint, String responseUrl) {
+    this(
+        endpoint,
+        responseUrl,
+        new Sender(DEFAULT_TEAM_ID, DEFAULT_CHANNEL_ID, DEFAULT_USER_ID, DEFAULT_USER_NAME));
+  }
+
+  private SlackSender(SlackEndpoint endpoint, String responseUrl, Sender sender) {
+    this.endpoint = endpoint;
+    this.responseUrl = responseUrl;
+    this.sender = sender;
+  }
+
+  /**
+   * Sends as another user.
+   *
+   * @param userId the user's ID
+   * @param userName the user's name
+   * @return a sender for that user
+   */
+  public SlackSender asUser(String userId, String userName) {
+    return with(new Sender(sender.teamId(), sender.channelId(), userId, userName));
+  }
+
+  /**
+   * Sends from another channel.
+   *
+   * @param channelId the channel's ID
+   * @return a sender for that channel
+   */
+  public SlackSender inChannel(String channelId) {
+    return with(new Sender(sender.teamId(), channelId, sender.userId(), sender.userName()));
+  }
+
+  /**
+   * Sends from another workspace.
+   *
+   * @param teamId the workspace's ID
+   * @return a sender for that workspace
+   */
+  public SlackSender inTeam(String teamId) {
+    return with(new Sender(teamId, sender.channelId(), sender.userId(), sender.userName()));
+  }
+
+  /**
+   * Sends a slash command without text.
+   *
+   * @param command the command, such as {@code /hello}
+   * @return the application's reply
+   */
+  public SlackReply command(String command) {
+    return command(command, "");
+  }
+
+  /**
+   * Sends a slash command.
+   *
+   * @param command the command, such as {@code /hello}
+   * @param text what the user typed after it
+   * @return the application's reply
+   */
+  public SlackReply command(String command, String text) {
+    var form = new LinkedHashMap<String, String>();
+    form.put("command", command);
+    form.put(TEXT, text);
+    form.put("team_id", sender.teamId());
+    form.put("channel_id", sender.channelId());
+    form.put("user_id", sender.userId());
+    form.put("user_name", sender.userName());
+    form.put("trigger_id", TRIGGER_ID);
+    form.put("response_url", responseUrl);
+    return post(form);
+  }
+
+  /**
+   * Posts a message in the channel.
+   *
+   * @param text the message
+   * @return the application's reply, which does not have the handler's own messages. Those are in
+   *     {@link MockSlack#calls()}.
+   */
+  public SlackReply message(String text) {
+    return event(textEvent(MESSAGE, text));
+  }
+
+  /**
+   * Mentions the application in the channel.
+   *
+   * @param text the message
+   * @return the application's reply, which does not have the handler's own messages. Those are in
+   *     {@link MockSlack#calls()}.
+   */
+  public SlackReply mention(String text) {
+    return event(textEvent("app_mention", text));
+  }
+
+  /**
+   * Sends any other event.
+   *
+   * @param json the event itself, such as {@code {"type": "app_uninstalled"}}. What Slack puts
+   *     around it is added.
+   * @return the application's reply
+   */
+  public SlackReply event(String json) {
+    return event(object(json));
+  }
+
+  /**
+   * Clicks a button in a message.
+   *
+   * @param actionId the button's action ID
+   * @param value the button's value
+   * @return the application's reply
+   */
+  public SlackReply clickButton(String actionId, String value) {
+    var action = new JsonObject();
+    action.addProperty(TYPE, "button");
+    action.addProperty("action_id", actionId);
+    action.addProperty("value", value);
+    var actions = new JsonArray();
+    actions.add(action);
+    var payload = payload("block_actions");
+    payload.add(CHANNEL, id(sender.channelId()));
+    payload.add("actions", actions);
+    return interaction(payload);
+  }
+
+  /**
+   * Runs a global shortcut.
+   *
+   * @param callbackId the shortcut's callback ID
+   * @return the application's reply
+   */
+  public SlackReply globalShortcut(String callbackId) {
+    var payload = payload("shortcut");
+    payload.addProperty(CALLBACK_ID, callbackId);
+    return interaction(payload);
+  }
+
+  /**
+   * Runs a shortcut on a message.
+   *
+   * @param callbackId the shortcut's callback ID
+   * @param text the text of the message
+   * @return the application's reply
+   */
+  public SlackReply messageShortcut(String callbackId, String text) {
+    var payload = payload("message_action");
+    payload.addProperty(CALLBACK_ID, callbackId);
+    payload.add(CHANNEL, id(sender.channelId()));
+    payload.add(MESSAGE, textEvent(MESSAGE, text));
+    return interaction(payload);
+  }
+
+  /**
+   * Submits a modal.
+   *
+   * @param callbackId the modal's callback ID
+   * @param values what the user entered, as Slack sends it: an object with the blocks by block ID,
+   *     of objects with the inputs by action ID, such as <code>{"feedback": {"comments": {"type":
+   *     "plain_text_input", "value": "Great!"}}}</code>
+   * @return the application's reply, which is empty when the modal closes
+   */
+  public SlackReply submitView(String callbackId, String values) {
+    var state = new JsonObject();
+    state.add("values", object(values));
+    var view = new JsonObject();
+    view.addProperty(TYPE, "modal");
+    view.addProperty(CALLBACK_ID, callbackId);
+    view.add("state", state);
+    var payload = payload("view_submission");
+    payload.add("view", view);
+    return interaction(payload);
+  }
+
+  /**
+   * Sends any other interaction, such as a choice in a menu or a closed modal.
+   *
+   * @param json the payload, with its {@code type}. The user, the workspace, the trigger ID and the
+   *     response URL are added when it does not have them.
+   * @return the application's reply
+   */
+  public SlackReply interaction(String json) {
+    return interaction(object(json));
+  }
+
+  private SlackSender with(Sender other) {
+    return new SlackSender(endpoint, responseUrl, other);
+  }
+
+  private SlackReply event(JsonObject event) {
+    var envelope = payload("event_callback");
+    envelope.addProperty("team_id", sender.teamId());
+    envelope.addProperty("api_app_id", "A1");
+    envelope.add("event", event);
+    return endpoint.post("application/json", envelope.toString());
+  }
+
+  private SlackReply interaction(JsonObject payload) {
+    var complete = new JsonObject();
+    var user = id(sender.userId());
+    // Slack calls it one or the other, depending on the type
+    user.addProperty("name", sender.userName());
+    user.addProperty("username", sender.userName());
+    complete.add("user", user);
+    complete.add("team", id(sender.teamId()));
+    complete.addProperty("trigger_id", TRIGGER_ID);
+    complete.addProperty("response_url", responseUrl);
+    payload.asMap().forEach(complete::add);
+    return post(Map.of("payload", complete.toString()));
+  }
+
+  private SlackReply post(Map<String, String> form) {
+    return endpoint.post(
+        "application/x-www-form-urlencoded",
+        form.entrySet().stream()
+            .map(entry -> entry.getKey() + "=" + encode(entry.getValue()))
+            .collect(Collectors.joining("&")));
+  }
+
+  private JsonObject textEvent(String type, String text) {
+    var event = payload(type);
+    event.addProperty(TEXT, text);
+    event.addProperty(CHANNEL, sender.channelId());
+    event.addProperty("user", sender.userId());
+    event.addProperty("ts", TIMESTAMP);
+    return event;
+  }
+
+  private static JsonObject payload(String type) {
+    var payload = new JsonObject();
+    payload.addProperty(TYPE, type);
+    return payload;
+  }
+
+  private static JsonObject id(String id) {
+    var part = new JsonObject();
+    part.addProperty("id", id);
+    return part;
+  }
+
+  private static JsonObject object(String json) {
+    return JsonParser.parseString(json).getAsJsonObject();
+  }
+
+  private static String encode(String value) {
+    return URLEncoder.encode(value, StandardCharsets.UTF_8);
+  }
+}
