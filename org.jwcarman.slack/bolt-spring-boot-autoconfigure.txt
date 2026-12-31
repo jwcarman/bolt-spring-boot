@@ -24,8 +24,8 @@ classPath:
 - {name: org.jwcarman.slack.bolt.annotation.bind.TriggerId, hash: 1462073656, hierarchicalHash: '57257938'}
 - {name: org.jwcarman.slack.bolt.annotation.bind.UserId, hash: 2582017736, hierarchicalHash: 99e676c8}
 - {name: org.jwcarman.slack.bolt.annotation.bind.UserName, hash: 614430836, hierarchicalHash: 249f7874}
-- {name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfiguration, hash: 657517857,
-  hierarchicalHash: 2730ed21}
+- {name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfiguration, hash: 3270048753,
+  hierarchicalHash: c2e8fbf1}
 - {name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
   hash: 2411396302, hierarchicalHash: 8fbafcce}
 - {name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest$OwnStore,
@@ -40,28 +40,44 @@ classPath:
   hash: 3314716900, hierarchicalHash: 1387bb000}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$TestHandlers,
   hash: 863396953, hierarchicalHash: a65f8375}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration, hash: 4198793174,
-  hierarchicalHash: fa447fd6}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnOAuthMode, hash: 2027799039,
-  hierarchicalHash: 1732241d5}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration, hash: 3848173358,
+  hierarchicalHash: e55e772e}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$NoSocketModeConfiguration,
+  hash: 1281393850, hierarchicalHash: 131befbe8}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnOAuthMode, hash: 380944514,
+  hierarchicalHash: fc1337b0}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnSlack, hash: 1528589597,
+  hierarchicalHash: 1d8d046ae}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnSlack$OnHttp,
+  hash: 3475417933, hierarchicalHash: 12a43186a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnSlack$OnSocketMode,
+  hash: 1686941149, hierarchicalHash: bfa91afa}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$ServletConfiguration,
-  hash: 2242232398, hierarchicalHash: 17fea4024}
+  hash: 1832871941, hierarchicalHash: 1529ddf33}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$SocketModeConfiguration,
+  hash: 761346689, hierarchicalHash: 112bfb1af}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, hash: 293159180,
   hierarchicalHash: 1179410c}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest$CustomizerConfig,
   hash: 3354167054, hierarchicalHash: d965c81a}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest, hash: 3157910171,
   hierarchicalHash: bc39e29b}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties, hash: 3275809428, hierarchicalHash: c340e294}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth, hash: 600459748,
-  hierarchicalHash: e70b2c78}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest, hash: 587066674,
-  hierarchicalHash: 22fded32}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest$Config, hash: 522699630,
-  hierarchicalHash: 4225b0a0}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties, hash: 1074544780, hierarchicalHash: 400c408c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth, hash: 3115469374,
+  hierarchicalHash: f9be8aca}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest, hash: 340856578,
+  hierarchicalHash: 14510f02}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest$Config, hash: 527483759,
+  hierarchicalHash: 33c1d271}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, hash: 1575937357, hierarchicalHash: 5deee54d}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT$Application, hash: 4232553738,
   hierarchicalHash: 15a368a57}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnection, hash: 229798406,
+  hierarchicalHash: db27206}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest, hash: 3355287287,
+  hierarchicalHash: c7fd9ef7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest$FakeSocket,
+  hash: 3776150873, hierarchicalHash: 28af21945}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, hash: 443063896, hierarchicalHash: 1a689e58}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$A_bean_of_the_application,
   hash: 3644241848, hierarchicalHash: f39f5610}
@@ -85,6 +101,10 @@ classPath:
   hierarchicalHash: 1c14116b}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$TwoConversionServices,
   hash: 333637467, hierarchicalHash: 2e4b85b3}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, hash: 1296388653,
+  hierarchicalHash: 4d45522d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest$NoConnection,
+  hash: 2122366982, hierarchicalHash: cbc61233}
 - {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest, hash: 3613055820, hierarchicalHash: d75adb4c}
 - {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest$Application, hash: 2306504344,
   hierarchicalHash: 160d551e4}
@@ -95,11 +115,13 @@ classPath:
 - {name: org.jwcarman.slack.bolt.core.SlackAppCustomizer, hash: 182865173, hierarchicalHash: ae64d15}
 - {name: org.jwcarman.slack.bolt.core.SlackHandlerInvocationException, hash: 3676411344,
   hierarchicalHash: db2195d0}
-- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints, hash: 708396886, hierarchicalHash: 2a394756}
-- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints$JsonTypeScanner, hash: 1789798612,
-  hierarchicalHash: fba4f06c}
+- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints, hash: 155409478, hierarchicalHash: 9435c46}
+- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints$JsonTypeScanner, hash: 1991387360,
+  hierarchicalHash: e6b30568}
 - {name: org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessor, hash: 692207566,
   hierarchicalHash: 29423fce}
+- {name: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHints, hash: 2984016254,
+  hierarchicalHash: b1dc797e}
 - {name: org.jwcarman.slack.bolt.core.method.AbstractMethodBinding, hash: 1332389915,
   hierarchicalHash: 4f6aa81b}
 - {name: org.jwcarman.slack.bolt.core.method.JsonMethodBinding, hash: 2293622107, hierarchicalHash: d8208d76}
@@ -163,7 +185,7 @@ files:
   classes:
   - name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfiguration
     mutants:
-    - line: 60
+    - line: 58
       method: slackInstallationService
       methodDesc: (Ljavax/sql/DataSource;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/jwcarman/bulla/Bulla;)Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -177,7 +199,7 @@ files:
   classes:
   - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration
     mutants:
-    - line: 80
+    - line: 89
       method: parameterBindingFactory
       methodDesc: (Lorg/springframework/beans/factory/ObjectProvider;)Lorg/jwcarman/slack/bolt/core/parameter/ParameterBindingFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -188,8 +210,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 94
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 103
       method: methodBindingFactory
       methodDesc: (Lorg/jwcarman/slack/bolt/core/parameter/ParameterBindingFactory;)Lorg/jwcarman/slack/bolt/core/method/MethodBindingFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -200,8 +222,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 108
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 117
       method: annotationDrivenAppCustomizer
       methodDesc: (Lorg/springframework/context/ApplicationContext;Lorg/jwcarman/slack/bolt/core/method/MethodBindingFactory;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -212,133 +234,141 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 122
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 131
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [6]
+      indexes: [5]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_properties]/[method:with_a_blank_signing_secret_fail()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 131
+      method: appConfig
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_properties]/[method:with_a_blank_signing_secret_fail()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 137
+      method: appConfig
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_bean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 137
+      method: appConfig
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_bean()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 122
+    - line: 138
+      method: appConfig
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_does_not_register_OAuth_servlet()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 138
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [6]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
-      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 127
-      method: appConfig
-      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [22]
+      indexes: [43]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 127
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 139
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [26]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
-      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 128
-      method: appConfig
-      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [40]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
-      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 128
-      method: appConfig
-      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [40]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
-      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 129
-      method: appConfig
-      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [44]
+      indexes: [47]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 129
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 139
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [44]
+      indexes: [47]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 132
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 142
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [55]
+      indexes: [58]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_does_not_register_OAuth_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 134
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 144
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [60]
+      indexes: [63]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 134
+    - line: 144
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [60]
+      indexes: [63]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_properties]/[method:of_neither_mode_fail_with_the_ones_to_set()]
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_properties]/[method:with_a_client_ID_but_no_client_secret_fail()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 135
+    - line: 145
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [67]
+      indexes: [70]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 147
+    - line: 157
       method: singleTeam
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -347,8 +377,9 @@ files:
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 157
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 167
       method: oauth
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Ljava/lang/String;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -359,7 +390,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 189
+    - line: 199
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -369,8 +400,9 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 189
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 199
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -378,8 +410,9 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 191
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 201
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -390,7 +423,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 192
+    - line: 202
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -401,7 +434,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 194
+    - line: 204
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -411,8 +444,9 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 209
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 219
       method: lambda$slackAppInitializer$0
       methodDesc: (Lorg/springframework/beans/factory/ObjectProvider;Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -423,8 +457,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 209
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 219
       method: lambda$slackAppInitializer$1
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/core/SlackAppCustomizer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -435,8 +469,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 209
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 219
       method: slackAppInitializer
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/springframework/beans/factory/ObjectProvider;)Lorg/springframework/beans/factory/SmartInitializingSingleton;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -447,10 +481,39 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+  - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$NoSocketModeConfiguration
+    mutants:
+    - line: 248
+      method: slackSocketModeCheck
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/springframework/beans/factory/SmartInitializingSingleton;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:an_app_token_without_the_client_names_the_starter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 249
+      method: lambda$slackSocketModeCheck$0
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:an_app_token_without_the_client_names_the_starter()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
+    - line: 249
+      method: lambda$slackSocketModeCheck$0
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:HTTP_does_without_the_client()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]
   - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnOAuthMode
     mutants:
-    - line: 255
+    - line: 319
       method: matches
       methodDesc: (Lorg/springframework/context/annotation/ConditionContext;Lorg/springframework/core/type/AnnotatedTypeMetadata;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -461,8 +524,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 255
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 319
       method: matches
       methodDesc: (Lorg/springframework/context/annotation/ConditionContext;Lorg/springframework/core/type/AnnotatedTypeMetadata;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -473,8 +536,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 256
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 320
       method: matches
       methodDesc: (Lorg/springframework/context/annotation/ConditionContext;Lorg/springframework/core/type/AnnotatedTypeMetadata;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -485,7 +548,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 256
+    - line: 320
       method: matches
       methodDesc: (Lorg/springframework/context/annotation/ConditionContext;Lorg/springframework/core/type/AnnotatedTypeMetadata;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -494,7 +557,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 257
+    - line: 321
       method: matches
       methodDesc: (Lorg/springframework/context/annotation/ConditionContext;Lorg/springframework/core/type/AnnotatedTypeMetadata;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -505,7 +568,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 257
+    - line: 321
       method: matches
       methodDesc: (Lorg/springframework/context/annotation/ConditionContext;Lorg/springframework/core/type/AnnotatedTypeMetadata;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -516,7 +579,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
-    - line: 261
+    - line: 325
       method: hasText
       methodDesc: (Lorg/springframework/context/annotation/ConditionContext;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -527,8 +590,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 261
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 325
       method: hasText
       methodDesc: (Lorg/springframework/context/annotation/ConditionContext;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -539,19 +602,58 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
-        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
   - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$ServletConfiguration
     mutants:
-    - line: 228
+    - line: 277
+      method: slackEventsServlet
+      methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/springframework/boot/web/servlet/ServletRegistrationBean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:without_an_app_token_the_application_listens()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
+        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 277
+      method: slackEventsServlet
+      methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/springframework/boot/web/servlet/ServletRegistrationBean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:an_app_token_connects_instead_of_listening()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
+        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 277
+      method: slackEventsServlet
+      methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/springframework/boot/web/servlet/ServletRegistrationBean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:an_app_token_connects_instead_of_listening()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
+        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 278
       method: slackEventsServlet
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/springframework/boot/web/servlet/ServletRegistrationBean;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [17]
-      status: SURVIVED
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:an_app_token_connects_instead_of_listening()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 243
+        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 293
       method: slackOAuthServlet
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/springframework/boot/web/servlet/ServletRegistrationBean;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -560,16 +662,205 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+  - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$SocketModeConfiguration
+    mutants:
+    - line: 235
+      method: slackSocketConnection
+      methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lorg/jwcarman/slack/bolt/autoconfigure/SlackSocketConnection;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:without_an_app_token_the_application_listens()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 236
+      method: lambda$slackSocketConnection$0
+      methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lcom/slack/api/bolt/App;)Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: NO_COVERAGE
+      coveringTestClasses: []
 - name: SlackProperties.java
   classes:
   - name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties
     mutants:
-    - line: 53
+    - line: 55
+      method: socketMode
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest]/[method:an_app_token_connects_instead_of_listening()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
+        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 55
+      method: socketMode
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_properties]/[method:with_a_blank_signing_secret_fail()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
+        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 61
       method: toString
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [17]
+      indexes: [27]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]/[method:does_not_print_its_secrets()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest]
+- name: SlackSocketConnection.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnection
+    mutants:
+    - line: 53
+      method: isAutoStartup
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:starts_with_the_context_only_when_enabled()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 53
+      method: isAutoStartup
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:starts_with_the_context_only_when_enabled()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 77
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:closes_the_client_after_the_app()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 84
+      method: isRunning
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:can_start_again()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 84
+      method: isRunning
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:starts_with_the_context_only_when_enabled()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+    - line: 89
+      method: open
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:fails_when_bolt_does()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 90
+      method: open
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:fails_when_the_WebSocket_does_not_open_and_stops_trying()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 90
+      method: open
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:closes_the_client_after_the_app()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 93
+      method: open
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:closes_the_client_after_the_app()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 95
+      method: open
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:fails_when_bolt_does()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 104
+      method: close
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:fails_when_bolt_does()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 105
+      method: close
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:fails_when_the_WebSocket_does_not_open_and_stops_trying()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 105
+      method: close
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [13]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]
+    - line: 106
+      method: close
+      methodDesc: (Lcom/slack/api/bolt/jakarta_socket_mode/SocketModeApp;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]/[method:fails_when_the_WebSocket_does_not_open_and_stops_trying()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackSocketConnectionTest]

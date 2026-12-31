@@ -30,10 +30,10 @@ classPath:
 - {name: org.jwcarman.slack.bolt.core.SlackHandlerInvocationExceptionTest, hash: 1412762581,
   hierarchicalHash: 54350bd5}
 - {name: org.jwcarman.slack.bolt.core.TestRequests, hash: 1993997025, hierarchicalHash: 76d9fae1}
-- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints, hash: 708396886, hierarchicalHash: 2a394756}
-- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints$JsonTypeScanner, hash: 1789798612,
-  hierarchicalHash: fba4f06c}
-- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest, hash: 4127351856, hierarchicalHash: f6026430}
+- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints, hash: 155409478, hierarchicalHash: 9435c46}
+- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints$JsonTypeScanner, hash: 1991387360,
+  hierarchicalHash: e6b30568}
+- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest, hash: 2297334604, hierarchicalHash: 88ee8b4c}
 - {name: org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessor, hash: 692207566,
   hierarchicalHash: 29423fce}
 - {name: org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessorTest, hash: 3837605475,
@@ -56,6 +56,10 @@ classPath:
   hierarchicalHash: 10aa38875}
 - {name: org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessorTest$Ticket, hash: 1837186837,
   hierarchicalHash: '1523e7578'}
+- {name: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHints, hash: 2984016254,
+  hierarchicalHash: b1dc797e}
+- {name: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest, hash: 3092239870,
+  hierarchicalHash: b84fd5fe}
 - {name: org.jwcarman.slack.bolt.core.method.AbstractMethodBinding, hash: 1332389915,
   hierarchicalHash: 4f6aa81b}
 - {name: org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest, hash: 2745541633,
@@ -1224,7 +1228,7 @@ files:
   classes:
   - name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints
     mutants:
-    - line: 59
+    - line: 61
       method: lambda$registerHints$0
       methodDesc: (Lorg/jwcarman/slack/bolt/core/aot/BoltRuntimeHints$JsonTypeScanner;Ljava/lang/String;)Ljava/util/stream/Stream;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1233,7 +1237,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]/[test-template:gson_can_read_and_write_a_type_of_bolt(java.lang.String)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]
-    - line: 61
+    - line: 63
       method: lambda$registerHints$1
       methodDesc: (Lorg/springframework/aot/hint/RuntimeHints;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1242,7 +1246,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]/[test-template:gson_can_read_and_write_a_type_of_bolt(java.lang.String)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]
-    - line: 61
+    - line: 63
       method: registerHints
       methodDesc: (Lorg/springframework/aot/hint/RuntimeHints;Ljava/lang/ClassLoader;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1253,7 +1257,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]
   - name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints$JsonTypeScanner
     mutants:
-    - line: 82
+    - line: 84
       method: <init>
       methodDesc: (Ljava/lang/ClassLoader;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1262,7 +1266,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]/[method:the_types_come_from_the_class_loader_of_the_application()]
       killingTestClass: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]
-    - line: 83
+    - line: 85
       method: <init>
       methodDesc: (Ljava/lang/ClassLoader;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1271,7 +1275,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]/[test-template:gson_can_read_and_write_a_type_of_bolt(java.lang.String)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]
-    - line: 84
+    - line: 86
       method: lambda$new$0
       methodDesc: (Lorg/springframework/core/type/classreading/MetadataReader;Lorg/springframework/core/type/classreading/MetadataReaderFactory;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1280,7 +1284,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]/[test-template:gson_can_read_and_write_a_type_of_bolt(java.lang.String)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]
-    - line: 84
+    - line: 86
       method: lambda$new$0
       methodDesc: (Lorg/springframework/core/type/classreading/MetadataReader;Lorg/springframework/core/type/classreading/MetadataReaderFactory;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1289,7 +1293,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]/[test-template:a_type_that_is_no_json_stays_out_of_the_image(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]
-    - line: 89
+    - line: 91
       method: isCandidateComponent
       methodDesc: (Lorg/springframework/beans/factory/annotation/AnnotatedBeanDefinition;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1298,7 +1302,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]/[test-template:gson_can_read_and_write_a_type_of_bolt(java.lang.String)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.BoltRuntimeHintsTest]
-    - line: 89
+    - line: 91
       method: isCandidateComponent
       methodDesc: (Lorg/springframework/beans/factory/annotation/AnnotatedBeanDefinition;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -2622,6 +2626,64 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessorTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessorTest]/[method:an_event_of_the_application_can_be_read()]
       killingTestClass: org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessorTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessorTest]
+- name: SocketModeRuntimeHints.java
+  classes:
+  - name: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHints
+    mutants:
+    - line: 38
+      method: registerHints
+      methodDesc: (Lorg/springframework/aot/hint/RuntimeHints;Ljava/lang/ClassLoader;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]/[method:there_are_none_without_tyrus()]
+      killingTestClass: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]
+    - line: 38
+      method: registerHints
+      methodDesc: (Lorg/springframework/aot/hint/RuntimeHints;Ljava/lang/ClassLoader;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]/[test-template:tyrus_can_call_an_endpoint(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]
+    - line: 58
+      method: registerHints
+      methodDesc: (Lorg/springframework/aot/hint/RuntimeHints;Ljava/lang/ClassLoader;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [85]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]/[test-template:tyrus_can_create_its_parts(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]
+    - line: 60
+      method: lambda$registerHints$0
+      methodDesc: (Lorg/springframework/aot/hint/RuntimeHints;Ljava/lang/ClassLoader;Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]/[test-template:tyrus_can_create_its_parts(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]
+    - line: 65
+      method: registerHints
+      methodDesc: (Lorg/springframework/aot/hint/RuntimeHints;Ljava/lang/ClassLoader;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [108]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]/[test-template:tyrus_can_call_an_endpoint(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]
+    - line: 66
+      method: lambda$registerHints$1
+      methodDesc: (Lorg/springframework/aot/hint/RuntimeHints;Ljava/lang/ClassLoader;Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]/[test-template:tyrus_can_call_an_endpoint(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.aot.SocketModeRuntimeHintsTest]
 - name: StringMethodBinding.java
   classes:
   - name: org.jwcarman.slack.bolt.core.method.StringMethodBinding
