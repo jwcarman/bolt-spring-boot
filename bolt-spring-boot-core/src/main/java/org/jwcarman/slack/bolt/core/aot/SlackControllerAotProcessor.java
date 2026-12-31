@@ -29,6 +29,7 @@ import org.jwcarman.slack.bolt.annotation.DialogCancellation;
 import org.jwcarman.slack.bolt.annotation.DialogSubmission;
 import org.jwcarman.slack.bolt.annotation.DialogSuggestion;
 import org.jwcarman.slack.bolt.annotation.Event;
+import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.GlobalShortcut;
 import org.jwcarman.slack.bolt.annotation.Message;
 import org.jwcarman.slack.bolt.annotation.MessageShortcut;
@@ -49,8 +50,6 @@ import org.springframework.core.MethodIntrospector;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.util.ClassUtils;
 
-import com.slack.api.bolt.context.builtin.ViewSubmissionContext;
-import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 import com.slack.api.bolt.response.Response;
 
 /**
@@ -70,6 +69,7 @@ final class SlackControllerAotProcessor implements BeanRegistrationAotProcessor 
           DialogSubmission.class,
           DialogSuggestion.class,
           Event.class,
+          Function.class,
           GlobalShortcut.class,
           Message.class,
           MessageShortcut.class,
@@ -115,14 +115,15 @@ final class SlackControllerAotProcessor implements BeanRegistrationAotProcessor 
     }
   }
 
-  /**
-   * Whether a modal's inputs fill the parameter: its request and context are not annotated either.
-   */
+  /** Whether inputs fill the parameter. Slack's own types are not annotated either. */
   private static boolean isInput(Method handler, Parameter parameter) {
     return parameter.isAnnotationPresent(Form.class)
         || parameter.isAnnotationPresent(Block.class)
-        || AnnotatedElementUtils.hasAnnotation(handler, ViewSubmission.class)
-            && !parameter.getType().isAssignableFrom(ViewSubmissionRequest.class)
-            && !parameter.getType().isAssignableFrom(ViewSubmissionContext.class);
+        || hasInputs(handler) && !parameter.getType().getName().startsWith("com.slack.api.");
+  }
+
+  private static boolean hasInputs(Method handler) {
+    return AnnotatedElementUtils.hasAnnotation(handler, ViewSubmission.class)
+        || AnnotatedElementUtils.hasAnnotation(handler, Function.class);
   }
 }

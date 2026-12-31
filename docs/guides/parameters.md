@@ -6,7 +6,8 @@ description: What a handler's parameters can be. A modal's fields by name, and t
 A parameter gets its value in one of three ways:
 
 1. **By type:** the request, the context or, in an event handler, the event itself.
-2. **By name:** in a `@ViewSubmission` handler, [the modal's fields](#a-modals-fields).
+2. **By name:** in a `@ViewSubmission` handler, [the modal's fields](#a-modals-fields), and in a `@Function` handler,
+   [the step's inputs](workflow-steps.md#inputs).
 3. **By annotation:** everything else, such as the user or the text of a command.
 
 ```java
@@ -33,7 +34,7 @@ The annotations are in `org.jwcarman.slack.bolt.annotation.bind`.
 | `@DialogSuggestion` | ✓ | ✓ | ✓ | | |
 | `@DialogCancellation` | ✓ | ✓ | ✓ | | ✓ |
 | `@AttachmentAction` | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `@Event`, `@Message` | ✓ | | ✓ | | |
+| `@Event`, `@Message`, `@Function` | ✓ | | ✓ | | |
 
 Slack has [deprecated](https://docs.slack.dev/interactivity/implementing-slash-commands) the user's name
 in slash commands and says not to rely on it. Use `@UserId`: in a message, `<@U123>` shows that user's

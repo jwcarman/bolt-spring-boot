@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.core.parameter;
+package org.jwcarman.slack.bolt.core.reflect;
 
 import java.util.List;
 import java.util.Locale;
@@ -27,18 +27,29 @@ import java.util.Set;
  * @param value the name as written
  * @param spellings the IDs to look for, the best first
  */
-record InputName(String value, List<String> spellings) {
+public record SlackName(String value, List<String> spellings) {
 
-  static InputName of(String value) {
-    return new InputName(value, List.of(value, separated(value, "-"), separated(value, "_")));
+  /**
+   * Works out the spellings of a name.
+   *
+   * @param value the name as written in Java
+   * @return the name
+   */
+  public static SlackName of(String value) {
+    return new SlackName(value, List.of(value, separated(value, "-"), separated(value, "_")));
   }
 
   private static String separated(String name, String separator) {
     return name.replaceAll("([a-z])([A-Z])", "$1" + separator + "$2").toLowerCase(Locale.ROOT);
   }
 
-  /** The one of these IDs that the name stands for. */
-  Optional<String> findIn(Set<String> ids) {
+  /**
+   * Finds the ID that the name stands for.
+   *
+   * @param ids the IDs there are
+   * @return the best match, or nothing
+   */
+  public Optional<String> findIn(Set<String> ids) {
     return spellings.stream()
         .filter(ids::contains)
         .findFirst()

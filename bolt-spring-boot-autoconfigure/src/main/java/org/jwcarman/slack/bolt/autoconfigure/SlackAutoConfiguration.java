@@ -101,18 +101,29 @@ public class SlackAutoConfiguration {
     return new MethodBindingFactory(parameterBindingFactory);
   }
 
+  /** Creates what runs the workflow functions. */
+  @Bean
+  @ConditionalOnMissingBean
+  SlackFunctions slackFunctions() {
+    return new SlackFunctions();
+  }
+
   /**
    * Creates the annotation-driven customizer that registers handler methods.
    *
    * @param applicationContext the Spring application context
    * @param methodBindingFactory the factory used to create method bindings
+   * @param functions runs the workflow functions
    * @return the annotation-driven customizer
    */
   @Bean
   @ConditionalOnMissingBean
-  public AnnotationDrivenAppCustomizer annotationDrivenAppCustomizer(
-      ApplicationContext applicationContext, MethodBindingFactory methodBindingFactory) {
-    return new AnnotationDrivenAppCustomizer(applicationContext, methodBindingFactory);
+  AnnotationDrivenAppCustomizer annotationDrivenAppCustomizer(
+      ApplicationContext applicationContext,
+      MethodBindingFactory methodBindingFactory,
+      SlackFunctions functions) {
+    return new AnnotationDrivenAppCustomizer(
+        applicationContext, methodBindingFactory, functions::run);
   }
 
   /**

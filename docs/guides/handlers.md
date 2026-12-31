@@ -1,5 +1,5 @@
 ---
-description: The thirteen handler annotations, the Bolt types each can take, and what a handler may return.
+description: The fourteen handler annotations, the Bolt types each can take, and what a handler may return.
 ---
 # Handlers
 
@@ -23,6 +23,10 @@ annotated method on it is registered with the Bolt `App`.
 | `@DialogSuggestion` | callback ID | `DialogSuggestionRequest` | `DialogSuggestionContext` |
 | `@DialogCancellation` | callback ID | `DialogCancellationRequest` | `DialogCancellationContext` |
 | `@AttachmentAction` | callback ID | `AttachmentActionRequest` | `AttachmentActionContext` |
+| `@Function` | callback ID | `FunctionExecutedEvent`, or `EventsApiPayload<FunctionExecutedEvent>` | `EventContext` |
+
+`@Function` makes a step for Slack's Workflow Builder. It has [its own guide](workflow-steps.md), and what the next
+sections say about return types and exceptions does not apply to it.
 
 The controller and its handler methods can have any visibility. Annotations on an interface's methods
 count too. Two handlers for the same command, ID, event or pattern stop the application from

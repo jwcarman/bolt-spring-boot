@@ -17,6 +17,7 @@ package org.jwcarman.slack.bolt.core.parameter;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -29,6 +30,7 @@ import org.jwcarman.slack.bolt.annotation.bind.Block;
 import org.jwcarman.slack.bolt.annotation.bind.ChannelId;
 import org.jwcarman.slack.bolt.annotation.bind.CommandText;
 import org.jwcarman.slack.bolt.annotation.bind.Form;
+import org.jwcarman.slack.bolt.annotation.bind.FunctionInput;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.ResponseUrl;
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
@@ -44,6 +46,7 @@ import com.slack.api.bolt.context.Context;
 import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 import com.slack.api.model.event.Event;
+import com.slack.api.model.event.FunctionExecutedEvent;
 
 /**
  * Factory that creates {@link ParameterBinding} arrays for handler methods by inspecting parameter
@@ -73,7 +76,32 @@ public class ParameterBindingFactory {
               ActionValue.class, ActionValueParameterBinding::new,
               MessageText.class, MessageTextParameterBinding::new);
 
-  private final ConversionService conversionService;
+  /** The annotations of every {@link InputResolver}. */
+  private static final List<Class<? extends Annotation>> INPUT_ANNOTATIONS =
+      List.of(Form.class, Block.class, FunctionInput.class);
+
+  /** What one type of handler is called with. The event type is {@code null} without an event. */
+  private record Requests(
+      Class<?> requestType,
+      Class<? extends Context> contextType,
+      Class<? extends Event> eventType,
+      InputResolver inputs) {
+
+    /** What a parameter without an annotation can be, for an error message. */
+    private String choices() {
+      var types =
+          Stream.of(requestType, contextType, eventType)
+              .filter(Objects::nonNull)
+              .map(Class::getSimpleName)
+              .collect(Collectors.joining(", "));
+      return inputs.annotations().isEmpty()
+          ? types
+          : types + ", a record of the inputs, or a type Spring can convert an input to";
+    }
+  }
+
+  private final InputResolver modalInputs;
+  private final InputResolver functionInputs;
 
   /**
    * Creates a new factory with the given conversion service.
@@ -81,7 +109,8 @@ public class ParameterBindingFactory {
    * @param conversionService the conversion service for parameter type coercion
    */
   public ParameterBindingFactory(ConversionService conversionService) {
-    this.conversionService = conversionService;
+    this.modalInputs = new ModalInputResolver(conversionService);
+    this.functionInputs = new FunctionInputResolver(conversionService);
   }
 
   /**
@@ -98,7 +127,13 @@ public class ParameterBindingFactory {
    */
   public <R, C extends Context> ParameterBinding[] createBindings(
       Method method, Class<R> requestType, Class<C> contextType) {
-    return createBindings(method, requestType, contextType, null);
+    return createBindings(
+        method,
+        new Requests(
+            requestType,
+            contextType,
+            null,
+            ViewSubmissionRequest.class.equals(requestType) ? modalInputs : InputResolver.NONE));
   }
 
   /**
@@ -111,14 +146,30 @@ public class ParameterBindingFactory {
    * @throws IllegalArgumentException if a parameter cannot be bound
    */
   public ParameterBinding[] createEventBindings(Method method, Class<? extends Event> eventType) {
-    return createBindings(method, EventsApiPayload.class, EventContext.class, eventType);
+    return createBindings(
+        method,
+        new Requests(EventsApiPayload.class, EventContext.class, eventType, InputResolver.NONE));
   }
 
-  private ParameterBinding[] createBindings(
-      Method method,
-      Class<?> requestType,
-      Class<? extends Context> contextType,
-      Class<? extends Event> eventType) {
+  /**
+   * Creates parameter bindings for a method that is a workflow function. Its parameters can also be
+   * the function's inputs.
+   *
+   * @param method the handler method to create bindings for
+   * @return an array of parameter bindings matching the method's parameters
+   * @throws IllegalArgumentException if a parameter cannot be bound
+   */
+  public ParameterBinding[] createFunctionBindings(Method method) {
+    return createBindings(
+        method,
+        new Requests(
+            EventsApiPayload.class,
+            EventContext.class,
+            FunctionExecutedEvent.class,
+            functionInputs));
+  }
+
+  private static ParameterBinding[] createBindings(Method method, Requests requests) {
     var parameterCount = method.getParameterCount();
     if (parameterCount == 0) {
       return EMPTY_BINDINGS;
@@ -128,7 +179,7 @@ public class ParameterBindingFactory {
     var bindings = new ParameterBinding[parameterCount];
     for (int i = 0; i < parameters.length; i++) {
       var parameter = parameters[i];
-      bindings[i] = resolveParameter(parameter, requestType, contextType, eventType);
+      bindings[i] = resolveParameter(parameter, requests);
     }
     return bindings;
   }
@@ -154,113 +205,59 @@ public class ParameterBindingFactory {
     return parameters;
   }
 
-  private ParameterBinding resolveParameter(
-      MethodParameter parameter,
-      Class<?> requestType,
-      Class<? extends Context> contextType,
-      Class<? extends Event> eventType) {
-    return annotated(parameter, requestType, eventType)
-        .or(() -> byType(parameter, requestType, contextType, eventType))
-        .or(() -> input(parameter, requestType))
+  private static ParameterBinding resolveParameter(MethodParameter parameter, Requests requests) {
+    return annotated(parameter, requests)
+        .or(() -> byType(parameter, requests))
+        .or(() -> input(parameter, requests))
         .orElseThrow(
             () ->
                 new IllegalArgumentException(
                     String.format(
-                        "Unable to bind to parameter %s of %s: it is not annotated, and is not one"
-                            + " of %s.",
-                        parameter.getParameter(),
-                        parameter.getMethod(),
-                        choices(requestType, contextType, eventType))));
+                        "Unable to bind to parameter %s of %s: it is not one of %s.",
+                        parameter.getParameter(), parameter.getMethod(), requests.choices())));
   }
 
-  private Optional<ParameterBinding> annotated(
-      MethodParameter parameter, Class<?> requestType, Class<? extends Event> eventType) {
+  private static Optional<ParameterBinding> annotated(
+      MethodParameter parameter, Requests requests) {
     for (var entry : REQUEST_VALUES.entrySet()) {
       if (parameter.hasParameterAnnotation(entry.getKey())) {
         // the text of a message depends on the event
         var source =
-            MessageText.class.equals(entry.getKey()) && eventType != null ? eventType : requestType;
+            MessageText.class.equals(entry.getKey()) && requests.eventType() != null
+                ? requests.eventType()
+                : requests.requestType();
         return Optional.of(requestValue(parameter, entry.getKey(), entry.getValue(), source));
       }
     }
-    if (parameter.hasParameterAnnotation(Form.class)) {
-      requireSubmission(parameter, Form.class, requestType);
-      return Optional.of(new FormParameterBinding(parameter.getParameterType(), conversionService));
+    for (var annotationType : INPUT_ANNOTATIONS) {
+      if (parameter.hasParameterAnnotation(annotationType)) {
+        if (!requests.inputs().annotations().contains(annotationType)) {
+          throw unsupported(parameter, annotationType, requests.requestType(), null);
+        }
+        return requests.inputs().resolve(parameter);
+      }
     }
-    return Optional.ofNullable(parameter.getParameterAnnotation(Block.class))
-        .map(
-            block -> {
-              requireSubmission(parameter, Block.class, requestType);
-              return block(block.value().isEmpty() ? nameOf(parameter) : block.value(), parameter);
-            });
+    return Optional.empty();
   }
 
-  private ParameterBinding block(String blockName, MethodParameter parameter) {
-    return parameter.getParameterType().isRecord()
-        ? new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService)
-        : new BlockValueParameterBinding(blockName, parameter, conversionService);
-  }
-
-  private static Optional<ParameterBinding> byType(
-      MethodParameter parameter,
-      Class<?> requestType,
-      Class<? extends Context> contextType,
-      Class<? extends Event> eventType) {
-    if (accepts(parameter, requestType)) {
+  private static Optional<ParameterBinding> byType(MethodParameter parameter, Requests requests) {
+    if (accepts(parameter, requests.requestType())) {
       return Optional.of((request, context) -> request);
     }
-    if (accepts(parameter, contextType)) {
+    if (accepts(parameter, requests.contextType())) {
       return Optional.of((request, context) -> context);
     }
-    if (eventType != null && accepts(parameter, eventType)) {
+    if (requests.eventType() != null && accepts(parameter, requests.eventType())) {
       return Optional.of((request, context) -> ((EventsApiPayload<?>) request).getEvent());
     }
     return Optional.empty();
   }
 
-  /** A parameter that a modal's inputs fill. */
-  private Optional<ParameterBinding> input(MethodParameter parameter, Class<?> requestType) {
-    var type = parameter.getParameterType();
-    if (!ViewSubmissionRequest.class.equals(requestType) || Object.class.equals(type)) {
-      return Optional.empty();
-    }
-    if (type.isRecord()) {
-      return Optional.of(new FormParameterBinding(type, conversionService));
-    }
-    return InputField.canBecome(type, conversionService)
-        ? Optional.of(
-            new FormValueParameterBinding(nameOf(parameter), parameter, conversionService))
-        : Optional.empty();
-  }
-
-  /** What a parameter without an annotation can be, for an error message. */
-  private static String choices(
-      Class<?> requestType, Class<?> contextType, Class<? extends Event> eventType) {
-    var types =
-        Stream.of(requestType, contextType, eventType)
-            .filter(Objects::nonNull)
-            .map(Class::getSimpleName)
-            .collect(Collectors.joining(", "));
-    return ViewSubmissionRequest.class.equals(requestType)
-        ? types + ", a record of the modal's inputs, or a type Spring can convert an input to"
-        : types;
-  }
-
-  private static String nameOf(MethodParameter parameter) {
-    if (!parameter.getParameter().isNamePresent()) {
-      throw new IllegalArgumentException(
-          String.format(
-              "%s has a parameter without a name. Compile it with the -parameters flag.",
-              parameter.getMethod()));
-    }
-    return parameter.getParameter().getName();
-  }
-
-  private static void requireSubmission(
-      MethodParameter parameter, Class<? extends Annotation> annotationType, Class<?> requestType) {
-    if (!ViewSubmissionRequest.class.equals(requestType)) {
-      throw unsupported(parameter, annotationType, requestType, null);
-    }
+  /** {@code Object} says nothing about which input the handler wants. */
+  private static Optional<ParameterBinding> input(MethodParameter parameter, Requests requests) {
+    return Object.class.equals(parameter.getParameterType())
+        ? Optional.empty()
+        : requests.inputs().resolve(parameter);
   }
 
   private static ParameterBinding requestValue(

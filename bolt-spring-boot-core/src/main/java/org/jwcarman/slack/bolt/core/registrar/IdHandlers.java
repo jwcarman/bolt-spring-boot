@@ -21,7 +21,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -39,11 +38,17 @@ import com.slack.api.bolt.context.Context;
  */
 final class IdHandlers<R, C extends Context> {
 
+  /** Reads the ID in a request. */
+  @FunctionalInterface
+  interface RequestId<R> {
+    String of(R request);
+  }
+
   private record PatternHandler<R, C extends Context>(
       Pattern pattern, Method method, MethodBinding<R, C> binding) {}
 
   private final String annotation;
-  private final Function<R, String> requestId;
+  private final RequestId<R> requestId;
   private final Map<String, MethodBinding<R, C>> byId = new LinkedHashMap<>();
   private final List<PatternHandler<R, C>> byPattern = new ArrayList<>();
 
@@ -53,7 +58,7 @@ final class IdHandlers<R, C extends Context> {
    * @param annotation the annotation, for messages
    * @param requestId reads the ID in a request
    */
-  IdHandlers(String annotation, Function<R, String> requestId) {
+  IdHandlers(String annotation, RequestId<R> requestId) {
     this.annotation = annotation;
     this.requestId = requestId;
   }
@@ -77,7 +82,7 @@ final class IdHandlers<R, C extends Context> {
             registration.accept(
                 withoutHandledIds(handler.pattern()),
                 (request, context) -> {
-                  requireOnePattern(requestId.apply(request));
+                  requireOnePattern(requestId.of(request));
                   return handler.binding().invoke(request, context);
                 }));
   }

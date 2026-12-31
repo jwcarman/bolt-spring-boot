@@ -18,6 +18,7 @@ package org.jwcarman.slack.bolt.core.parameter;
 import java.util.List;
 import java.util.function.Function;
 
+import org.jwcarman.slack.bolt.core.reflect.SlackName;
 import org.jwcarman.slack.bolt.core.reflect.Types;
 import org.springframework.core.convert.ConversionService;
 
@@ -31,7 +32,7 @@ import org.springframework.core.convert.ConversionService;
  */
 public final class BlockParameterBinding implements ParameterBinding {
 
-  private final InputName blockName;
+  private final SlackName blockName;
   private final Function<Object[], Object> factory;
   private final List<InputField> fields;
 
@@ -45,7 +46,7 @@ public final class BlockParameterBinding implements ParameterBinding {
    */
   public BlockParameterBinding(
       String blockName, Class<?> recordType, ConversionService conversionService) {
-    this.blockName = InputName.of(blockName);
+    this.blockName = SlackName.of(blockName);
     this.fields = InputField.of("Block", recordType, conversionService);
     this.factory = Types.recordFactory(recordType);
     if (fields.stream().anyMatch(field -> field.blockName() != null)) {

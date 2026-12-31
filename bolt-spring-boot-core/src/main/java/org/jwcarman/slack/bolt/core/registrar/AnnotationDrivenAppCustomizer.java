@@ -20,8 +20,9 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executor;
 import java.util.function.BiConsumer;
-import java.util.function.Function;
+import java.util.function.BiFunction;
 import java.util.regex.Pattern;
 
 import org.jwcarman.slack.bolt.annotation.AttachmentAction;
@@ -31,6 +32,7 @@ import org.jwcarman.slack.bolt.annotation.DialogCancellation;
 import org.jwcarman.slack.bolt.annotation.DialogSubmission;
 import org.jwcarman.slack.bolt.annotation.DialogSuggestion;
 import org.jwcarman.slack.bolt.annotation.Event;
+import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.GlobalShortcut;
 import org.jwcarman.slack.bolt.annotation.Message;
 import org.jwcarman.slack.bolt.annotation.MessageShortcut;
@@ -85,17 +87,22 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
 
   private final ApplicationContext applicationContext;
   private final MethodBindingFactory methodBindingFactory;
+  private final Executor functionExecutor;
 
   /**
    * Creates a new customizer that scans for annotated handler methods.
    *
    * @param applicationContext the Spring application context to scan for beans
    * @param methodBindingFactory the factory used to create method bindings
+   * @param functionExecutor runs the workflow functions
    */
   public AnnotationDrivenAppCustomizer(
-      ApplicationContext applicationContext, MethodBindingFactory methodBindingFactory) {
+      ApplicationContext applicationContext,
+      MethodBindingFactory methodBindingFactory,
+      Executor functionExecutor) {
     this.applicationContext = applicationContext;
     this.methodBindingFactory = methodBindingFactory;
+    this.functionExecutor = functionExecutor;
   }
 
   @Override
@@ -110,81 +117,77 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
     // acknowledges it, so the patterns go ahead of any @Event(MessageEvent.class) handler.
     registrar.registerMessages(app);
     registrar.registerEvents(app);
+    registrar.requireNoEventHandlerBesideFunctions();
+    registrar.register(
+        Function.class,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
+        (bean, method) -> methodBindingFactory.createForFunction(bean, method, functionExecutor),
+        request -> request.getEvent().getFunction().getCallbackId(),
+        (pattern, binding) -> app.function(pattern, binding::invoke));
     registrar.register(
         SlashCommand.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        SlashCommandRequest.class,
-        SlashCommandContext.class,
+        handler(SlashCommandRequest.class, SlashCommandContext.class),
         request -> request.getPayload().getCommand(),
         (pattern, binding) -> app.command(pattern, binding::invoke));
     registrar.register(
         BlockAction.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        BlockActionRequest.class,
-        ActionContext.class,
+        handler(BlockActionRequest.class, ActionContext.class),
         request -> request.getPayload().getActions().getFirst().getActionId(),
         (pattern, binding) -> app.blockAction(pattern, binding::invoke));
     registrar.register(
         BlockSuggestion.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        BlockSuggestionRequest.class,
-        BlockSuggestionContext.class,
+        handler(BlockSuggestionRequest.class, BlockSuggestionContext.class),
         request -> request.getPayload().getActionId(),
         (pattern, binding) -> app.blockSuggestion(pattern, binding::invoke));
     registrar.register(
         GlobalShortcut.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        GlobalShortcutRequest.class,
-        GlobalShortcutContext.class,
+        handler(GlobalShortcutRequest.class, GlobalShortcutContext.class),
         request -> request.getPayload().getCallbackId(),
         (pattern, binding) -> app.globalShortcut(pattern, binding::invoke));
     registrar.register(
         MessageShortcut.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        MessageShortcutRequest.class,
-        MessageShortcutContext.class,
+        handler(MessageShortcutRequest.class, MessageShortcutContext.class),
         request -> request.getPayload().getCallbackId(),
         (pattern, binding) -> app.messageShortcut(pattern, binding::invoke));
     registrar.register(
         ViewSubmission.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        ViewSubmissionRequest.class,
-        ViewSubmissionContext.class,
+        handler(ViewSubmissionRequest.class, ViewSubmissionContext.class),
         request -> request.getPayload().getView().getCallbackId(),
         (pattern, binding) -> app.viewSubmission(pattern, binding::invoke));
     registrar.register(
         ViewClosed.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        ViewClosedRequest.class,
-        DefaultContext.class,
+        handler(ViewClosedRequest.class, DefaultContext.class),
         request -> request.getPayload().getView().getCallbackId(),
         (pattern, binding) -> app.viewClosed(pattern, binding::invoke));
     registrar.register(
         DialogSubmission.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        DialogSubmissionRequest.class,
-        DialogSubmissionContext.class,
+        handler(DialogSubmissionRequest.class, DialogSubmissionContext.class),
         request -> request.getPayload().getCallbackId(),
         (pattern, binding) -> app.dialogSubmission(pattern, binding::invoke));
     registrar.register(
         DialogSuggestion.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        DialogSuggestionRequest.class,
-        DialogSuggestionContext.class,
+        handler(DialogSuggestionRequest.class, DialogSuggestionContext.class),
         request -> request.getPayload().getCallbackId(),
         (pattern, binding) -> app.dialogSuggestion(pattern, binding::invoke));
     registrar.register(
         DialogCancellation.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        DialogCancellationRequest.class,
-        DialogCancellationContext.class,
+        handler(DialogCancellationRequest.class, DialogCancellationContext.class),
         request -> request.getPayload().getCallbackId(),
         (pattern, binding) -> app.dialogCancellation(pattern, binding::invoke));
     registrar.register(
         AttachmentAction.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        AttachmentActionRequest.class,
-        AttachmentActionContext.class,
+        handler(AttachmentActionRequest.class, AttachmentActionContext.class),
         request -> request.getPayload().getCallbackId(),
         (pattern, binding) -> app.attachmentAction(pattern, binding::invoke));
   }
@@ -206,6 +209,17 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           (MethodIntrospector.MetadataLookup<A>)
               method -> AnnotatedElementUtils.findMergedAnnotation(method, annotationType));
     }
+  }
+
+  private <R, C extends Context> BiFunction<Object, Method, MethodBinding<R, C>> handler(
+      Class<R> requestType, Class<C> contextType) {
+    return (bean, method) -> methodBindingFactory.create(bean, method, requestType, contextType);
+  }
+
+  /** Reads what an annotation says to handle. */
+  @FunctionalInterface
+  private interface IdReader<A> {
+    Id read(A annotation);
   }
 
   /** What an annotation says to handle: one ID, or the IDs that match a pattern. */
@@ -265,10 +279,9 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
 
     private <A extends Annotation, R, C extends Context> void register(
         Class<A> annotationType,
-        Function<A, Id> id,
-        Class<R> requestType,
-        Class<C> contextType,
-        Function<R, String> requestId,
+        IdReader<A> id,
+        BiFunction<Object, Method, MethodBinding<R, C>> bindingFactory,
+        IdHandlers.RequestId<R> requestId,
         BiConsumer<Pattern, MethodBinding<R, C>> registration) {
       var handlers = new IdHandlers<R, C>("@" + annotationType.getSimpleName(), requestId);
       for (var controller : controllers) {
@@ -276,11 +289,9 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
             .handlers(annotationType)
             .forEach(
                 (method, annotation) -> {
-                  var resolved = resolveId(id.apply(annotation), handlers.annotation(), method);
+                  var resolved = resolveId(id.read(annotation), handlers.annotation(), method);
                   claim(resolved.describe(handlers.annotation()), method);
-                  var binding =
-                      methodBindingFactory.create(
-                          controller.bean(), method, requestType, contextType);
+                  var binding = bindingFactory.apply(controller.bean(), method);
                   if (resolved.pattern().isEmpty()) {
                     handlers.add(resolved.value(), binding);
                   } else {
@@ -297,6 +308,19 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
             String.format("%s of %s needs either a value or a pattern.", annotation, method));
       }
       return new Id(resolve(id.value()), resolve(id.pattern()));
+    }
+
+    /** That handler would acknowledge every function's event, so no function would ever run. */
+    private void requireNoEventHandlerBesideFunctions() {
+      var event = registered.get("@Event(FunctionExecutedEvent.class)");
+      if (event != null
+          && controllers.stream()
+              .anyMatch(controller -> !controller.handlers(Function.class).isEmpty())) {
+        throw new IllegalStateException(
+            "@Event(FunctionExecutedEvent.class) on "
+                + event
+                + " keeps every @Function from running.");
+      }
     }
 
     private void claim(String handled, Method method) {

@@ -131,6 +131,16 @@ abstract class SmokeScenarios {
   }
 
   @Test
+  void a_workflow_function() {
+    workspace()
+        .runFunction(
+            "place-order", "{\"item\": \"tea\", \"priority\": \"HIGH\"}", "order_id", "priority");
+
+    assertThat(slack.awaitCall("functions.completeSuccess").parameter("outputs"))
+        .isEqualTo("{\"order_id\":\"T7-tea\",\"priority\":\"HIGH\"}");
+  }
+
+  @Test
   void a_message() {
     workspace().message("ping pong");
 

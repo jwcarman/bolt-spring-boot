@@ -28,6 +28,7 @@ import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.annotation.BlockAction;
 import org.jwcarman.slack.bolt.annotation.Event;
+import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
@@ -67,6 +68,10 @@ class SlackControllerAotProcessorTest {
 
   record Order(String item) {}
 
+  record Parcel(String address) {}
+
+  record Delivery(String place) {}
+
   enum Size {
     SMALL
   }
@@ -101,6 +106,11 @@ class SlackControllerAotProcessorTest {
     @ViewSubmission("order")
     void order(Order order, List<Size> sizes, ViewSubmissionRequest request) {
       // only its signature matters
+    }
+
+    @Function("deliver")
+    Delivery deliver(Parcel parcel) {
+      return new Delivery(parcel.address());
     }
 
     @BlockAction("status")
@@ -168,6 +178,16 @@ class SlackControllerAotProcessorTest {
         .accepts(hints);
     assertThat(reflection().onType(Size.class)).accepts(hints);
     assertThat(reflection().onType(ViewSubmissionRequest.class).negate()).accepts(hints);
+  }
+
+  @Test
+  void the_inputs_and_outputs_of_a_function_can_be_used() throws NoSuchMethodException {
+    var hints = hints(Controller.class);
+
+    assertThat(
+            reflection().onConstructorInvocation(Parcel.class.getDeclaredConstructor(String.class)))
+        .accepts(hints);
+    assertThat(reflection().onMethodInvocation(Delivery.class, "place")).accepts(hints);
   }
 
   @Test
