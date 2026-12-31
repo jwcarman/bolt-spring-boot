@@ -24,8 +24,9 @@ import java.lang.annotation.Target;
  * Marks a method as a Slack event handler. The annotated method is registered with {@link
  * com.slack.api.bolt.App#event(Class, com.slack.api.bolt.handler.BoltEventHandler)}.
  *
- * <p>The method must accept {@code (EventsApiPayload<E>, EventContext)} and return {@code
- * Response}.
+ * <p>The method may take a {@code EventsApiPayload<E>}, a {@code EventContext} and parameters
+ * annotated from the {@code bind} package, in any order, and return {@code void}, a {@code String},
+ * a {@code Response} or an object to send as JSON.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

@@ -17,7 +17,11 @@ package org.jwcarman.slack.bolt.autoconfigure.registrar;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 
 import org.jwcarman.slack.bolt.annotation.AttachmentAction;
@@ -35,15 +39,18 @@ import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewClosed;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
 import org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer;
+import org.jwcarman.slack.bolt.autoconfigure.method.MethodBinding;
 import org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.aop.framework.AopProxyUtils;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.MethodIntrospector;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 
 import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.bolt.App;
+import com.slack.api.bolt.context.Context;
 import com.slack.api.bolt.context.builtin.ActionContext;
 import com.slack.api.bolt.context.builtin.AttachmentActionContext;
 import com.slack.api.bolt.context.builtin.BlockSuggestionContext;
@@ -94,179 +101,82 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
 
   @Override
   public void customize(App app) {
-    applicationContext
-        .getBeansWithAnnotation(SlackController.class)
-        .values()
-        .forEach(
-            bean -> {
-              registerSlashCommands(app, bean);
-              registerEvents(app, bean);
-              registerBlockActions(app, bean);
-              registerBlockSuggestions(app, bean);
-              registerGlobalShortcuts(app, bean);
-              registerMessageShortcuts(app, bean);
-              registerViewSubmissions(app, bean);
-              registerViewsClosed(app, bean);
-              registerMessages(app, bean);
-              registerDialogSubmissions(app, bean);
-              registerDialogSuggestions(app, bean);
-              registerDialogCancellations(app, bean);
-              registerAttachmentActions(app, bean);
-            });
-  }
+    var controllers =
+        applicationContext.getBeansWithAnnotation(SlackController.class).values().stream()
+            .map(Controller::new)
+            .toList();
+    var registrar = new Registrar(controllers);
 
-  private void registerSlashCommands(App app, Object bean) {
-    scanAndRegister(
-        bean,
+    // Bolt offers a message to its handlers in registration order and stops at the first that
+    // acknowledges it, so the patterns go ahead of any @Event(MessageEvent.class) handler.
+    registrar.registerMessages(app);
+    registrar.registerEvents(app);
+    registrar.register(
         SlashCommand.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, SlashCommandRequest.class, SlashCommandContext.class);
-          app.command(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerEvents(App app, Object bean) {
-    scanAndRegister(
-        bean,
-        Event.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(bean, method, EventsApiPayload.class, EventContext.class);
-          app.event(annotation.value(), binding::invoke);
-        });
-  }
-
-  private void registerBlockActions(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        SlashCommand::value,
+        SlashCommandRequest.class,
+        SlashCommandContext.class,
+        (command, binding) -> app.command(command, binding::invoke));
+    registrar.register(
         BlockAction.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, BlockActionRequest.class, ActionContext.class);
-          app.blockAction(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerBlockSuggestions(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        BlockAction::value,
+        BlockActionRequest.class,
+        ActionContext.class,
+        (actionId, binding) -> app.blockAction(actionId, binding::invoke));
+    registrar.register(
         BlockSuggestion.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, BlockSuggestionRequest.class, BlockSuggestionContext.class);
-          app.blockSuggestion(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerGlobalShortcuts(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        BlockSuggestion::value,
+        BlockSuggestionRequest.class,
+        BlockSuggestionContext.class,
+        (actionId, binding) -> app.blockSuggestion(actionId, binding::invoke));
+    registrar.register(
         GlobalShortcut.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, GlobalShortcutRequest.class, GlobalShortcutContext.class);
-          app.globalShortcut(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerMessageShortcuts(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        GlobalShortcut::value,
+        GlobalShortcutRequest.class,
+        GlobalShortcutContext.class,
+        (callbackId, binding) -> app.globalShortcut(callbackId, binding::invoke));
+    registrar.register(
         MessageShortcut.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, MessageShortcutRequest.class, MessageShortcutContext.class);
-          app.messageShortcut(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerViewSubmissions(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        MessageShortcut::value,
+        MessageShortcutRequest.class,
+        MessageShortcutContext.class,
+        (callbackId, binding) -> app.messageShortcut(callbackId, binding::invoke));
+    registrar.register(
         ViewSubmission.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, ViewSubmissionRequest.class, ViewSubmissionContext.class);
-          app.viewSubmission(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerViewsClosed(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        ViewSubmission::value,
+        ViewSubmissionRequest.class,
+        ViewSubmissionContext.class,
+        (callbackId, binding) -> app.viewSubmission(callbackId, binding::invoke));
+    registrar.register(
         ViewClosed.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, ViewClosedRequest.class, DefaultContext.class);
-          app.viewClosed(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerMessages(App app, Object bean) {
-    scanAndRegister(
-        bean,
-        Message.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(bean, method, EventsApiPayload.class, EventContext.class);
-          app.message(Pattern.compile(resolve(annotation.value())), binding::invoke);
-        });
-  }
-
-  private void registerDialogSubmissions(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        ViewClosed::value,
+        ViewClosedRequest.class,
+        DefaultContext.class,
+        (callbackId, binding) -> app.viewClosed(callbackId, binding::invoke));
+    registrar.register(
         DialogSubmission.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, DialogSubmissionRequest.class, DialogSubmissionContext.class);
-          app.dialogSubmission(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerDialogSuggestions(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        DialogSubmission::value,
+        DialogSubmissionRequest.class,
+        DialogSubmissionContext.class,
+        (callbackId, binding) -> app.dialogSubmission(callbackId, binding::invoke));
+    registrar.register(
         DialogSuggestion.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, DialogSuggestionRequest.class, DialogSuggestionContext.class);
-          app.dialogSuggestion(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerDialogCancellations(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        DialogSuggestion::value,
+        DialogSuggestionRequest.class,
+        DialogSuggestionContext.class,
+        (callbackId, binding) -> app.dialogSuggestion(callbackId, binding::invoke));
+    registrar.register(
         DialogCancellation.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, DialogCancellationRequest.class, DialogCancellationContext.class);
-          app.dialogCancellation(resolve(annotation.value()), binding::invoke);
-        });
-  }
-
-  private void registerAttachmentActions(App app, Object bean) {
-    scanAndRegister(
-        bean,
+        DialogCancellation::value,
+        DialogCancellationRequest.class,
+        DialogCancellationContext.class,
+        (callbackId, binding) -> app.dialogCancellation(callbackId, binding::invoke));
+    registrar.register(
         AttachmentAction.class,
-        (annotation, method) -> {
-          var binding =
-              methodBindingFactory.create(
-                  bean, method, AttachmentActionRequest.class, AttachmentActionContext.class);
-          app.attachmentAction(resolve(annotation.value()), binding::invoke);
-        });
+        AttachmentAction::value,
+        AttachmentActionRequest.class,
+        AttachmentActionContext.class,
+        (callbackId, binding) -> app.attachmentAction(callbackId, binding::invoke));
   }
 
   /** Replaces the {@code ${...}} placeholders in an annotation's value. */
@@ -274,26 +184,89 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
     return applicationContext.getEnvironment().resolveRequiredPlaceholders(value);
   }
 
-  private <A extends Annotation> void scanAndRegister(
-      Object bean, Class<A> annotationType, HandlerRegistrar<A> registrar) {
-    Map<Method, A> methods =
-        MethodIntrospector.selectMethods(
-            bean.getClass(),
-            (MethodIntrospector.MetadataLookup<A>)
-                method -> AnnotatedElementUtils.findMergedAnnotation(method, annotationType));
-    methods.forEach(
-        (method, annotation) -> {
-          log.debug(
-              "Registering @{} handler: {}.{}",
-              annotationType.getSimpleName(),
-              bean.getClass().getSimpleName(),
-              method.getName());
-          registrar.register(annotation, method);
-        });
+  /** A controller bean and the class that declares its handlers, which a proxy may hide. */
+  private record Controller(Object bean, Class<?> type) {
+    private Controller(Object bean) {
+      this(bean, AopProxyUtils.ultimateTargetClass(bean));
+    }
+
+    private <A extends Annotation> Map<Method, A> handlers(Class<A> annotationType) {
+      return MethodIntrospector.selectMethods(
+          type,
+          (MethodIntrospector.MetadataLookup<A>)
+              method -> AnnotatedElementUtils.findMergedAnnotation(method, annotationType));
+    }
   }
 
-  @FunctionalInterface
-  private interface HandlerRegistrar<A extends Annotation> {
-    void register(A annotation, Method method);
+  /** Registers the handlers of one {@link App} and rejects two for the same thing. */
+  private final class Registrar {
+
+    private final List<Controller> controllers;
+    private final Map<String, Method> registered = new HashMap<>();
+
+    private Registrar(List<Controller> controllers) {
+      this.controllers = controllers;
+    }
+
+    private void registerMessages(App app) {
+      for (var controller : controllers) {
+        controller
+            .handlers(Message.class)
+            .forEach(
+                (method, annotation) -> {
+                  var pattern = resolve(annotation.value());
+                  claim("@Message(\"" + pattern + "\")", method);
+                  var binding =
+                      methodBindingFactory.create(
+                          controller.bean(), method, EventsApiPayload.class, EventContext.class);
+                  app.message(Pattern.compile(pattern), binding::invoke);
+                });
+      }
+    }
+
+    private void registerEvents(App app) {
+      for (var controller : controllers) {
+        controller
+            .handlers(Event.class)
+            .forEach(
+                (method, annotation) -> {
+                  claim("@Event(" + annotation.value().getSimpleName() + ".class)", method);
+                  var binding =
+                      methodBindingFactory.create(
+                          controller.bean(), method, EventsApiPayload.class, EventContext.class);
+                  app.event(annotation.value(), binding::invoke);
+                });
+      }
+    }
+
+    private <A extends Annotation, R, C extends Context> void register(
+        Class<A> annotationType,
+        Function<A, String> value,
+        Class<R> requestType,
+        Class<C> contextType,
+        BiConsumer<String, MethodBinding<R, C>> registration) {
+      for (var controller : controllers) {
+        controller
+            .handlers(annotationType)
+            .forEach(
+                (method, annotation) -> {
+                  var resolved = resolve(value.apply(annotation));
+                  claim("@" + annotationType.getSimpleName() + "(\"" + resolved + "\")", method);
+                  registration.accept(
+                      resolved,
+                      methodBindingFactory.create(
+                          controller.bean(), method, requestType, contextType));
+                });
+      }
+    }
+
+    private void claim(String handled, Method method) {
+      var earlier = registered.putIfAbsent(handled, method);
+      if (earlier != null) {
+        throw new IllegalStateException(
+            String.format("%s has two handlers: %s and %s", handled, earlier, method));
+      }
+      log.debug("Registering {} handler: {}", handled, method);
+    }
   }
 }

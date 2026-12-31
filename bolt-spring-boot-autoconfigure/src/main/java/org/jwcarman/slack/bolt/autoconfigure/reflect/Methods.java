@@ -15,9 +15,13 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.reflect;
 
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 import org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationException;
+
+import com.slack.api.methods.SlackApiException;
 
 /** Utility methods for reflective method invocation. */
 public class Methods {
@@ -26,7 +30,9 @@ public class Methods {
   }
 
   /**
-   * Invokes the given method on the target bean and casts the result to the expected type.
+   * Invokes the given method on the target bean and casts the result to the expected type. What the
+   * method throws passes through unchanged when it is unchecked or one of the exceptions Bolt's own
+   * handlers may throw.
    *
    * @param <R> the expected return type
    * @param responseType the expected return type class
@@ -34,14 +40,30 @@ public class Methods {
    * @param method the method to invoke
    * @param args the method arguments
    * @return the method return value cast to the expected type
-   * @throws SlackHandlerInvocationException if the method invocation fails
+   * @throws IOException if the method throws it
+   * @throws SlackApiException if the method throws it
+   * @throws SlackHandlerInvocationException if the method throws any other checked exception, which
+   *     is the cause, or cannot be called
    */
-  public static <R> R invoke(Class<R> responseType, Object bean, Method method, Object[] args) {
+  public static <R> R invoke(Class<R> responseType, Object bean, Method method, Object[] args)
+      throws IOException, SlackApiException {
     try {
       return responseType.cast(method.invoke(bean, args));
-    } catch (ReflectiveOperationException e) {
-      throw new SlackHandlerInvocationException(
-          String.format("Method invocation failed for method %s.", method), e);
+    } catch (InvocationTargetException e) {
+      switch (e.getCause()) {
+        case RuntimeException unchecked -> throw unchecked;
+        case Error error -> throw error;
+        case IOException io -> throw io;
+        case SlackApiException slackApi -> throw slackApi;
+        case null, default -> throw failure(method, e.getCause());
+      }
+    } catch (IllegalAccessException e) {
+      throw failure(method, e);
     }
+  }
+
+  private static SlackHandlerInvocationException failure(Method method, Throwable cause) {
+    return new SlackHandlerInvocationException(
+        String.format("Method invocation failed for method %s.", method), cause);
   }
 }

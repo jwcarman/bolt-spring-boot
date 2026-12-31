@@ -30,6 +30,8 @@ import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
 import org.jwcarman.slack.bolt.annotation.bind.UserId;
 import org.jwcarman.slack.bolt.annotation.bind.UserName;
 import org.jwcarman.slack.bolt.autoconfigure.reflect.Types;
+import org.springframework.core.MethodParameter;
+import org.springframework.core.annotation.AnnotatedMethod;
 import org.springframework.core.convert.ConversionService;
 
 import com.slack.api.bolt.context.Context;
@@ -77,11 +79,13 @@ public class ParameterBindingFactory {
     if (parameterCount == 0) {
       return EMPTY_BINDINGS;
     }
-    var parameters = method.getParameters();
+    // Includes the annotations of the interface or superclass method this one implements.
+    var parameters = new AnnotatedMethod(method).getMethodParameters();
     var bindings = new ParameterBinding[parameterCount];
     for (int i = 0; i < parameters.length; i++) {
       var parameter = parameters[i];
-      bindings[i] = nullSafe(parameter, resolveParameter(parameter, requestType, contextType));
+      bindings[i] =
+          nullSafe(parameter.getParameter(), resolveParameter(parameter, requestType, contextType));
     }
     return bindings;
   }
@@ -113,45 +117,46 @@ public class ParameterBindingFactory {
   }
 
   private <R, C extends Context> ParameterBinding resolveParameter(
-      Parameter parameter, Class<R> requestType, Class<C> contextType) {
-    if (parameter.isAnnotationPresent(UserId.class)) {
+      MethodParameter parameter, Class<R> requestType, Class<C> contextType) {
+    if (parameter.hasParameterAnnotation(UserId.class)) {
       return new UserIdParameterBinding();
     }
-    if (parameter.isAnnotationPresent(UserName.class)) {
+    if (parameter.hasParameterAnnotation(UserName.class)) {
       return new UserNameParameterBinding();
     }
-    if (parameter.isAnnotationPresent(TeamId.class)) {
+    if (parameter.hasParameterAnnotation(TeamId.class)) {
       return new TeamIdParameterBinding();
     }
-    if (parameter.isAnnotationPresent(ChannelId.class)) {
+    if (parameter.hasParameterAnnotation(ChannelId.class)) {
       return new ChannelIdParameterBinding();
     }
-    if (parameter.isAnnotationPresent(TriggerId.class)) {
+    if (parameter.hasParameterAnnotation(TriggerId.class)) {
       return new TriggerIdParameterBinding();
     }
-    if (parameter.isAnnotationPresent(ResponseUrl.class)) {
+    if (parameter.hasParameterAnnotation(ResponseUrl.class)) {
       return new ResponseUrlParameterBinding();
     }
-    if (parameter.isAnnotationPresent(CommandText.class)) {
+    if (parameter.hasParameterAnnotation(CommandText.class)) {
       return new CommandTextParameterBinding();
     }
-    if (parameter.isAnnotationPresent(ActionValue.class)) {
+    if (parameter.hasParameterAnnotation(ActionValue.class)) {
       return new ActionValueParameterBinding();
     }
-    if (parameter.isAnnotationPresent(MessageText.class)) {
+    if (parameter.hasParameterAnnotation(MessageText.class)) {
       return new MessageTextParameterBinding();
     }
-    if (parameter.isAnnotationPresent(Block.class)) {
-      Block block = parameter.getAnnotation(Block.class);
-      String blockName = block.value().isEmpty() ? parameter.getName() : block.value();
-      return new BlockParameterBinding(blockName, parameter.getType(), conversionService);
+    if (parameter.hasParameterAnnotation(Block.class)) {
+      Block block = parameter.getParameterAnnotation(Block.class);
+      String blockName =
+          block.value().isEmpty() ? parameter.getParameter().getName() : block.value();
+      return new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService);
     }
-    if (requestType.isAssignableFrom(parameter.getType())) {
+    if (requestType.isAssignableFrom(parameter.getParameterType())) {
       return (request, ctx) -> request;
     }
-    if (contextType.isAssignableFrom(parameter.getType())) {
+    if (contextType.isAssignableFrom(parameter.getParameterType())) {
       return (request, ctx) -> ctx;
     }
-    throw new IllegalArgumentException("Unable to bind to parameter " + parameter);
+    throw new IllegalArgumentException("Unable to bind to parameter " + parameter.getParameter());
   }
 }

@@ -19,8 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
@@ -46,7 +44,6 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.core.convert.support.DefaultConversionService;
 
 import com.slack.api.app_backend.events.payload.EventsApiPayload;
-import com.slack.api.app_backend.events.payload.MessagePayload;
 import com.slack.api.bolt.App;
 import com.slack.api.bolt.AppConfig;
 import com.slack.api.bolt.context.builtin.ActionContext;
@@ -61,7 +58,6 @@ import com.slack.api.bolt.context.builtin.GlobalShortcutContext;
 import com.slack.api.bolt.context.builtin.MessageShortcutContext;
 import com.slack.api.bolt.context.builtin.SlashCommandContext;
 import com.slack.api.bolt.context.builtin.ViewSubmissionContext;
-import com.slack.api.bolt.handler.BoltEventHandler;
 import com.slack.api.bolt.handler.builtin.SlashCommandHandler;
 import com.slack.api.bolt.request.builtin.AttachmentActionRequest;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
@@ -294,15 +290,6 @@ class AnnotationDrivenAppCustomizerTest {
     }
   }
 
-  @SlackController
-  public static class ThrowingEventHandler {
-    @Event(AppMentionEvent.class)
-    public Response handle(EventsApiPayload<AppMentionEvent> payload, EventContext ctx)
-        throws Exception {
-      throw new Exception("event failed");
-    }
-  }
-
   @Test
   void shouldInvokeSlashCommandHandlerSuccessfully() throws Exception {
     App app = customizeWithBean(SuccessfulSlashCommandHandler.class);
@@ -322,58 +309,7 @@ class AnnotationDrivenAppCustomizerTest {
     assertThatThrownBy(() -> handler.apply(null, null))
         .isInstanceOf(SlackHandlerInvocationException.class)
         .hasMessageContaining("handle")
-        .hasCauseInstanceOf(InvocationTargetException.class);
-  }
-
-  @SlackController
-  public static class ThrowingMessageHandler {
-    @Message("hello.*")
-    public Response handle(EventsApiPayload<MessageEvent> payload, EventContext ctx)
-        throws Exception {
-      throw new Exception("message failed");
-    }
-  }
-
-  @SuppressWarnings("unchecked")
-  @Test
-  void shouldWrapCheckedExceptionFromMessageHandler() throws Exception {
-    App app = customizeWithBean(ThrowingMessageHandler.class);
-    Map<String, List<BoltEventHandler<com.slack.api.model.event.Event>>> handlers =
-        (Map<String, List<BoltEventHandler<com.slack.api.model.event.Event>>>)
-            (Map<?, ?>) getHandlerMap(app, "eventHandlers");
-    BoltEventHandler<com.slack.api.model.event.Event> handler =
-        handlers.values().iterator().next().get(0);
-
-    // Bolt's message() wrapper checks payload.getEvent().getText() before delegating,
-    // so we need a real payload with matching text
-    MessageEvent messageEvent = new MessageEvent();
-    messageEvent.setText("hello world");
-    MessagePayload payload = new MessagePayload();
-    payload.setEvent(messageEvent);
-
-    @SuppressWarnings("unchecked")
-    EventsApiPayload<com.slack.api.model.event.Event> typedPayload =
-        (EventsApiPayload<com.slack.api.model.event.Event>) (EventsApiPayload<?>) payload;
-    assertThatThrownBy(() -> handler.apply(typedPayload, null))
-        .isInstanceOf(SlackHandlerInvocationException.class)
-        .hasMessageContaining("handle")
-        .hasCauseInstanceOf(InvocationTargetException.class);
-  }
-
-  @SuppressWarnings("unchecked")
-  @Test
-  void shouldWrapCheckedExceptionFromEventHandler() throws Exception {
-    App app = customizeWithBean(ThrowingEventHandler.class);
-    Map<String, List<BoltEventHandler<com.slack.api.model.event.Event>>> handlers =
-        (Map<String, List<BoltEventHandler<com.slack.api.model.event.Event>>>)
-            (Map<?, ?>) getHandlerMap(app, "eventHandlers");
-    BoltEventHandler<com.slack.api.model.event.Event> handler =
-        handlers.values().iterator().next().get(0);
-
-    assertThatThrownBy(() -> handler.apply(null, null))
-        .isInstanceOf(SlackHandlerInvocationException.class)
-        .hasMessageContaining("handle")
-        .hasCauseInstanceOf(InvocationTargetException.class);
+        .hasRootCauseMessage("something went wrong");
   }
 
   // --- Mixed signature handler ---

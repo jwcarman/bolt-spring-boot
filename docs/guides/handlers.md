@@ -24,6 +24,10 @@ annotated method on it is registered with the Bolt `App`.
 | `@DialogCancellation` | callback ID | `DialogCancellationRequest` | `DialogCancellationContext` |
 | `@AttachmentAction` | callback ID | `AttachmentActionRequest` | `AttachmentActionContext` |
 
+The controller and its handler methods can have any visibility. Annotations on an interface's methods
+count too. Two handlers for the same command, ID, event or pattern stop the application from
+starting.
+
 A method may take the request, the context, both or neither, in any order, and mix them with the
 [parameter annotations](parameters.md).
 
@@ -53,14 +57,33 @@ default whose property is not set stops the application from starting.
 In `@Message`, placeholders are resolved before the pattern is compiled, so a property can hold part
 of a regular expression. `#{...}` expressions are not supported.
 
+## Messages
+
+`@Message`'s regular expression has to match the whole text: `hello` does not match "hello there",
+`.*hello.*` does. When several patterns match a message, only one handler runs.
+
+An `@Event(MessageEvent.class)` handler receives the messages that no pattern matches.
+
 ## Return types
 
 | Return type | What Slack gets |
 |---|---|
 | `void` | An acknowledgement |
-| `String` | A 200 response with that text |
+| `String` | A 200 response with that text. Not in `@ViewSubmission`, where Slack rejects text |
 | `Response` | Exactly that response |
 | anything else | An acknowledgement with the object as JSON |
+
+Primitives and asynchronous types, such as `CompletableFuture`, stop the application from starting.
+
+Slack gives a handler three seconds to answer, and Bolt acknowledges when the method returns. Hand
+slow work to another thread, for example by calling an `@Async` method of another bean, and send its
+result with `ctx.respond` or the Web API.
+
+## Exceptions
+
+Unchecked exceptions, `IOException` and `SlackApiException` reach Bolt as the handler threw them.
+Any other checked exception is the cause of a `SlackHandlerInvocationException`. Bolt's servlet logs
+the exception and answers with status 500.
 
 ## Registering by hand
 

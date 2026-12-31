@@ -15,8 +15,11 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.method;
 
+import java.io.IOException;
+
 import com.slack.api.bolt.context.Context;
 import com.slack.api.bolt.response.Response;
+import com.slack.api.methods.SlackApiException;
 
 /**
  * Invokes a handler method with resolved parameters and converts the return value to a Response.
@@ -32,6 +35,8 @@ public interface MethodBinding<R, C extends Context> {
    * @param request the Slack request
    * @param ctx the Bolt context
    * @return the handler response
+   * @throws IOException if the handler method throws it
+   * @throws SlackApiException if the handler method throws it
    */
-  Response invoke(R request, C ctx);
+  Response invoke(R request, C ctx) throws IOException, SlackApiException;
 }

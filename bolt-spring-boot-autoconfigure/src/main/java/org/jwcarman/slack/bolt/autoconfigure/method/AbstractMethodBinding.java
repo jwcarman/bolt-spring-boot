@@ -15,14 +15,18 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.method;
 
+import java.io.IOException;
 import java.lang.reflect.Method;
 
 import org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBinding;
 import org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory;
 import org.jwcarman.slack.bolt.autoconfigure.reflect.Methods;
+import org.springframework.aop.support.AopUtils;
+import org.springframework.util.ReflectionUtils;
 
 import com.slack.api.bolt.context.Context;
 import com.slack.api.bolt.response.Response;
+import com.slack.api.methods.SlackApiException;
 
 /**
  * Base class for method bindings that handles parameter resolution and method invocation.
@@ -46,13 +50,15 @@ public abstract class AbstractMethodBinding<T, R, C extends Context>
           String.format("Method %s does not return expected type %s", method, returnType));
     }
     this.target = target;
-    this.method = method;
+    // The method was found on the controller's class. A proxy may offer it through an interface.
+    this.method = AopUtils.selectInvocableMethod(method, target.getClass());
+    ReflectionUtils.makeAccessible(this.method);
     this.returnType = returnType;
     this.parameterBindings = parameterBindings;
   }
 
   @Override
-  public Response invoke(R request, C ctx) {
+  public Response invoke(R request, C ctx) throws IOException, SlackApiException {
     var parameters = ParameterBindingFactory.resolve(parameterBindings, request, ctx);
     var returnValue = Methods.invoke(returnType, target, method, parameters);
     return toResponse(ctx, returnValue);

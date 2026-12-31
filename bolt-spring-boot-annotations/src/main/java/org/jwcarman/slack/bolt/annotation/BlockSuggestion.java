@@ -25,8 +25,9 @@ import java.lang.annotation.Target;
  * com.slack.api.bolt.App#blockSuggestion(String,
  * com.slack.api.bolt.handler.builtin.BlockSuggestionHandler)}.
  *
- * <p>The method must accept {@code (BlockSuggestionRequest, SuggestionContext)} and return {@code
- * Response}.
+ * <p>The method may take a {@code BlockSuggestionRequest}, a {@code BlockSuggestionContext} and
+ * parameters annotated from the {@code bind} package, in any order, and return {@code void}, a
+ * {@code String}, a {@code Response} or an object to send as JSON.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
