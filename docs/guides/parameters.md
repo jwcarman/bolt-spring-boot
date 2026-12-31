@@ -42,8 +42,12 @@ Three more read one kind of request each:
 The parameter has to be a `String`. An annotation the handler's request does not support, or a
 parameter the starter cannot fill, stops the application from starting.
 
-A value the request leaves out is `null`: a button in a modal, for example, has no channel. The user,
-team and channel of an event are the ones Bolt finds in it, and not every event has all three.
+A value the request leaves out is `null`: a button in a modal, for example, has no channel. The user
+and channel of an event are the ones Bolt finds in it, and not every event has them.
+
+`@TeamId` is the workspace a request comes from, also when the app is installed for a whole Enterprise
+organization. In a channel shared with another company, that can be the other company's workspace, so
+don't take it for proof of who your customer is.
 
 ## A modal's fields
 

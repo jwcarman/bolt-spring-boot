@@ -112,9 +112,8 @@ send from there with `sender.inTeam("T4")`.
 
 For an app installed for a whole Enterprise organization, save an installation with an enterprise ID,
 no team ID and the token `xoxb-E1`, and send with `sender.inEnterprise("E1")`. Slack's requests differ
-then: a click, for example, has no `team`. The sender follows what Slack sent to an app in a real
-organization for commands, clicks, mentions and the uninstallation; shortcuts and modals follow the
-same pattern.
+then: a click, for example, has no `team`. The sender follows what Slack sent to an app installed in a
+real organization.
 
 Both examples have such a test:
 [single-team](https://github.com/jwcarman/bolt-spring-boot/blob/main/bolt-spring-boot-examples/single-team/src/test/java/org/jwcarman/slack/example/ExampleAppIT.java)

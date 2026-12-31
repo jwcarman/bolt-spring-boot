@@ -22,7 +22,8 @@ import java.lang.annotation.Target;
 
 /**
  * Binds the ID of the team, or workspace, that the Slack request comes from. This works too when
- * the app is installed for a whole Enterprise organization.
+ * the app is installed for a whole Enterprise organization. In a channel shared with another
+ * company, it can be the workspace of that company.
  */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
