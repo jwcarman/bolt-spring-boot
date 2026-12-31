@@ -1,348 +1,350 @@
 classPath:
-- {name: org.jwcarman.slack.bolt.annotation.AttachmentAction, hash: 3415114619, hierarchicalHash: cb8e837b}
-- {name: org.jwcarman.slack.bolt.annotation.BlockAction, hash: 3416162101, hierarchicalHash: cb9e7f35}
-- {name: org.jwcarman.slack.bolt.annotation.BlockSuggestion, hash: 2675606225, hierarchicalHash: 9f7a82d1}
-- {name: org.jwcarman.slack.bolt.annotation.DialogCancellation, hash: 1196393707, hierarchicalHash: 474f84eb}
-- {name: org.jwcarman.slack.bolt.annotation.DialogSubmission, hash: 3376037, hierarchicalHash: 3383a5}
-- {name: org.jwcarman.slack.bolt.annotation.DialogSuggestion, hash: 4125131677, hierarchicalHash: f5e0839d}
-- {name: org.jwcarman.slack.bolt.annotation.Event, hash: 1886818682, hierarchicalHash: 7076917a}
-- {name: org.jwcarman.slack.bolt.annotation.GlobalShortcut, hash: 1202618883, hierarchicalHash: 47ae8203}
-- {name: org.jwcarman.slack.bolt.annotation.Message, hash: 3309796389, hierarchicalHash: c5477c25}
-- {name: org.jwcarman.slack.bolt.annotation.MessageShortcut, hash: 3288236781, hierarchicalHash: c3fe82ed}
-- {name: org.jwcarman.slack.bolt.annotation.SlackController, hash: 1297002997, hierarchicalHash: 4d4eb1f5}
-- {name: org.jwcarman.slack.bolt.annotation.SlashCommand, hash: 995721241, hierarchicalHash: 3b598019}
-- {name: org.jwcarman.slack.bolt.annotation.ViewClosed, hash: 2845343371, hierarchicalHash: a9987e8b}
-- {name: org.jwcarman.slack.bolt.annotation.ViewSubmission, hash: 2344911415, hierarchicalHash: 8bc48237}
-- {name: org.jwcarman.slack.bolt.annotation.bind.ActionId, hash: 3897394067, hierarchicalHash: e84d8393}
-- {name: org.jwcarman.slack.bolt.annotation.bind.ActionValue, hash: 4068965100, hierarchicalHash: f2877aec}
-- {name: org.jwcarman.slack.bolt.annotation.bind.Block, hash: 3744564402, hierarchicalHash: df3184b2}
-- {name: org.jwcarman.slack.bolt.annotation.bind.ChannelId, hash: 238778622, hierarchicalHash: e3b78fe}
-- {name: org.jwcarman.slack.bolt.annotation.bind.CommandText, hash: 142375678, hierarchicalHash: 87c7afe}
-- {name: org.jwcarman.slack.bolt.annotation.bind.MessageText, hash: 394427146, hierarchicalHash: 17827b0a}
-- {name: org.jwcarman.slack.bolt.annotation.bind.ResponseUrl, hash: 1394899770, hierarchicalHash: 53247b3a}
-- {name: org.jwcarman.slack.bolt.annotation.bind.TeamId, hash: 1501853332, hierarchicalHash: '59847694'}
-- {name: org.jwcarman.slack.bolt.annotation.bind.TriggerId, hash: 1355381044, hierarchicalHash: 50c97934}
-- {name: org.jwcarman.slack.bolt.annotation.bind.UserId, hash: 2476897988, hierarchicalHash: 93a276c4}
-- {name: org.jwcarman.slack.bolt.annotation.bind.UserName, hash: 508262512, hierarchicalHash: 1e4b7870}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer, hash: 95506668, hierarchicalHash: 5b150ec}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, hash: 2386748665,
-  hierarchicalHash: 8e42e4f9}
+- {name: org.jwcarman.slack.bolt.annotation.AttachmentAction, hash: 3531506559, hierarchicalHash: d27e837f}
+- {name: org.jwcarman.slack.bolt.annotation.BlockAction, hash: 3529932601, hierarchicalHash: d2667f39}
+- {name: org.jwcarman.slack.bolt.annotation.BlockSuggestion, hash: 2791473877, hierarchicalHash: a66282d5}
+- {name: org.jwcarman.slack.bolt.annotation.DialogCancellation, hash: 1313834223, hierarchicalHash: 4e4f84ef}
+- {name: org.jwcarman.slack.bolt.annotation.DialogSubmission, hash: 119767977, hierarchicalHash: 72383a9}
+- {name: org.jwcarman.slack.bolt.annotation.DialogSuggestion, hash: 4241523617, hierarchicalHash: fcd083a1}
+- {name: org.jwcarman.slack.bolt.annotation.Event, hash: 2017628542, hierarchicalHash: 7842917e}
+- {name: org.jwcarman.slack.bolt.annotation.GlobalShortcut, hash: 1317962247, hierarchicalHash: 4e8e8207}
+- {name: org.jwcarman.slack.bolt.annotation.Message, hash: 3421469737, hierarchicalHash: cbef7c29}
+- {name: org.jwcarman.slack.bolt.annotation.MessageShortcut, hash: 3404104433, hierarchicalHash: cae682f1}
+- {name: org.jwcarman.slack.bolt.annotation.SlackController, hash: 1454289401, hierarchicalHash: 56aeb1f9}
+- {name: org.jwcarman.slack.bolt.annotation.SlashCommand, hash: 1110016029, hierarchicalHash: 4229801d}
+- {name: org.jwcarman.slack.bolt.annotation.ViewClosed, hash: 2958589583, hierarchicalHash: b0587e8f}
+- {name: org.jwcarman.slack.bolt.annotation.ViewSubmission, hash: 2460254779, hierarchicalHash: 92a4823b}
+- {name: org.jwcarman.slack.bolt.annotation.bind.ActionId, hash: 4016931735, hierarchicalHash: ef6d8397}
+- {name: org.jwcarman.slack.bolt.annotation.bind.ActionValue, hash: 4176706288, hierarchicalHash: f8f37af0}
+- {name: org.jwcarman.slack.bolt.annotation.bind.Block, hash: 3865674934, hierarchicalHash: e66984b6}
+- {name: org.jwcarman.slack.bolt.annotation.bind.ChannelId, hash: 345471234, hierarchicalHash: '14977902'}
+- {name: org.jwcarman.slack.bolt.annotation.bind.CommandText, hash: 250116866, hierarchicalHash: ee87b02}
+- {name: org.jwcarman.slack.bolt.annotation.bind.MessageText, hash: 502168334, hierarchicalHash: 1dee7b0e}
+- {name: org.jwcarman.slack.bolt.annotation.bind.ResponseUrl, hash: 1502640958, hierarchicalHash: 59907b3e}
+- {name: org.jwcarman.slack.bolt.annotation.bind.TeamId, hash: 1606973080, hierarchicalHash: 5fc87698}
+- {name: org.jwcarman.slack.bolt.annotation.bind.TriggerId, hash: 1462073656, hierarchicalHash: '57257938'}
+- {name: org.jwcarman.slack.bolt.annotation.bind.UserId, hash: 2582017736, hierarchicalHash: 99e676c8}
+- {name: org.jwcarman.slack.bolt.annotation.bind.UserName, hash: 614430836, hierarchicalHash: 249f7874}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer, hash: 166809840,
+  hierarchicalHash: 9f150f0}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, hash: 4114539773,
+  hierarchicalHash: f53ee4fd}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$AnnotatedOnlyHandlers,
-  hash: 908281204, hierarchicalHash: c4662a6d}
+  hash: 1210271096, hierarchicalHash: 13d622a75}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$MixedHandlers,
-  hash: 4160375557, hierarchicalHash: 1863d2ffe}
+  hash: 171264777, hierarchicalHash: ff743006}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$ProgrammaticCustomizerConfig,
-  hash: 1692636343, hierarchicalHash: f32679b0}
+  hash: 2081920187, hierarchicalHash: 1715679b8}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest$TestHandlers,
-  hash: 524248147, hierarchicalHash: ad82494c}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration, hash: 3794580076,
-  hierarchicalHash: e22cb26c}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnOAuthMode, hash: 159367924,
-  hierarchicalHash: ebac7560}
+  hash: 845898839, hierarchicalHash: 127aa4954}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration, hash: 2212737648,
+  hierarchicalHash: 83e3b270}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnOAuthMode, hash: 574866168,
+  hierarchicalHash: a6277568}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$ServletConfiguration,
-  hash: 1669041951, hierarchicalHash: 145a8418b}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, hash: 4025826942,
-  hierarchicalHash: eff53e7e}
+  hash: 2431618851, hierarchicalHash: 114d34193}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, hash: 1672494722,
+  hierarchicalHash: 63b03e82}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest$CustomizerConfig,
-  hash: 185961185, hierarchicalHash: fb0ac95f}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest, hash: 4196048716,
-  hierarchicalHash: fa1a9f4c}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationException, hash: 2837618052,
-  hierarchicalHash: a9229d84}
+  hash: 568953573, hierarchicalHash: 8599c967}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest, hash: 1898291024,
+  hierarchicalHash: 71259f50}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationException, hash: 2992020872,
+  hierarchicalHash: b2569d88}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationExceptionTest,
-  hash: 1417943869, hierarchicalHash: 54841b3d}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties, hash: 1046414429, hierarchicalHash: 3e5f045d}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest, hash: 2051968740,
-  hierarchicalHash: 7a4e8ee4}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest$Config, hash: 315999076,
-  hierarchicalHash: 8d245248}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, hash: 1308471897, hierarchicalHash: 4dfdb259}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT$Application, hash: 4060062978,
-  hierarchicalHash: 13ffd575b}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, hash: 3692535362, hierarchicalHash: dc179e42}
+  hash: 1896356673, hierarchicalHash: 71081b41}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties, hash: 1851982945, hierarchicalHash: '6e630461'}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest, hash: 2865139432,
+  hierarchicalHash: aac68ee8}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest$Config, hash: 493994856,
+  hierarchicalHash: c8385250}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, hash: 2813440605, hierarchicalHash: a7b1b25d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT$Application, hash: 4215514374,
+  hierarchicalHash: 1a2f55763}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, hash: 171351622, hierarchicalHash: a369e46}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$A_bean_of_the_application,
-  hash: 2456185791, hierarchicalHash: 16e7e0a01}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$Commands, hash: 1614594984,
-  hierarchicalHash: 13c5461ea}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$NeedsTheApp, hash: 3931702450,
-  hierarchicalHash: 1c670a2f4}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$OwnApp, hash: 894662379,
-  hierarchicalHash: 1116b152d}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$OwnAppConfig, hash: 3681164417,
-  hierarchicalHash: 1b781bac3}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$OwnOAuthServices, hash: 2004128355,
-  hierarchicalHash: 1538c30a5}
+  hash: 2095354098, hierarchicalHash: 871b2f38}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$Commands, hash: 1813824428,
+  hierarchicalHash: 765361f2}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$NeedsTheApp, hash: 4197778614,
+  hierarchicalHash: 1046ba2fc}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$OwnApp, hash: 1260353263,
+  hierarchicalHash: '55561535'}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$OwnAppConfig, hash: 3957464197,
+  hierarchicalHash: f618bacb}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$OwnOAuthServices, hash: 2393412199,
+  hierarchicalHash: 98df30ad}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$OwnOAuthServices$1,
-  hash: 1604676588, hierarchicalHash: 1070e932a}
+  hash: 3830548877, hierarchicalHash: 1a2eeb0cf}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$OwnOAuthServices$2,
-  hash: 2673100325, hierarchicalHash: 197afcacd}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$The_handlers, hash: 1946849197,
-  hierarchicalHash: 150222def}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$The_properties, hash: 3192519208,
-  hierarchicalHash: 19a61986a}
+  hash: 2173133748, hierarchicalHash: '19116e860'}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$The_handlers, hash: 2380116442,
+  hierarchicalHash: '98145020'}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$The_properties, hash: 3634175436,
+  hierarchicalHash: e2d3bc12}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$TwoConversionServices,
-  hash: 3989497642, hierarchicalHash: 1c9e2856c}
-- {name: org.jwcarman.slack.bolt.autoconfigure.TestRequests, hash: 662504098, hierarchicalHash: 277d02a2}
-- {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest, hash: 48650996, hierarchicalHash: 2e65af4}
-- {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest$Application, hash: 1816032904,
-  hierarchicalHash: 6f24d17c}
-- {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest$Ticket, hash: 1547553143,
-  hierarchicalHash: 5f24246b}
-- {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest$Tickets, hash: 2556608693,
-  hierarchicalHash: 9b491ba9}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBinding, hash: 2540819072,
-  hierarchicalHash: 9771d280}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, hash: 2342580505,
-  hierarchicalHash: 8ba0f119}
+  hash: 4223592238, hierarchicalHash: 105f58574}
+- {name: org.jwcarman.slack.bolt.autoconfigure.TestRequests, hash: 2862678694, hierarchicalHash: aaa102a6}
+- {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest, hash: 1838570232, hierarchicalHash: 6d965af8}
+- {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest$Application, hash: 2181461644,
+  hierarchicalHash: ef9cd184}
+- {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest$Ticket, hash: 2035140987,
+  hierarchicalHash: e6e42473}
+- {name: org.jwcarman.slack.bolt.autoconfigure.ValidationTest$Tickets, hash: 2995699897,
+  hierarchicalHash: 120251bb1}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBinding, hash: 3415593604,
+  hierarchicalHash: cb95d284}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, hash: 4088721693,
+  hierarchicalHash: f3b4f11d}
 - {name: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest$TestBean,
-  hash: 2145705501, hierarchicalHash: 10b85cf36}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.JsonMethodBinding, hash: 688784446,
-  hierarchicalHash: c07fd6be}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBinding, hash: 458988832,
-  hierarchicalHash: 1b5b9d20}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactory, hash: 279252460,
-  hierarchicalHash: 10a50dec}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, hash: 1752909406,
-  hierarchicalHash: 687b465e}
+  hash: 2403655201, hierarchicalHash: 182f9cf3e}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.JsonMethodBinding, hash: 1141769282,
+  hierarchicalHash: 10fa3d6c6}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBinding, hash: 593206564,
+  hierarchicalHash: 235b9d24}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactory, hash: 1197542896,
+  hierarchicalHash: 47610df0}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, hash: 2741454434,
+  hierarchicalHash: a3674662}
 - {name: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest$TestBean,
-  hash: 4040365024, hierarchicalHash: 1594e5a3e}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.ResponseMethodBinding, hash: 3788449780,
-  hierarchicalHash: 17940fa74}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.StringMethodBinding, hash: 3467125763,
-  hierarchicalHash: 16619f683}
-- {name: org.jwcarman.slack.bolt.autoconfigure.method.VoidMethodBinding, hash: 657137199,
-  hierarchicalHash: be9cf0af}
+  hash: 54137828, hierarchicalHash: a6a15a46}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.ResponseMethodBinding, hash: 4282066936,
+  hierarchicalHash: 1cad0fa7c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.StringMethodBinding, hash: 3964150791,
+  hierarchicalHash: 1b7ddf68b}
+- {name: org.jwcarman.slack.bolt.autoconfigure.method.VoidMethodBinding, hash: 1154424371,
+  hierarchicalHash: 11064f0b7}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBinding,
-  hash: 3490288663, hierarchicalHash: 1ad895224}
+  hash: 4053373979, hierarchicalHash: 14580522c}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest,
-  hash: 2009016365, hierarchicalHash: 77bf282d}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest, hash: 1439308211,
-  hierarchicalHash: 55ca19b3}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$A_choice, hash: 2124623641,
-  hierarchicalHash: d46d48cc}
+  hash: 2921277489, hierarchicalHash: ae1f2831}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest, hash: 2522749367,
+  hierarchicalHash: 965e19b7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$A_choice, hash: 2395098976,
+  hierarchicalHash: '125206917'}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$A_date_or_time,
-  hash: 2937505902, hierarchicalHash: 104e0e221}
+  hash: 3278956647, hierarchicalHash: 159cf021e}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$An_input_left_empty,
-  hash: 864090642, hierarchicalHash: 894b13c5}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Day, hash: 568504064,
-  hierarchicalHash: 77acc8b3}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Hidden, hash: 2641734706,
-  hierarchicalHash: f33fc5e5}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Maybe, hash: 3108171744,
-  hierarchicalHash: 10f0d0993}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Moment, hash: 3931026804,
-  hierarchicalHash: 14018cf27}
+  hash: 2811370724, hierarchicalHash: 13df0369b}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Day, hash: 1015721732,
+  hierarchicalHash: d2e8c8bb}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Hidden, hash: 3085282358,
+  hierarchicalHash: 14e43c5ed}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Maybe, hash: 3615682532,
+  hierarchicalHash: 16de1099b}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Moment, hash: 87405944,
+  hierarchicalHash: 9b93cf2f}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$NotARecord,
-  hash: 3428289441, hierarchicalHash: 12221a554}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Number, hash: 121222293,
-  hierarchicalHash: 5d03ce48}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Numbers, hash: 1987898399,
-  hierarchicalHash: cc4705d2}
+  hash: 3562769317, hierarchicalHash: 16ab9a55c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Number, hash: 571585689,
+  hierarchicalHash: b86fce50}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Numbers, hash: 2493049891,
+  hierarchicalHash: 12af705da}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$PrimitiveNumber,
-  hash: 2505553436, hierarchicalHash: eb21cfcf}
+  hash: 2954343968, hierarchicalHash: 14675cfd7}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Priorities,
-  hash: 389960972, hierarchicalHash: 6d086ebf}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Priority, hash: 2642178420,
-  hierarchicalHash: f3468b27}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Seconds, hash: 319791893,
-  hierarchicalHash: 68d9bcc8}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Text, hash: 1062512561,
-  hierarchicalHash: 951ec164}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Texts, hash: 2620450389,
-  hierarchicalHash: f1fb0008}
+  hash: 966939920, hierarchicalHash: d0006ec7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Priority, hash: 3029889400,
+  hierarchicalHash: 14af68b2f}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Seconds, hash: 757572377,
+  hierarchicalHash: c385bcd0}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Text, hash: 1502914485,
+  hierarchicalHash: eff2c16c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Texts, hash: 3121669721,
+  hierarchicalHash: 1506f0010}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$The_type_of_the_parameter,
-  hash: 1708898819, hierarchicalHash: bba5d3b6}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Time, hash: 2097263081,
-  hierarchicalHash: d2cbcb9c}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBinding, hash: 2938608558,
-  hierarchicalHash: af279bae}
+  hash: 2253314544, hierarchicalHash: 11cacf3a7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockInputsTest$Time, hash: 2546053613,
+  hierarchicalHash: 12e1fcba4}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBinding, hash: 1795857330,
+  hierarchicalHash: 6b0a9bb2}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBinding$FieldBinding,
-  hash: 1106756923, hierarchicalHash: f11f60e9}
+  hash: 3125527871, hierarchicalHash: 1255660f1}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest,
-  hash: 3063213738, hierarchicalHash: b694eeaa}
+  hash: 3366186670, hierarchicalHash: c8a3eeae}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$ActionIdForm,
-  hash: 1737292791, hierarchicalHash: 11e21eaa1}
+  hash: 2245065723, hierarchicalHash: 14e74eaa9}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$DateForm,
-  hash: 3818704407, hierarchicalHash: 19a31bcc1}
+  hash: 4284534299, hierarchicalHash: 1c804bcc9}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$FileField,
-  hash: 757994920, hierarchicalHash: e3c30452}
+  hash: 1290147244, hierarchicalHash: 1158a045a}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$FirstNameForm,
-  hash: 2566248876, hierarchicalHash: 14f8ac856}
+  hash: 3040205232, hierarchicalHash: 17dd9c85e}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$ListField,
-  hash: 2973633775, hierarchicalHash: 167d2fb99}
+  hash: 3499494643, hierarchicalHash: 19939fba1}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$RichTextField,
-  hash: 423820359, hierarchicalHash: cfd7eaf1}
+  hash: 920845387, hierarchicalHash: ff86eaf9}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$SelectForm,
-  hash: 3281900536, hierarchicalHash: 17a32c2a2}
+  hash: 3750876156, hierarchicalHash: 1a835c2aa}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$SimpleForm,
-  hash: 1545857579, hierarchicalHash: 112b8d8d5}
+  hash: 2056514095, hierarchicalHash: 14337d8dd}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$SingleField,
-  hash: 4003320972, hierarchicalHash: 1a532c336}
+  hash: 179098768, hierarchicalHash: d350c33e}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.BlockParameterBindingTest$TypedForm,
-  hash: 3242258381, hierarchicalHash: 177d5de77}
+  hash: 3758944209, hierarchicalHash: 1a8b0de7f}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBinding,
-  hash: 3184350836, hierarchicalHash: 19b4d1481}
+  hash: 1493980792, hierarchicalHash: acf31489}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
-  hash: 3680808403, hierarchicalHash: db64add3}
+  hash: 942124503, hierarchicalHash: 3827add7}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBinding,
-  hash: 1926581470, hierarchicalHash: 150550aeb}
+  hash: 2426490082, hierarchicalHash: e4880af3}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest,
-  hash: 1402380944, hierarchicalHash: 5396a290}
+  hash: 2209522324, hierarchicalHash: 83b2a294}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBinding,
-  hash: 3647740103, hierarchicalHash: 1b6ebd6d4}
+  hash: 2346589857, hierarchicalHash: dfc4dcb2}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest,
-  hash: 2978342631, hierarchicalHash: b185e6e7}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBinding, hash: 2242469080,
-  hierarchicalHash: 85a95cd8}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory, hash: 1497154990,
-  hierarchicalHash: 593cc5ae}
+  hash: 583403, hierarchicalHash: 8e6eb}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBinding, hash: 2322423004,
+  hierarchicalHash: 8a6d5cdc}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory, hash: 4060923314,
+  hierarchicalHash: f20cc5b2}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-  hash: 1013939970, hierarchicalHash: 3c6f7f02}
+  hash: 4066868998, hierarchicalHash: f2677f06}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest$SimpleForm,
-  hash: 457627984, hierarchicalHash: 57b65852}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.RequestValueBinding, hash: 3716136461,
-  hierarchicalHash: dd7fbe0d}
+  hash: 929487188, hierarchicalHash: 129ce585a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.RequestValueBinding, hash: 1407630865,
+  hierarchicalHash: 53e6be11}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.RequestValueBinding$Reader,
-  hash: 764508933, hierarchicalHash: 10b113912}
+  hash: 1406499593, hierarchicalHash: a7bc391a}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBinding,
-  hash: 3897907802, hierarchicalHash: 1c5d51867}
+  hash: 776493662, hierarchicalHash: 822f186f}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBindingTest,
-  hash: 2892770662, hierarchicalHash: ac6c2d66}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBinding, hash: 3945448519,
-  hierarchicalHash: 1c8aa8254}
+  hash: 994666, hierarchicalHash: f2d6a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBinding, hash: 3004548171,
+  hierarchicalHash: 106fc825c}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest,
-  hash: 3760636505, hierarchicalHash: e026c259}
+  hash: 1278853725, hierarchicalHash: 4c39c25d}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBinding,
-  hash: 229332452, hierarchicalHash: eb2b13f1}
+  hash: 1398232552, hierarchicalHash: a73e13f9}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.TriggerIdParameterBindingTest,
-  hash: 4053454547, hierarchicalHash: f19aced3}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBinding, hash: 359125229,
-  hierarchicalHash: f2e78efa}
+  hash: 1101123287, hierarchicalHash: 41a1ced7}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBinding, hash: 3718500593,
+  hierarchicalHash: 1318a8f02}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest,
-  hash: 2266022677, hierarchicalHash: 8710c315}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBinding, hash: 2218751224,
-  hierarchicalHash: 161bf3305}
+  hash: 4078224153, hierarchicalHash: f314c319}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBinding, hash: 1210742012,
+  hierarchicalHash: 9c11330d}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest,
-  hash: 1849619887, hierarchicalHash: 6e3ef5af}
-- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.Methods, hash: 3070167344, hierarchicalHash: b6ff0930}
-- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest, hash: 965992669,
-  hierarchicalHash: 3993e0dd}
-- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest$TestBean, hash: 1430498707,
-  hierarchicalHash: 8ed78e70}
-- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.Types, hash: 3356035590, hierarchicalHash: c8090a06}
-- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest, hash: 461854728, hierarchicalHash: 1b875808}
-- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest$ThrowingRecord, hash: 1157939316,
-  hierarchicalHash: 608c187c}
-- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest$ValidRecord, hash: 2648354026,
-  hierarchicalHash: b96204f2}
+  hash: 3689608627, hierarchicalHash: dbeaf5b3}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.Methods, hash: 3641709252, hierarchicalHash: d91012c4}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest, hash: 1845747937,
+  hierarchicalHash: 6e03e0e1}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest$TestBean, hash: 1630252439,
+  hierarchicalHash: cf2f8e78}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.Types, hash: 33294858, hierarchicalHash: 1fc0a0a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest, hash: 1768642572,
+  hierarchicalHash: 696b580c}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest$ThrowingRecord, hash: 1619312760,
+  hierarchicalHash: c9f01884}
+- {name: org.jwcarman.slack.bolt.autoconfigure.reflect.TypesTest$ValidRecord, hash: 3119951086,
+  hierarchicalHash: 1236204fa}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizer,
-  hash: 3364442704, hierarchicalHash: c8895250}
+  hash: 2782155348, hierarchicalHash: a5d45254}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizer$Controller,
-  hash: 3148953642, hierarchicalHash: 1843a8a7a}
+  hash: 4173150254, hierarchicalHash: 19e918a82}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizer$Registrar,
-  hash: 220412925, hierarchicalHash: d5ac8e4d}
+  hash: 1208041127, hierarchicalHash: edd590fb}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
-  hash: 4260165320, hierarchicalHash: fdecf6c8}
+  hash: 1600648908, hierarchicalHash: 5f67f6cc}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$A_message_pattern,
-  hash: 3759069295, hierarchicalHash: 1ddfbcf37}
+  hash: 3233019972, hierarchicalHash: 1201bef10}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$Every_annotation_with_a_string_value,
-  hash: 3750724698, hierarchicalHash: 1dd7c7b22}
+  hash: 357344339, hierarchicalHash: 74b49b1f}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$MessageHandler,
-  hash: 4031177476, hierarchicalHash: 1ee33d9cc}
+  hash: 4248494856, hierarchicalHash: 15ca2d9d4}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$PartialPlaceholderHandler,
-  hash: 2223960040, hierarchicalHash: 1827be6b0}
+  hash: 2449403884, hierarchicalHash: f166e6b8}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$PlaceholderHandlers,
-  hash: 836352425, hierarchicalHash: 12fc6b071}
+  hash: 1224063405, hierarchicalHash: a85db079}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$RecordingApp,
-  hash: 3167949690, hierarchicalHash: 255b2ac62}
+  hash: 3650294654, hierarchicalHash: 1d3edac6a}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$RequiredPropertyHandler,
-  hash: 3777751875, hierarchicalHash: 1df18e20b}
+  hash: 3999525703, hierarchicalHash: 14dcbe213}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$When_the_placeholder_is_part_of_the_value,
-  hash: 1152250172, hierarchicalHash: 1429ae804}
+  hash: 2878410956, hierarchicalHash: 10af90798}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$When_the_property_is_missing,
-  hash: 375669412, hierarchicalHash: 11451396c}
-- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, hash: 3793479346,
-  hierarchicalHash: e21be6b2}
+  hash: 1568891825, hierarchicalHash: bceb5a7d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, hash: 1668212406,
+  hierarchicalHash: 636ee6b6}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest$EveryHandler,
-  hash: 561555192, hierarchicalHash: 103948daa}
-- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest, hash: 3443148922,
-  hierarchicalHash: cd3a487a}
+  hash: 1656268540, hierarchicalHash: c6278db2}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest, hash: 1299269758,
+  hierarchicalHash: 4d71487e}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$A_controller_with_an_interface,
-  hash: 608371118, hierarchicalHash: f17d4a28}
+  hash: 4291962269, hierarchicalHash: 14d436e1b}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$A_message_pattern,
-  hash: 1046300843, hierarchicalHash: 10b979125}
+  hash: 2642569032, hierarchicalHash: eaf3afc6}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$A_package_private_controller,
-  hash: 1571242949, hierarchicalHash: 12ae18c3f}
+  hash: 1619813034, hierarchicalHash: adfdab28}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$A_return_type_Slack_cannot_use,
-  hash: 400177378, hierarchicalHash: e514815c}
+  hash: 2246531675, hierarchicalHash: d358a2d9}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$An_exception_from_a_handler,
-  hash: 4046567902, hierarchicalHash: 1be6c0258}
+  hash: 1345248909, hierarchicalHash: 9da0270b}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$AsyncReturn,
-  hash: 3162450640, hierarchicalHash: 189b9734a}
+  hash: 3439798996, hierarchicalHash: 11a787352}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$CatchAllMessages,
-  hash: 792066091, hierarchicalHash: fc7040a5}
+  hash: 1036646447, hierarchicalHash: 8b3b40ad}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$ClassAnnotatedGreeter,
-  hash: 3013593174, hierarchicalHash: 180da10d0}
+  hash: 3442460762, hierarchicalHash: 11aa110d8}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$DuplicateCommands,
-  hash: 239335886, hierarchicalHash: db7e4248}
+  hash: 504101330, hierarchicalHash: 6b7d4250}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$FirstMention,
-  hash: 400029381, hierarchicalHash: e5123f3f}
+  hash: 642774729, hierarchicalHash: 73c13f47}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$Greeter,
-  hash: 4255886756, hierarchicalHash: 1cae5f61e}
+  hash: 112111016, hierarchicalHash: 541ff626}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$HelloMessages,
-  hash: 3877234577, hierarchicalHash: 1b454300b}
+  hash: 4109232021, hierarchicalHash: 1425f3013}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$InterfaceAnnotatedGreeter,
-  hash: 1698199938, hierarchicalHash: 13272c1fc}
+  hash: 2042132870, hierarchicalHash: c729c204}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$PackagePrivateHandlers,
-  hash: 550828519, hierarchicalHash: ee0f4261}
+  hash: 807467499, hierarchicalHash: 7d924269}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$PlainGreeter,
-  hash: 4229394059, hierarchicalHash: 1c951b705}
+  hash: 31878799, hierarchicalHash: 4f57b70d}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$PrimitiveReturn,
-  hash: 3619738930, hierarchicalHash: 1a4fb1dac}
+  hash: 3828667702, hierarchicalHash: 131a61db4}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$ProxiableGreeter,
-  hash: 963292240, hierarchicalHash: 106a4f4ca}
+  hash: 1351789652, hierarchicalHash: 9e03f4d2}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$SecondMention,
-  hash: 3604346929, hierarchicalHash: 1a41040ab}
+  hash: 3848140853, hierarchicalHash: 132cf40b3}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$TextFromAModal,
-  hash: 1989991968, hierarchicalHash: 143d7269a}
+  hash: 2207309348, hierarchicalHash: d10226a2}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$ThrowingHandlers,
-  hash: 3146605881, hierarchicalHash: 188c7adb3}
+  hash: 3558696253, hierarchicalHash: 1218eadbb}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest$Two_handlers_for_the_same_thing,
-  hash: 1762641942, hierarchicalHash: 1364a1090}
-- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest, hash: 1536768903,
-  hierarchicalHash: 5b993b87}
+  hash: 1030023357, hierarchicalHash: 8ad6313b}
+- {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest, hash: 2866887563,
+  hierarchicalHash: aae13b8b}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$A_parameter_the_request_cannot_supply,
-  hash: 347681473, hierarchicalHash: '70526e48'}
+  hash: 737301718, hierarchicalHash: d6d39061}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$A_part_missing_from_the_request,
-  hash: 3554494800, hierarchicalHash: 12f7684d7}
+  hash: 1134126959, hierarchicalHash: ee7aa2fa}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$A_supertype,
-  hash: 1573892706, hierarchicalHash: b968ede9}
+  hash: 1886966123, hierarchicalHash: 11b5a0cf6}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$An_event_handler,
-  hash: 2709348384, hierarchicalHash: fd169ba7}
+  hash: 2972155575, hierarchicalHash: 15c08ba42}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$AnyObject,
-  hash: 2836331935, hierarchicalHash: 104a83926}
+  hash: 3089038755, hierarchicalHash: 16300392e}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$BaseContext,
-  hash: 2301300121, hierarchicalHash: e4c44920}
+  hash: 2563968413, hierarchicalHash: 143b44928}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$BlockOfACommand,
-  hash: 983461849, hierarchicalHash: 9637ab60}
+  hash: 1321889757, hierarchicalHash: f9abab68}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$ButtonInAModal,
-  hash: 3796714418, hierarchicalHash: 13de67f39}
+  hash: 4107355062, hierarchicalHash: 19fb27f41}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$ChannelOfAModal,
-  hash: 2828543398, hierarchicalHash: 10431612d}
+  hash: 3112969642, hierarchicalHash: 1646d6135}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$CharSequenceUser,
-  hash: 3152947713, hierarchicalHash: '117876588'}
+  hash: 3439208965, hierarchicalHash: 177df6590}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$Form,
-  hash: 3174087093, hierarchicalHash: 118c9f53c}
+  hash: 3625499065, hierarchicalHash: 182f9f544}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$Mentions,
-  hash: 233079189, hierarchicalHash: 697dbd1c}
+  hash: 594837913, hierarchicalHash: ce55bd24}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$NarrowPayload,
-  hash: 1229074114, hierarchicalHash: a4db6a49}
+  hash: 1514548934, hierarchicalHash: 105276a51}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$NumericUser,
-  hash: 2927437199, hierarchicalHash: 10a166116}
+  hash: 3216582035, hierarchicalHash: 16a9a611e}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$TextOfAReaction,
-  hash: 1724789043, hierarchicalHash: c2676cba}
+  hash: 2017079607, hierarchicalHash: 1231b6cc2}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$TriggerOfAnEvent,
-  hash: 3506975361, hierarchicalHash: 12ca16e08}
+  hash: 3800052357, hierarchicalHash: 18d616e10}
 files:
 - name: AbstractMethodBinding.java
   classes:
@@ -359,7 +361,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -374,7 +375,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -389,7 +389,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -403,7 +402,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
 - name: ActionValueParameterBinding.java
@@ -434,7 +432,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -449,7 +446,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -464,7 +460,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -479,7 +474,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -494,7 +488,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -509,7 +502,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -524,7 +516,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -539,7 +530,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -554,7 +544,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -569,7 +558,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -584,7 +572,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -599,7 +586,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -614,7 +600,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -628,7 +613,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -644,7 +628,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -658,7 +641,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -674,7 +656,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -684,8 +665,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [15]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest]
     - line: 235
       method: registerEvents
@@ -697,7 +677,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -709,9 +688,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest]/[nested-class:Two_handlers_for_the_same_thing]/[method:fail_at_startup_across_controllers()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 238
       method: lambda$registerEvents$0
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/registrar/AnnotationDrivenAppCustomizer$Controller;Lcom/slack/api/bolt/App;Ljava/lang/reflect/Method;Lorg/jwcarman/slack/bolt/annotation/Event;)V
@@ -720,9 +698,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]/[nested-class:A_parameter_the_request_cannot_supply]/[method:stops_startup_for_the_text_of_an_event_without_text()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 250
       method: lambda$requireText$0
       methodDesc: (Lorg/springframework/core/MethodParameter;)Z
@@ -731,16 +708,16 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]/[nested-class:A_parameter_the_request_cannot_supply]/[method:stops_startup_for_the_text_of_an_event_without_text()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 250
       method: lambda$requireText$0
       methodDesc: (Lorg/springframework/core/MethodParameter;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [6]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 251
       method: requireText
       methodDesc: (Ljava/lang/Class;Ljava/lang/reflect/Method;)V
@@ -749,9 +726,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]/[nested-class:A_parameter_the_request_cannot_supply]/[method:stops_startup_for_the_text_of_an_event_without_text()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 251
       method: requireText
       methodDesc: (Ljava/lang/Class;Ljava/lang/reflect/Method;)V
@@ -771,7 +747,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -785,7 +760,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -799,7 +773,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -813,7 +786,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -827,7 +799,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -1592,8 +1563,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 68
@@ -1606,8 +1576,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 69
@@ -1619,7 +1588,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]/[method:creates_response_method_binding()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+        org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest]
     - line: 71
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBinding;
@@ -1799,9 +1768,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
-        org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 53
       method: invoke
       methodDesc: (Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -1811,8 +1779,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest]/[method:throws_slack_handler_invocation_exception_on_error()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest]
+        org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest]
     - line: 66
       method: failure
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Throwable;)Lorg/jwcarman/slack/bolt/autoconfigure/SlackHandlerInvocationException;
@@ -1822,7 +1789,6 @@ files:
       killingTest: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest]/[method:throws_slack_handler_invocation_exception_on_error()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.reflect.MethodsTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest]
 - name: ParameterBindingFactory.java
   classes:
@@ -1839,7 +1805,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -1854,7 +1819,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
@@ -1880,7 +1844,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 97
@@ -1893,7 +1856,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 101
@@ -1906,7 +1868,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 115
@@ -1920,7 +1881,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 115
@@ -1934,7 +1894,6 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 116
@@ -1958,7 +1917,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 119
@@ -1971,7 +1929,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 122
@@ -1984,7 +1941,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 128
@@ -1997,7 +1953,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 128
@@ -2006,11 +1961,10 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [23]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throws_for_unresolvable_parameter()]
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolves_action_value_annotation()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 129
@@ -2024,7 +1978,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 133
@@ -2037,7 +1990,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 133
       method: resolveParameter
@@ -2049,7 +2001,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 134
       method: resolveParameter
@@ -2111,7 +2062,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 140
       method: resolveParameter
@@ -2123,7 +2073,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 141
       method: lambda$resolveParameter$0
@@ -2133,8 +2082,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolves_request_type()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
     - line: 141
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
@@ -2144,8 +2092,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolves_request_type()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+        org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
     - line: 143
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
@@ -2156,7 +2103,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 143
       method: resolveParameter
@@ -2168,7 +2114,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 144
       method: lambda$resolveParameter$1
@@ -2179,7 +2124,6 @@ files:
       killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolves_context_type()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 144
       method: resolveParameter
@@ -2191,7 +2135,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 161
       method: requestValue
@@ -2203,7 +2146,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 161
@@ -2216,7 +2158,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 164
@@ -2229,7 +2170,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 164
@@ -2242,7 +2182,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 172
@@ -2256,7 +2195,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 178
@@ -2269,7 +2207,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 178
       method: accepts
@@ -2281,7 +2218,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 178
       method: accepts
@@ -2293,7 +2229,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 178
       method: accepts
@@ -2305,7 +2240,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 178
       method: accepts
@@ -2317,7 +2251,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 183
       method: unsupported
@@ -2342,7 +2275,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 43
@@ -2355,7 +2287,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 43
@@ -2368,7 +2299,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 43
@@ -2381,7 +2311,6 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 48
@@ -2563,8 +2492,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]/[method:response_method_binding_passes_through_response()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationDrivenAppCustomizerTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest]
 - name: ResponseUrlParameterBinding.java
   classes:
   - name: org.jwcarman.slack.bolt.autoconfigure.parameter.ResponseUrlParameterBinding
