@@ -24,12 +24,16 @@
     <parent>
         <groupId>org.jwcarman.slack</groupId>
         <artifactId>bolt-spring-boot</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <version>0.4.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>bolt-spring-boot-starter</artifactId>
     <name>Bolt Spring Boot - Starter</name>
     <description>Spring Boot starter for the Slack Bolt Java SDK</description>
+
+    <properties>
+        <automatic.module.name>org.jwcarman.slack.bolt.starter</automatic.module.name>
+    </properties>
 
     <dependencies>
         <dependency>

@@ -18,6 +18,8 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 
@@ -28,12 +30,13 @@ import com.slack.api.model.event.AppMentionEvent;
 import com.slack.api.model.event.FileDeletedEvent;
 import com.slack.api.model.event.MessageEvent;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class MessageTextParameterBindingTest {
 
   private final ParameterBinding binding = new MessageTextParameterBinding();
 
   @Test
-  void extractsFromMessageEvent() {
+  void extracts_from_message_event() {
     MessageEvent event = new MessageEvent();
     event.setText("hello from message");
     MessagePayload payload = new MessagePayload();
@@ -42,7 +45,7 @@ class MessageTextParameterBindingTest {
   }
 
   @Test
-  void extractsFromAppMentionEvent() {
+  void extracts_from_app_mention_event() {
     AppMentionEvent event = new AppMentionEvent();
     event.setText("hey bot");
     AppMentionPayload payload = new AppMentionPayload();
@@ -51,7 +54,7 @@ class MessageTextParameterBindingTest {
   }
 
   @Test
-  void throwsForUnsupportedEventType() {
+  void throws_for_unsupported_event_type() {
     FileDeletedEvent event = new FileDeletedEvent();
     FileDeletedPayload payload = new FileDeletedPayload();
     payload.setEvent(event);
@@ -60,7 +63,7 @@ class MessageTextParameterBindingTest {
   }
 
   @Test
-  void throwsForUnsupportedRequest() {
+  void throws_for_unsupported_request() {
     var req = TestRequests.slashCommand("text=hello");
     assertThatThrownBy(() -> binding.resolve(req, null))
         .isInstanceOf(IllegalArgumentException.class);

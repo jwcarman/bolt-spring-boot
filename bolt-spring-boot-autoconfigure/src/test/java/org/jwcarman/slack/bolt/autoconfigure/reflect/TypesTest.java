@@ -18,14 +18,17 @@ package org.jwcarman.slack.bolt.autoconfigure.reflect;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class TypesTest {
 
   public record ValidRecord(String name, int age) {}
 
   @Test
-  void newRecordConstructsSuccessfully() {
+  void new_record_constructs_successfully() {
     var result = Types.newRecord(ValidRecord.class, new Object[] {"Alice", 30});
     assertThat(result).isInstanceOf(ValidRecord.class);
     var validRecord = (ValidRecord) result;
@@ -40,54 +43,54 @@ class TypesTest {
   }
 
   @Test
-  void newRecordThrowsWhenConstructorFails() {
+  void new_record_throws_when_constructor_fails() {
     assertThatThrownBy(() -> Types.newRecord(ThrowingRecord.class, new Object[] {"test"}))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("ThrowingRecord");
   }
 
   @Test
-  void returnsZeroForInt() {
+  void returns_zero_for_int() {
     assertThat(Types.nullValue(int.class)).isEqualTo(0);
   }
 
   @Test
-  void returnsZeroForLong() {
+  void returns_zero_for_long() {
     assertThat(Types.nullValue(long.class)).isEqualTo(0L);
   }
 
   @Test
-  void returnsZeroForShort() {
+  void returns_zero_for_short() {
     assertThat(Types.nullValue(short.class)).isEqualTo((short) 0);
   }
 
   @Test
-  void returnsZeroForByte() {
+  void returns_zero_for_byte() {
     assertThat(Types.nullValue(byte.class)).isEqualTo((byte) 0);
   }
 
   @Test
-  void returnsZeroForDouble() {
+  void returns_zero_for_double() {
     assertThat(Types.nullValue(double.class)).isEqualTo(0.0);
   }
 
   @Test
-  void returnsZeroForFloat() {
+  void returns_zero_for_float() {
     assertThat(Types.nullValue(float.class)).isEqualTo(0.0f);
   }
 
   @Test
-  void returnsNullCharForChar() {
+  void returns_null_char_for_char() {
     assertThat(Types.nullValue(char.class)).isEqualTo('\0');
   }
 
   @Test
-  void returnsFalseForBoolean() {
+  void returns_false_for_boolean() {
     assertThat(Types.nullValue(boolean.class)).isEqualTo(false);
   }
 
   @Test
-  void returnsNullForReferenceType() {
+  void returns_null_for_reference_type() {
     assertThat(Types.nullValue(String.class)).isNull();
   }
 }

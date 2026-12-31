@@ -17,6 +17,8 @@ package org.jwcarman.slack.bolt.autoconfigure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
@@ -31,6 +33,7 @@ import com.slack.api.bolt.context.builtin.SlashCommandContext;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.response.Response;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class SlackAppIntegrationTest {
 
   private final WebApplicationContextRunner contextRunner =
@@ -43,7 +46,7 @@ class SlackAppIntegrationTest {
               "slack.scope=chat:write,commands");
 
   @Test
-  void fullAutoConfigurationWithAnnotatedHandlers() {
+  void full_auto_configuration_with_annotated_handlers() {
     contextRunner
         .withUserConfiguration(TestHandlers.class)
         .run(
@@ -57,7 +60,7 @@ class SlackAppIntegrationTest {
   }
 
   @Test
-  void customServletPaths() {
+  void custom_servlet_paths() {
     contextRunner
         .withPropertyValues(
             "slack.events-path=/custom/events",
@@ -74,7 +77,7 @@ class SlackAppIntegrationTest {
   }
 
   @Test
-  void programmaticCustomizerWorksAlongsideAnnotations() {
+  void programmatic_customizer_works_alongside_annotations() {
     contextRunner
         .withUserConfiguration(TestHandlers.class, ProgrammaticCustomizerConfig.class)
         .run(
@@ -85,7 +88,7 @@ class SlackAppIntegrationTest {
   }
 
   @Test
-  void annotatedOnlyParametersRegisterSuccessfully() {
+  void annotated_only_parameters_register_successfully() {
     contextRunner
         .withUserConfiguration(AnnotatedOnlyHandlers.class)
         .run(
@@ -96,7 +99,7 @@ class SlackAppIntegrationTest {
   }
 
   @Test
-  void mixedAnnotatedAndRawParametersRegisterSuccessfully() {
+  void mixed_annotated_and_raw_parameters_register_successfully() {
     contextRunner
         .withUserConfiguration(MixedHandlers.class)
         .run(

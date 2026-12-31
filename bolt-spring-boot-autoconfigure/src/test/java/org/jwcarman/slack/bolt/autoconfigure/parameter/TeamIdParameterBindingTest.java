@@ -18,21 +18,24 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class TeamIdParameterBindingTest {
 
   private final ParameterBinding binding = new TeamIdParameterBinding();
 
   @Test
-  void extractsFromSlashCommand() {
+  void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("team_id=T12345");
     assertThat(binding.resolve(req, null)).isEqualTo("T12345");
   }
 
   @Test
-  void extractsFromBlockAction() {
+  void extracts_from_block_action() {
     var req =
         TestRequests.blockAction(
             """
@@ -41,7 +44,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromViewSubmission() {
+  void extracts_from_view_submission() {
     var req =
         TestRequests.viewSubmission(
             """
@@ -51,7 +54,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromGlobalShortcut() {
+  void extracts_from_global_shortcut() {
     var req =
         TestRequests.globalShortcut(
             """
@@ -60,7 +63,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromMessageShortcut() {
+  void extracts_from_message_shortcut() {
     var req =
         TestRequests.messageShortcut(
             """
@@ -69,7 +72,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogSubmission() {
+  void extracts_from_dialog_submission() {
     var req =
         TestRequests.dialogSubmission(
             """
@@ -78,7 +81,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogSuggestion() {
+  void extracts_from_dialog_suggestion() {
     var req =
         TestRequests.dialogSuggestion(
             """
@@ -87,7 +90,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogCancellation() {
+  void extracts_from_dialog_cancellation() {
     var req =
         TestRequests.dialogCancellation(
             """
@@ -96,7 +99,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromAttachmentAction() {
+  void extracts_from_attachment_action() {
     var req =
         TestRequests.attachmentAction(
             """
@@ -105,7 +108,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromBlockSuggestion() {
+  void extracts_from_block_suggestion() {
     var req =
         TestRequests.blockSuggestion(
             """
@@ -114,7 +117,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromViewClosed() {
+  void extracts_from_view_closed() {
     var req =
         TestRequests.viewClosed(
             """
@@ -123,7 +126,7 @@ class TeamIdParameterBindingTest {
   }
 
   @Test
-  void throwsForUnsupportedRequest() {
+  void throws_for_unsupported_request() {
     assertThatThrownBy(() -> binding.resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }

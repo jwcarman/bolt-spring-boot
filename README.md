@@ -75,10 +75,12 @@ The [example app](bolt-spring-boot-example) is a runnable Slack app with a manif
 | Starter | `bolt-spring-boot-starter` | Dependency aggregator (add this to your project) |
 | Example | `bolt-spring-boot-example` | Runnable example app (not published) |
 
-The annotations module has minimal dependencies, so libraries that define handler interfaces
-can depend on it without pulling in the full auto-configuration.
+A library that defines handler interfaces can depend on the annotations module alone. It brings in
+Bolt and Spring, but not Spring Boot or the auto-configuration.
 
 ## Acknowledgements
+
+This is a community project. It is not affiliated with or endorsed by Slack.
 
 Mutation testing runs on [PIT](https://pitest.org) with [Arcmutate](https://www.arcmutate.com),
 which reports surviving mutants on every pull request. Arcmutate provides bolt-spring-boot's licence free

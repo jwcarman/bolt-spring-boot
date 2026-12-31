@@ -17,12 +17,15 @@ package org.jwcarman.slack.bolt.autoconfigure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestPropertySource;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 @SpringBootTest(classes = SlackPropertiesTest.Config.class)
 @TestPropertySource(
     properties = {
@@ -46,7 +49,7 @@ class SlackPropertiesTest {
   @Autowired private SlackProperties properties;
 
   @Test
-  void bindsAllProperties() {
+  void binds_all_properties() {
     assertThat(properties.getClientId()).isEqualTo("test-client-id");
     assertThat(properties.getClientSecret()).isEqualTo("test-client-secret");
     assertThat(properties.getSigningSecret()).isEqualTo("test-signing-secret");
@@ -61,7 +64,7 @@ class SlackPropertiesTest {
   }
 
   @Test
-  void hasDefaults() {
+  void has_defaults() {
     SlackProperties defaults = new SlackProperties();
     assertThat(defaults.getEventsPath()).isEqualTo(SlackProperties.DEFAULT_EVENTS_PATH);
     assertThat(defaults.getOauthInstallPath())

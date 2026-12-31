@@ -20,6 +20,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.reflect.Method;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 import org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBinding;
@@ -28,7 +30,7 @@ import com.slack.api.bolt.context.builtin.SlashCommandContext;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.response.Response;
 
-@SuppressWarnings("unused")
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class AbstractMethodBindingTest {
 
   // --- Test helper bean as a public static class so reflection can access it ---
@@ -55,7 +57,7 @@ class AbstractMethodBindingTest {
   private final TestBean bean = new TestBean();
 
   @Test
-  void rejectsMethodWithWrongReturnType() throws Exception {
+  void rejects_method_with_wrong_return_type() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("wrongReturnType");
     assertThatThrownBy(
             () ->
@@ -65,7 +67,7 @@ class AbstractMethodBindingTest {
   }
 
   @Test
-  void responseMethodBindingPassesThroughResponse() throws Exception {
+  void response_method_binding_passes_through_response() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("responseHandler");
     var binding =
         new ResponseMethodBinding<SlashCommandRequest, SlashCommandContext>(
@@ -78,7 +80,7 @@ class AbstractMethodBindingTest {
   }
 
   @Test
-  void stringMethodBindingReturnsOkResponse() throws Exception {
+  void string_method_binding_returns_ok_response() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("stringHandler");
     var binding =
         new StringMethodBinding<SlashCommandRequest, SlashCommandContext>(
@@ -92,7 +94,7 @@ class AbstractMethodBindingTest {
   }
 
   @Test
-  void voidMethodBindingCallsCtxAck() throws Exception {
+  void void_method_binding_calls_ctx_ack() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("voidHandler");
     var binding =
         new VoidMethodBinding<SlashCommandRequest, SlashCommandContext>(
@@ -106,7 +108,7 @@ class AbstractMethodBindingTest {
   }
 
   @Test
-  void jsonMethodBindingSerializesToJson() throws Exception {
+  void json_method_binding_serializes_to_json() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("stringHandler");
     var binding =
         new JsonMethodBinding<SlashCommandRequest, SlashCommandContext>(

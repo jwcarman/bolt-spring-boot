@@ -18,21 +18,24 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ChannelIdParameterBindingTest {
 
   private final ParameterBinding binding = new ChannelIdParameterBinding();
 
   @Test
-  void extractsFromSlashCommand() {
+  void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("channel_id=C12345");
     assertThat(binding.resolve(req, null)).isEqualTo("C12345");
   }
 
   @Test
-  void extractsFromBlockAction() {
+  void extracts_from_block_action() {
     var req =
         TestRequests.blockAction(
             """
@@ -41,7 +44,7 @@ class ChannelIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromMessageShortcut() {
+  void extracts_from_message_shortcut() {
     var req =
         TestRequests.messageShortcut(
             """
@@ -50,7 +53,7 @@ class ChannelIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogSubmission() {
+  void extracts_from_dialog_submission() {
     var req =
         TestRequests.dialogSubmission(
             """
@@ -59,7 +62,7 @@ class ChannelIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogSuggestion() {
+  void extracts_from_dialog_suggestion() {
     var req =
         TestRequests.dialogSuggestion(
             """
@@ -68,7 +71,7 @@ class ChannelIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogCancellation() {
+  void extracts_from_dialog_cancellation() {
     var req =
         TestRequests.dialogCancellation(
             """
@@ -77,7 +80,7 @@ class ChannelIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromAttachmentAction() {
+  void extracts_from_attachment_action() {
     var req =
         TestRequests.attachmentAction(
             """
@@ -86,7 +89,7 @@ class ChannelIdParameterBindingTest {
   }
 
   @Test
-  void extractsFromBlockSuggestion() {
+  void extracts_from_block_suggestion() {
     var req =
         TestRequests.blockSuggestion(
             """
@@ -95,7 +98,7 @@ class ChannelIdParameterBindingTest {
   }
 
   @Test
-  void throwsForUnsupportedRequest() {
+  void throws_for_unsupported_request() {
     assertThatThrownBy(() -> binding.resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }

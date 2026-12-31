@@ -19,8 +19,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -32,6 +35,7 @@ import org.springframework.core.convert.support.DefaultConversionService;
 import com.slack.api.model.File;
 import com.slack.api.model.block.RichTextBlock;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class BlockParameterBindingTest {
 
   private final DefaultConversionService conversionService = new DefaultConversionService();
@@ -39,7 +43,7 @@ class BlockParameterBindingTest {
   public record SimpleForm(String title, String description) {}
 
   @Test
-  void bindsRecordFromViewState() {
+  void binds_record_from_view_state() {
     var binding = new BlockParameterBinding("simple-form", SimpleForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -54,7 +58,7 @@ class BlockParameterBindingTest {
   }
 
   @Test
-  void bindsWithConventionBasedBlockName() {
+  void binds_with_convention_based_block_name() {
     // Java name "simpleForm" should match "simple-form" via kebab-case
     var binding = new BlockParameterBinding("simpleForm", SimpleForm.class, conversionService);
     var req =
@@ -71,7 +75,7 @@ class BlockParameterBindingTest {
   public record TypedForm(String name, Integer age) {}
 
   @Test
-  void convertsTypesViaConversionService() {
+  void converts_types_via_conversion_service() {
     var binding = new BlockParameterBinding("typed-form", TypedForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -86,7 +90,7 @@ class BlockParameterBindingTest {
   }
 
   @Test
-  void handlesDatePicker() {
+  void handles_date_picker() {
     var binding = new BlockParameterBinding("date-block", DateForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -102,7 +106,7 @@ class BlockParameterBindingTest {
   public record DateForm(String selected) {}
 
   @Test
-  void handlesStaticSelect() {
+  void handles_static_select() {
     var binding = new BlockParameterBinding("select-block", SelectForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -149,7 +153,7 @@ class BlockParameterBindingTest {
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("singleValueInputTypes")
-  void handlesSingleValueInputType(String typeName, String valueJson, String expected) {
+  void handles_single_value_input_type(String typeName, String valueJson, String expected) {
     var binding = new BlockParameterBinding("b", SingleField.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -163,7 +167,7 @@ class BlockParameterBindingTest {
   }
 
   @Test
-  void handlesNumberInputWithConversion() {
+  void handles_number_input_with_conversion() {
     var binding = new BlockParameterBinding("b", TypedForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -203,7 +207,7 @@ class BlockParameterBindingTest {
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("multiValueInputTypes")
-  void handlesMultiValueInputType(String typeName, String valueJson, List<String> expected) {
+  void handles_multi_value_input_type(String typeName, String valueJson, List<String> expected) {
     var binding = new BlockParameterBinding("b", ListField.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -219,7 +223,7 @@ class BlockParameterBindingTest {
   public record RichTextField(RichTextBlock value) {}
 
   @Test
-  void handlesRichTextInput() {
+  void handles_rich_text_input() {
     var binding = new BlockParameterBinding("b", RichTextField.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -234,7 +238,7 @@ class BlockParameterBindingTest {
   public record FileField(List<File> value) {}
 
   @Test
-  void handlesFileInput() {
+  void handles_file_input() {
     var binding = new BlockParameterBinding("b", FileField.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -252,7 +256,7 @@ class BlockParameterBindingTest {
   public record ActionIdForm(@ActionId("custom-action") String title) {}
 
   @Test
-  void bindsWithExplicitActionId() {
+  void binds_with_explicit_action_id() {
     var binding = new BlockParameterBinding("b", ActionIdForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -265,7 +269,7 @@ class BlockParameterBindingTest {
   }
 
   @Test
-  void throwsWhenExplicitActionIdNotFound() {
+  void throws_when_explicit_action_id_not_found() {
     var binding = new BlockParameterBinding("b", ActionIdForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -281,7 +285,7 @@ class BlockParameterBindingTest {
   // --- Name resolution coverage ---
 
   @Test
-  void resolvesBySnakeCase() {
+  void resolves_by_snake_case() {
     // Record field "firstName" should match "first_name"
     var binding = new BlockParameterBinding("b", FirstNameForm.class, conversionService);
     var req =
@@ -297,7 +301,7 @@ class BlockParameterBindingTest {
   public record FirstNameForm(String firstName) {}
 
   @Test
-  void resolvesByCaseInsensitive() {
+  void resolves_by_case_insensitive() {
     // Record field "title" should match "TITLE"
     var binding = new BlockParameterBinding("b", SingleField.class, conversionService);
     var req =
@@ -311,14 +315,14 @@ class BlockParameterBindingTest {
   }
 
   @Test
-  void resolveNameReturnsEmptyWhenNoMatch() {
+  void resolve_name_returns_empty_when_no_match() {
     // Directly test the static method
-    var result = BlockParameterBinding.resolveName("myField", java.util.Set.of("unrelated"));
+    var result = BlockParameterBinding.resolveName("myField", Set.of("unrelated"));
     assertThat(result).isEmpty();
   }
 
   @Test
-  void handlesUnknownInputType() {
+  void handles_unknown_input_type() {
     var binding = new BlockParameterBinding("b", SingleField.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -332,7 +336,7 @@ class BlockParameterBindingTest {
   }
 
   @Test
-  void throwsWhenBlockNotFound() {
+  void throws_when_block_not_found() {
     var binding = new BlockParameterBinding("missing-block", SimpleForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -347,7 +351,7 @@ class BlockParameterBindingTest {
   }
 
   @Test
-  void throwsWhenFieldNotFound() {
+  void throws_when_field_not_found() {
     var binding = new BlockParameterBinding("my-block", SimpleForm.class, conversionService);
     var req =
         TestRequests.viewSubmission(
@@ -362,7 +366,7 @@ class BlockParameterBindingTest {
   }
 
   @Test
-  void throwsForUnsupportedRequestType() {
+  void throws_for_unsupported_request_type() {
     var binding = new BlockParameterBinding("block", SimpleForm.class, conversionService);
     var req = TestRequests.slashCommand("text=hello");
 

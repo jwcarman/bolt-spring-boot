@@ -18,21 +18,24 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class UserNameParameterBindingTest {
 
   private final ParameterBinding binding = new UserNameParameterBinding();
 
   @Test
-  void extractsFromSlashCommand() {
+  void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("user_name=jsmith");
     assertThat(binding.resolve(req, null)).isEqualTo("jsmith");
   }
 
   @Test
-  void extractsFromBlockAction() {
+  void extracts_from_block_action() {
     // BlockActionPayload.User uses "username" field
     var req =
         TestRequests.blockAction(
@@ -42,7 +45,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogSubmission() {
+  void extracts_from_dialog_submission() {
     // DialogSubmissionPayload.User uses "name" field
     var req =
         TestRequests.dialogSubmission(
@@ -52,7 +55,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogSuggestion() {
+  void extracts_from_dialog_suggestion() {
     var req =
         TestRequests.dialogSuggestion(
             """
@@ -61,7 +64,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogCancellation() {
+  void extracts_from_dialog_cancellation() {
     var req =
         TestRequests.dialogCancellation(
             """
@@ -70,7 +73,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromAttachmentAction() {
+  void extracts_from_attachment_action() {
     // AttachmentActionPayload.User uses "name" field
     var req =
         TestRequests.attachmentAction(
@@ -80,7 +83,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromBlockSuggestion() {
+  void extracts_from_block_suggestion() {
     // BlockSuggestionPayload.User has both "name" and "username"; binding uses getName()
     var req =
         TestRequests.blockSuggestion(
@@ -90,7 +93,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromViewSubmission() {
+  void extracts_from_view_submission() {
     // ViewSubmissionPayload.User uses "name" field
     var req =
         TestRequests.viewSubmission(
@@ -101,7 +104,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromViewClosed() {
+  void extracts_from_view_closed() {
     var req =
         TestRequests.viewClosed(
             """
@@ -110,7 +113,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromGlobalShortcut() {
+  void extracts_from_global_shortcut() {
     // GlobalShortcutPayload.User uses "username" field
     var req =
         TestRequests.globalShortcut(
@@ -120,7 +123,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void extractsFromMessageShortcut() {
+  void extracts_from_message_shortcut() {
     // MessageShortcutPayload.User uses "name" field
     var req =
         TestRequests.messageShortcut(
@@ -130,7 +133,7 @@ class UserNameParameterBindingTest {
   }
 
   @Test
-  void throwsForUnsupportedRequest() {
+  void throws_for_unsupported_request() {
     assertThatThrownBy(() -> binding.resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }

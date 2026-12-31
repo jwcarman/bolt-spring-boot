@@ -21,6 +21,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.lang.reflect.Method;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -47,7 +49,7 @@ import com.slack.api.bolt.request.builtin.BlockActionRequest;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
-@SuppressWarnings("unused")
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ParameterBindingFactoryTest {
 
   private final ParameterBindingFactory factory =
@@ -143,7 +145,7 @@ class ParameterBindingFactoryTest {
 
   @ParameterizedTest
   @MethodSource("annotationBindings")
-  void resolvesAnnotationBinding(String methodName, String formData, String expected)
+  void resolves_annotation_binding(String methodName, String formData, String expected)
       throws Exception {
     Method method = getClass().getDeclaredMethod(methodName, String.class);
     ParameterBinding[] bindings =
@@ -154,7 +156,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void resolvesActionValueAnnotation() throws Exception {
+  void resolves_action_value_annotation() throws Exception {
     Method method = getClass().getDeclaredMethod("actionValueMethod", String.class);
     ParameterBinding[] bindings =
         factory.createBindings(method, BlockActionRequest.class, ActionContext.class);
@@ -162,7 +164,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void resolvesMessageTextAnnotation() throws Exception {
+  void resolves_message_text_annotation() throws Exception {
     Method method = getClass().getDeclaredMethod("messageTextMethod", String.class);
     ParameterBinding[] bindings =
         factory.createBindings(method, EventsApiPayload.class, EventContext.class);
@@ -170,7 +172,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void resolvesBlockWithExplicitName() throws Exception {
+  void resolves_block_with_explicit_name() throws Exception {
     Method method = getClass().getDeclaredMethod("blockWithExplicitName", SimpleForm.class);
     ParameterBinding[] bindings =
         factory.createBindings(method, ViewSubmissionRequest.class, ViewSubmissionContext.class);
@@ -179,7 +181,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void resolvesBlockWithDefaultName() throws Exception {
+  void resolves_block_with_default_name() throws Exception {
     Method method = getClass().getDeclaredMethod("blockWithDefaultName", SimpleForm.class);
     ParameterBinding[] bindings =
         factory.createBindings(method, ViewSubmissionRequest.class, ViewSubmissionContext.class);
@@ -188,7 +190,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void resolvesRequestType() throws Exception {
+  void resolves_request_type() throws Exception {
     Method method = getClass().getDeclaredMethod("requestTypeMethod", SlashCommandRequest.class);
     ParameterBinding[] bindings =
         factory.createBindings(method, SlashCommandRequest.class, SlashCommandContext.class);
@@ -198,7 +200,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void resolvesContextType() throws Exception {
+  void resolves_context_type() throws Exception {
     Method method = getClass().getDeclaredMethod("contextTypeMethod", SlashCommandContext.class);
     ParameterBinding[] bindings =
         factory.createBindings(method, SlashCommandRequest.class, SlashCommandContext.class);
@@ -208,7 +210,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void throwsForUnresolvableParameter() throws Exception {
+  void throws_for_unresolvable_parameter() throws Exception {
     Method method = getClass().getDeclaredMethod("unresolvableMethod", String.class);
     assertThatThrownBy(
             () ->
@@ -218,7 +220,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void returnsEmptyBindingsForNoParams() throws Exception {
+  void returns_empty_bindings_for_no_params() throws Exception {
     Method method = getClass().getDeclaredMethod("noParamsMethod");
     ParameterBinding[] bindings =
         factory.createBindings(method, SlashCommandRequest.class, SlashCommandContext.class);
@@ -228,14 +230,14 @@ class ParameterBindingFactoryTest {
   // --- resolve(ParameterBinding[], request, context) tests ---
 
   @Test
-  void resolveEmptyArrayReturnsEmptyArray() {
+  void resolve_empty_array_returns_empty_array() {
     Object[] result =
         ParameterBindingFactory.resolve(ParameterBindingFactory.EMPTY_BINDINGS, null, null);
     assertThat(result).isSameAs(ParameterBindingFactory.EMPTY_PARAMETERS);
   }
 
   @Test
-  void resolveBindingsInOrder() {
+  void resolve_bindings_in_order() {
     ParameterBinding first = (req, ctx) -> "first";
     ParameterBinding second = (req, ctx) -> "second";
     Object[] result =
@@ -244,7 +246,7 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
-  void resolveMultipleAnnotatedParams() throws Exception {
+  void resolve_multiple_annotated_params() throws Exception {
     Method method = getClass().getDeclaredMethod("multiParamMethod", String.class, String.class);
     ParameterBinding[] bindings =
         factory.createBindings(method, SlashCommandRequest.class, SlashCommandContext.class);
