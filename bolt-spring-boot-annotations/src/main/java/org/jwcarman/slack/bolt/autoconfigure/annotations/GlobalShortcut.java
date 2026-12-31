@@ -34,6 +34,8 @@ public @interface GlobalShortcut {
   /**
    * The callback ID to handle.
    *
+   * <p>{@code ${...}} property placeholders are resolved.
+   *
    * @return the callback ID
    */
   String value();

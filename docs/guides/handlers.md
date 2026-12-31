@@ -34,6 +34,25 @@ public void onMention(EventsApiPayload<AppMentionEvent> payload, EventContext ct
 }
 ```
 
+## Property placeholders
+
+Every value in that table except `@Event`'s, which is a class, can hold `${...}` placeholders. They
+are resolved against the application's properties, as in `@Scheduled` or `@RequestMapping`:
+
+```java
+@SlashCommand("${myapp.commands.hello:/hello}")
+public String hello(@UserName String name) {
+  return "Hello, " + name + "!";
+}
+```
+
+Here `myapp.commands.hello` names the command, and `/hello` is the default. That lets a development
+and a production app share a workspace, each with its own command names. A placeholder with no
+default whose property is not set stops the application from starting.
+
+In `@Message`, placeholders are resolved before the pattern is compiled, so a property can hold part
+of a regular expression. `#{...}` expressions are not supported.
+
 ## Return types
 
 | Return type | What Slack gets |

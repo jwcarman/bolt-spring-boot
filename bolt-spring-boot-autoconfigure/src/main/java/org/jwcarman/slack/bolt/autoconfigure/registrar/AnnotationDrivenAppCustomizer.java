@@ -70,7 +70,8 @@ import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
 /**
  * Scans for {@link SlackController}-annotated beans and registers their handler methods with the
- * Bolt {@link App}.
+ * Bolt {@link App}. {@code ${...}} placeholders in the annotations' values are resolved against the
+ * application's properties.
  */
 public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
 
@@ -122,7 +123,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, SlashCommandRequest.class, SlashCommandContext.class);
-          app.command(annotation.value(), binding::invoke);
+          app.command(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -145,7 +146,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, BlockActionRequest.class, ActionContext.class);
-          app.blockAction(annotation.value(), binding::invoke);
+          app.blockAction(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -157,7 +158,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, BlockSuggestionRequest.class, BlockSuggestionContext.class);
-          app.blockSuggestion(annotation.value(), binding::invoke);
+          app.blockSuggestion(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -169,7 +170,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, GlobalShortcutRequest.class, GlobalShortcutContext.class);
-          app.globalShortcut(annotation.value(), binding::invoke);
+          app.globalShortcut(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -181,7 +182,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, MessageShortcutRequest.class, MessageShortcutContext.class);
-          app.messageShortcut(annotation.value(), binding::invoke);
+          app.messageShortcut(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -193,7 +194,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, ViewSubmissionRequest.class, ViewSubmissionContext.class);
-          app.viewSubmission(annotation.value(), binding::invoke);
+          app.viewSubmission(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -205,7 +206,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, ViewClosedRequest.class, DefaultContext.class);
-          app.viewClosed(annotation.value(), binding::invoke);
+          app.viewClosed(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -216,7 +217,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
         (annotation, method) -> {
           var binding =
               methodBindingFactory.create(bean, method, EventsApiPayload.class, EventContext.class);
-          app.message(Pattern.compile(annotation.value()), binding::invoke);
+          app.message(Pattern.compile(resolve(annotation.value())), binding::invoke);
         });
   }
 
@@ -228,7 +229,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, DialogSubmissionRequest.class, DialogSubmissionContext.class);
-          app.dialogSubmission(annotation.value(), binding::invoke);
+          app.dialogSubmission(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -240,7 +241,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, DialogSuggestionRequest.class, DialogSuggestionContext.class);
-          app.dialogSuggestion(annotation.value(), binding::invoke);
+          app.dialogSuggestion(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -252,7 +253,7 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, DialogCancellationRequest.class, DialogCancellationContext.class);
-          app.dialogCancellation(annotation.value(), binding::invoke);
+          app.dialogCancellation(resolve(annotation.value()), binding::invoke);
         });
   }
 
@@ -264,8 +265,13 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           var binding =
               methodBindingFactory.create(
                   bean, method, AttachmentActionRequest.class, AttachmentActionContext.class);
-          app.attachmentAction(annotation.value(), binding::invoke);
+          app.attachmentAction(resolve(annotation.value()), binding::invoke);
         });
+  }
+
+  /** Replaces the {@code ${...}} placeholders in an annotation's value. */
+  private String resolve(String value) {
+    return applicationContext.getEnvironment().resolveRequiredPlaceholders(value);
   }
 
   private <A extends Annotation> void scanAndRegister(
