@@ -16,7 +16,8 @@ in use. The rules an agent needs:
   `@SlashCommand`, `@Event`, `@Message`, `@BlockAction`, `@BlockSuggestion`, `@GlobalShortcut`,
   `@MessageShortcut`, `@ViewSubmission`, `@ViewClosed`, `@DialogSubmission`, `@DialogSuggestion`,
   `@DialogCancellation` and `@AttachmentAction`. `@Event` takes an event class, `@Message` a regular
-  expression, the others an ID or command name.
+  expression, the others an ID or command name. All but `@Event` resolve `${property:default}`
+  placeholders (not in 0.3.0 or earlier).
 - The parameter annotations are in the `annotations.bind` package. `@UserId`, `@UserName`, `@TeamId`,
   `@ChannelId`, `@TriggerId` and `@ResponseUrl` do not work in `@Event` or `@Message` handlers, and
   an unsupported combination throws `IllegalArgumentException` when the handler is called, not at

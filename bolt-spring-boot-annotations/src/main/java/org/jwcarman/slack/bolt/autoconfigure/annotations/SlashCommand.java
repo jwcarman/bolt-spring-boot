@@ -33,6 +33,8 @@ public @interface SlashCommand {
   /**
    * The slash command to handle (e.g., {@code "/deploy"}).
    *
+   * <p>{@code ${...}} property placeholders are resolved.
+   *
    * @return the slash command pattern
    */
   String value();

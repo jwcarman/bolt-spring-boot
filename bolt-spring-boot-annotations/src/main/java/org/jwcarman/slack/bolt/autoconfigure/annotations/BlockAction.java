@@ -34,6 +34,8 @@ public @interface BlockAction {
   /**
    * The action ID to handle.
    *
+   * <p>{@code ${...}} property placeholders are resolved.
+   *
    * @return the action ID
    */
   String value();

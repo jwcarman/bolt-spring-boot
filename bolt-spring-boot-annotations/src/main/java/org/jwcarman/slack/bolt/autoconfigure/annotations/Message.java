@@ -34,6 +34,8 @@ public @interface Message {
   /**
    * The regex pattern to match against message text.
    *
+   * <p>{@code ${...}} property placeholders are resolved before the result is compiled.
+   *
    * @return the regex pattern
    */
   String value();

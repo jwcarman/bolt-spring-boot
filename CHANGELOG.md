@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
+- `${...}` property placeholders in the values of the handler annotations, such as
+  `@SlashCommand("${myapp.commands.hello:/hello}")`
 - Documentation site at <https://jwcarman.org/bolt-spring-boot/>, with the API docs of each release
 - Descriptions for every `slack.*` property in the configuration metadata, shown by IDEs
 - Releases carry a CycloneDX SBOM for each module and SLSA build provenance
