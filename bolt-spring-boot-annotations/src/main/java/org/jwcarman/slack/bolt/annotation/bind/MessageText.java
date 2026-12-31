@@ -20,7 +20,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Binds the message text from an event or message handler. */
+/**
+ * Binds the text of a message, in a {@code @Message} handler or an {@code @Event} handler for
+ * messages or mentions.
+ */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface MessageText {}
