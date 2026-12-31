@@ -141,7 +141,10 @@ abstract class JdbcInstallationServiceContract {
 
       var rows = jdbc.queryForList("SELECT data FROM slack_bot", String.class);
       rows.addAll(jdbc.queryForList("SELECT data FROM slack_installer", String.class));
-      assertThat(rows).hasSize(2).noneMatch(row -> row.contains("xox"));
+      // Whole tokens: the ciphertext is random, so it has any few letters now and then
+      assertThat(rows)
+          .hasSize(2)
+          .noneMatch(row -> row.contains("xoxb-T1") || row.contains("xoxp-U1"));
     }
 
     @Test
