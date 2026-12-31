@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   `bolt-socket-spring-boot-starter` and `slack.app-token`, the application connects to Slack, and needs
   no web server, public URL or signing secret. It also works in a native image, and in tests with
   `@AutoConfigureMockSlack`
+- `bolt-spring-boot-bom`, which sets one version for all modules
 - `${...}` property placeholders in the values of the handler annotations, such as
   `@SlashCommand("${myapp.commands.hello:/hello}")`
 - Documentation site at <https://jwcarman.org/bolt-spring-boot/>, with the API docs of each release

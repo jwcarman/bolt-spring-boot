@@ -43,7 +43,7 @@ there. Any number of instances can share it. It is tested with PostgreSQL, MySQL
 <dependency>
     <groupId>org.jwcarman.slack</groupId>
     <artifactId>bolt-spring-boot-jdbc</artifactId>
-    <version>...</version>
+    <version>0.4.0</version>
 </dependency>
 ```
 

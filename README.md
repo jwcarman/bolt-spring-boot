@@ -84,6 +84,7 @@ install](bolt-spring-boot-examples/oauth) through OAuth.
 | HTTP starter | `bolt-http-spring-boot-starter` | Add this to your project to receive requests over HTTP |
 | Socket Mode starter | `bolt-socket-spring-boot-starter` | Or add this one to use Socket Mode, without a web server |
 | Test | `bolt-spring-boot-test` | Optional, for tests: sends your app signed requests, with a mock in place of Slack |
+| BOM | `bolt-spring-boot-bom` | One version for all of these |
 | Examples | `bolt-spring-boot-examples` | Runnable apps for Socket Mode, for HTTP and for OAuth (not published) |
 
 A library that defines handler interfaces can depend on the annotations module alone. It brings in

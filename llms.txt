@@ -4,7 +4,7 @@
 
 Maven coordinates: `org.jwcarman.slack:bolt-http-spring-boot-starter`, or
 `org.jwcarman.slack:bolt-socket-spring-boot-starter` for Socket Mode (up to 0.3.0:
-`bolt-spring-boot-starter`, HTTP only). Requires Java 25 and Spring Boot 4.
+`bolt-spring-boot-starter`, HTTP only). With more than one module, import `bolt-spring-boot-bom`. Requires Java 25 and Spring Boot 4.
 Pre-1.0: a minor version may change the API; check the
 [changelog](https://github.com/jwcarman/bolt-spring-boot/blob/main/CHANGELOG.md) against the version
 in use. The rules an agent needs:
