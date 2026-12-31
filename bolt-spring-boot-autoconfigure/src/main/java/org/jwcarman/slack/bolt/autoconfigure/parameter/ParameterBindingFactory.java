@@ -38,7 +38,8 @@ import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
 /**
  * Factory that creates {@link ParameterBinding} arrays for handler methods by inspecting parameter
- * annotations and types. Holds a {@link ConversionService} for future type-coercion support.
+ * annotations and types. The {@link ConversionService} converts the inputs of a modal to the types
+ * of a {@code @Block} record.
  *
  * @see ParameterBinding
  */

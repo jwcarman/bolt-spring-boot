@@ -20,7 +20,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Binds the selected or submitted value from a block action. */
+/**
+ * Binds the value of the button that was clicked, in a {@code @BlockAction} handler. It is {@code
+ * null} for menus and other inputs, which send their selection elsewhere in the payload.
+ */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ActionValue {}
