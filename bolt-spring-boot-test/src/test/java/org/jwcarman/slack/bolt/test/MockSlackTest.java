@@ -61,7 +61,7 @@ class MockSlackTest {
   }
 
   @Test
-  void a_WebSocket_survives_a_message_it_does_not_expect() throws Exception {
+  void a_WebSocket_survives_a_message_it_does_not_expect() {
     try (var client = HttpClient.newHttpClient()) {
       var socket =
           client
