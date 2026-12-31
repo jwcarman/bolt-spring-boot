@@ -22,6 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
@@ -41,7 +42,7 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
 
   private final CompletableFuture<Integer> port = new CompletableFuture<>();
   private final Map<String, CompletableFuture<SlackReply>> replies = new ConcurrentHashMap<>();
-  private volatile WebSocket connection;
+  private final AtomicReference<WebSocket> connection = new AtomicReference<>();
 
   MockSocket() {
     super(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 1);
@@ -57,7 +58,7 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
 
   /** Whether the application is connected. */
   boolean isConnected() {
-    var current = connection;
+    var current = connection.get();
     return current != null && current.isOpen();
   }
 
@@ -70,7 +71,7 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
     envelope.add(PAYLOAD, payload);
     var reply = new CompletableFuture<SlackReply>();
     replies.put(id, reply);
-    connection.send(envelope.toString());
+    connection.get().send(envelope.toString());
     return reply.completeOnTimeout(SlackReply.NONE, TIMEOUT_SECONDS, TimeUnit.SECONDS).join();
   }
 
@@ -82,7 +83,7 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
   /** The last connection counts: Bolt opens a new one before it closes the old one. */
   @Override
   public void onOpen(WebSocket opened, ClientHandshake handshake) {
-    connection = opened;
+    connection.set(opened);
     opened.send("{\"type\": \"hello\"}");
   }
 
