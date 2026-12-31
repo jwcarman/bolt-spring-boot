@@ -19,6 +19,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -156,43 +157,74 @@ public class ParameterBindingFactory {
       Class<?> requestType,
       Class<? extends Context> contextType,
       Class<? extends Event> eventType) {
+    return annotated(parameter, requestType)
+        .or(() -> byType(parameter, requestType, contextType, eventType))
+        .or(() -> input(parameter, requestType))
+        .orElseThrow(
+            () ->
+                new IllegalArgumentException(
+                    String.format(
+                        "Unable to bind to parameter %s of %s: it is not annotated, and is not one"
+                            + " of %s.",
+                        parameter.getParameter(),
+                        parameter.getMethod(),
+                        choices(requestType, contextType, eventType))));
+  }
+
+  private Optional<ParameterBinding> annotated(MethodParameter parameter, Class<?> requestType) {
     for (var entry : REQUEST_VALUES.entrySet()) {
       if (parameter.hasParameterAnnotation(entry.getKey())) {
-        return requestValue(parameter, entry.getKey(), entry.getValue(), requestType);
+        return Optional.of(requestValue(parameter, entry.getKey(), entry.getValue(), requestType));
       }
     }
     if (parameter.hasParameterAnnotation(Form.class)) {
       requireSubmission(parameter, Form.class, requestType);
-      return new FormParameterBinding(parameter.getParameterType(), conversionService);
+      return Optional.of(new FormParameterBinding(parameter.getParameterType(), conversionService));
     }
-    var block = parameter.getParameterAnnotation(Block.class);
-    if (block != null) {
-      requireSubmission(parameter, Block.class, requestType);
-      var blockName = block.value().isEmpty() ? nameOf(parameter) : block.value();
-      return parameter.getParameterType().isRecord()
-          ? new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService)
-          : new BlockValueParameterBinding(blockName, parameter, conversionService);
-    }
+    return Optional.ofNullable(parameter.getParameterAnnotation(Block.class))
+        .map(
+            block -> {
+              requireSubmission(parameter, Block.class, requestType);
+              return block(block.value().isEmpty() ? nameOf(parameter) : block.value(), parameter);
+            });
+  }
+
+  private ParameterBinding block(String blockName, MethodParameter parameter) {
+    return parameter.getParameterType().isRecord()
+        ? new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService)
+        : new BlockValueParameterBinding(blockName, parameter, conversionService);
+  }
+
+  private static Optional<ParameterBinding> byType(
+      MethodParameter parameter,
+      Class<?> requestType,
+      Class<? extends Context> contextType,
+      Class<? extends Event> eventType) {
     if (accepts(parameter, requestType)) {
-      return (request, ctx) -> request;
+      return Optional.of((request, context) -> request);
     }
     if (accepts(parameter, contextType)) {
-      return (request, ctx) -> ctx;
+      return Optional.of((request, context) -> context);
     }
     if (eventType != null && accepts(parameter, eventType)) {
-      return (request, ctx) -> ((EventsApiPayload<?>) request).getEvent();
+      return Optional.of((request, context) -> ((EventsApiPayload<?>) request).getEvent());
     }
-    if (ViewSubmissionRequest.class.equals(requestType) && isInput(parameter.getParameterType())) {
-      return parameter.getParameterType().isRecord()
-          ? new FormParameterBinding(parameter.getParameterType(), conversionService)
-          : new FormValueParameterBinding(nameOf(parameter), parameter, conversionService);
+    return Optional.empty();
+  }
+
+  /** A parameter that a modal's inputs fill. */
+  private Optional<ParameterBinding> input(MethodParameter parameter, Class<?> requestType) {
+    var type = parameter.getParameterType();
+    if (!ViewSubmissionRequest.class.equals(requestType) || Object.class.equals(type)) {
+      return Optional.empty();
     }
-    throw new IllegalArgumentException(
-        String.format(
-            "Unable to bind to parameter %s of %s: it is not annotated, and is not one of %s.",
-            parameter.getParameter(),
-            parameter.getMethod(),
-            choices(requestType, contextType, eventType)));
+    if (type.isRecord()) {
+      return Optional.of(new FormParameterBinding(type, conversionService));
+    }
+    return InputField.canBecome(type, conversionService)
+        ? Optional.of(
+            new FormValueParameterBinding(nameOf(parameter), parameter, conversionService))
+        : Optional.empty();
   }
 
   /** What a parameter without an annotation can be, for an error message. */
@@ -206,11 +238,6 @@ public class ParameterBindingFactory {
     return ViewSubmissionRequest.class.equals(requestType)
         ? types + ", a record of the modal's inputs, or a type Spring can convert an input to"
         : types;
-  }
-
-  private boolean isInput(Class<?> type) {
-    return type.isRecord()
-        || !Object.class.equals(type) && InputField.canBecome(type, conversionService);
   }
 
   private static String nameOf(MethodParameter parameter) {
