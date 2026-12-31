@@ -54,8 +54,8 @@ classPath:
   hash: 568953573, hierarchicalHash: 312acbbc}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest, hash: 3157910171,
   hierarchicalHash: bc39e29b}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationException, hash: 2992020872,
-  hierarchicalHash: b2569d88}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationException, hash: 2985336198,
+  hierarchicalHash: b1f09d86}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationExceptionTest,
   hash: 1896356673, hierarchicalHash: 71081b41}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties, hash: 3275809428, hierarchicalHash: c340e294}
@@ -203,8 +203,8 @@ classPath:
   hash: 583403, hierarchicalHash: 8e6eb}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBinding, hash: 2322423004,
   hierarchicalHash: 8a6d5cdc}
-- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory, hash: 4060923314,
-  hierarchicalHash: f20cc5b2}
+- {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory, hash: 4182885872,
+  hierarchicalHash: f951c5f0}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
   hash: 4066868998, hierarchicalHash: f2677f06}
 - {name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest$SimpleForm,
@@ -1794,7 +1794,7 @@ files:
   classes:
   - name: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory
     mutants:
-    - line: 91
+    - line: 92
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1808,7 +1808,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 91
+    - line: 92
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1822,7 +1822,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 92
+    - line: 93
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1834,7 +1834,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest]
-    - line: 97
+    - line: 98
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -1846,7 +1846,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 97
+    - line: 98
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -1858,7 +1858,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 101
+    - line: 102
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1870,7 +1870,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 115
+    - line: 116
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1883,7 +1883,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 115
+    - line: 116
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1896,7 +1896,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 116
+    - line: 117
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1907,7 +1907,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
         org.jwcarman.slack.bolt.autoconfigure.method.AbstractMethodBindingTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest]
-    - line: 119
+    - line: 120
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -1919,7 +1919,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 119
+    - line: 120
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -1931,7 +1931,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 122
+    - line: 123
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1943,7 +1943,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 128
+    - line: 129
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1955,19 +1955,19 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 128
+    - line: 129
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [23]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolves_action_value_annotation()]
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:throws_for_unresolvable_parameter()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 129
+    - line: 130
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1980,7 +1980,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 133
+    - line: 134
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1991,7 +1991,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 133
+    - line: 134
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2002,7 +2002,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 134
+    - line: 135
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2013,7 +2013,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 134
+    - line: 135
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2024,7 +2024,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 137
+    - line: 138
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2032,7 +2032,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
-    - line: 137
+    - line: 138
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2042,7 +2042,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.ValidationTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
-    - line: 138
+    - line: 139
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2052,7 +2052,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
-    - line: 140
+    - line: 141
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2063,7 +2063,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 140
+    - line: 141
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2074,7 +2074,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 141
+    - line: 142
       method: lambda$resolveParameter$0
       methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2083,7 +2083,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]/[method:resolves_request_type()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
-    - line: 141
+    - line: 142
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2093,7 +2093,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
-    - line: 143
+    - line: 144
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2104,7 +2104,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 143
+    - line: 144
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2115,7 +2115,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 144
+    - line: 145
       method: lambda$resolveParameter$1
       methodDesc: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2125,7 +2125,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 144
+    - line: 145
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2136,7 +2136,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 161
+    - line: 162
       method: requestValue
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Lorg/jwcarman/slack/bolt/autoconfigure/parameter/RequestValueBinding;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2148,7 +2148,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 161
+    - line: 162
       method: requestValue
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Lorg/jwcarman/slack/bolt/autoconfigure/parameter/RequestValueBinding;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2160,7 +2160,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 164
+    - line: 165
       method: requestValue
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Lorg/jwcarman/slack/bolt/autoconfigure/parameter/RequestValueBinding;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2172,7 +2172,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 164
+    - line: 165
       method: requestValue
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Lorg/jwcarman/slack/bolt/autoconfigure/parameter/RequestValueBinding;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2184,7 +2184,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 172
+    - line: 173
       method: requestValue
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Lorg/jwcarman/slack/bolt/autoconfigure/parameter/RequestValueBinding;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBinding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2197,7 +2197,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 178
+    - line: 179
       method: accepts
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2208,7 +2208,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 178
+    - line: 179
       method: accepts
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2219,7 +2219,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 178
+    - line: 179
       method: accepts
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2230,7 +2230,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 178
+    - line: 179
       method: accepts
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2241,7 +2241,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 178
+    - line: 179
       method: accepts
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -2252,7 +2252,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
-    - line: 183
+    - line: 184
       method: unsupported
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/IllegalArgumentException;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
