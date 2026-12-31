@@ -15,6 +15,8 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
+import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
+
 import com.slack.api.bolt.request.builtin.AttachmentActionRequest;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
 import com.slack.api.bolt.request.builtin.GlobalShortcutRequest;
@@ -23,20 +25,17 @@ import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
 /** Extracts the trigger ID from the Slack request. */
-public final class TriggerIdParameterBinding implements ParameterBinding {
+public final class TriggerIdParameterBinding extends RequestValueBinding {
 
-  @Override
-  public String resolve(Object request, Object context) {
-    return switch (request) {
-      case SlashCommandRequest r -> r.getPayload().getTriggerId();
-      case BlockActionRequest r -> r.getPayload().getTriggerId();
-      case ViewSubmissionRequest r -> r.getPayload().getTriggerId();
-      case GlobalShortcutRequest r -> r.getPayload().getTriggerId();
-      case MessageShortcutRequest r -> r.getPayload().getTriggerId();
-      case AttachmentActionRequest r -> r.getPayload().getTriggerId();
-      default ->
-          throw new IllegalArgumentException(
-              "@TriggerId not supported for " + request.getClass().getSimpleName());
-    };
+  /** Creates the binding. */
+  public TriggerIdParameterBinding() {
+    super(
+        TriggerId.class,
+        from(SlashCommandRequest.class, r -> r.getPayload().getTriggerId()),
+        from(BlockActionRequest.class, r -> r.getPayload().getTriggerId()),
+        from(ViewSubmissionRequest.class, r -> r.getPayload().getTriggerId()),
+        from(GlobalShortcutRequest.class, r -> r.getPayload().getTriggerId()),
+        from(MessageShortcutRequest.class, r -> r.getPayload().getTriggerId()),
+        from(AttachmentActionRequest.class, r -> r.getPayload().getTriggerId()));
   }
 }

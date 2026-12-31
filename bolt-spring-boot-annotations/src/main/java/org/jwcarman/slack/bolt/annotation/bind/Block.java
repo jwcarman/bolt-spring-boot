@@ -21,8 +21,10 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Binds a record or POJO to a block's fields from the view submission state. The value specifies
- * the block name; if empty, the parameter name is used with convention-based matching.
+ * Binds a record to a block's inputs, in a {@code @ViewSubmission} handler. The value specifies the
+ * block name; if empty, the parameter name is used with convention-based matching.
+ *
+ * <p>An input the user left empty is {@code null}, an empty collection, or zero for a primitive.
  */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)

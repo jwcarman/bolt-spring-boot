@@ -15,6 +15,9 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
+
+import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.request.builtin.AttachmentActionRequest;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
 import com.slack.api.bolt.request.builtin.BlockSuggestionRequest;
@@ -28,25 +31,23 @@ import com.slack.api.bolt.request.builtin.ViewClosedRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
 /** Extracts the user ID from the Slack request. */
-public final class UserIdParameterBinding implements ParameterBinding {
+public final class UserIdParameterBinding extends RequestValueBinding {
 
-  @Override
-  public String resolve(Object request, Object context) {
-    return switch (request) {
-      case SlashCommandRequest r -> r.getPayload().getUserId();
-      case BlockActionRequest r -> r.getPayload().getUser().getId();
-      case ViewSubmissionRequest r -> r.getPayload().getUser().getId();
-      case GlobalShortcutRequest r -> r.getPayload().getUser().getId();
-      case MessageShortcutRequest r -> r.getPayload().getUser().getId();
-      case DialogSubmissionRequest r -> r.getPayload().getUser().getId();
-      case DialogSuggestionRequest r -> r.getPayload().getUser().getId();
-      case DialogCancellationRequest r -> r.getPayload().getUser().getId();
-      case AttachmentActionRequest r -> r.getPayload().getUser().getId();
-      case BlockSuggestionRequest r -> r.getPayload().getUser().getId();
-      case ViewClosedRequest r -> r.getPayload().getUser().getId();
-      default ->
-          throw new IllegalArgumentException(
-              "@UserId not supported for " + request.getClass().getSimpleName());
-    };
+  /** Creates the binding. */
+  public UserIdParameterBinding() {
+    super(
+        UserId.class,
+        from(SlashCommandRequest.class, r -> r.getPayload().getUserId()),
+        from(BlockActionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(ViewSubmissionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(GlobalShortcutRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(MessageShortcutRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(DialogSubmissionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(DialogSuggestionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(DialogCancellationRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(AttachmentActionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(BlockSuggestionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(ViewClosedRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        fromEvent(EventContext::getRequestUserId));
   }
 }

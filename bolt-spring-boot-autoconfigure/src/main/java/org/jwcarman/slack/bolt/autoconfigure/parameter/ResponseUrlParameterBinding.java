@@ -15,6 +15,8 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
+import org.jwcarman.slack.bolt.annotation.bind.ResponseUrl;
+
 import com.slack.api.bolt.request.builtin.AttachmentActionRequest;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
 import com.slack.api.bolt.request.builtin.DialogCancellationRequest;
@@ -23,20 +25,17 @@ import com.slack.api.bolt.request.builtin.MessageShortcutRequest;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 
 /** Extracts the response URL from the Slack request. */
-public final class ResponseUrlParameterBinding implements ParameterBinding {
+public final class ResponseUrlParameterBinding extends RequestValueBinding {
 
-  @Override
-  public String resolve(Object request, Object context) {
-    return switch (request) {
-      case SlashCommandRequest r -> r.getPayload().getResponseUrl();
-      case BlockActionRequest r -> r.getPayload().getResponseUrl();
-      case MessageShortcutRequest r -> r.getPayload().getResponseUrl();
-      case DialogSubmissionRequest r -> r.getPayload().getResponseUrl();
-      case DialogCancellationRequest r -> r.getPayload().getResponseUrl();
-      case AttachmentActionRequest r -> r.getPayload().getResponseUrl();
-      default ->
-          throw new IllegalArgumentException(
-              "@ResponseUrl not supported for " + request.getClass().getSimpleName());
-    };
+  /** Creates the binding. */
+  public ResponseUrlParameterBinding() {
+    super(
+        ResponseUrl.class,
+        from(SlashCommandRequest.class, r -> r.getPayload().getResponseUrl()),
+        from(BlockActionRequest.class, r -> r.getPayload().getResponseUrl()),
+        from(MessageShortcutRequest.class, r -> r.getPayload().getResponseUrl()),
+        from(DialogSubmissionRequest.class, r -> r.getPayload().getResponseUrl()),
+        from(DialogCancellationRequest.class, r -> r.getPayload().getResponseUrl()),
+        from(AttachmentActionRequest.class, r -> r.getPayload().getResponseUrl()));
   }
 }

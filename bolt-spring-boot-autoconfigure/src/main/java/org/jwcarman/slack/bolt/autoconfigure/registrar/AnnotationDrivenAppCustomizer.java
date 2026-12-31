@@ -17,6 +17,7 @@ package org.jwcarman.slack.bolt.autoconfigure.registrar;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -38,15 +39,18 @@ import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewClosed;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
+import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer;
 import org.jwcarman.slack.bolt.autoconfigure.method.MethodBinding;
 import org.jwcarman.slack.bolt.autoconfigure.method.MethodBindingFactory;
+import org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBinding;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.aop.framework.AopProxyUtils;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.MethodIntrospector;
 import org.springframework.core.annotation.AnnotatedElementUtils;
+import org.springframework.core.annotation.AnnotatedMethod;
 
 import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.bolt.App;
@@ -231,11 +235,24 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
             .forEach(
                 (method, annotation) -> {
                   claim("@Event(" + annotation.value().getSimpleName() + ".class)", method);
+                  requireText(annotation.value(), method);
                   var binding =
                       methodBindingFactory.create(
                           controller.bean(), method, EventsApiPayload.class, EventContext.class);
                   app.event(annotation.value(), binding::invoke);
                 });
+      }
+    }
+
+    private void requireText(Class<?> type, Method method) {
+      var wantsText =
+          Arrays.stream(new AnnotatedMethod(method).getMethodParameters())
+              .anyMatch(parameter -> parameter.hasParameterAnnotation(MessageText.class));
+      if (wantsText && !MessageTextParameterBinding.supportsEvent(type)) {
+        throw new IllegalArgumentException(
+            String.format(
+                "The @MessageText parameter of %s has no value: a %s does not have one.",
+                method, type.getSimpleName()));
       }
     }
 

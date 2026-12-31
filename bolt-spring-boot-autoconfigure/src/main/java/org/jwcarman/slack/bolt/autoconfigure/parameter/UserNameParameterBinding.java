@@ -15,6 +15,8 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
+import org.jwcarman.slack.bolt.annotation.bind.UserName;
+
 import com.slack.api.bolt.request.builtin.AttachmentActionRequest;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
 import com.slack.api.bolt.request.builtin.BlockSuggestionRequest;
@@ -28,25 +30,24 @@ import com.slack.api.bolt.request.builtin.ViewClosedRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 
 /** Extracts the user name from the Slack request. */
-public final class UserNameParameterBinding implements ParameterBinding {
+public final class UserNameParameterBinding extends RequestValueBinding {
 
-  @Override
-  public String resolve(Object request, Object context) {
-    return switch (request) {
-      case SlashCommandRequest r -> r.getPayload().getUserName();
-      case BlockActionRequest r -> r.getPayload().getUser().getUsername();
-      case DialogSubmissionRequest r -> r.getPayload().getUser().getName();
-      case DialogSuggestionRequest r -> r.getPayload().getUser().getName();
-      case DialogCancellationRequest r -> r.getPayload().getUser().getName();
-      case AttachmentActionRequest r -> r.getPayload().getUser().getName();
-      case BlockSuggestionRequest r -> r.getPayload().getUser().getName();
-      case ViewSubmissionRequest r -> r.getPayload().getUser().getName();
-      case ViewClosedRequest r -> r.getPayload().getUser().getName();
-      case GlobalShortcutRequest r -> r.getPayload().getUser().getUsername();
-      case MessageShortcutRequest r -> r.getPayload().getUser().getName();
-      default ->
-          throw new IllegalArgumentException(
-              "@UserName not supported for " + request.getClass().getSimpleName());
-    };
+  /** Creates the binding. */
+  public UserNameParameterBinding() {
+    super(
+        UserName.class,
+        from(SlashCommandRequest.class, r -> r.getPayload().getUserName()),
+        from(BlockActionRequest.class, r -> r.getPayload().getUser(), part -> part.getUsername()),
+        from(DialogSubmissionRequest.class, r -> r.getPayload().getUser(), part -> part.getName()),
+        from(DialogSuggestionRequest.class, r -> r.getPayload().getUser(), part -> part.getName()),
+        from(
+            DialogCancellationRequest.class, r -> r.getPayload().getUser(), part -> part.getName()),
+        from(AttachmentActionRequest.class, r -> r.getPayload().getUser(), part -> part.getName()),
+        from(BlockSuggestionRequest.class, r -> r.getPayload().getUser(), part -> part.getName()),
+        from(ViewSubmissionRequest.class, r -> r.getPayload().getUser(), part -> part.getName()),
+        from(ViewClosedRequest.class, r -> r.getPayload().getUser(), part -> part.getName()),
+        from(
+            GlobalShortcutRequest.class, r -> r.getPayload().getUser(), part -> part.getUsername()),
+        from(MessageShortcutRequest.class, r -> r.getPayload().getUser(), part -> part.getName()));
   }
 }

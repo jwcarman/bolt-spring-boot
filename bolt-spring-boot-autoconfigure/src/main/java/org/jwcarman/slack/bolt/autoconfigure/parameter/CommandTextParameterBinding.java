@@ -15,18 +15,15 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
+import org.jwcarman.slack.bolt.annotation.bind.CommandText;
+
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 
 /** Extracts the command text from a slash command request. */
-public final class CommandTextParameterBinding implements ParameterBinding {
+public final class CommandTextParameterBinding extends RequestValueBinding {
 
-  @Override
-  public Object resolve(Object request, Object context) {
-    return switch (request) {
-      case SlashCommandRequest r -> r.getPayload().getText();
-      default ->
-          throw new IllegalArgumentException(
-              "@CommandText not supported for " + request.getClass().getSimpleName());
-    };
+  /** Creates the binding. */
+  public CommandTextParameterBinding() {
+    super(CommandText.class, from(SlashCommandRequest.class, r -> r.getPayload().getText()));
   }
 }

@@ -18,6 +18,8 @@ package org.jwcarman.slack.bolt.autoconfigure.reflect;
 import java.lang.reflect.RecordComponent;
 import java.util.Map;
 
+import org.springframework.util.ReflectionUtils;
+
 /** Utility methods for reflective type operations. */
 public class Types {
 
@@ -36,7 +38,9 @@ public class Types {
       for (int i = 0; i < components.length; i++) {
         paramTypes[i] = components[i].getType();
       }
-      return recordType.getDeclaredConstructor(paramTypes).newInstance(args);
+      var constructor = recordType.getDeclaredConstructor(paramTypes);
+      ReflectionUtils.makeAccessible(constructor);
+      return constructor.newInstance(args);
     } catch (ReflectiveOperationException e) {
       throw new IllegalArgumentException("Failed to construct " + recordType.getSimpleName(), e);
     }
