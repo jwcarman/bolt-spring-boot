@@ -119,3 +119,19 @@ SlackAppCustomizer tokenRevocation() {
   return app -> app.enableTokenRevocationHandlers();
 }
 ```
+
+## Native images
+
+An application can be compiled to a [GraalVM native image](https://docs.spring.io/spring-boot/reference/packaging/native-image/index.html)
+the usual way for Spring Boot. The library brings the hints for your handlers, their `@Block` records,
+the objects they return and Bolt's own classes. With `spring-boot-starter-parent` as the parent and
+GraalVM's `native-maven-plugin` in the build, this makes a container image:
+
+```bash
+SLACK_BOT_TOKEN=any SLACK_SIGNING_SECRET=any ./mvnw -Pnative spring-boot:build-image
+```
+
+Spring Boot decides which beans there are while it builds the image. So the build needs the properties
+that the application needs to start: the signing secret, and the credentials of the mode it will run
+in, which can't be changed afterwards. Any value will do. The image reads the real ones when it
+starts.
