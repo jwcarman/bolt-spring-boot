@@ -19,6 +19,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - An `App` or `AppConfig` bean replaces the starter's own, and still gets the annotated handlers
 - In OAuth mode, `InstallationService` and `OAuthStateService` beans are used
 - Beans, controllers included, can inject the `App`
+- `bolt-spring-boot-jdbc`: keeps the installations of an app in OAuth mode in the application's
+  database, encrypted by [Bulla](https://jwcarman.org/bulla/). Migratory or Liquibase can create its
+  tables, or an SQL script
 - A deployment guide: Spring Security, context paths and storing installations
 
 ### Changed

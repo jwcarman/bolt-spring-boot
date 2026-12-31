@@ -72,6 +72,7 @@ The [example app](bolt-spring-boot-example) is a runnable Slack app with a manif
 |---|---|---|
 | Annotations | `bolt-spring-boot-annotations` | Annotation definitions and `@SlackController` stereotype |
 | Autoconfigure | `bolt-spring-boot-autoconfigure` | Auto-configuration, handler scanning, servlet registration |
+| JDBC | `bolt-spring-boot-jdbc` | Optional: keeps OAuth installations in your database, encrypted |
 | Starter | `bolt-spring-boot-starter` | Dependency aggregator (add this to your project) |
 | Example | `bolt-spring-boot-example` | Runnable example app (not published) |
 

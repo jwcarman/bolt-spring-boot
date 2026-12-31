@@ -1,1 +1,2 @@
 org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration
+org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfiguration
