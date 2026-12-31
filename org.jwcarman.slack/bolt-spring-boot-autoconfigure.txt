@@ -106,34 +106,34 @@ classPath:
 - {name: org.jwcarman.slack.bolt.core.method.StringMethodBinding, hash: 210830639, hierarchicalHash: 5bfbad4a}
 - {name: org.jwcarman.slack.bolt.core.method.VoidMethodBinding, hash: 1476788044, hierarchicalHash: a770a767}
 - {name: org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBinding, hash: 3562568953,
-  hierarchicalHash: 1cf5bf1c9}
+  hierarchicalHash: 16c5192ac}
 - {name: org.jwcarman.slack.bolt.core.parameter.BlockParameterBinding, hash: 3009162254,
   hierarchicalHash: b35c2c0e}
 - {name: org.jwcarman.slack.bolt.core.parameter.BlockParameterBinding$FieldBinding,
   hash: 3359082720, hierarchicalHash: 17b93b4ee}
 - {name: org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBinding, hash: 4020835741,
-  hierarchicalHash: 1eaac8a6d}
+  hierarchicalHash: 187a22b50}
 - {name: org.jwcarman.slack.bolt.core.parameter.CommandTextParameterBinding, hash: 1633105344,
-  hierarchicalHash: 15c5aaa90}
+  hierarchicalHash: f9504b73}
 - {name: org.jwcarman.slack.bolt.core.parameter.MessageTextParameterBinding, hash: 1904281471,
-  hierarchicalHash: 16c847c4f}
+  hierarchicalHash: 1097a1d32}
 - {name: org.jwcarman.slack.bolt.core.parameter.ParameterBinding, hash: 199186689, hierarchicalHash: bdf5901}
 - {name: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactory, hash: 2555271676,
   hierarchicalHash: 984e59fc}
-- {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding, hash: 4211307728,
-  hierarchicalHash: fb0374d0}
-- {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding$Reader, hash: 3309986791,
-  hierarchicalHash: 1c04dd8b7}
+- {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding, hash: 2549683635,
+  hierarchicalHash: 97f915b3}
+- {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding$Reader, hash: 2037077209,
+  hierarchicalHash: 111646a8c}
 - {name: org.jwcarman.slack.bolt.core.parameter.ResponseUrlParameterBinding, hash: 3844227900,
-  hierarchicalHash: 1e025b80c}
-- {name: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBinding, hash: 544405805,
-  hierarchicalHash: 11b766dfd}
+  hierarchicalHash: 17d1b58ef}
+- {name: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBinding, hash: 1111075849,
+  hierarchicalHash: da32c1bc}
 - {name: org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBinding, hash: 1222196934,
-  hierarchicalHash: 143dcb396}
+  hierarchicalHash: e0d25479}
 - {name: org.jwcarman.slack.bolt.core.parameter.UserIdParameterBinding, hash: 1914176790,
-  hierarchicalHash: 16d1b79e6}
+  hierarchicalHash: 10a111ac9}
 - {name: org.jwcarman.slack.bolt.core.parameter.UserNameParameterBinding, hash: 316189339,
-  hierarchicalHash: 10ddc1f6b}
+  hierarchicalHash: aad1c04e}
 - {name: org.jwcarman.slack.bolt.core.reflect.Methods, hash: 2163737432, hierarchicalHash: 80f80358}
 - {name: org.jwcarman.slack.bolt.core.reflect.Types, hash: 1150616148, hierarchicalHash: '44950254'}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer, hash: 3341805523,

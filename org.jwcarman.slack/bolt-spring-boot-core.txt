@@ -49,7 +49,7 @@ classPath:
 - {name: org.jwcarman.slack.bolt.core.method.StringMethodBinding, hash: 210830639, hierarchicalHash: 5bfbad4a}
 - {name: org.jwcarman.slack.bolt.core.method.VoidMethodBinding, hash: 1476788044, hierarchicalHash: a770a767}
 - {name: org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBinding, hash: 3562568953,
-  hierarchicalHash: 1cf5bf1c9}
+  hierarchicalHash: 16c5192ac}
 - {name: org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBindingTest, hash: 154406196,
   hierarchicalHash: 9340d34}
 - {name: org.jwcarman.slack.bolt.core.parameter.BlockInputsTest, hash: 4250191098, hierarchicalHash: fd54c4fa}
@@ -116,15 +116,15 @@ classPath:
 - {name: org.jwcarman.slack.bolt.core.parameter.BlockParameterBindingTest$TypedForm,
   hash: 41146543, hierarchicalHash: 5161578e}
 - {name: org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBinding, hash: 4020835741,
-  hierarchicalHash: 1eaac8a6d}
+  hierarchicalHash: 187a22b50}
 - {name: org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBindingTest, hash: 4162228954,
   hierarchicalHash: f81692da}
 - {name: org.jwcarman.slack.bolt.core.parameter.CommandTextParameterBinding, hash: 1633105344,
-  hierarchicalHash: 15c5aaa90}
+  hierarchicalHash: f9504b73}
 - {name: org.jwcarman.slack.bolt.core.parameter.CommandTextParameterBindingTest, hash: 4190144407,
   hierarchicalHash: f9c08797}
 - {name: org.jwcarman.slack.bolt.core.parameter.MessageTextParameterBinding, hash: 1904281471,
-  hierarchicalHash: 16c847c4f}
+  hierarchicalHash: 1097a1d32}
 - {name: org.jwcarman.slack.bolt.core.parameter.MessageTextParameterBindingTest, hash: 2003093523,
   hierarchicalHash: 7764c813}
 - {name: org.jwcarman.slack.bolt.core.parameter.ParameterBinding, hash: 199186689, hierarchicalHash: bdf5901}
@@ -134,28 +134,30 @@ classPath:
   hierarchicalHash: 7a264531}
 - {name: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest$SimpleForm,
   hash: 1062191666, hierarchicalHash: b9760763}
-- {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding, hash: 4211307728,
-  hierarchicalHash: fb0374d0}
-- {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding$Reader, hash: 3309986791,
-  hierarchicalHash: 1c04dd8b7}
+- {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding, hash: 2549683635,
+  hierarchicalHash: 97f915b3}
+- {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding$Reader, hash: 2037077209,
+  hierarchicalHash: 111646a8c}
 - {name: org.jwcarman.slack.bolt.core.parameter.ResponseUrlParameterBinding, hash: 3844227900,
-  hierarchicalHash: 1e025b80c}
+  hierarchicalHash: 17d1b58ef}
 - {name: org.jwcarman.slack.bolt.core.parameter.ResponseUrlParameterBindingTest, hash: 3889304173,
   hierarchicalHash: e7d2126d}
-- {name: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBinding, hash: 544405805,
-  hierarchicalHash: 11b766dfd}
-- {name: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest, hash: 2498930528,
-  hierarchicalHash: 94f2a760}
+- {name: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBinding, hash: 1111075849,
+  hierarchicalHash: da32c1bc}
+- {name: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest, hash: 2390104901,
+  hierarchicalHash: 8e761b45}
+- {name: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest$In_an_organization_wide_installation,
+  hash: 3216695158, hierarchicalHash: 14e30fabb}
 - {name: org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBinding, hash: 1222196934,
-  hierarchicalHash: 143dcb396}
+  hierarchicalHash: e0d25479}
 - {name: org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest, hash: 1062908890,
   hierarchicalHash: 3f5ab3da}
 - {name: org.jwcarman.slack.bolt.core.parameter.UserIdParameterBinding, hash: 1914176790,
-  hierarchicalHash: 16d1b79e6}
+  hierarchicalHash: 10a111ac9}
 - {name: org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest, hash: 679913500,
   hierarchicalHash: 2886a81c}
 - {name: org.jwcarman.slack.bolt.core.parameter.UserNameParameterBinding, hash: 316189339,
-  hierarchicalHash: 10ddc1f6b}
+  hierarchicalHash: aad1c04e}
 - {name: org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest, hash: 2120538806,
   hierarchicalHash: 7e64dab6}
 - {name: org.jwcarman.slack.bolt.core.reflect.Methods, hash: 2163737432, hierarchicalHash: 80f80358}
@@ -2127,7 +2129,7 @@ files:
         org.jwcarman.slack.bolt.core.parameter.MessageTextParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.ResponseUrlParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest]
-    - line: 65
+    - line: 75
       method: from
       methodDesc: (Ljava/lang/Class;Ljava/util/function/Function;)Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2141,7 +2143,7 @@ files:
         org.jwcarman.slack.bolt.core.parameter.ResponseUrlParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest]
-    - line: 65
+    - line: 75
       method: lambda$from$0
       methodDesc: (Ljava/util/function/Function;Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2156,7 +2158,7 @@ files:
         org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 70
+    - line: 80
       method: from
       methodDesc: (Ljava/lang/Class;Ljava/util/function/Function;Ljava/util/function/Function;)Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2167,7 +2169,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest]
-    - line: 71
+    - line: 81
       method: lambda$from$1
       methodDesc: (Ljava/util/function/Function;Ljava/util/function/Function;Ljava/lang/Object;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2179,7 +2181,7 @@ files:
         org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 76
+    - line: 86
       method: fromEvent
       methodDesc: (Ljava/util/function/Function;)Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2188,9 +2190,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBindingTest]/[method:throws_for_unsupported_request()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
-        org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
-        org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest]
-    - line: 77
+        org.jwcarman.slack.bolt.core.parameter.ChannelIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest]
+    - line: 87
       method: lambda$fromEvent$0
       methodDesc: (Ljava/util/function/Function;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2199,6 +2200,58 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]/[nested-class:An_event_handler]/[method:receives_the_user_team_and_channel()]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+    - line: 92
+      method: fromEventPayload
+      methodDesc: (Ljava/util/function/Function;)Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_slash_command()]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
+        org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 93
+      method: lambda$fromEventPayload$0
+      methodDesc: (Ljava/util/function/Function;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[method:an_event_has_the_workspace_outside_the_authorization()]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+  - name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding$Reader
+    mutants:
+    - line: 66
+      method: or
+      methodDesc: (Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;)Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_slash_command()]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
+        org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 70
+      method: lambda$or$0
+      methodDesc: (Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_block_suggestion()]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+    - line: 70
+      method: lambda$or$1
+      methodDesc: (Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#8]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
 - name: ResponseMethodBinding.java
   classes:
@@ -2290,7 +2343,7 @@ files:
   classes:
   - name: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBinding
     mutants:
-    - line: 50
+    - line: 60
       method: lambda$new$0
       methodDesc: (Lcom/slack/api/bolt/request/builtin/SlashCommandRequest;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2300,7 +2353,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 53
+    - line: 63
       method: lambda$new$1
       methodDesc: (Lcom/slack/api/bolt/request/builtin/BlockActionRequest;)Lcom/slack/api/app_backend/interactive_components/payload/BlockActionPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2310,8 +2363,18 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 57
+    - line: 68
       method: lambda$new$2
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/BlockActionRequest;)Lcom/slack/api/app_backend/interactive_components/payload/BlockActionPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+    - line: 72
+      method: lambda$new$3
       methodDesc: (Lcom/slack/api/bolt/request/builtin/ViewSubmissionRequest;)Lcom/slack/api/app_backend/views/payload/ViewSubmissionPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2319,8 +2382,17 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_view_submission()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 61
-      method: lambda$new$3
+    - line: 77
+      method: lambda$new$4
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/ViewSubmissionRequest;)Lcom/slack/api/app_backend/views/payload/ViewSubmissionPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 81
+      method: lambda$new$5
       methodDesc: (Lcom/slack/api/bolt/request/builtin/GlobalShortcutRequest;)Lcom/slack/api/app_backend/interactive_components/payload/GlobalShortcutPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2328,8 +2400,17 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_global_shortcut()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 65
-      method: lambda$new$4
+    - line: 86
+      method: lambda$new$6
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/GlobalShortcutRequest;)Lcom/slack/api/app_backend/interactive_components/payload/GlobalShortcutPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 90
+      method: lambda$new$7
       methodDesc: (Lcom/slack/api/bolt/request/builtin/MessageShortcutRequest;)Lcom/slack/api/app_backend/interactive_components/payload/MessageShortcutPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2337,8 +2418,17 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_message_shortcut()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 69
-      method: lambda$new$5
+    - line: 95
+      method: lambda$new$8
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/MessageShortcutRequest;)Lcom/slack/api/app_backend/interactive_components/payload/MessageShortcutPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 99
+      method: lambda$new$9
       methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogSubmissionRequest;)Lcom/slack/api/app_backend/dialogs/payload/DialogSubmissionPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2346,8 +2436,17 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_dialog_submission()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 73
-      method: lambda$new$6
+    - line: 104
+      method: lambda$new$10
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogSubmissionRequest;)Lcom/slack/api/app_backend/dialogs/payload/DialogSubmissionPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#8]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 108
+      method: lambda$new$11
       methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogSuggestionRequest;)Lcom/slack/api/app_backend/dialogs/payload/DialogSuggestionPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2355,8 +2454,17 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_dialog_suggestion()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 77
-      method: lambda$new$7
+    - line: 113
+      method: lambda$new$12
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogSuggestionRequest;)Lcom/slack/api/app_backend/dialogs/payload/DialogSuggestionPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 117
+      method: lambda$new$13
       methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogCancellationRequest;)Lcom/slack/api/app_backend/dialogs/payload/DialogCancellationPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2364,8 +2472,17 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_dialog_cancellation()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 81
-      method: lambda$new$8
+    - line: 122
+      method: lambda$new$14
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogCancellationRequest;)Lcom/slack/api/app_backend/dialogs/payload/DialogCancellationPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#10]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 126
+      method: lambda$new$15
       methodDesc: (Lcom/slack/api/bolt/request/builtin/AttachmentActionRequest;)Lcom/slack/api/app_backend/interactive_components/payload/AttachmentActionPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2373,8 +2490,17 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_attachment_action()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 85
-      method: lambda$new$9
+    - line: 131
+      method: lambda$new$16
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/AttachmentActionRequest;)Lcom/slack/api/app_backend/interactive_components/payload/AttachmentActionPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 135
+      method: lambda$new$17
       methodDesc: (Lcom/slack/api/bolt/request/builtin/BlockSuggestionRequest;)Lcom/slack/api/app_backend/interactive_components/payload/BlockSuggestionPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2382,8 +2508,17 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_block_suggestion()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
-    - line: 87
-      method: lambda$new$10
+    - line: 140
+      method: lambda$new$18
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/BlockSuggestionRequest;)Lcom/slack/api/app_backend/interactive_components/payload/BlockSuggestionPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 142
+      method: lambda$new$19
       methodDesc: (Lcom/slack/api/bolt/request/builtin/ViewClosedRequest;)Lcom/slack/api/app_backend/views/payload/ViewClosedPayload$Team;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
@@ -2391,6 +2526,25 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[method:extracts_from_view_closed()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 146
+      method: lambda$new$20
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/ViewClosedRequest;)Lcom/slack/api/app_backend/views/payload/ViewClosedPayload$User;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[test-template:an_interaction_has_the_workspace_with_the_user(com.slack.api.bolt.request.Request)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]
+    - line: 154
+      method: authorizedTeam
+      methodDesc: (Lcom/slack/api/app_backend/events/payload/EventsApiPayload;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest]/[nested-class:In_an_organization_wide_installation]/[method:an_event_has_the_workspace_outside_the_authorization()]
+      killingTestClass: org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
 - name: TriggerIdParameterBinding.java
   classes:
   - name: org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBinding
