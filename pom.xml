@@ -57,9 +57,9 @@
         <java.release>21</java.release>
 
         <!-- Dependency Versions -->
-        <spring-boot.version>4.0.5</spring-boot.version>
-        <slack-sdk.version>1.48.0</slack-sdk.version>
-        <junit-bom.version>6.0.3</junit-bom.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
+        <slack-sdk.version>1.61.0</slack-sdk.version>
+        <junit-bom.version>6.1.3</junit-bom.version>
 
         <!-- Suppress Maven 4.0.0 future compatibility warnings -->
         <maven.project.sourceRoots.warningsDisabled>true</maven.project.sourceRoots.warningsDisabled>

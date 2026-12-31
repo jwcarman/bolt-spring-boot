@@ -14,6 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Descriptions for every `slack.*` property in the configuration metadata, shown by IDEs
 - Releases carry a CycloneDX SBOM for each module and SLSA build provenance
 
+### Changed
+
+- Built with Spring Boot 4.2.1 and Slack SDK 1.61.0, which the starter now brings in. Spring Boot
+  4.0 and Bolt for Java 1.48 still work.
+
 ### Fixed
 
 - The documentation no longer says that `@UserId` and the other universal parameter annotations work
