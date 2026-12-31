@@ -3,6 +3,11 @@ description: Build Slack apps in Spring Boot with annotated handler methods inst
 ---
 <div class="jw-hero" markdown>
 
+<p class="jw-hero__logo">
+  <img src="assets/logo/bubble.svg#only-light" alt="" width="112" height="112">
+  <img src="assets/logo/bubble-dark.svg#only-dark" alt="" width="112" height="112">
+</p>
+
 # bolt-spring-boot
 
 <p class="jw-hero__tagline">Slack apps as Spring controllers.</p>

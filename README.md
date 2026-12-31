@@ -1,4 +1,9 @@
-# Bolt Spring Boot
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/lockup-dark.svg">
+    <img alt="bolt-spring-boot" src="docs/assets/logo/lockup.svg" width="420">
+  </picture>
+</h1>
 
 [![CI](https://github.com/jwcarman/bolt-spring-boot/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/bolt-spring-boot/actions/workflows/maven.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.slack/bolt-spring-boot-starter)](https://central.sonatype.com/namespace/org.jwcarman.slack)
