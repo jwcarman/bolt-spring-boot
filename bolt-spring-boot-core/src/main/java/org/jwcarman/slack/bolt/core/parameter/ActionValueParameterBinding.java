@@ -22,10 +22,16 @@ import com.slack.api.bolt.request.builtin.BlockActionRequest;
 /** Extracts the action value from a block action request. */
 public final class ActionValueParameterBinding extends RequestValueBinding {
 
-  /** Creates the binding. */
-  public ActionValueParameterBinding() {
+  /**
+   * Creates the binding for the requests of a handler.
+   *
+   * @param requestType the class of the requests
+   * @throws IllegalArgumentException if such a request never has the value
+   */
+  public ActionValueParameterBinding(Class<?> requestType) {
     super(
         ActionValue.class,
+        requestType,
         from(BlockActionRequest.class, r -> r.getPayload().getActions().get(0).getValue()));
   }
 }

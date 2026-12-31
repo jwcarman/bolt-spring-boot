@@ -37,10 +37,16 @@ import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 /** Extracts the channel ID from the Slack request. */
 public final class ChannelIdParameterBinding extends RequestValueBinding {
 
-  /** Creates the binding. */
-  public ChannelIdParameterBinding() {
+  /**
+   * Creates the binding for the requests of a handler.
+   *
+   * @param requestType the class of the requests
+   * @throws IllegalArgumentException if such a request never has the value
+   */
+  public ChannelIdParameterBinding(Class<?> requestType) {
     super(
         ChannelId.class,
+        requestType,
         from(SlashCommandRequest.class, r -> r.getPayload().getChannelId()),
         from(
             BlockActionRequest.class,

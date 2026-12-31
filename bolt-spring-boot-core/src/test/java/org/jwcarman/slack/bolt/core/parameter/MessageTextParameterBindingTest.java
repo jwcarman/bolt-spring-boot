@@ -21,11 +21,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
-import org.jwcarman.slack.bolt.core.TestRequests;
 
 import com.slack.api.app_backend.events.payload.AppMentionPayload;
+import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.app_backend.events.payload.FileDeletedPayload;
 import com.slack.api.app_backend.events.payload.MessagePayload;
+import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.model.event.AppMentionEvent;
 import com.slack.api.model.event.FileDeletedEvent;
 import com.slack.api.model.event.MessageEvent;
@@ -33,7 +34,10 @@ import com.slack.api.model.event.MessageEvent;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class MessageTextParameterBindingTest {
 
-  private final ParameterBinding binding = new MessageTextParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(EventsApiPayload<?> request, Object context) {
+    return new MessageTextParameterBinding(request.getEvent().getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_message_event() {
@@ -41,7 +45,7 @@ class MessageTextParameterBindingTest {
     event.setText("hello from message");
     MessagePayload payload = new MessagePayload();
     payload.setEvent(event);
-    assertThat(binding.resolve(payload, null)).isEqualTo("hello from message");
+    assertThat(resolve(payload, null)).isEqualTo("hello from message");
   }
 
   @Test
@@ -50,7 +54,7 @@ class MessageTextParameterBindingTest {
     event.setText("hey bot");
     AppMentionPayload payload = new AppMentionPayload();
     payload.setEvent(event);
-    assertThat(binding.resolve(payload, null)).isEqualTo("hey bot");
+    assertThat(resolve(payload, null)).isEqualTo("hey bot");
   }
 
   @Test
@@ -58,14 +62,12 @@ class MessageTextParameterBindingTest {
     FileDeletedEvent event = new FileDeletedEvent();
     FileDeletedPayload payload = new FileDeletedPayload();
     payload.setEvent(event);
-    assertThatThrownBy(() -> binding.resolve(payload, null))
-        .isInstanceOf(IllegalArgumentException.class);
+    assertThatThrownBy(() -> resolve(payload, null)).isInstanceOf(IllegalArgumentException.class);
   }
 
   @Test
   void throws_for_unsupported_request() {
-    var req = TestRequests.slashCommand("text=hello");
-    assertThatThrownBy(() -> binding.resolve(req, null))
+    assertThatThrownBy(() -> new MessageTextParameterBinding(SlashCommandRequest.class))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

@@ -29,7 +29,7 @@ class TypesTest {
 
   @Test
   void new_record_constructs_successfully() {
-    var result = Types.newRecord(ValidRecord.class, new Object[] {"Alice", 30});
+    var result = Types.recordFactory(ValidRecord.class).apply(new Object[] {"Alice", 30});
     assertThat(result).isInstanceOf(ValidRecord.class);
     var validRecord = (ValidRecord) result;
     assertThat(validRecord.name()).isEqualTo("Alice");
@@ -44,7 +44,9 @@ class TypesTest {
 
   @Test
   void new_record_throws_when_constructor_fails() {
-    assertThatThrownBy(() -> Types.newRecord(ThrowingRecord.class, new Object[] {"test"}))
+    var factory = Types.recordFactory(ThrowingRecord.class);
+    var arguments = new Object[] {"test"};
+    assertThatThrownBy(() -> factory.apply(arguments))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("ThrowingRecord");
   }

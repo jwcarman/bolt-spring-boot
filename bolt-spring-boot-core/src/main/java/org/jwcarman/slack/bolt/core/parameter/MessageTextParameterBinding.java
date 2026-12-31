@@ -17,36 +17,23 @@ package org.jwcarman.slack.bolt.core.parameter;
 
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 
-import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.model.event.AppMentionEvent;
-import com.slack.api.model.event.Event;
 import com.slack.api.model.event.MessageEvent;
 
-/** Extracts the message text from an event payload. */
+/** Extracts the message text from an event. */
 public final class MessageTextParameterBinding extends RequestValueBinding {
 
-  /** Creates the binding. */
-  public MessageTextParameterBinding() {
-    super(MessageText.class, from(EventsApiPayload.class, payload -> text(payload.getEvent())));
-  }
-
   /**
-   * Whether events of this type have a text to read.
+   * Creates the binding for the events of a handler.
    *
-   * @param eventType the event class
-   * @return {@code true} for messages and mentions
+   * @param eventType the class of the events
+   * @throws IllegalArgumentException if such an event never has a text
    */
-  public static boolean supportsEvent(Class<?> eventType) {
-    return MessageEvent.class.equals(eventType) || AppMentionEvent.class.equals(eventType);
-  }
-
-  private static String text(Event event) {
-    return switch (event) {
-      case MessageEvent message -> message.getText();
-      case AppMentionEvent mention -> mention.getText();
-      default ->
-          throw new IllegalArgumentException(
-              "@MessageText not supported for event type " + event.getClass().getSimpleName());
-    };
+  public MessageTextParameterBinding(Class<?> eventType) {
+    super(
+        MessageText.class,
+        eventType,
+        fromEventOf(MessageEvent.class, MessageEvent::getText),
+        fromEventOf(AppMentionEvent.class, AppMentionEvent::getText));
   }
 }

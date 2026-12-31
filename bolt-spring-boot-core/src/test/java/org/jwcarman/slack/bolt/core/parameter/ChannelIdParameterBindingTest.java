@@ -26,12 +26,15 @@ import org.jwcarman.slack.bolt.core.TestRequests;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ChannelIdParameterBindingTest {
 
-  private final ParameterBinding binding = new ChannelIdParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(Object request, Object context) {
+    return new ChannelIdParameterBinding(request.getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("channel_id=C12345");
-    assertThat(binding.resolve(req, null)).isEqualTo("C12345");
+    assertThat(resolve(req, null)).isEqualTo("C12345");
   }
 
   @Test
@@ -40,7 +43,7 @@ class ChannelIdParameterBindingTest {
         TestRequests.blockAction(
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},"channel":{"id":"C67890"},"actions":[]}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("C67890");
+    assertThat(resolve(req, null)).isEqualTo("C67890");
   }
 
   @Test
@@ -49,7 +52,7 @@ class ChannelIdParameterBindingTest {
         TestRequests.messageShortcut(
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},"channel":{"id":"C11111"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("C11111");
+    assertThat(resolve(req, null)).isEqualTo("C11111");
   }
 
   @Test
@@ -58,7 +61,7 @@ class ChannelIdParameterBindingTest {
         TestRequests.dialogSubmission(
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},"channel":{"id":"C22222"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("C22222");
+    assertThat(resolve(req, null)).isEqualTo("C22222");
   }
 
   @Test
@@ -67,7 +70,7 @@ class ChannelIdParameterBindingTest {
         TestRequests.dialogSuggestion(
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},"channel":{"id":"C33333"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("C33333");
+    assertThat(resolve(req, null)).isEqualTo("C33333");
   }
 
   @Test
@@ -76,7 +79,7 @@ class ChannelIdParameterBindingTest {
         TestRequests.dialogCancellation(
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},"channel":{"id":"C44444"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("C44444");
+    assertThat(resolve(req, null)).isEqualTo("C44444");
   }
 
   @Test
@@ -85,7 +88,7 @@ class ChannelIdParameterBindingTest {
         TestRequests.attachmentAction(
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},"channel":{"id":"C55555"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("C55555");
+    assertThat(resolve(req, null)).isEqualTo("C55555");
   }
 
   @Test
@@ -94,12 +97,12 @@ class ChannelIdParameterBindingTest {
         TestRequests.blockSuggestion(
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},"channel":{"id":"C66666"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("C66666");
+    assertThat(resolve(req, null)).isEqualTo("C66666");
   }
 
   @Test
   void throws_for_unsupported_request() {
-    assertThatThrownBy(() -> binding.resolve("not a request", null))
+    assertThatThrownBy(() -> resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

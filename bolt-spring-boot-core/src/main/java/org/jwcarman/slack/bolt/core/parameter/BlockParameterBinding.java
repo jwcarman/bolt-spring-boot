@@ -16,6 +16,7 @@
 package org.jwcarman.slack.bolt.core.parameter;
 
 import java.util.List;
+import java.util.function.Function;
 
 import org.jwcarman.slack.bolt.core.reflect.Types;
 import org.springframework.core.convert.ConversionService;
@@ -25,13 +26,13 @@ import org.springframework.core.convert.ConversionService;
  * matching (exact, kebab-case, snake_case, case-insensitive) and Spring's {@link ConversionService}
  * for type coercion.
  *
- * <p>Record component metadata and type coercion are precomputed at startup. Only name resolution
- * and value extraction happen at request time.
+ * <p>The record and what each component looks for are worked out at startup. Which blocks and
+ * inputs a modal has, and what kind they are, is only known from a submission.
  */
 public final class BlockParameterBinding implements ParameterBinding {
 
-  private final String blockName;
-  private final Class<?> recordType;
+  private final InputName blockName;
+  private final Function<Object[], Object> record;
   private final List<InputField> fields;
 
   /**
@@ -44,9 +45,9 @@ public final class BlockParameterBinding implements ParameterBinding {
    */
   public BlockParameterBinding(
       String blockName, Class<?> recordType, ConversionService conversionService) {
-    this.blockName = blockName;
-    this.recordType = recordType;
+    this.blockName = InputName.of(blockName);
     this.fields = InputField.of("Block", recordType, conversionService);
+    this.record = Types.recordFactory(recordType);
     if (fields.stream().anyMatch(field -> field.blockName() != null)) {
       throw new IllegalArgumentException(
           String.format(
@@ -69,7 +70,7 @@ public final class BlockParameterBinding implements ParameterBinding {
                             .map(inputs::get)
                             .orElseThrow(() -> notFound(field))))
             .toArray();
-    return Types.newRecord(recordType, arguments);
+    return record.apply(arguments);
   }
 
   private IllegalArgumentException notFound(InputField field) {

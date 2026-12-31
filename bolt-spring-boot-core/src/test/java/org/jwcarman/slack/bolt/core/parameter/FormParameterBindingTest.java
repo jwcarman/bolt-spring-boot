@@ -379,16 +379,6 @@ class FormParameterBindingTest {
     }
 
     @Test
-    void when_the_request_is_no_submission() {
-      var binding = new FormParameterBinding(Name.class, new DefaultConversionService());
-      var command = TestRequests.slashCommand("text=hello");
-
-      assertThatThrownBy(() -> binding.resolve(command, null))
-          .isInstanceOf(IllegalArgumentException.class)
-          .hasMessageContaining("@Form not supported");
-    }
-
-    @Test
     void when_the_type_is_no_record() {
       var conversions = new DefaultConversionService();
 

@@ -27,10 +27,16 @@ import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 /** Extracts the response URL from the Slack request. */
 public final class ResponseUrlParameterBinding extends RequestValueBinding {
 
-  /** Creates the binding. */
-  public ResponseUrlParameterBinding() {
+  /**
+   * Creates the binding for the requests of a handler.
+   *
+   * @param requestType the class of the requests
+   * @throws IllegalArgumentException if such a request never has the value
+   */
+  public ResponseUrlParameterBinding(Class<?> requestType) {
     super(
         ResponseUrl.class,
+        requestType,
         from(SlashCommandRequest.class, r -> r.getPayload().getResponseUrl()),
         from(BlockActionRequest.class, r -> r.getPayload().getResponseUrl()),
         from(MessageShortcutRequest.class, r -> r.getPayload().getResponseUrl()),

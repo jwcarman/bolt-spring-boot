@@ -33,7 +33,7 @@ final class FormValueParameterBinding implements ParameterBinding {
 
   @Override
   public Object resolve(Object request, Object context) {
-    var blocks = SubmittedInputs.of("Form", request);
+    var blocks = SubmittedInputs.of(request);
     var input =
         SubmittedInputs.find(field, blocks)
             .orElseThrow(

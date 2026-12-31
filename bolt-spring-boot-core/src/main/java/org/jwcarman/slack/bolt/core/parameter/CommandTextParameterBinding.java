@@ -22,8 +22,16 @@ import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 /** Extracts the command text from a slash command request. */
 public final class CommandTextParameterBinding extends RequestValueBinding {
 
-  /** Creates the binding. */
-  public CommandTextParameterBinding() {
-    super(CommandText.class, from(SlashCommandRequest.class, r -> r.getPayload().getText()));
+  /**
+   * Creates the binding for the requests of a handler.
+   *
+   * @param requestType the class of the requests
+   * @throws IllegalArgumentException if such a request never has the value
+   */
+  public CommandTextParameterBinding(Class<?> requestType) {
+    super(
+        CommandText.class,
+        requestType,
+        from(SlashCommandRequest.class, r -> r.getPayload().getText()));
   }
 }

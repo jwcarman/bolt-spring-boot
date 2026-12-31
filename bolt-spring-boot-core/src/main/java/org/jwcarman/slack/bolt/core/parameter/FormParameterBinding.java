@@ -16,6 +16,7 @@
 package org.jwcarman.slack.bolt.core.parameter;
 
 import java.util.List;
+import java.util.function.Function;
 
 import org.jwcarman.slack.bolt.core.reflect.Types;
 import org.springframework.core.convert.ConversionService;
@@ -27,7 +28,7 @@ import org.springframework.core.convert.ConversionService;
  */
 public final class FormParameterBinding implements ParameterBinding {
 
-  private final Class<?> recordType;
+  private final Function<Object[], Object> record;
   private final List<InputField> fields;
 
   /**
@@ -38,15 +39,15 @@ public final class FormParameterBinding implements ParameterBinding {
    * @throws IllegalArgumentException if the type is not a record
    */
   public FormParameterBinding(Class<?> recordType, ConversionService conversionService) {
-    this.recordType = recordType;
+
     this.fields = InputField.of("Form", recordType, conversionService);
+    this.record = Types.recordFactory(recordType);
   }
 
   @Override
   public Object resolve(Object request, Object context) {
-    var blocks = SubmittedInputs.of("Form", request);
-    return Types.newRecord(
-        recordType,
+    var blocks = SubmittedInputs.of(request);
+    return record.apply(
         fields.stream()
             .map(
                 field ->

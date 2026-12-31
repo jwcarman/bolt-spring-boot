@@ -41,14 +41,13 @@ import org.jwcarman.slack.bolt.annotation.bind.UserName;
 import org.jwcarman.slack.bolt.core.TestRequests;
 import org.springframework.core.convert.support.DefaultConversionService;
 
-import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.bolt.context.builtin.ActionContext;
-import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.context.builtin.SlashCommandContext;
 import com.slack.api.bolt.context.builtin.ViewSubmissionContext;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
+import com.slack.api.model.event.MessageEvent;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ParameterBindingFactoryTest {
@@ -171,8 +170,7 @@ class ParameterBindingFactoryTest {
   @Test
   void resolves_message_text_annotation() throws Exception {
     Method method = getClass().getDeclaredMethod("messageTextMethod", String.class);
-    ParameterBinding[] bindings =
-        factory.createBindings(method, EventsApiPayload.class, EventContext.class);
+    ParameterBinding[] bindings = factory.createEventBindings(method, MessageEvent.class);
     assertThat(bindings).hasSize(1);
   }
 

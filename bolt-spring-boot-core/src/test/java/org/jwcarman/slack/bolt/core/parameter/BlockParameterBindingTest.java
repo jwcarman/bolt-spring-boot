@@ -327,7 +327,7 @@ class BlockParameterBindingTest {
   @Test
   void resolve_name_returns_empty_when_no_match() {
     // Directly test the static method
-    var result = InputField.resolveName("myField", Set.of("unrelated"));
+    var result = InputName.of("myField").findIn(Set.of("unrelated"));
     assertThat(result).isEmpty();
   }
 
@@ -373,14 +373,5 @@ class BlockParameterBindingTest {
     assertThatThrownBy(() -> binding.resolve(req, null))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("title");
-  }
-
-  @Test
-  void throws_for_unsupported_request_type() {
-    var binding = new BlockParameterBinding("block", SimpleForm.class, conversionService);
-    var req = TestRequests.slashCommand("text=hello");
-
-    assertThatThrownBy(() -> binding.resolve(req, null))
-        .isInstanceOf(IllegalArgumentException.class);
   }
 }

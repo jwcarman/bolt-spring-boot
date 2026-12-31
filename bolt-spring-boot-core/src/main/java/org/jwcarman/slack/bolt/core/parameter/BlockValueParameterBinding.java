@@ -24,7 +24,7 @@ import org.springframework.core.convert.ConversionService;
  */
 public final class BlockValueParameterBinding implements ParameterBinding {
 
-  private final String blockName;
+  private final InputName blockName;
   private final InputField field;
 
   /**
@@ -45,7 +45,7 @@ public final class BlockValueParameterBinding implements ParameterBinding {
                   + " String to, and %s is neither.",
               parameter.getMethod(), type.getName()));
     }
-    this.blockName = blockName;
+    this.blockName = InputName.of(blockName);
     this.field = InputField.of(blockName, parameter, conversionService);
   }
 
