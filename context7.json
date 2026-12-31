@@ -2,7 +2,7 @@
   "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/jwcarman/bolt-spring-boot",
   "projectTitle": "bolt-spring-boot (Slack Bolt for Java as a Spring Boot starter)",
-  "description": "bolt-spring-boot (org.jwcarman.slack) is a Spring Boot 4 starter for Slack's Bolt for Java, for Java 21 and later. Methods of @SlackController classes handle slash commands, events, actions, shortcuts and modals through annotations, and declare only the values they need as annotated parameters.",
+  "description": "bolt-spring-boot (org.jwcarman.slack) is a Spring Boot 4 starter for Slack's Bolt for Java, for Java 25 and later. Methods of @SlackController classes handle slash commands, events, actions, shortcuts and modals through annotations, and declare only the values they need as annotated parameters.",
   "folders": [
     "docs"
   ],

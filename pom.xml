@@ -54,7 +54,7 @@
     </modules>
 
     <properties>
-        <java.release>21</java.release>
+        <java.release>25</java.release>
         <automatic.module.name>org.jwcarman.slack.bolt.example</automatic.module.name>
 
         <!-- Dependency Versions -->

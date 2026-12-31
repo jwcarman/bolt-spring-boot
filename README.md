@@ -34,7 +34,7 @@ public class GreetingHandlers {
 }
 ```
 
-It needs Java 21 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
+It needs Java 25 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
 
 ## Installation
 
