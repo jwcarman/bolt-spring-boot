@@ -59,10 +59,12 @@ import com.slack.api.model.event.AppMentionEvent;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class HandlerAnnotationsTest {
 
-  @SlackController
-  static class EveryHandler {
-    private final List<String> received = new ArrayList<>();
+  static class Received {
+    final List<String> received = new ArrayList<>();
+  }
 
+  @SlackController
+  static class EveryHandler extends Received {
     @SlashCommand("/run")
     void slashCommand(@UserId String user) {
       received.add("SlashCommand " + user);
@@ -129,6 +131,74 @@ class HandlerAnnotationsTest {
     }
   }
 
+  @SlackController
+  static class EveryPatternHandler extends Received {
+    @SlashCommand(pattern = "/r.n")
+    void slashCommand(@UserId String user) {
+      received.add("SlashCommand " + user);
+    }
+
+    @BlockAction(pattern = "r.n")
+    void blockAction(@UserId String user) {
+      received.add("BlockAction " + user);
+    }
+
+    @BlockSuggestion(pattern = "r.n")
+    void blockSuggestion(@UserId String user) {
+      received.add("BlockSuggestion " + user);
+    }
+
+    @GlobalShortcut(pattern = "r.n")
+    void globalShortcut(@UserId String user) {
+      received.add("GlobalShortcut " + user);
+    }
+
+    @MessageShortcut(pattern = "r.n")
+    void messageShortcut(@UserId String user) {
+      received.add("MessageShortcut " + user);
+    }
+
+    @ViewSubmission(pattern = "r.n")
+    void viewSubmission(@UserId String user) {
+      received.add("ViewSubmission " + user);
+    }
+
+    @ViewClosed(pattern = "r.n")
+    void viewClosed(@UserId String user) {
+      received.add("ViewClosed " + user);
+    }
+
+    @DialogSubmission(pattern = "r.n")
+    void dialogSubmission(@UserId String user) {
+      received.add("DialogSubmission " + user);
+    }
+
+    @DialogSuggestion(pattern = "r.n")
+    void dialogSuggestion(@UserId String user) {
+      received.add("DialogSuggestion " + user);
+    }
+
+    @DialogCancellation(pattern = "r.n")
+    void dialogCancellation(@UserId String user) {
+      received.add("DialogCancellation " + user);
+    }
+
+    @AttachmentAction(pattern = "r.n")
+    void attachmentAction(@UserId String user) {
+      received.add("AttachmentAction " + user);
+    }
+
+    @Event(AppMentionEvent.class)
+    void event(@UserId String user) {
+      received.add("Event " + user);
+    }
+
+    @Message("run")
+    void message(@UserId String user) {
+      received.add("Message " + user);
+    }
+  }
+
   static Stream<Arguments> requests() {
     return Stream.of(
         Arguments.of("SlashCommand", TestRequests.slashCommand("command=/run&user_id=U1")),
@@ -162,13 +232,24 @@ class HandlerAnnotationsTest {
   @ParameterizedTest(name = "@{0}")
   @MethodSource("requests")
   void is_called_with_its_request(String annotation, Request<?> request) throws Exception {
+    assertCalled(new EveryHandler(), annotation, request);
+  }
+
+  @ParameterizedTest(name = "@{0}")
+  @MethodSource("requests")
+  void is_called_for_an_id_that_matches_its_pattern(String annotation, Request<?> request)
+      throws Exception {
+    assertCalled(new EveryPatternHandler(), annotation, request);
+  }
+
+  private static void assertCalled(Received handlers, String annotation, Request<?> request)
+      throws Exception {
     var app =
         new App(
             AppConfig.builder().singleTeamBotToken("xoxb-test").signingSecret("test").build(),
             new ArrayList<>());
-    var handlers = new EveryHandler();
     try (var context = new AnnotationConfigApplicationContext()) {
-      context.registerBean(EveryHandler.class, () -> handlers);
+      context.getBeanFactory().registerSingleton("handlers", handlers);
       context.refresh();
       new AnnotationDrivenAppCustomizer(
               context,

@@ -33,11 +33,22 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface BlockSuggestion {
   /**
-   * The action ID to handle.
+   * The action ID to handle. Give either this or a {@link #pattern()}.
    *
    * <p>{@code ${...}} property placeholders are resolved.
    *
    * @return the action ID
    */
-  String value();
+  String value() default "";
+
+  /**
+   * A regular expression for the action IDs to handle, which has to match an action ID as a whole.
+   * A handler for the exact action ID goes first. Two patterns that match the same one are an
+   * error.
+   *
+   * <p>{@code ${...}} property placeholders are resolved before the result is compiled.
+   *
+   * @return the regular expression
+   */
+  String pattern() default "";
 }
