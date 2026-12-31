@@ -34,12 +34,59 @@ In OAuth mode Bolt runs the whole flow: the install page, the redirect, and find
 for each request. It keeps the tokens in files on the local disk, which suits development only: a
 second instance can't see them, and a new container loses them.
 
-For production, define an `InstallationService` bean, and the starter hands it to Bolt. Bolt has one
-for Amazon S3, `AmazonS3InstallationService`; for a database, write your own. Take care that it:
+### In your database
+
+Add `bolt-spring-boot-jdbc` to an application that has a `DataSource`, and installations are kept
+there. Any number of instances can share it.
+
+```xml
+<dependency>
+    <groupId>org.jwcarman.slack</groupId>
+    <artifactId>bolt-spring-boot-jdbc</artifactId>
+    <version>...</version>
+</dependency>
+```
+
+It needs two tables, `slack_bot` and `slack_installer`. Create them in one of these ways:
+
+- With [Migratory](https://jwcarman.org/migratory/) in the application, do nothing: the module declares
+  its tables, and Migratory creates them. If the application has no Liquibase changelog of its own,
+  set `spring.liquibase.enabled=false`.
+- With Liquibase, include
+  `classpath:org/jwcarman/slack/bolt/jdbc/db/slack-installations-changelog.xml` in your changelog.
+- Otherwise copy
+  [`schema.sql`](https://github.com/jwcarman/bolt-spring-boot/blob/main/bolt-spring-boot-jdbc/src/main/resources/org/jwcarman/slack/bolt/jdbc/schema.sql)
+  into a migration of your own.
+
+[Bulla](https://jwcarman.org/bulla/) encrypts the installations, tokens included, and comes with the
+module. Give it a key: the application does not start without one, not even in single-team mode.
+
+```yaml
+bulla:
+  keys:
+    main:
+      alg: LOCAL-HKDF-SHA256
+      kid: main-2027                # stored with every installation, never change it
+      secret: ${BULLA_LOCAL_KEY}    # from: openssl rand -base64 32
+```
+
+Keep the secret out of the database and out of version control. If you lose it, every workspace has
+to install the app again. Bulla can also use a
+[key management service](https://jwcarman.org/bulla/backends/), such as AWS KMS. If the
+application already uses Bulla, the store uses the same keys.
+
+To [change the key](https://jwcarman.org/bulla/concepts/key-rotation/), add the new one, name it in
+`bulla.seal.keys` and set the old one's `state` to `decrypt-only`. An installation moves to the new
+key when it is next saved, so keep the old key configured.
+
+### Somewhere else
+
+An `InstallationService` bean of your own takes precedence. Bolt has one for Amazon S3,
+`AmazonS3InstallationService`. If you write one, take care that it:
 
 - finds the bot of an organization-wide installation, where there is an enterprise ID but no team ID
-- keeps the bot's token apart from the token of each user who installed the app
-- really deletes in `deleteBot` and `deleteInstaller`
+- keeps the workspace's bot when another user installs the app without bot scopes
+- really deletes in `deleteBot`, `deleteInstaller` and `deleteAll`
 - encrypts the tokens
 
 An `OAuthStateService` bean is used too. The default keeps the state in a browser cookie, which works

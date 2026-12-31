@@ -41,7 +41,11 @@ import org.springframework.core.env.Environment;
       "slack.signing-secret=secret",
       "slack.client-id=my-client-id",
       "slack.client-secret=client-secret",
-      "slack.oauth.scope=commands"
+      "slack.oauth.scope=commands",
+      // Bulla is on the class path for the JDBC store, and does not start without a key
+      "bulla.keys.main.alg=LOCAL-HKDF-SHA256",
+      "bulla.keys.main.kid=main",
+      "bulla.keys.main.secret=MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE="
     })
 class SlackServletsIT {
 
