@@ -37,7 +37,7 @@ class SlackAutoConfigurationTest {
               "slack.client-id=test-client-id",
               "slack.client-secret=test-client-secret",
               "slack.signing-secret=test-signing-secret",
-              "slack.scope=chat:write");
+              "slack.oauth.scope=chat:write");
 
   @Test
   void creates_app_config_bean() {

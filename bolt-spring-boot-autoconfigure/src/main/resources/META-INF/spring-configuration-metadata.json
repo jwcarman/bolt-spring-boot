@@ -4,6 +4,12 @@
       "name": "slack",
       "type": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
       "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
+      "name": "slack.oauth",
+      "type": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "sourceMethod": "oauth()"
     }
   ],
   "properties": [
@@ -33,36 +39,42 @@
       "defaultValue": "/slack/events"
     },
     {
-      "name": "slack.oauth-cancellation-url",
+      "name": "slack.oauth.cancellation-url",
       "type": "java.lang.String",
       "description": "URL to redirect to after a cancelled or failed installation (OAuth mode).",
-      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth"
     },
     {
-      "name": "slack.oauth-completion-url",
+      "name": "slack.oauth.completion-url",
       "type": "java.lang.String",
       "description": "URL to redirect to after a successful installation (OAuth mode).",
-      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth"
     },
     {
-      "name": "slack.oauth-install-path",
+      "name": "slack.oauth.install-path",
       "type": "java.lang.String",
       "description": "Servlet path that starts an installation (OAuth mode).",
-      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth",
       "defaultValue": "/slack/install"
     },
     {
-      "name": "slack.oauth-redirect-uri-path",
+      "name": "slack.oauth.redirect-uri-path",
       "type": "java.lang.String",
       "description": "Servlet path of the OAuth redirect callback (OAuth mode).",
-      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth",
       "defaultValue": "/slack/oauth_redirect"
     },
     {
-      "name": "slack.scope",
+      "name": "slack.oauth.scope",
       "type": "java.lang.String",
       "description": "Comma-separated bot token scopes to request (OAuth mode).",
-      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth"
+    },
+    {
+      "name": "slack.oauth.user-scope",
+      "type": "java.lang.String",
+      "description": "Comma-separated user token scopes to request (OAuth mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth"
     },
     {
       "name": "slack.signing-secret",
@@ -71,10 +83,64 @@
       "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
     },
     {
+      "name": "slack.oauth-cancellation-url",
+      "type": "java.lang.String",
+      "description": "URL to redirect to after a cancelled or failed installation (OAuth mode).",
+      "deprecation": {
+        "level": "error",
+        "replacement": "slack.oauth.cancellation-url",
+        "since": "0.4.0"
+      }
+    },
+    {
+      "name": "slack.oauth-completion-url",
+      "type": "java.lang.String",
+      "description": "URL to redirect to after a successful installation (OAuth mode).",
+      "deprecation": {
+        "level": "error",
+        "replacement": "slack.oauth.completion-url",
+        "since": "0.4.0"
+      }
+    },
+    {
+      "name": "slack.oauth-install-path",
+      "type": "java.lang.String",
+      "description": "Servlet path that starts an installation (OAuth mode).",
+      "deprecation": {
+        "level": "error",
+        "replacement": "slack.oauth.install-path",
+        "since": "0.4.0"
+      }
+    },
+    {
+      "name": "slack.oauth-redirect-uri-path",
+      "type": "java.lang.String",
+      "description": "Servlet path of the OAuth redirect callback (OAuth mode).",
+      "deprecation": {
+        "level": "error",
+        "replacement": "slack.oauth.redirect-uri-path",
+        "since": "0.4.0"
+      }
+    },
+    {
+      "name": "slack.scope",
+      "type": "java.lang.String",
+      "description": "Comma-separated bot token scopes to request (OAuth mode).",
+      "deprecation": {
+        "level": "error",
+        "replacement": "slack.oauth.scope",
+        "since": "0.4.0"
+      }
+    },
+    {
       "name": "slack.user-scope",
       "type": "java.lang.String",
       "description": "Comma-separated user token scopes to request (OAuth mode).",
-      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+      "deprecation": {
+        "level": "error",
+        "replacement": "slack.oauth.user-scope",
+        "since": "0.4.0"
+      }
     }
   ]
 }

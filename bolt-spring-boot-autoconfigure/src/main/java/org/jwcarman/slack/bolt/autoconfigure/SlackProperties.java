@@ -16,232 +16,58 @@
 package org.jwcarman.slack.bolt.autoconfigure;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * Configuration properties for the Slack Bolt Spring Boot starter, bound to the {@code slack.*}
- * prefix.
+ * Configuration properties for the Slack Bolt integration, bound from {@code slack.*} in the
+ * application's configuration.
  *
- * @see SlackAutoConfiguration
+ * @param botToken the bot token, which selects single-team mode
+ * @param signingSecret the secret that verifies that requests come from Slack
+ * @param clientId the app's client ID, which selects OAuth mode together with the client secret
+ * @param clientSecret the app's client secret
+ * @param eventsPath the servlet path for events, commands and interactivity
+ * @param oauth how workspaces install the app, in OAuth mode
  */
-@ConfigurationProperties(prefix = "slack")
-public class SlackProperties {
+@ConfigurationProperties("slack")
+public record SlackProperties(
+    String botToken,
+    String signingSecret,
+    String clientId,
+    String clientSecret,
+    @DefaultValue(DEFAULT_EVENTS_PATH) String eventsPath,
+    @DefaultValue Oauth oauth) {
 
-  /** Default servlet path for Slack events. */
+  /** Default path for the Slack events endpoint. */
   public static final String DEFAULT_EVENTS_PATH = "/slack/events";
 
-  /** Default servlet path for the OAuth install endpoint. */
+  /** Default path for the OAuth installation page. */
   public static final String DEFAULT_OAUTH_INSTALL_PATH = "/slack/install";
 
-  /** Default servlet path for the OAuth redirect URI. */
+  /** Default path for the OAuth redirect URI callback. */
   public static final String DEFAULT_OAUTH_REDIRECT_URI_PATH = "/slack/oauth_redirect";
 
-  private String botToken;
-  private String clientId;
-  private String clientSecret;
-  private String signingSecret;
-  private String scope;
-  private String userScope;
-  private String eventsPath = DEFAULT_EVENTS_PATH;
-  private String oauthInstallPath = DEFAULT_OAUTH_INSTALL_PATH;
-  private String oauthRedirectUriPath = DEFAULT_OAUTH_REDIRECT_URI_PATH;
-  private String oauthCompletionUrl;
-  private String oauthCancellationUrl;
-
-  /**
-   * Returns the single-team bot token for non-OAuth apps.
-   *
-   * @return the bot token, or {@code null} if using OAuth mode
-   */
-  public String getBotToken() {
-    return botToken;
+  /** Leaves out the credentials, so that they don't end up in a log. */
+  @Override
+  public String toString() {
+    return "SlackProperties[eventsPath=%s, oauth=%s]".formatted(eventsPath, oauth);
   }
 
   /**
-   * Sets the single-team bot token for non-OAuth apps.
+   * How workspaces install the app, bound from {@code slack.oauth.*}.
    *
-   * @param botToken the bot token
+   * @param scope the bot token scopes to request, comma-separated
+   * @param userScope the user token scopes to request, comma-separated
+   * @param installPath the servlet path that starts an installation
+   * @param redirectUriPath the servlet path that Slack returns to
+   * @param completionUrl where to go after an installation
+   * @param cancellationUrl where to go after a cancelled one
    */
-  public void setBotToken(String botToken) {
-    this.botToken = botToken;
-  }
-
-  /**
-   * Returns the Slack app client ID.
-   *
-   * @return the client ID
-   */
-  public String getClientId() {
-    return clientId;
-  }
-
-  /**
-   * Sets the Slack app client ID.
-   *
-   * @param clientId the client ID
-   */
-  public void setClientId(String clientId) {
-    this.clientId = clientId;
-  }
-
-  /**
-   * Returns the Slack app client secret.
-   *
-   * @return the client secret
-   */
-  public String getClientSecret() {
-    return clientSecret;
-  }
-
-  /**
-   * Sets the Slack app client secret.
-   *
-   * @param clientSecret the client secret
-   */
-  public void setClientSecret(String clientSecret) {
-    this.clientSecret = clientSecret;
-  }
-
-  /**
-   * Returns the Slack app signing secret.
-   *
-   * @return the signing secret
-   */
-  public String getSigningSecret() {
-    return signingSecret;
-  }
-
-  /**
-   * Sets the Slack app signing secret.
-   *
-   * @param signingSecret the signing secret
-   */
-  public void setSigningSecret(String signingSecret) {
-    this.signingSecret = signingSecret;
-  }
-
-  /**
-   * Returns the OAuth scope.
-   *
-   * @return the scope
-   */
-  public String getScope() {
-    return scope;
-  }
-
-  /**
-   * Sets the OAuth scope.
-   *
-   * @param scope the scope
-   */
-  public void setScope(String scope) {
-    this.scope = scope;
-  }
-
-  /**
-   * Returns the OAuth user scope.
-   *
-   * @return the user scope
-   */
-  public String getUserScope() {
-    return userScope;
-  }
-
-  /**
-   * Sets the OAuth user scope.
-   *
-   * @param userScope the user scope
-   */
-  public void setUserScope(String userScope) {
-    this.userScope = userScope;
-  }
-
-  /**
-   * Returns the servlet path for Slack events.
-   *
-   * @return the events path
-   */
-  public String getEventsPath() {
-    return eventsPath;
-  }
-
-  /**
-   * Sets the servlet path for Slack events.
-   *
-   * @param eventsPath the events path
-   */
-  public void setEventsPath(String eventsPath) {
-    this.eventsPath = eventsPath;
-  }
-
-  /**
-   * Returns the servlet path for the OAuth install endpoint.
-   *
-   * @return the OAuth install path
-   */
-  public String getOauthInstallPath() {
-    return oauthInstallPath;
-  }
-
-  /**
-   * Sets the servlet path for the OAuth install endpoint.
-   *
-   * @param oauthInstallPath the OAuth install path
-   */
-  public void setOauthInstallPath(String oauthInstallPath) {
-    this.oauthInstallPath = oauthInstallPath;
-  }
-
-  /**
-   * Returns the servlet path for the OAuth redirect URI.
-   *
-   * @return the OAuth redirect URI path
-   */
-  public String getOauthRedirectUriPath() {
-    return oauthRedirectUriPath;
-  }
-
-  /**
-   * Sets the servlet path for the OAuth redirect URI.
-   *
-   * @param oauthRedirectUriPath the OAuth redirect URI path
-   */
-  public void setOauthRedirectUriPath(String oauthRedirectUriPath) {
-    this.oauthRedirectUriPath = oauthRedirectUriPath;
-  }
-
-  /**
-   * Returns the URL to redirect to after successful OAuth completion.
-   *
-   * @return the OAuth completion URL
-   */
-  public String getOauthCompletionUrl() {
-    return oauthCompletionUrl;
-  }
-
-  /**
-   * Sets the URL to redirect to after successful OAuth completion.
-   *
-   * @param oauthCompletionUrl the OAuth completion URL
-   */
-  public void setOauthCompletionUrl(String oauthCompletionUrl) {
-    this.oauthCompletionUrl = oauthCompletionUrl;
-  }
-
-  /**
-   * Returns the URL to redirect to after OAuth cancellation.
-   *
-   * @return the OAuth cancellation URL
-   */
-  public String getOauthCancellationUrl() {
-    return oauthCancellationUrl;
-  }
-
-  /**
-   * Sets the URL to redirect to after OAuth cancellation.
-   *
-   * @param oauthCancellationUrl the OAuth cancellation URL
-   */
-  public void setOauthCancellationUrl(String oauthCancellationUrl) {
-    this.oauthCancellationUrl = oauthCancellationUrl;
-  }
+  public record Oauth(
+      String scope,
+      String userScope,
+      @DefaultValue(DEFAULT_OAUTH_INSTALL_PATH) String installPath,
+      @DefaultValue(DEFAULT_OAUTH_REDIRECT_URI_PATH) String redirectUriPath,
+      String completionUrl,
+      String cancellationUrl) {}
 }

@@ -43,7 +43,7 @@ class SlackAppIntegrationTest {
               "slack.client-id=test-client-id",
               "slack.client-secret=test-client-secret",
               "slack.signing-secret=test-signing-secret",
-              "slack.scope=chat:write,commands");
+              "slack.oauth.scope=chat:write,commands");
 
   @Test
   void full_auto_configuration_with_annotated_handlers() {
@@ -64,15 +64,15 @@ class SlackAppIntegrationTest {
     contextRunner
         .withPropertyValues(
             "slack.events-path=/custom/events",
-            "slack.oauth-install-path=/custom/install",
-            "slack.oauth-redirect-uri-path=/custom/redirect")
+            "slack.oauth.install-path=/custom/install",
+            "slack.oauth.redirect-uri-path=/custom/redirect")
         .run(
             context -> {
               assertThat(context).hasSingleBean(App.class);
               SlackProperties props = context.getBean(SlackProperties.class);
-              assertThat(props.getEventsPath()).isEqualTo("/custom/events");
-              assertThat(props.getOauthInstallPath()).isEqualTo("/custom/install");
-              assertThat(props.getOauthRedirectUriPath()).isEqualTo("/custom/redirect");
+              assertThat(props.eventsPath()).isEqualTo("/custom/events");
+              assertThat(props.oauth().installPath()).isEqualTo("/custom/install");
+              assertThat(props.oauth().redirectUriPath()).isEqualTo("/custom/redirect");
             });
   }
 

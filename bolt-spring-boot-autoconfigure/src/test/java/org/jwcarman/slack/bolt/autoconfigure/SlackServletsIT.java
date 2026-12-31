@@ -41,7 +41,7 @@ import org.springframework.core.env.Environment;
       "slack.signing-secret=secret",
       "slack.client-id=my-client-id",
       "slack.client-secret=client-secret",
-      "slack.scope=commands"
+      "slack.oauth.scope=commands"
     })
 class SlackServletsIT {
 

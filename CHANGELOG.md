@@ -24,6 +24,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Changed
 
 - **Breaking:** requires Java 25
+- **Breaking:** the properties of the OAuth installation are grouped under `slack.oauth`. The
+  application's credentials, `slack.client-id` and `slack.client-secret` included, keep their names.
+
+  | Before | Now |
+  |---|---|
+  | `slack.scope` | `slack.oauth.scope` |
+  | `slack.user-scope` | `slack.oauth.user-scope` |
+  | `slack.oauth-install-path` | `slack.oauth.install-path` |
+  | `slack.oauth-redirect-uri-path` | `slack.oauth.redirect-uri-path` |
+  | `slack.oauth-completion-url` | `slack.oauth.completion-url` |
+  | `slack.oauth-cancellation-url` | `slack.oauth.cancellation-url` |
+
+  As environment variables, `SLACK_SCOPE` and `SLACK_USER_SCOPE` become `SLACK_OAUTH_SCOPE` and
+  `SLACK_OAUTH_USER_SCOPE`. Names such as `SLACK_OAUTH_INSTALL_PATH` stay as they are. Spring Boot's `spring-boot-properties-migrator`
+  reports the old names at startup.
+- `SlackProperties` is a record
 - **Breaking:** the annotations moved from `org.jwcarman.slack.bolt.autoconfigure.annotations` to
   `org.jwcarman.slack.bolt.annotation`, and the parameter annotations from
   `...autoconfigure.annotations.bind` to `...annotation.bind`. To upgrade, replace
