@@ -19,7 +19,6 @@ import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.bind.CommandText;
 import org.jwcarman.slack.bolt.annotation.bind.UserId;
-import org.jwcarman.slack.bolt.annotation.bind.UserName;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,9 +32,9 @@ public class GreetingHandlers {
 
   /** Returns a String — the framework wraps it in Response.ok(text) automatically. */
   @SlashCommand("/hello")
-  public String hello(@UserName String name) {
-    log.info("Received /hello from {}", name);
-    return "Hello, " + name + "!";
+  public String hello(@UserId String userId) {
+    log.info("Received /hello from {}", userId);
+    return "Hello, <@" + userId + ">!";
   }
 
   /** Returns void — the framework auto-acknowledges for you. */

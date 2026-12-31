@@ -15,8 +15,8 @@
   "rules": [
     "For HTTP add org.jwcarman.slack:bolt-http-spring-boot-starter and set slack.signing-secret; for Socket Mode add org.jwcarman.slack:bolt-socket-spring-boot-starter and set slack.app-token, without a web server or signing secret. Also set either slack.bot-token (one workspace) or slack.client-id and slack.client-secret (OAuth). Never define an App bean register Bolt servlets or start a SocketModeApp yourself.",
     "Put handlers on @SlackController classes and annotate each method with one handler annotation, such as @SlashCommand(\"/hello\"). To reach the App itself, declare a SlackAppCustomizer bean.",
-    "@UserId, @UserName, @TeamId, @ChannelId, @TriggerId and @ResponseUrl do not work in @Event or @Message handlers and throw when called; take EventsApiPayload<E> there and read the event.",
+    "@UserId, @TeamId and @ChannelId also work in @Event and @Message handlers; @UserName, @TriggerId and @ResponseUrl do not, and stop startup there. In slash commands use @UserId, since Slack deprecated the user name.",
     "Return void to acknowledge, String for a text response, Response for full control; any other type is acknowledged as JSON.",
-    "Bind a modal's input block to a record with @Block(\"block-id\") in a @ViewSubmission handler. Checkboxes, radio buttons and date-time pickers are not supported; read them from ViewSubmissionRequest."
+    "Bind all inputs of a modal to a record with @Form in a @ViewSubmission handler; components match block IDs, then action IDs. @Block(\"block-id\") reads a single block."
   ]
 }

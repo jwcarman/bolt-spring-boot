@@ -29,6 +29,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.slack.bolt.annotation.bind.ActionId;
+import org.jwcarman.slack.bolt.annotation.bind.Block;
 import org.jwcarman.slack.bolt.core.TestRequests;
 import org.springframework.core.convert.support.DefaultConversionService;
 
@@ -282,6 +283,15 @@ class BlockParameterBindingTest {
         .hasMessageContaining("custom-action");
   }
 
+  record OtherBlock(@Block("other") String title) {}
+
+  @Test
+  void rejects_a_record_that_names_other_blocks() {
+    assertThatThrownBy(() -> new BlockParameterBinding("b", OtherBlock.class, conversionService))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("Use @Form");
+  }
+
   // --- Name resolution coverage ---
 
   @Test
@@ -317,7 +327,7 @@ class BlockParameterBindingTest {
   @Test
   void resolve_name_returns_empty_when_no_match() {
     // Directly test the static method
-    var result = BlockParameterBinding.resolveName("myField", Set.of("unrelated"));
+    var result = InputField.resolveName("myField", Set.of("unrelated"));
     assertThat(result).isEmpty();
   }
 

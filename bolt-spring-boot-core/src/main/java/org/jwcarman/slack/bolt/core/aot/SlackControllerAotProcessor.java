@@ -36,6 +36,7 @@ import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewClosed;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
+import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.springframework.aot.hint.BindingReflectionHintsRegistrar;
 import org.springframework.aot.hint.ExecutableMode;
 import org.springframework.aot.hint.RuntimeHints;
@@ -51,8 +52,8 @@ import com.slack.api.bolt.response.Response;
 
 /**
  * Lets a native image find and call the handler methods of the application's {@link
- * SlackController} beans, fill in their {@link Block} records, and send the objects they return as
- * JSON.
+ * SlackController} beans, fill in their {@link Form} and {@link Block} records, and send the
+ * objects they return as JSON.
  */
 final class SlackControllerAotProcessor implements BeanRegistrationAotProcessor {
 
@@ -98,8 +99,11 @@ final class SlackControllerAotProcessor implements BeanRegistrationAotProcessor 
     var reflection = hints.reflection();
     reflection.registerMethod(handler, ExecutableMode.INVOKE);
     Stream.of(handler.getParameters())
-        .filter(parameter -> parameter.isAnnotationPresent(Block.class))
-        .forEach(block -> bindings.registerReflectionHints(reflection, block.getType()));
+        .filter(
+            parameter ->
+                parameter.isAnnotationPresent(Form.class)
+                    || parameter.isAnnotationPresent(Block.class))
+        .forEach(inputs -> bindings.registerReflectionHints(reflection, inputs.getType()));
     if (handler.getReturnType() != Response.class) {
       bindings.registerReflectionHints(reflection, handler.getGenericReturnType());
     }

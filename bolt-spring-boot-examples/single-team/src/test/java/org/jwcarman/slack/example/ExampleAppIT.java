@@ -44,10 +44,10 @@ class ExampleAppIT {
 
   @Test
   void hello_greets_the_user() {
-    var reply = sender.asUser("U1", "James").command("/hello");
+    var reply = sender.command("/hello");
 
     assertThat(reply.status()).isEqualTo(200);
-    assertThat(reply.body()).contains("Hello, James!");
+    assertThat(reply.body()).contains("Hello, <@U1>!");
   }
 
   @Test
@@ -110,9 +110,10 @@ class ExampleAppIT {
         sender.submitView(
             "submit-feedback",
             """
-            {"feedback": {"comments": {"type": "plain_text_input", "value": "Great framework!"}}}""");
+            {"rating": {"x1": {"type": "static_select", "selected_option": {"value": "3"}}},
+             "comments": {"x2": {"type": "plain_text_input", "value": "Great framework!"}}}""");
 
     assertThat(reply.status()).isEqualTo(200);
-    assertThat(output).contains("Feedback from U1: Great framework!");
+    assertThat(output).contains("Feedback from U1: 3 (Great framework!)");
   }
 }

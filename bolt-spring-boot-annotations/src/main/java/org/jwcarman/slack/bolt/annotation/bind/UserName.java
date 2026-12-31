@@ -20,7 +20,12 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Binds the user's name from the Slack request. */
+/**
+ * Binds the user's name from the Slack request.
+ *
+ * <p>Slack has deprecated the name in slash commands and says not to rely on it. Use {@link UserId}
+ * there. In a message, {@code <@U123>} shows the name of the user with that ID.
+ */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface UserName {}

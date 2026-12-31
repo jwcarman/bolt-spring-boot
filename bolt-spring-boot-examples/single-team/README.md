@@ -16,11 +16,11 @@ the [Socket Mode example](../socket-mode). For an app that many workspaces insta
 | `@BlockAction` with `@ActionValue` | `feedback-rating` | `InteractiveHandlers` |
 | `@BlockAction` with object return (JSON) | `get-status` | `InteractiveHandlers` |
 | `@GlobalShortcut` opening a modal | `open-feedback-form` | `InteractiveHandlers` |
-| `@ViewSubmission` with `@Block` record | `submit-feedback` | `InteractiveHandlers` |
+| `@ViewSubmission` with `@Form` record | `submit-feedback` | `InteractiveHandlers` |
 | `@Message` pattern matching | `(?i)hello` | `InteractiveHandlers` |
 | `@Event` with raw payload | `AppMentionEvent` | `EventHandlers` |
 | Programmatic `SlackAppCustomizer` | logging | `CustomizerConfig` |
-| Parameter injection | `@UserId`, `@UserName`, `@CommandText`, `@MessageText`, `@TriggerId`, `@ActionValue` | various |
+| Parameter injection | `@UserId`, `@CommandText`, `@MessageText`, `@TriggerId`, `@ActionValue` | various |
 
 ## Setup
 
@@ -61,7 +61,7 @@ The app starts on port 8080.
 
 ### Slash Commands
 
-- `/hello` — returns a greeting with your username (String return type)
+- `/hello` — returns a greeting that mentions you (String return type)
 - `/echo some text` — echoes your text back (Response return type)
 - `/log some message` — logs your message server-side (void return, auto-ack)
 
@@ -70,8 +70,8 @@ The app starts on port 8080.
 1. Click the lightning bolt icon in the message composer
 2. Search for **Open Feedback Form**
 3. Click it — a modal opens
-4. Type feedback and click **Submit**
-5. Check the app logs — your feedback is bound to a `FeedbackForm` record via `@Block`
+4. Choose a rating, type a comment and click **Submit**
+5. Check the app logs — your feedback is bound to a `FeedbackForm` record via `@Form`
 
 ### Events
 
@@ -87,13 +87,13 @@ for examples:
 ```java
 @Test
 void helloReturnsGreeting() {
-    var result = handlers.hello("James");
-    assertThat(result).isEqualTo("Hello, James!");
+    var result = handlers.hello("U123");
+    assertThat(result).isEqualTo("Hello, <@U123>!");
 }
 
 @Test
 void onFeedbackSubmitDoesNotThrow() {
-    var feedback = new FeedbackForm("Great framework!");
+    var feedback = new FeedbackForm(3, "Great framework!");
     handlers.onFeedbackSubmit("U456", feedback);
 }
 ```

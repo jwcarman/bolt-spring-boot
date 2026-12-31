@@ -31,10 +31,15 @@ in use. The rules an agent needs:
   startup. A value missing from a request is `null`.
 - Return `void` to acknowledge, `String` for a text response, `Response` for full control. Any other
   type is acknowledged as JSON.
-- `@Block("block-id")` binds a modal's input block to a record in a `@ViewSubmission` handler. A
-  component's name matches an action ID as written, in kebab case, in snake case, or ignoring case;
-  `@ActionId` names one exactly. An input left empty is `null`,
-  an empty collection, or zero for a primitive.
+- `@Form` binds a record to all inputs of a modal in a `@ViewSubmission` handler. Slack allows one input
+  per input block, so a modal has a block for each. A component gets the only input of the block with
+  its name, or else the input whose action ID is its name: as written, in kebab case, in snake case, or
+  ignoring case. `@Block("id")` on a component names its block, `@ActionId` its action ID.
+- `@Block("block-id")` on a parameter reads one block: a single value converted by Spring, or a record
+  for an actions block with several inputs. An input left empty is `null`, an empty collection, or zero
+  for a primitive.
+- In slash commands, use `@UserId` and the mention `<@U123>`: Slack has deprecated the name that
+  `@UserName` reads there.
 - Test handlers by calling them as plain methods. To test the application through Bolt, add
   `bolt-spring-boot-test` in test scope and put `@AutoConfigureMockSlack` on a `@SpringBootTest` with
   `RANDOM_PORT`, or `NONE` in Socket Mode: `SlackSender` sends requests as Slack does, `MockSlack` records the calls to Slack.
@@ -48,7 +53,7 @@ in use. The rules an agent needs:
 ## Writing handlers
 
 - [Handlers](https://jwcarman.org/bolt-spring-boot/guides/handlers/index.md): each annotation's request and context types, return types, `SlackAppCustomizer`
-- [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/index.md): which parameter annotation works with which handler, and `@Block` records
+- [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/index.md): which parameter annotation works with which handler, and `@Form` and `@Block`
 - [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/index.md): testing handlers as plain methods, and the application through Bolt with `bolt-spring-boot-test`
 
 ## Optional

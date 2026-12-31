@@ -25,8 +25,8 @@ to Slack, over HTTP or [Socket Mode](guides/getting-started.md), and calls your 
 public class GreetingHandlers {
 
   @SlashCommand("/hello")
-  public String hello(@UserName String name) {
-    return "Hello, " + name + "!";
+  public String hello(@UserId String userId) {
+    return "Hello, <@" + userId + ">!";
   }
 }
 ```

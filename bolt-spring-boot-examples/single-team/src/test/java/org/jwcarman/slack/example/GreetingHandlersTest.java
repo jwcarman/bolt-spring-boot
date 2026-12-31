@@ -37,8 +37,8 @@ class GreetingHandlersTest {
 
   @Test
   void hello_returns_greeting() {
-    var result = handlers.hello("James");
-    assertThat(result).isEqualTo("Hello, James!");
+    var result = handlers.hello("U123");
+    assertThat(result).isEqualTo("Hello, <@U123>!");
   }
 
   @Test

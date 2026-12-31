@@ -22,6 +22,8 @@ import static com.slack.api.model.block.element.BlockElements.plainTextInput;
 import static com.slack.api.model.view.Views.view;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 import org.jwcarman.slack.bolt.annotation.BlockAction;
 import org.jwcarman.slack.bolt.annotation.Event;
@@ -31,8 +33,10 @@ import org.jwcarman.slack.bolt.annotation.MessageShortcut;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
+import org.jwcarman.slack.bolt.annotation.bind.ActionId;
 import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
+import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
 import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
@@ -52,7 +56,12 @@ class SmokeHandlers {
     HIGH
   }
 
-  record Ticket(String title, Priority priority) {}
+  record Ticket(
+      String title,
+      @Block("priority-block") Priority priority,
+      @ActionId("due-date") LocalDate due) {}
+
+  record Hours(LocalTime from, LocalTime to) {}
 
   record Status(String state, Detail detail) {}
 
@@ -93,7 +102,7 @@ class SmokeHandlers {
                                                 input(
                                                     block ->
                                                         block
-                                                            .blockId("ticket")
+                                                            .blockId("title")
                                                             .label(plainText("Title"))
                                                             .element(
                                                                 plainTextInput(
@@ -109,9 +118,12 @@ class SmokeHandlers {
   }
 
   @ViewSubmission("ticket")
-  void ticket(@Block("ticket") Ticket ticket, Context context)
+  void ticket(@Form Ticket ticket, @Block("hours") Hours hours, Context context)
       throws IOException, SlackApiException {
-    say(context, ticket.title() + " is " + ticket.priority());
+    say(
+        context,
+        "%s is %s, due %s from %s to %s"
+            .formatted(ticket.title(), ticket.priority(), ticket.due(), hours.from(), hours.to()));
   }
 
   @Message("ping .*")

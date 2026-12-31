@@ -21,15 +21,15 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Overrides the action ID used when binding a record field to a view state value within a {@link
- * Block}. Without this annotation, the field name is matched using convention-based resolution
- * (exact, kebab-case, snake_case, case-insensitive).
+ * Names the action ID of the input for a component of a {@link Form} or {@link Block} record.
+ * Without it, the component's own name is matched: as written, in kebab case, in snake case, or
+ * ignoring case.
  */
 @Target({ElementType.FIELD, ElementType.RECORD_COMPONENT})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ActionId {
   /**
-   * The action ID to match in the view state block.
+   * The action ID, which has to match exactly.
    *
    * @return the action ID
    */

@@ -16,6 +16,7 @@
 package org.jwcarman.slack.bolt.test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
 import java.util.function.Function;
@@ -92,6 +93,28 @@ class SlackSenderTest {
         """
         {%s, "type": "view_submission",
          "view": {"type": "modal", "callback_id": "form", "state": {"values": {"block": {}}}}}""");
+  }
+
+  @Test
+  void a_text_input_shares_its_block_with_nothing() {
+    var values =
+        """
+        {"ticket": {"title": {"type": "plain_text_input", "value": "Printer"},
+                    "priority": {"type": "static_select", "selected_option": {"value": "2"}}}}""";
+
+    assertThatThrownBy(() -> sender.submitView("form", values))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("block 'ticket' has several inputs, but a plain_text_input");
+  }
+
+  @Test
+  void an_actions_block_can_have_several_inputs() {
+    var values =
+        """
+        {"when": {"day": {"type": "datepicker", "selected_date": "2026-12-31"},
+                  "time": {"type": "timepicker", "selected_time": "20:00"}}}""";
+
+    assertThat(sender.submitView("form", values).status()).isEqualTo(200);
   }
 
   @Test
