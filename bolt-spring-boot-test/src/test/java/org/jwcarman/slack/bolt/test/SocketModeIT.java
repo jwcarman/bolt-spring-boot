@@ -22,7 +22,6 @@ import static org.awaitility.Awaitility.await;
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
@@ -39,6 +38,8 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.event.ContextClosedEvent;
+import org.springframework.context.event.EventListener;
 
 import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
@@ -72,13 +73,18 @@ class SocketModeIT {
     }
 
     private final CountDownLatch slowStarted = new CountDownLatch(1);
+    private final CountDownLatch closing = new CountDownLatch(1);
 
     @SlashCommand("/slow")
     String slow() throws InterruptedException {
       slowStarted.countDown();
-      // Longer than it takes to begin closing the context, which must not interrupt this
-      TimeUnit.MILLISECONDS.sleep(700);
+      closing.await();
       return "done";
+    }
+
+    @EventListener(ContextClosedEvent.class)
+    void closing() {
+      closing.countDown();
     }
 
     @BlockAction("status")
