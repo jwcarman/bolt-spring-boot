@@ -1,6 +1,6 @@
 classPath:
 - {name: org.jwcarman.slack.bolt.jdbc.Changelog, hash: 3019204384, hierarchicalHash: b3f56720}
-- {name: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest, hash: 3032351680, hierarchicalHash: 1b10df10e}
+- {name: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest, hash: 3032351680, hierarchicalHash: d0c9f1aa}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService, hash: 3169355504, hierarchicalHash: bce886f0}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$BotKey, hash: 2895573666,
   hierarchicalHash: 1697f7992}
@@ -12,18 +12,18 @@ classPath:
   hierarchicalHash: 180fa310d}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$Table, hash: 3091856258,
   hierarchicalHash: '175328272'}
-- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract, hash: 4233096526,
-  hierarchicalHash: fc4fed4e}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract, hash: 470543850,
+  hierarchicalHash: 1c0bedea}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract$An_installation,
-  hash: 3188696718, hierarchicalHash: 1ba5f93dc}
-- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract$Deleting, hash: 1463091128,
-  hierarchicalHash: 15384ed06}
+  hash: 3569987346, hierarchicalHash: f0d59cfc}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract$Deleting, hash: 1608711697,
+  hierarchicalHash: 7beeebfb}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract$In_an_organization,
-  hash: 1405500707, hierarchicalHash: 150162a71}
+  hash: 2852732264, hierarchicalHash: c6152b52}
 - {name: org.jwcarman.slack.bolt.jdbc.MySqlInstallationServiceIT, hash: 3003872318,
-  hierarchicalHash: 1af5b618c}
+  hierarchicalHash: cf176228}
 - {name: org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT, hash: 2406370763,
-  hierarchicalHash: 18bbe3b19}
+  hierarchicalHash: ab7a3bb5}
 files:
 - name: JdbcInstallationService.java
   classes:

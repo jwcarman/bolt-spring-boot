@@ -1,6 +1,6 @@
 classPath:
 - {name: org.jwcarman.slack.bolt.test.AutoConfigureMockSlack, hash: 4028153770, hierarchicalHash: f018bfaa}
-- {name: org.jwcarman.slack.bolt.test.MockSlack, hash: 2178221929, hierarchicalHash: 81d50769}
+- {name: org.jwcarman.slack.bolt.test.MockSlack, hash: 2307657255, hierarchicalHash: 898c0e27}
 - {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT, hash: 3784090733, hierarchicalHash: e18ca46d}
 - {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$ClientFromAnAppOfItsOwn, hash: 3672220700,
   hierarchicalHash: 1bc6e4889}
@@ -27,7 +27,12 @@ classPath:
   hash: 1800835470, hierarchicalHash: 1628a95f3}
 - {name: org.jwcarman.slack.bolt.test.MockSlackTest, hash: 2006969259, hierarchicalHash: 779febab}
 - {name: org.jwcarman.slack.bolt.test.MockSlackTest$1, hash: 1231675932, hierarchicalHash: c109cdc7}
-- {name: org.jwcarman.slack.bolt.test.MockSocket, hash: 2525859882, hierarchicalHash: db17689c}
+- {name: org.jwcarman.slack.bolt.test.MockSocket, hash: 3397025215, hierarchicalHash: 10f045631}
+- {name: org.jwcarman.slack.bolt.test.MockSocketTest, hash: 2336183354, hierarchicalHash: 8b3f543a}
+- {name: org.jwcarman.slack.bolt.test.MockSocketTest$Application, hash: 1262730582,
+  hierarchicalHash: d6831190}
+- {name: org.jwcarman.slack.bolt.test.MockSocketTest$SlowApplication, hash: 3577714233,
+  hierarchicalHash: 1abc2a7c9}
 - {name: org.jwcarman.slack.bolt.test.OrganizationWideIT, hash: 3918704221, hierarchicalHash: e992ae5d}
 - {name: org.jwcarman.slack.bolt.test.OrganizationWideIT$Application, hash: 73458785,
   hierarchicalHash: edf392be}
@@ -43,13 +48,13 @@ classPath:
 - {name: org.jwcarman.slack.bolt.test.SlackSenderTest, hash: 1161898872, hierarchicalHash: 45412b78}
 - {name: org.jwcarman.slack.bolt.test.SlackTransport, hash: 1769110805, hierarchicalHash: 69727d15}
 - {name: org.jwcarman.slack.bolt.test.SlackTransport$RequestType, hash: 496797331, hierarchicalHash: 870f03a8}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT, hash: 3768155469, hierarchicalHash: e0997d4d}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Application, hash: 1707936280, hierarchicalHash: '146668765'}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Handlers, hash: 2058210124, hierarchicalHash: 15b474899}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Handlers$Status, hash: 4106656910,
-  hierarchicalHash: 16f7467da}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT$WithPreparedMock, hash: 4075876678,
-  hierarchicalHash: 1d38a6e93}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT, hash: 4065586453, hierarchicalHash: f253ed15}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Application, hash: 1810172452, hierarchicalHash: 15e38f739}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Handlers, hash: 67787812, hierarchicalHash: f65e4939}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Handlers$Status, hash: 280992940,
+  hierarchicalHash: 14c9f8d0}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT$WithPreparedMock, hash: 1504965102,
+  hierarchicalHash: 14c07df03}
 - {name: org.jwcarman.slack.bolt.test.package-info, hash: 1083384874, hierarchicalHash: 4093242a}
 files:
 - name: MockSlack.java
@@ -162,7 +167,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[test-template:every_test_starts_without_calls_and_answers()]/[test-template-invocation:#2]
+      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_mention_reaches_its_handler()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT]
@@ -172,7 +177,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[test-template:every_test_starts_without_calls_and_answers()]/[test-template-invocation:#2]
+      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[test-template:every_test_starts_without_calls_and_answers()]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT]
@@ -218,16 +223,14 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [6]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SocketModeIT]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 146
       method: isConnected
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [6]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SocketModeIT]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 151
       method: transport
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport;)Lorg/jwcarman/slack/bolt/test/SlackTransport;
@@ -242,29 +245,25 @@ files:
       method: lambda$transport$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport;Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
-      killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
+      indexes: [6]
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
         org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 153
       method: lambda$transport$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport;Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
-      killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
+      indexes: [6]
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
         org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 154
       method: lambda$transport$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport;Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [21]
+      indexes: [22]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
+      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_token_without_a_workspace_belongs_to_the_default_one()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
         org.jwcarman.slack.bolt.test.SocketModeIT]
@@ -426,7 +425,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [92]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:the_application_does_not_start_with_a_wrong_token()]
+      killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:the_application_does_not_start_when_the_WebSocket_does_not_open()]
       killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.SocketModeIT]
@@ -688,27 +687,27 @@ files:
   classes:
   - name: org.jwcarman.slack.bolt.test.MockSocket
     mutants:
-    - line: 49
+    - line: 63
       method: <init>
-      methodDesc: ()V
+      methodDesc: (Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [36]
+      indexes: [48]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 50
+        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackEndpointTest,
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 64
       method: <init>
-      methodDesc: ()V
+      methodDesc: (Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [40]
+      indexes: [52]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 56
+        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackEndpointTest,
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 70
       method: port
       methodDesc: ()I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
@@ -716,64 +715,293 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.MockSlackTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackTest]/[method:a_WebSocket_survives_a_message_it_does_not_expect()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 62
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 76
       method: isConnected
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [11]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 62
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 76
       method: isConnected
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [11]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
-      killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 62
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_request_fails_when_the_application_does_not_reconnect()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 76
       method: isConnected
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [14]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 62
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 76
       method: isConnected
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [14]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 62
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 76
       method: isConnected
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [22]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 81
+      method: wasConnected
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 81
+      method: wasConnected
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 87
+      method: connected
+      methodDesc: ()Lorg/java_websocket/WebSocket;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [9]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
-      killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 69
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_request_fails_when_the_application_does_not_reconnect()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 87
+      method: connected
+      methodDesc: ()Lorg/java_websocket/WebSocket;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [9]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 91
+      method: connected
+      methodDesc: ()Lorg/java_websocket/WebSocket;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [25]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 93
+      method: connected
+      methodDesc: ()Lorg/java_websocket/WebSocket;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_request_stops_waiting_when_it_is_interrupted()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 102
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_request_stops_waiting_when_it_is_interrupted()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 104
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_request_stops_waiting_when_it_is_interrupted()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 104
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [20]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 105
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [25]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 106
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [34]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 106
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_request_stops_waiting_when_it_is_interrupted()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 107
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [41]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 107
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_request_fails_when_the_application_does_not_reconnect()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 109
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [48]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 111
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [59]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 111
+      method: await
+      methodDesc: (Ljava/util/function/BooleanSupplier;Ljava/time/Duration;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [59]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 117
+      method: changed
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 127
+      method: lambda$stop$0
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_reply_on_its_way_still_arrives_when_the_mock_stops()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 127
+      method: lambda$stop$0
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 127
+      method: lambda$stop$0
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [8]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 127
+      method: lambda$stop$0
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_reply_on_its_way_still_arrives_when_the_mock_stops()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 127
+      method: lambda$stop$0
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_reply_on_its_way_still_arrives_when_the_mock_stops()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 128
+      method: stop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSlackTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackTest]/[method:closing_keeps_the_thread_interrupted()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSlackTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 132
+      method: hasEveryReply
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [9]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 132
+      method: hasEveryReply
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_reply_on_its_way_still_arrives_when_the_mock_stops()]
+      killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+    - line: 139
       method: send
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [18]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 70
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 140
       method: send
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [24]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 71
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 141
       method: send
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -781,40 +1009,46 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
       killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 74
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 144
       method: send
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [53]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
-      killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 75
+      indexes: [51]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 145
       method: send
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [63]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
-      killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 86
+      indexes: [61]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 156
       method: onOpen
       methodDesc: (Lorg/java_websocket/WebSocket;Lorg/java_websocket/handshake/ClientHandshake;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [6]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 87
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 157
       method: onOpen
       methodDesc: (Lorg/java_websocket/WebSocket;Lorg/java_websocket/handshake/ClientHandshake;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [11]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 95
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 158
+      method: onOpen
+      methodDesc: (Lorg/java_websocket/WebSocket;Lorg/java_websocket/handshake/ClientHandshake;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [15]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 166
       method: onMessage
       methodDesc: (Lorg/java_websocket/WebSocket;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -822,8 +1056,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
       killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
-    - line: 95
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 166
       method: onMessage
       methodDesc: (Lorg/java_websocket/WebSocket;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -831,7 +1066,23 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
       killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 167
+      method: onMessage
+      methodDesc: (Lorg/java_websocket/WebSocket;Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [47]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+    - line: 172
+      method: onClose
+      methodDesc: (Lorg/java_websocket/WebSocket;ILjava/lang/String;Z)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.MockSocketTest,
+        org.jwcarman.slack.bolt.test.SocketModeIT]
 - name: SlackApiCall.java
   classes:
   - name: org.jwcarman.slack.bolt.test.SlackApiCall
@@ -1826,4 +2077,4 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
       killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.SocketModeIT]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
