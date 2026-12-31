@@ -36,6 +36,7 @@
         <module>single-team</module>
         <module>oauth</module>
         <module>socket-mode</module>
+        <module>agent</module>
     </modules>
 
     <properties>

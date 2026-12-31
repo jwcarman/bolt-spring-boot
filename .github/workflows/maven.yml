@@ -37,7 +37,8 @@ jobs:
       id-token: write
 
   # The oldest Spring Boot and Bolt that the README promises. The dependency checks are off here:
-  # they want the newest version that any library asks for, and the build above runs them.
+  # they want the newest version that any library asks for, and the build above runs them. The agent
+  # example needs a newer Bolt.
   oldest-versions:
     name: oldest versions
     uses: jwcarman/.github/.github/workflows/maven-ci.yml@c7c912a04f888c27ddae704b5b62bc210ffb6d84 # 1.6.0
@@ -47,6 +48,7 @@ jobs:
         -Dslack-sdk.version=1.48.0
         -Denforcer.skip=true
         -Dmdep.analyze.skip=true
+        -pl !bolt-spring-boot-examples/agent
       sonar: false
     permissions:
       contents: read
