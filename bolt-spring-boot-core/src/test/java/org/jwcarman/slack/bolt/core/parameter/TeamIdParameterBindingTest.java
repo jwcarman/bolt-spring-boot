@@ -18,10 +18,20 @@ package org.jwcarman.slack.bolt.core.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.List;
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.slack.bolt.core.TestRequests;
+
+import com.slack.api.app_backend.events.payload.AppMentionPayload;
+import com.slack.api.app_backend.events.payload.Authorization;
+import com.slack.api.bolt.request.Request;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class TeamIdParameterBindingTest {
@@ -123,6 +133,55 @@ class TeamIdParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T88888"}}""");
     assertThat(binding.resolve(req, null)).isEqualTo("T88888");
+  }
+
+  /** What Slack sends when the app is installed for a whole organization. */
+  @Nested
+  class In_an_organization_wide_installation {
+
+    private static final String REQUEST =
+        """
+        {"user":{"id":"U1","team_id":"T1"},"team":null,"enterprise":{"id":"E1"},\
+        "is_enterprise_install":true,"actions":[],"view":{"state":{"values":{}}}}""";
+
+    static Stream<Request<?>> interactions() {
+      return Stream.of(
+          TestRequests.blockAction(REQUEST),
+          TestRequests.blockSuggestion(REQUEST),
+          TestRequests.globalShortcut(REQUEST),
+          TestRequests.messageShortcut(REQUEST),
+          TestRequests.viewSubmission(REQUEST),
+          TestRequests.viewClosed(REQUEST),
+          TestRequests.attachmentAction(REQUEST),
+          TestRequests.dialogSubmission(REQUEST),
+          TestRequests.dialogSuggestion(REQUEST),
+          TestRequests.dialogCancellation(REQUEST));
+    }
+
+    @ParameterizedTest
+    @MethodSource("interactions")
+    void an_interaction_has_the_workspace_with_the_user(Request<?> request) {
+      assertThat(binding.resolve(request, null)).isEqualTo("T1");
+    }
+
+    @Test
+    void an_event_has_the_workspace_outside_the_authorization() {
+      assertThat(binding.resolve(event("T1", null), null)).isEqualTo("T1");
+    }
+  }
+
+  @Test
+  void the_authorized_workspace_of_an_event_comes_first() {
+    assertThat(binding.resolve(event("T-that-shares-the-channel", "T1"), null)).isEqualTo("T1");
+  }
+
+  private static AppMentionPayload event(String team, String authorizedTeam) {
+    var authorization = new Authorization();
+    authorization.setTeamId(authorizedTeam);
+    var payload = new AppMentionPayload();
+    payload.setTeamId(team);
+    payload.setAuthorizations(List.of(authorization));
+    return payload;
   }
 
   @Test

@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -31,8 +32,8 @@ import com.google.gson.JsonParser;
  *
  * <p>Requests come from the user {@link #DEFAULT_USER_ID} in the channel {@link
  * #DEFAULT_CHANNEL_ID} of the workspace {@link #DEFAULT_TEAM_ID}, unless {@link #asUser}, {@link
- * #inChannel} or {@link #inTeam} says otherwise. Those return a new sender and leave this one as it
- * is.
+ * #inChannel}, {@link #inTeam} or {@link #inEnterprise} says otherwise. Those return a new sender
+ * and leave this one as it is.
  */
 public final class SlackSender {
 
@@ -53,7 +54,10 @@ public final class SlackSender {
 
   private static final String CALLBACK_ID = "callback_id";
   private static final String CHANNEL = "channel";
+  private static final String ENTERPRISE_ID = "enterprise_id";
+  private static final String IS_ENTERPRISE_INSTALL = "is_enterprise_install";
   private static final String MESSAGE = "message";
+  private static final String TEAM_ID = "team_id";
   private static final String TEXT = "text";
   private static final String TYPE = "type";
   private static final String TIMESTAMP = "1700000000.000100";
@@ -62,13 +66,15 @@ public final class SlackSender {
   private final String responseUrl;
   private final Sender sender;
 
-  private record Sender(String teamId, String channelId, String userId, String userName) {}
+  /** The enterprise ID is {@code null} unless the app is installed for a whole organization. */
+  private record Sender(
+      String enterpriseId, String teamId, String channelId, String userId, String userName) {}
 
   SlackSender(SlackEndpoint endpoint, String responseUrl) {
     this(
         endpoint,
         responseUrl,
-        new Sender(DEFAULT_TEAM_ID, DEFAULT_CHANNEL_ID, DEFAULT_USER_ID, DEFAULT_USER_NAME));
+        new Sender(null, DEFAULT_TEAM_ID, DEFAULT_CHANNEL_ID, DEFAULT_USER_ID, DEFAULT_USER_NAME));
   }
 
   private SlackSender(SlackEndpoint endpoint, String responseUrl, Sender sender) {
@@ -85,7 +91,8 @@ public final class SlackSender {
    * @return a sender for that user
    */
   public SlackSender asUser(String userId, String userName) {
-    return with(new Sender(sender.teamId(), sender.channelId(), userId, userName));
+    return with(
+        new Sender(sender.enterpriseId(), sender.teamId(), sender.channelId(), userId, userName));
   }
 
   /**
@@ -95,7 +102,9 @@ public final class SlackSender {
    * @return a sender for that channel
    */
   public SlackSender inChannel(String channelId) {
-    return with(new Sender(sender.teamId(), channelId, sender.userId(), sender.userName()));
+    return with(
+        new Sender(
+            sender.enterpriseId(), sender.teamId(), channelId, sender.userId(), sender.userName()));
   }
 
   /**
@@ -105,7 +114,22 @@ public final class SlackSender {
    * @return a sender for that workspace
    */
   public SlackSender inTeam(String teamId) {
-    return with(new Sender(teamId, sender.channelId(), sender.userId(), sender.userName()));
+    return with(
+        new Sender(
+            sender.enterpriseId(), teamId, sender.channelId(), sender.userId(), sender.userName()));
+  }
+
+  /**
+   * Sends as if the app were installed for a whole Enterprise organization, rather than for one
+   * workspace. Requests still come from the workspace, which belongs to the organization.
+   *
+   * @param enterpriseId the organization's ID
+   * @return a sender for that organization
+   */
+  public SlackSender inEnterprise(String enterpriseId) {
+    return with(
+        new Sender(
+            enterpriseId, sender.teamId(), sender.channelId(), sender.userId(), sender.userName()));
   }
 
   /**
@@ -129,12 +153,16 @@ public final class SlackSender {
     var form = new LinkedHashMap<String, String>();
     form.put("command", command);
     form.put(TEXT, text);
-    form.put("team_id", sender.teamId());
+    form.put(TEAM_ID, sender.teamId());
     form.put("channel_id", sender.channelId());
     form.put("user_id", sender.userId());
     form.put("user_name", sender.userName());
     form.put("trigger_id", TRIGGER_ID);
     form.put("response_url", responseUrl);
+    if (organizationWide()) {
+      form.put(ENTERPRISE_ID, sender.enterpriseId());
+      form.put(IS_ENTERPRISE_INSTALL, "true");
+    }
     return post(form);
   }
 
@@ -256,10 +284,44 @@ public final class SlackSender {
 
   private SlackReply event(JsonObject event) {
     var envelope = payload("event_callback");
-    envelope.addProperty("team_id", sender.teamId());
     envelope.addProperty("api_app_id", "A1");
     envelope.add("event", event);
+    if (organizationWide()) {
+      addOrganization(envelope, event.get(TYPE).getAsString());
+    } else {
+      envelope.addProperty(TEAM_ID, sender.teamId());
+    }
     return endpoint.post("application/json", envelope.toString());
+  }
+
+  /** The two events about the installation itself come from the organization, not a workspace. */
+  private void addOrganization(JsonObject envelope, String eventType) {
+    switch (eventType) {
+      case "app_uninstalled" -> envelope.addProperty(ENTERPRISE_ID, sender.enterpriseId());
+      // Slack really does put the organization's ID there
+      case "tokens_revoked" -> envelope.addProperty(TEAM_ID, sender.enterpriseId());
+      default -> {
+        envelope.addProperty(TEAM_ID, sender.teamId());
+        envelope.addProperty(ENTERPRISE_ID, sender.enterpriseId());
+        envelope.add("authorizations", authorizations());
+      }
+    }
+  }
+
+  private JsonArray authorizations() {
+    var authorization = new JsonObject();
+    authorization.addProperty(ENTERPRISE_ID, sender.enterpriseId());
+    authorization.add(TEAM_ID, JsonNull.INSTANCE);
+    authorization.addProperty("user_id", "UBOT");
+    authorization.addProperty("is_bot", true);
+    authorization.addProperty(IS_ENTERPRISE_INSTALL, true);
+    var authorizations = new JsonArray();
+    authorizations.add(authorization);
+    return authorizations;
+  }
+
+  private boolean organizationWide() {
+    return sender.enterpriseId() != null;
   }
 
   private SlackReply interaction(JsonObject payload) {
@@ -269,7 +331,14 @@ public final class SlackSender {
     user.addProperty("name", sender.userName());
     user.addProperty("username", sender.userName());
     complete.add("user", user);
-    complete.add("team", id(sender.teamId()));
+    if (organizationWide()) {
+      user.addProperty(TEAM_ID, sender.teamId());
+      complete.add("team", JsonNull.INSTANCE);
+      complete.add("enterprise", id(sender.enterpriseId()));
+      complete.addProperty(IS_ENTERPRISE_INSTALL, true);
+    } else {
+      complete.add("team", id(sender.teamId()));
+    }
     complete.addProperty("trigger_id", TRIGGER_ID);
     complete.addProperty("response_url", responseUrl);
     payload.asMap().forEach(complete::add);

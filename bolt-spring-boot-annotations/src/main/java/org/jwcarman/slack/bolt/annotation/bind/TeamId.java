@@ -20,7 +20,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Binds the team/workspace ID from the Slack request. */
+/**
+ * Binds the ID of the team, or workspace, that the Slack request comes from. This works too when
+ * the app is installed for a whole Enterprise organization.
+ */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface TeamId {}
