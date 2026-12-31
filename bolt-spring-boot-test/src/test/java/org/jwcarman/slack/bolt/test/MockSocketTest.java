@@ -15,6 +15,7 @@
  */
 package org.jwcarman.slack.bolt.test;
 
+import static java.util.concurrent.CompletableFuture.delayedExecutor;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.awaitility.Awaitility.await;
@@ -25,6 +26,8 @@ import java.net.http.WebSocket;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -54,6 +57,22 @@ class MockSocketTest {
     }
   }
 
+  /** Acknowledges a request when the test says so. */
+  private static class SlowApplication extends Application {
+    private final CountDownLatch received = new CountDownLatch(1);
+    private final CompletableFuture<Void> finish = new CompletableFuture<>();
+
+    @Override
+    public CompletionStage<?> onText(WebSocket socket, CharSequence text, boolean last) {
+      if (text.toString().contains("envelope_id")) {
+        received.countDown();
+        finish.thenRun(() -> super.onText(socket, text, last));
+        return null;
+      }
+      return super.onText(socket, text, last);
+    }
+  }
+
   @AfterEach
   void close() throws Exception {
     http.close();
@@ -61,8 +80,12 @@ class MockSocketTest {
   }
 
   private WebSocket connect() {
+    return connect(new Application());
+  }
+
+  private WebSocket connect(Application application) {
     return http.newWebSocketBuilder()
-        .buildAsync(URI.create("ws://localhost:" + slack.port()), new Application())
+        .buildAsync(URI.create("ws://localhost:" + slack.port()), application)
         .join();
   }
 
@@ -87,6 +110,21 @@ class MockSocketTest {
 
     assertThat(reply.join()).isEqualTo(new SlackReply(200, ""));
     application.abort();
+  }
+
+  @Test
+  void a_reply_on_its_way_still_arrives_when_the_mock_stops() throws Exception {
+    var application = new SlowApplication();
+    var socket = connect(application);
+    await().until(slack::isConnected);
+    var reply = CompletableFuture.supplyAsync(this::send);
+    assertThat(application.received.await(5, TimeUnit.SECONDS)).isTrue();
+
+    application.finish.completeAsync(() -> null, delayedExecutor(200, TimeUnit.MILLISECONDS));
+    slack.stop();
+
+    assertThat(reply.join()).isEqualTo(new SlackReply(200, ""));
+    socket.abort();
   }
 
   @Test

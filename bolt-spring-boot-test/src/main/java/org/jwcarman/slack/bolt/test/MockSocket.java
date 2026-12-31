@@ -24,6 +24,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.BooleanSupplier;
 
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
@@ -38,8 +39,14 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
   /** Slack tells the user that the application did not respond after this time. */
   private static final long TIMEOUT_SECONDS = 3;
 
+  /** How long to wait for replies that are still on their way when this stops. */
+  private static final Duration LAST_REPLIES = Duration.ofSeconds(1);
+
   private static final String ENVELOPE_ID = "envelope_id";
   private static final String PAYLOAD = "payload";
+
+  /** Not this object: the server holds that lock while it waits for the thread that calls us. */
+  private final Object changed = new Object();
 
   private final Duration reconnectTimeout;
   private final CompletableFuture<Integer> port = new CompletableFuture<>();
@@ -75,22 +82,54 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
   }
 
   /** Waits for an application that is reconnecting, which Bolt does within about 5 seconds. */
-  private synchronized WebSocket connected() {
-    var deadline = System.nanoTime() + reconnectTimeout.toNanos();
+  private WebSocket connected() {
     try {
-      while (!isConnected()) {
-        var remaining = Duration.ofNanos(deadline - System.nanoTime()).toMillis();
-        if (remaining <= 0) {
-          throw new IllegalStateException(
-              "The application is no longer connected to MockSlack in Socket Mode");
-        }
-        wait(remaining);
+      if (!await(this::isConnected, reconnectTimeout)) {
+        throw new IllegalStateException(
+            "The application is no longer connected to MockSlack in Socket Mode");
       }
       return connection.get();
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       throw new IllegalStateException("Interrupted while the application was reconnecting", e);
     }
+  }
+
+  /**
+   * Whether the condition has become true in time. Whatever may change it calls {@link #changed()}.
+   */
+  private boolean await(BooleanSupplier condition, Duration timeout) throws InterruptedException {
+    var deadline = System.nanoTime() + timeout.toNanos();
+    synchronized (changed) {
+      while (!condition.getAsBoolean()) {
+        var remaining = Duration.ofNanos(deadline - System.nanoTime()).toMillis();
+        if (remaining <= 0) {
+          return false;
+        }
+        changed.wait(remaining);
+      }
+      return true;
+    }
+  }
+
+  private void changed() {
+    synchronized (changed) {
+      changed.notifyAll();
+    }
+  }
+
+  /**
+   * Stops, but first takes the replies that are still on their way. An application that stops at
+   * the same time may just have sent one.
+   */
+  @Override
+  public void stop() throws InterruptedException {
+    await(() -> !isConnected() || hasEveryReply(), LAST_REPLIES);
+    super.stop();
+  }
+
+  private boolean hasEveryReply() {
+    return replies.values().stream().allMatch(CompletableFuture::isDone);
   }
 
   @Override
@@ -113,23 +152,24 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
 
   /** The last connection counts: Bolt opens a new one before it closes the old one. */
   @Override
-  public synchronized void onOpen(WebSocket opened, ClientHandshake handshake) {
+  public void onOpen(WebSocket opened, ClientHandshake handshake) {
     connection.set(opened);
     opened.send("{\"type\": \"hello\"}");
-    notifyAll();
+    changed();
   }
 
   @Override
   public void onMessage(WebSocket sender, String message) {
     var json = JsonParser.parseString(message).getAsJsonObject();
     var payload = json.get(PAYLOAD);
-    var reply = replies.remove(json.get(ENVELOPE_ID).getAsString());
+    var reply = replies.get(json.get(ENVELOPE_ID).getAsString());
     reply.complete(new SlackReply(200, payload == null ? "" : payload.toString()));
+    changed();
   }
 
   @Override
   public void onClose(WebSocket closed, int code, String reason, boolean remote) {
-    // isConnected() asks the connection itself
+    changed();
   }
 
   /** Only a server that could not start has no connection to blame. */
