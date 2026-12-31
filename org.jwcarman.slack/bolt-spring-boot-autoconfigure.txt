@@ -239,7 +239,7 @@ classPath:
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$PlaceholderHandlers,
   hash: 398066632, hierarchicalHash: 115a6fa90}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$RecordingApp,
-  hash: 3167949690, hierarchicalHash: 202da5838}
+  hash: 3167949690, hierarchicalHash: 255b2ac62}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$RequiredPropertyHandler,
   hash: 768014235, hierarchicalHash: 12bb3ee63}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest$When_the_placeholder_is_part_of_the_value,
