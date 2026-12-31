@@ -25,14 +25,16 @@ import java.lang.annotation.Target;
  * com.slack.api.bolt.App#message(java.util.regex.Pattern,
  * com.slack.api.bolt.handler.BoltEventHandler)}.
  *
- * <p>The method must accept {@code (EventsApiPayload<MessageEvent>, EventContext)} and return
- * {@code Response}.
+ * <p>The method may take a {@code EventsApiPayload<MessageEvent>}, a {@code EventContext} and
+ * parameters annotated from the {@code bind} package, in any order, and return {@code void}, a
+ * {@code String}, a {@code Response} or an object to send as JSON.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Message {
   /**
-   * The regex pattern to match against message text.
+   * The regular expression that the whole text of the message must match: {@code "hello"} does not
+   * match "hello there", {@code ".*hello.*"} does.
    *
    * <p>{@code ${...}} property placeholders are resolved before the result is compiled.
    *

@@ -111,9 +111,9 @@ public class InteractiveHandlers {
 
   /**
    * Matches messages containing "hello" (case-insensitive) — demonstrates @Message
-   * with @MessageText.
+   * with @MessageText. The pattern has to match the whole message, hence the {@code .*}.
    */
-  @Message("(?i)hello")
+  @Message("(?is).*hello.*")
   public void onHello(@MessageText String text, EventContext ctx) throws Exception {
     ctx.say("I heard you say: " + text);
   }

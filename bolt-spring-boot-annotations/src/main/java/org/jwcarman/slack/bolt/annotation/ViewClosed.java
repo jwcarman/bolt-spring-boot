@@ -24,8 +24,9 @@ import java.lang.annotation.Target;
  * Marks a method as a Slack view closed handler, registered with {@link
  * com.slack.api.bolt.App#viewClosed(String, com.slack.api.bolt.handler.builtin.ViewClosedHandler)}.
  *
- * <p>The method must accept {@code (ViewClosedRequest, ViewClosedContext)} and return {@code
- * Response}.
+ * <p>The method may take a {@code ViewClosedRequest}, a {@code DefaultContext} and parameters
+ * annotated from the {@code bind} package, in any order, and return {@code void}, a {@code String},
+ * a {@code Response} or an object to send as JSON.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

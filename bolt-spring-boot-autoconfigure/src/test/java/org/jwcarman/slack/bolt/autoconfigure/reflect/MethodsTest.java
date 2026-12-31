@@ -33,8 +33,8 @@ class MethodsTest {
       return "world";
     }
 
-    public String throwsException() {
-      throw new RuntimeException("boom");
+    public String throwsException() throws Exception {
+      throw new Exception("boom");
     }
   }
 
@@ -51,6 +51,7 @@ class MethodsTest {
   void throwsSlackHandlerInvocationExceptionOnError() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("throwsException");
     assertThatThrownBy(() -> Methods.invoke(String.class, bean, method, new Object[0]))
-        .isInstanceOf(SlackHandlerInvocationException.class);
+        .isInstanceOf(SlackHandlerInvocationException.class)
+        .hasRootCauseMessage("boom");
   }
 }

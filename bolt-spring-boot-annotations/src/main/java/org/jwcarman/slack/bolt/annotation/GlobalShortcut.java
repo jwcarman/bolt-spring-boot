@@ -25,8 +25,9 @@ import java.lang.annotation.Target;
  * com.slack.api.bolt.App#globalShortcut(String,
  * com.slack.api.bolt.handler.builtin.GlobalShortcutHandler)}.
  *
- * <p>The method must accept {@code (GlobalShortcutRequest, GlobalShortcutContext)} and return
- * {@code Response}.
+ * <p>The method may take a {@code GlobalShortcutRequest}, a {@code GlobalShortcutContext} and
+ * parameters annotated from the {@code bind} package, in any order, and return {@code void}, a
+ * {@code String}, a {@code Response} or an object to send as JSON.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

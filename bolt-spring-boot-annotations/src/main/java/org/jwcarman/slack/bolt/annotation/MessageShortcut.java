@@ -25,8 +25,9 @@ import java.lang.annotation.Target;
  * com.slack.api.bolt.App#messageShortcut(String,
  * com.slack.api.bolt.handler.builtin.MessageShortcutHandler)}.
  *
- * <p>The method must accept {@code (MessageShortcutRequest, MessageShortcutContext)} and return
- * {@code Response}.
+ * <p>The method may take a {@code MessageShortcutRequest}, a {@code MessageShortcutContext} and
+ * parameters annotated from the {@code bind} package, in any order, and return {@code void}, a
+ * {@code String}, a {@code Response} or an object to send as JSON.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

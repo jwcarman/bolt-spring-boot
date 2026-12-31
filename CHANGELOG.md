@@ -22,9 +22,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   `slack.bolt.autoconfigure.annotations` with `slack.bolt.annotation` in your imports.
 - Built with Spring Boot 4.2.1 and Slack SDK 1.61.0, which the starter now brings in. Spring Boot
   4.0 and Bolt for Java 1.48 still work.
+- Unchecked exceptions, `IOException` and `SlackApiException` thrown by a handler reach Bolt as they
+  are. Any other checked exception is the direct cause of the `SlackHandlerInvocationException`.
+- These now stop the application from starting, instead of failing later or being ignored: two
+  handlers for the same command, ID, event or pattern; a `@ViewSubmission` handler that returns a
+  `String`; a handler that returns a primitive or asynchronous type.
 
 ### Fixed
 
+- Controllers and handler methods that are not public work
+- Controllers behind a JDK proxy work, and annotations on the parameters of interface methods count
+- An `@Event(MessageEvent.class)` handler no longer hides `@Message` handlers
 - The documentation no longer says that `@UserId` and the other universal parameter annotations work
   in every handler: they do not work in `@Event` or `@Message` handlers
 

@@ -72,7 +72,7 @@ The app starts on port 8080.
 ### Events
 
 - Invite the bot to a channel, then mention it: `@Bolt Example hey there`
-- Type "hello" in a channel the bot is in — the `@Message` handler responds
+- Type a message containing "hello" in a channel the bot is in — the `@Message` handler responds
 
 ## Unit Testing
 

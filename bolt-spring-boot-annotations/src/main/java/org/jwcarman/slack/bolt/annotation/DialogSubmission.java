@@ -25,8 +25,9 @@ import java.lang.annotation.Target;
  * com.slack.api.bolt.App#dialogSubmission(String,
  * com.slack.api.bolt.handler.builtin.DialogSubmissionHandler)}.
  *
- * <p>The method must accept {@code (DialogSubmissionRequest, DialogSubmissionContext)} and return
- * {@code Response}.
+ * <p>The method may take a {@code DialogSubmissionRequest}, a {@code DialogSubmissionContext} and
+ * parameters annotated from the {@code bind} package, in any order, and return {@code void}, a
+ * {@code String}, a {@code Response} or an object to send as JSON.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
