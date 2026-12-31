@@ -110,6 +110,18 @@ public record Hours(LocalTime from, LocalTime to) {}
 public void onHours(@Block("hours") Hours hours) { ... }
 ```
 
+Slack also sends a block action each time the user changes an input in an actions block, before the
+modal is submitted. Without a handler for it, Bolt logs a warning and answers with an error. If you
+only need the values on submission, use input blocks, or acknowledge the changes:
+
+```java
+@BlockAction("from")
+public void fromChanged() {}
+
+@BlockAction("to")
+public void toChanged() {}
+```
+
 Without a value, `@Block` uses the parameter's own name. That needs the `-parameters` compiler flag,
 which Spring Boot's Maven parent and Gradle plugin turn on.
 
