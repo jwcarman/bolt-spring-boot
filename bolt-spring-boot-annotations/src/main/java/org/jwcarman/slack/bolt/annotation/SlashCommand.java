@@ -32,11 +32,21 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface SlashCommand {
   /**
-   * The slash command to handle (e.g., {@code "/deploy"}).
+   * The command to handle, such as {@code "/deploy"}. Give either this or a {@link #pattern()}.
    *
    * <p>{@code ${...}} property placeholders are resolved.
    *
-   * @return the slash command pattern
+   * @return the command
    */
-  String value();
+  String value() default "";
+
+  /**
+   * A regular expression for the commands to handle, which has to match a command as a whole. A
+   * handler for the exact command goes first. Two patterns that match the same one are an error.
+   *
+   * <p>{@code ${...}} property placeholders are resolved before the result is compiled.
+   *
+   * @return the regular expression
+   */
+  String pattern() default "";
 }

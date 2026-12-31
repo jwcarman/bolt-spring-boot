@@ -14,6 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `@Event` and `@Message` handlers can take the event itself, such as `AppMentionEvent`, instead of
   the `EventsApiPayload` around it
 
+- Handlers for the IDs that match a pattern: `@BlockAction(pattern = "approve-.*")`, and the same for every
+  other annotation with a command, action ID or callback ID. A handler for the exact ID goes first
+
 ### Changed
 
 - A `@Block` without a value stops the application from starting when the class was compiled without

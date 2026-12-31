@@ -40,7 +40,7 @@ public void onMention(AppMentionEvent mention, EventContext ctx) throws Exceptio
 
 ## Property placeholders
 
-Every value in that table except `@Event`'s, which is a class, can hold `${...}` placeholders. They
+Every value in that table except `@Event`'s, which is a class, and every `pattern` can hold `${...}` placeholders. They
 are resolved against the application's properties, as in `@Scheduled` or `@RequestMapping`:
 
 ```java
@@ -54,8 +54,22 @@ Here `myapp.commands.hello` names the command, and `/hello` is the default. That
 and a production app share a workspace, each with its own command names. A placeholder with no
 default whose property is not set stops the application from starting.
 
-In `@Message`, placeholders are resolved before the pattern is compiled, so a property can hold part
+In `@Message` and in a `pattern`, placeholders are resolved before the pattern is compiled, so a property can hold part
 of a regular expression. `#{...}` expressions are not supported.
+
+## Patterns
+
+When part of an ID varies, handle all of them with a regular expression. Every annotation for a command,
+an action ID or a callback ID takes a `pattern` instead of a value:
+
+```java
+@BlockAction(pattern = "approve-.*")
+public void approve(@ActionValue String requestId) { ... }
+```
+
+The pattern has to match the whole ID. A handler for the exact ID goes first: with an additional
+`@BlockAction("approve-all")`, that button never reaches the handler above. An ID that the patterns of
+two handlers match is an error, since neither is the better one.
 
 ## Messages
 

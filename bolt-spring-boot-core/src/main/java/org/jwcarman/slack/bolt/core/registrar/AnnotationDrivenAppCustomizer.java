@@ -112,70 +112,81 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
     registrar.registerEvents(app);
     registrar.register(
         SlashCommand.class,
-        SlashCommand::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         SlashCommandRequest.class,
         SlashCommandContext.class,
-        (command, binding) -> app.command(command, binding::invoke));
+        request -> request.getPayload().getCommand(),
+        (pattern, binding) -> app.command(pattern, binding::invoke));
     registrar.register(
         BlockAction.class,
-        BlockAction::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         BlockActionRequest.class,
         ActionContext.class,
-        (actionId, binding) -> app.blockAction(actionId, binding::invoke));
+        request -> request.getPayload().getActions().getFirst().getActionId(),
+        (pattern, binding) -> app.blockAction(pattern, binding::invoke));
     registrar.register(
         BlockSuggestion.class,
-        BlockSuggestion::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         BlockSuggestionRequest.class,
         BlockSuggestionContext.class,
-        (actionId, binding) -> app.blockSuggestion(actionId, binding::invoke));
+        request -> request.getPayload().getActionId(),
+        (pattern, binding) -> app.blockSuggestion(pattern, binding::invoke));
     registrar.register(
         GlobalShortcut.class,
-        GlobalShortcut::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         GlobalShortcutRequest.class,
         GlobalShortcutContext.class,
-        (callbackId, binding) -> app.globalShortcut(callbackId, binding::invoke));
+        request -> request.getPayload().getCallbackId(),
+        (pattern, binding) -> app.globalShortcut(pattern, binding::invoke));
     registrar.register(
         MessageShortcut.class,
-        MessageShortcut::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         MessageShortcutRequest.class,
         MessageShortcutContext.class,
-        (callbackId, binding) -> app.messageShortcut(callbackId, binding::invoke));
+        request -> request.getPayload().getCallbackId(),
+        (pattern, binding) -> app.messageShortcut(pattern, binding::invoke));
     registrar.register(
         ViewSubmission.class,
-        ViewSubmission::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         ViewSubmissionRequest.class,
         ViewSubmissionContext.class,
-        (callbackId, binding) -> app.viewSubmission(callbackId, binding::invoke));
+        request -> request.getPayload().getView().getCallbackId(),
+        (pattern, binding) -> app.viewSubmission(pattern, binding::invoke));
     registrar.register(
         ViewClosed.class,
-        ViewClosed::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         ViewClosedRequest.class,
         DefaultContext.class,
-        (callbackId, binding) -> app.viewClosed(callbackId, binding::invoke));
+        request -> request.getPayload().getView().getCallbackId(),
+        (pattern, binding) -> app.viewClosed(pattern, binding::invoke));
     registrar.register(
         DialogSubmission.class,
-        DialogSubmission::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         DialogSubmissionRequest.class,
         DialogSubmissionContext.class,
-        (callbackId, binding) -> app.dialogSubmission(callbackId, binding::invoke));
+        request -> request.getPayload().getCallbackId(),
+        (pattern, binding) -> app.dialogSubmission(pattern, binding::invoke));
     registrar.register(
         DialogSuggestion.class,
-        DialogSuggestion::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         DialogSuggestionRequest.class,
         DialogSuggestionContext.class,
-        (callbackId, binding) -> app.dialogSuggestion(callbackId, binding::invoke));
+        request -> request.getPayload().getCallbackId(),
+        (pattern, binding) -> app.dialogSuggestion(pattern, binding::invoke));
     registrar.register(
         DialogCancellation.class,
-        DialogCancellation::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         DialogCancellationRequest.class,
         DialogCancellationContext.class,
-        (callbackId, binding) -> app.dialogCancellation(callbackId, binding::invoke));
+        request -> request.getPayload().getCallbackId(),
+        (pattern, binding) -> app.dialogCancellation(pattern, binding::invoke));
     registrar.register(
         AttachmentAction.class,
-        AttachmentAction::value,
+        annotation -> new Id(annotation.value(), annotation.pattern()),
         AttachmentActionRequest.class,
         AttachmentActionContext.class,
-        (callbackId, binding) -> app.attachmentAction(callbackId, binding::invoke));
+        request -> request.getPayload().getCallbackId(),
+        (pattern, binding) -> app.attachmentAction(pattern, binding::invoke));
   }
 
   /** Replaces the {@code ${...}} placeholders in an annotation's value. */
@@ -194,6 +205,16 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
           type,
           (MethodIntrospector.MetadataLookup<A>)
               method -> AnnotatedElementUtils.findMergedAnnotation(method, annotationType));
+    }
+  }
+
+  /** What an annotation says to handle: one ID, or the IDs that match a pattern. */
+  private record Id(String value, String pattern) {
+
+    private String describe(String annotation) {
+      return pattern.isEmpty()
+          ? annotation + "(\"" + value + "\")"
+          : annotation + "(pattern = \"" + pattern + "\")";
     }
   }
 
@@ -244,23 +265,38 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
 
     private <A extends Annotation, R, C extends Context> void register(
         Class<A> annotationType,
-        Function<A, String> value,
+        Function<A, Id> id,
         Class<R> requestType,
         Class<C> contextType,
-        BiConsumer<String, MethodBinding<R, C>> registration) {
+        Function<R, String> requestId,
+        BiConsumer<Pattern, MethodBinding<R, C>> registration) {
+      var handlers = new IdHandlers<R, C>("@" + annotationType.getSimpleName(), requestId);
       for (var controller : controllers) {
         controller
             .handlers(annotationType)
             .forEach(
                 (method, annotation) -> {
-                  var resolved = resolve(value.apply(annotation));
-                  claim("@" + annotationType.getSimpleName() + "(\"" + resolved + "\")", method);
-                  registration.accept(
-                      resolved,
+                  var resolved = resolveId(id.apply(annotation), handlers.annotation(), method);
+                  claim(resolved.describe(handlers.annotation()), method);
+                  var binding =
                       methodBindingFactory.create(
-                          controller.bean(), method, requestType, contextType));
+                          controller.bean(), method, requestType, contextType);
+                  if (resolved.pattern().isEmpty()) {
+                    handlers.add(resolved.value(), binding);
+                  } else {
+                    handlers.add(Pattern.compile(resolved.pattern()), method, binding);
+                  }
                 });
       }
+      handlers.register(registration);
+    }
+
+    private Id resolveId(Id id, String annotation, Method method) {
+      if (id.value().isEmpty() == id.pattern().isEmpty()) {
+        throw new IllegalArgumentException(
+            String.format("%s of %s needs either a value or a pattern.", annotation, method));
+      }
+      return new Id(resolve(id.value()), resolve(id.pattern()));
     }
 
     private void claim(String handled, Method method) {

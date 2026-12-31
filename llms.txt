@@ -22,6 +22,9 @@ in use. The rules an agent needs:
   `@DialogCancellation` and `@AttachmentAction`. `@Event` takes an event class, `@Message` a regular
   expression, the others an ID or command name. All but `@Event` resolve `${property:default}`
   placeholders (not in 0.3.0 or earlier).
+- Instead of a value, the annotations for an ID or command take a regular expression that has to match all of
+  it: `@BlockAction(pattern = "approve-.*")`. A handler for the exact ID goes first; an ID that two
+  patterns match is an error (not in 0.4.0 or earlier).
 - Up to 0.3.0 the annotation packages were `org.jwcarman.slack.bolt.autoconfigure.annotations` and
   its `bind` subpackage, and `SlackAppCustomizer` was in `org.jwcarman.slack.bolt.autoconfigure`. It is
   now in `org.jwcarman.slack.bolt.core`.
