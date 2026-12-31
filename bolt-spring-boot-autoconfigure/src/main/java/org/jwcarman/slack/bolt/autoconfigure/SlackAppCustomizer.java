@@ -19,8 +19,8 @@ import com.slack.api.bolt.App;
 
 /**
  * Callback interface for customizing the Slack Bolt {@link App} during auto-configuration.
- * Implementations are auto-discovered from the application context and applied before the {@code
- * App} bean is fully initialized.
+ * Implementations are auto-discovered from the application context and applied once all beans have
+ * been created, before the application takes requests.
  *
  * <p>Example usage:
  *

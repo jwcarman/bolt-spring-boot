@@ -29,7 +29,7 @@ description: Add the starter, create a Slack app, configure one workspace or OAu
 | Needs | Bot token and signing secret | Client ID, client secret and signing secret |
 | Chosen when | `slack.bot-token` is set | `slack.client-id` and `slack.client-secret` are set |
 
-Set the properties of one mode only.
+With both set, the bot token wins. With neither, the application does not start.
 
 ## Create the Slack app
 
@@ -67,8 +67,10 @@ Boot binds `SLACK_BOT_TOKEN` to `slack.bot-token` by itself.
     export SLACK_SCOPE=app_mentions:read,chat:write,commands
     ```
 
-    People install the app by visiting `https://your-domain/slack/install`.
+    People install the app by visiting `https://your-domain/slack/install`. Before production, read
+    [Storing installations](deployment.md#storing-installations).
 
+With Spring Security in the application, [let Slack through](deployment.md#spring-security) first.
 Without `slack.signing-secret` the starter configures nothing. Every property is in
 [Configuration](configuration.md).
 

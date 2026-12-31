@@ -112,5 +112,6 @@ nav:
       - Handlers: guides/handlers.md
       - Parameters: guides/parameters.md
       - Configuration: guides/configuration.md
+      - Deployment: guides/deployment.md
       - Testing: guides/testing.md
   - API: https://jwcarman.org/bolt-spring-boot/api/latest/
