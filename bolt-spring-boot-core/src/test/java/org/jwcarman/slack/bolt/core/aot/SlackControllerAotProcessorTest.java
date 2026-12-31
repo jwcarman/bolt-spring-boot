@@ -32,6 +32,7 @@ import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
+import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.springframework.aot.hint.MemberCategory;
 import org.springframework.aot.hint.RuntimeHints;
 import org.springframework.aot.test.generate.TestGenerationContext;
@@ -61,6 +62,8 @@ class SlackControllerAotProcessorTest {
 
   record Ticket(String title, Priority priority) {}
 
+  record Survey(String answer) {}
+
   record Detail(int count) {}
 
   record Status(List<Detail> details) {}
@@ -80,6 +83,11 @@ class SlackControllerAotProcessorTest {
   static class Controller extends Inherited {
     @ViewSubmission("ticket")
     void ticket(ViewSubmissionContext context, @Block("ticket") Ticket ticket) {
+      // only its signature matters
+    }
+
+    @ViewSubmission("survey")
+    void survey(@Form Survey survey) {
       // only its signature matters
     }
 
@@ -130,6 +138,13 @@ class SlackControllerAotProcessorTest {
         .accepts(hints);
     assertThat(reflection().onType(Priority.class)).accepts(hints);
     assertThat(reflection().onType(ViewSubmissionContext.class).negate()).accepts(hints);
+  }
+
+  @Test
+  void a_form_record_can_be_created() throws NoSuchMethodException {
+    assertThat(
+            reflection().onConstructorInvocation(Survey.class.getDeclaredConstructor(String.class)))
+        .accepts(hints(Controller.class));
   }
 
   @Test

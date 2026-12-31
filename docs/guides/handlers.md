@@ -45,8 +45,8 @@ are resolved against the application's properties, as in `@Scheduled` or `@Reque
 
 ```java
 @SlashCommand("${myapp.commands.hello:/hello}")
-public String hello(@UserName String name) {
-  return "Hello, " + name + "!";
+public String hello(@UserId String userId) {
+  return "Hello, <@" + userId + ">!";
 }
 ```
 

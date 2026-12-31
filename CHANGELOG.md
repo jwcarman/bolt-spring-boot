@@ -47,6 +47,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   `slack.socket-mode.concurrency` limits how many run at the same time. It also works in a native
   image, and in tests with `@AutoConfigureMockSlack`
 - `bolt-spring-boot-bom`, which sets one version for all modules
+- `@Form` binds a record to all inputs of a modal, whichever blocks they are in. `@Block` on
+  a component names its block
+- A `@Block` parameter can be a single value, such as a `String` or an enum
 - `${...}` property placeholders in the values of the handler annotations, such as
   `@SlashCommand("${myapp.commands.hello:/hello}")`
 - Documentation site at <https://jwcarman.org/bolt-spring-boot/>, with the API docs of each release
@@ -80,7 +83,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - These now stop the application from starting, instead of failing later or being ignored: two
   handlers for the same command, ID, event or pattern; a `@ViewSubmission` handler that returns a
   `String`; a handler that returns a primitive or asynchronous type; a parameter annotation the
-  handler's request does not support; a `@Block` parameter that is not a record;
+  handler's request does not support; a `@Block` parameter that is neither a record nor convertible from a `String`;
   a blank `slack.signing-secret`; a signing secret with neither mode's credentials.
 - `SlackAppCustomizer` beans run once all beans exist, rather than while the `App` is created.
 - Each jar has an `Automatic-Module-Name`, and no package is split across jars.

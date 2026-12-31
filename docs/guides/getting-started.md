@@ -150,8 +150,8 @@ public class MySlackHandlers {
   private static final Logger log = LoggerFactory.getLogger(MySlackHandlers.class);
 
   @SlashCommand("/hello")
-  public String hello(@UserName String name) {
-    return "Hello, " + name + "!";
+  public String hello(@UserId String userId) {
+    return "Hello, <@" + userId + ">!";
   }
 
   @BlockAction("approve-button")

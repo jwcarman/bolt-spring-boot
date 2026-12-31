@@ -17,8 +17,11 @@ package org.jwcarman.slack.example;
 
 import static com.slack.api.model.block.Blocks.asBlocks;
 import static com.slack.api.model.block.Blocks.input;
+import static com.slack.api.model.block.composition.BlockCompositions.asOptions;
+import static com.slack.api.model.block.composition.BlockCompositions.option;
 import static com.slack.api.model.block.composition.BlockCompositions.plainText;
 import static com.slack.api.model.block.element.BlockElements.plainTextInput;
+import static com.slack.api.model.block.element.BlockElements.staticSelect;
 import static com.slack.api.model.view.Views.view;
 
 import java.io.IOException;
@@ -29,7 +32,7 @@ import org.jwcarman.slack.bolt.annotation.Message;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
 import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
-import org.jwcarman.slack.bolt.annotation.bind.Block;
+import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
 import org.jwcarman.slack.bolt.annotation.bind.UserId;
@@ -40,11 +43,13 @@ import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.context.builtin.GlobalShortcutContext;
 import com.slack.api.bolt.response.Response;
 import com.slack.api.methods.SlackApiException;
+import com.slack.api.model.block.InputBlock;
+import com.slack.api.model.view.View;
 import com.slack.api.model.view.ViewSubmit;
 import com.slack.api.model.view.ViewTitle;
 
 /**
- * Demonstrates block actions, global shortcuts, view submissions with @Block binding, and message
+ * Demonstrates block actions, global shortcuts, view submissions with @Form binding, and message
  * pattern matching.
  */
 @SlackController
@@ -65,38 +70,7 @@ public class InteractiveHandlers {
   @GlobalShortcut("open-feedback-form")
   public Response openFeedbackForm(@TriggerId String triggerId, GlobalShortcutContext ctx)
       throws IOException, SlackApiException {
-    var response =
-        ctx.client()
-            .viewsOpen(
-                r ->
-                    r.triggerId(triggerId)
-                        .view(
-                            view(
-                                v ->
-                                    v.type("modal")
-                                        .callbackId("submit-feedback")
-                                        .title(
-                                            ViewTitle.builder()
-                                                .type("plain_text")
-                                                .text("Feedback")
-                                                .build())
-                                        .submit(
-                                            ViewSubmit.builder()
-                                                .type("plain_text")
-                                                .text("Submit")
-                                                .build())
-                                        .blocks(
-                                            asBlocks(
-                                                input(
-                                                    i ->
-                                                        i.blockId("feedback")
-                                                            .label(plainText("Your Feedback"))
-                                                            .element(
-                                                                plainTextInput(
-                                                                    t ->
-                                                                        t.actionId("comments")
-                                                                            .multiline(
-                                                                                true)))))))));
+    var response = ctx.client().viewsOpen(r -> r.triggerId(triggerId).view(feedbackView()));
     if (!response.isOk()) {
       log.error(
           "Failed to open modal: {} - {}", response.getError(), response.getResponseMetadata());
@@ -104,12 +78,46 @@ public class InteractiveHandlers {
     return ctx.ack();
   }
 
-  /** Handles a view submission — demonstrates @Block record binding. */
-  public record FeedbackForm(String comments) {}
+  /** The block IDs are the names of the components of {@link FeedbackForm}. */
+  private static View feedbackView() {
+    return view(
+        v ->
+            v.type("modal")
+                .callbackId("submit-feedback")
+                .title(ViewTitle.builder().type("plain_text").text("Feedback").build())
+                .submit(ViewSubmit.builder().type("plain_text").text("Submit").build())
+                .blocks(asBlocks(ratingInput(), commentsInput())));
+  }
 
+  private static InputBlock ratingInput() {
+    var ratings =
+        asOptions(
+            option(plainText("Great"), "3"),
+            option(plainText("Fine"), "2"),
+            option(plainText("Poor"), "1"));
+    return input(
+        i ->
+            i.blockId("rating")
+                .label(plainText("Rating"))
+                .element(staticSelect(s -> s.options(ratings))));
+  }
+
+  private static InputBlock commentsInput() {
+    return input(
+        i ->
+            i.blockId("comments")
+                .label(plainText("Comments"))
+                .optional(true)
+                .element(plainTextInput(t -> t.multiline(true))));
+  }
+
+  /** What the user entered. */
+  public record FeedbackForm(Integer rating, String comments) {}
+
+  /** Handles a view submission — demonstrates binding the modal's inputs to a record with @Form. */
   @ViewSubmission("submit-feedback")
-  public void onFeedbackSubmit(@UserId String userId, @Block("feedback") FeedbackForm feedback) {
-    log.info("Feedback from {}: {}", userId, feedback.comments());
+  public void onFeedbackSubmit(@UserId String userId, @Form FeedbackForm feedback) {
+    log.info("Feedback from {}: {} ({})", userId, feedback.rating(), feedback.comments());
   }
 
   /**

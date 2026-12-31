@@ -31,6 +31,7 @@ import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
 import org.jwcarman.slack.bolt.annotation.bind.ChannelId;
 import org.jwcarman.slack.bolt.annotation.bind.CommandText;
+import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.ResponseUrl;
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
@@ -127,6 +128,10 @@ class ParameterBindingFactoryTest {
     // Reflection target
   }
 
+  void wholeForm(@Form SimpleForm form) {
+    // Reflection target
+  }
+
   // --- createBindings(Method, requestType, contextType) tests ---
 
   static Stream<Arguments> annotationBindings() {
@@ -187,6 +192,25 @@ class ParameterBindingFactoryTest {
         factory.createBindings(method, ViewSubmissionRequest.class, ViewSubmissionContext.class);
     assertThat(bindings).hasSize(1);
     assertThat(bindings[0]).isNotNull();
+  }
+
+  @Test
+  void resolves_a_form() throws Exception {
+    Method method = getClass().getDeclaredMethod("wholeForm", SimpleForm.class);
+    ParameterBinding[] bindings =
+        factory.createBindings(method, ViewSubmissionRequest.class, ViewSubmissionContext.class);
+    assertThat(bindings).singleElement().isInstanceOf(FormParameterBinding.class);
+  }
+
+  @Test
+  void rejects_a_form_outside_a_view_submission() throws Exception {
+    Method method = getClass().getDeclaredMethod("wholeForm", SimpleForm.class);
+    assertThatThrownBy(
+            () ->
+                factory.createBindings(
+                    method, SlashCommandRequest.class, SlashCommandContext.class))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("@Form");
   }
 
   @Test

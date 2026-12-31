@@ -31,6 +31,10 @@ The annotations are in `org.jwcarman.slack.bolt.annotation.bind`.
 | `@AttachmentAction` | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `@Event`, `@Message` | ✓ | | ✓ | | |
 
+Slack has [deprecated](https://docs.slack.dev/interactivity/implementing-slash-commands) the user's name
+in slash commands and says not to rely on it. Use `@UserId`: in a message, `<@U123>` shows that user's
+name.
+
 Three more read one kind of request each:
 
 | Annotation | Handler | Value |
@@ -51,34 +55,63 @@ don't take it for proof of who your customer is.
 
 ## A modal's fields
 
-In a `@ViewSubmission` handler, `@Block` binds one input block to a record:
+In a `@ViewSubmission` handler, `@Form` fills a record with everything the user entered:
 
 ```java
 public record TicketForm(String title, Integer priority) {}
 
 @ViewSubmission("create-ticket")
-public void onSubmit(@Block("ticket-details") TicketForm ticket) {
+public void onSubmit(@Form TicketForm ticket) {
   tickets.create(ticket.title(), ticket.priority());
 }
 ```
 
-The annotation's value is the block ID, and each component of the record is an action ID in that
-block. A name is tried as written, then in kebab case, then in snake case, then ignoring case, so
-`ticketDetails` finds `ticketDetails`, `ticket-details` or `ticket_details`. A block or field that
-isn't there throws an `IllegalArgumentException`.
+Slack allows one input in an input block, so this modal has two of them, with the block IDs `title` and
+`priority`:
 
-Without a value, `@Block` uses the parameter's own name. That needs the `-parameters` compiler flag,
-which Spring Boot's Maven parent and Gradle plugin turn on.
+```java
+input(i -> i.blockId("title").label(plainText("Title")).element(plainTextInput(t -> t)))
+```
 
-When a field's name can't match its action ID, name the ID:
+A component gets the input of the block with its name. If there is no such block, or it has several
+inputs, the component gets the input whose action ID is its name. A name is tried as written, then in
+kebab case, then in snake case, then ignoring case, so `dueDate` finds `dueDate`, `due-date` or
+`due_date`.
+
+When a component's name can't match, name the block with `@Block`, or the action ID with `@ActionId`,
+which matches exactly:
 
 ```java
 public record ContactForm(
-    @ActionId("full-name-input") String fullName,
+    @Block("full-name-block") String fullName,
     @ActionId("email-address-input") String email) {}
 ```
 
-`@ActionId` matches exactly.
+An action ID only has to be unique in its block. If several blocks have the one a component asks for,
+name the block with `@Block`. That, or an input that isn't there, throws an
+`IllegalArgumentException`.
+
+### A single block
+
+`@Block` reads one block. The input of an input block is converted to the parameter's type:
+
+```java
+@ViewSubmission("rename")
+public void onRename(@Block("title") String title, @Block("priority") Priority priority) { ... }
+```
+
+An actions block can have several inputs, such as menus and date pickers, though no text inputs. It
+fills a record, whose components are action IDs:
+
+```java
+public record Hours(LocalTime from, LocalTime to) {}
+
+@ViewSubmission("opening-hours")
+public void onHours(@Block("hours") Hours hours) { ... }
+```
+
+Without a value, `@Block` uses the parameter's own name. That needs the `-parameters` compiler flag,
+which Spring Boot's Maven parent and Gradle plugin turn on.
 
 ### Input types
 
@@ -116,7 +149,7 @@ public record TicketForm(@NotBlank String title, @Max(5) Integer priority) {}
 public class TicketHandlers {
 
   @ViewSubmission("create-ticket")
-  public void onSubmit(@Block("ticket-details") @Valid TicketForm ticket) { ... }
+  public void onSubmit(@Form @Valid TicketForm ticket) { ... }
 }
 ```
 
@@ -125,5 +158,5 @@ user a general error. To show a message next to an input instead, check the valu
 return Slack's errors, keyed by block ID:
 
 ```java
-return ctx.ackWithErrors(Map.of("ticket-details", "Choose a priority up to 5"));
+return ctx.ackWithErrors(Map.of("priority", "Choose a priority up to 5"));
 ```

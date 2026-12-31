@@ -33,8 +33,8 @@ import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
-import org.jwcarman.slack.bolt.annotation.bind.Block;
 import org.jwcarman.slack.bolt.annotation.bind.CommandText;
+import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.WebApplicationContextRunner;
 import org.springframework.boot.validation.autoconfigure.ValidationAutoConfiguration;
@@ -73,7 +73,7 @@ class ValidationTest {
     }
 
     @ViewSubmission("ticket")
-    void submitted(@Block("ticket") @Valid Ticket ticket) {
+    void submitted(@Form @Valid Ticket ticket) {
       RECEIVED.add(ticket);
     }
   }
@@ -124,8 +124,8 @@ class ValidationTest {
   private static ViewSubmissionRequest ticket(String title) {
     var payload =
         """
-        {"user":{"id":"U1"},"view":{"callback_id":"ticket","state":{"values":{"ticket":{\
-        "title":{"type":"plain_text_input","value":%s}}}}}}"""
+        {"user":{"id":"U1"},"view":{"callback_id":"ticket","state":{"values":{"title":{\
+        "x":{"type":"plain_text_input","value":%s}}}}}}"""
             .formatted(title);
     return new ViewSubmissionRequest(payload, payload, NO_HEADERS);
   }

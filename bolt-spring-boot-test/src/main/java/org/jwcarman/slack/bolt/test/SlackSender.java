@@ -15,6 +15,8 @@
  */
 package org.jwcarman.slack.bolt.test;
 
+import java.util.Set;
+
 import org.jwcarman.slack.bolt.test.SlackTransport.RequestType;
 
 import com.google.gson.JsonArray;
@@ -58,6 +60,11 @@ public final class SlackSender {
   private static final String TEXT = "text";
   private static final String TYPE = "type";
   private static final String TIMESTAMP = "1700000000.000100";
+
+  /** What only an input block can hold, and that holds one element. */
+  private static final Set<String> INPUT_BLOCK_ONLY =
+      Set.of(
+          "plain_text_input", "email_text_input", "url_text_input", "number_input", "file_input");
 
   private final SlackTransport transport;
   private final String responseUrl;
@@ -251,10 +258,14 @@ public final class SlackSender {
    *     of objects with the inputs by action ID, such as <code>{"feedback": {"comments": {"type":
    *     "plain_text_input", "value": "Great!"}}}</code>
    * @return the application's reply, which is empty when the modal closes
+   * @throws IllegalArgumentException if a block has several inputs, one of them such as a text,
+   *     which only fits in an input block. That has just one.
    */
   public SlackReply submitView(String callbackId, String values) {
     var state = new JsonObject();
-    state.add("values", object(values));
+    var inputs = object(values);
+    inputs.asMap().forEach((blockId, block) -> requirePossible(blockId, block.getAsJsonObject()));
+    state.add("values", inputs);
     var view = new JsonObject();
     view.addProperty(TYPE, "modal");
     view.addProperty(CALLBACK_ID, callbackId);
@@ -262,6 +273,19 @@ public final class SlackSender {
     var payload = payload("view_submission");
     payload.add("view", view);
     return interaction(payload);
+  }
+
+  private static void requirePossible(String blockId, JsonObject block) {
+    var alone =
+        block.asMap().values().stream()
+            .map(input -> input.getAsJsonObject().get(TYPE).getAsString())
+            .filter(INPUT_BLOCK_ONLY::contains)
+            .findFirst();
+    if (block.size() > 1 && alone.isPresent()) {
+      throw new IllegalArgumentException(
+          "Slack can't send this: block '%s' has several inputs, but a %s has a block of its own"
+              .formatted(blockId, alone.get()));
+    }
   }
 
   /**

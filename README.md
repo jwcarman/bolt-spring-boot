@@ -28,8 +28,8 @@ Bolt `App`, connects it to Slack, over HTTP or Socket Mode, and calls your metho
 public class GreetingHandlers {
 
   @SlashCommand("/hello")
-  public String hello(@UserName String name) {
-    return "Hello, " + name + "!";
+  public String hello(@UserId String userId) {
+    return "Hello, <@" + userId + ">!";
   }
 }
 ```

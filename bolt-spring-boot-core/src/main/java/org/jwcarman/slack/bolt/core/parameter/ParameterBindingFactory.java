@@ -23,6 +23,7 @@ import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
 import org.jwcarman.slack.bolt.annotation.bind.ChannelId;
 import org.jwcarman.slack.bolt.annotation.bind.CommandText;
+import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.ResponseUrl;
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
@@ -39,7 +40,7 @@ import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 /**
  * Factory that creates {@link ParameterBinding} arrays for handler methods by inspecting parameter
  * annotations and types. The {@link ConversionService} converts the inputs of a modal to the types
- * of a {@code @Block} record.
+ * of a {@code @Form} or {@code @Block} record.
  *
  * @see ParameterBinding
  */
@@ -130,13 +131,17 @@ public class ParameterBindingFactory {
         return requestValue(parameter, entry.getKey(), entry.getValue(), requestType);
       }
     }
+    if (parameter.hasParameterAnnotation(Form.class)) {
+      requireSubmission(parameter, Form.class, requestType);
+      return new FormParameterBinding(parameter.getParameterType(), conversionService);
+    }
     var block = parameter.getParameterAnnotation(Block.class);
     if (block != null) {
-      if (!ViewSubmissionRequest.class.equals(requestType)) {
-        throw unsupported(parameter, Block.class, requestType);
-      }
-      var blockName = block.value().isEmpty() ? parameter.getParameter().getName() : block.value();
-      return new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService);
+      requireSubmission(parameter, Block.class, requestType);
+      var blockName = InputField.blockName(block, parameter.getParameter().getName());
+      return parameter.getParameterType().isRecord()
+          ? new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService)
+          : new BlockValueParameterBinding(blockName, parameter, conversionService);
     }
     if (accepts(parameter, requestType)) {
       return (request, ctx) -> request;
@@ -152,6 +157,13 @@ public class ParameterBindingFactory {
             parameter.getMethod(),
             requestType.getSimpleName(),
             contextType.getSimpleName()));
+  }
+
+  private static void requireSubmission(
+      MethodParameter parameter, Class<? extends Annotation> annotationType, Class<?> requestType) {
+    if (!ViewSubmissionRequest.class.equals(requestType)) {
+      throw unsupported(parameter, annotationType, requestType);
+    }
   }
 
   private static ParameterBinding requestValue(

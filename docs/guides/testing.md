@@ -11,8 +11,8 @@ class GreetingHandlersTest {
   private final GreetingHandlers handlers = new GreetingHandlers();
 
   @Test
-  void greets_the_user_by_name() {
-    assertThat(handlers.hello("James")).isEqualTo("Hello, James!");
+  void greets_the_user() {
+    assertThat(handlers.hello("U123")).isEqualTo("Hello, <@U123>!");
   }
 }
 ```
@@ -20,7 +20,7 @@ class GreetingHandlersTest {
 A modal's form is a record, so a test constructs one:
 
 ```java
-handlers.onFeedbackSubmit("U456", new FeedbackForm("Great framework!"));
+handlers.onFeedbackSubmit("U456", new FeedbackForm(3, "Great framework!"));
 ```
 
 The [single-team example's tests](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/single-team/src/test/java/org/jwcarman/slack/example)
@@ -55,9 +55,9 @@ class ExampleAppIT {
 
   @Test
   void hello_greets_the_user() {
-    var reply = sender.asUser("U1", "James").command("/hello");
+    var reply = sender.command("/hello");
 
-    assertThat(reply.body()).contains("Hello, James!");
+    assertThat(reply.body()).contains("Hello, <@U1>!");
   }
 
   @Test
@@ -98,6 +98,15 @@ when the application acknowledged the request, and 504 when it did not within th
 | `messageShortcut("callback-id", "text")` | `@MessageShortcut` |
 | `submitView("callback-id", values)` | `@ViewSubmission` |
 | `interaction(json)` | every other interaction, such as `@ViewClosed` |
+
+`submitView` takes what Slack sends: the inputs by block ID, and in each block by action ID. It rejects
+a text input that shares its block, because Slack can't send that:
+
+```java
+sender.submitView("submit-feedback", """
+    {"rating": {"x1": {"type": "static_select", "selected_option": {"value": "3"}}},
+     "comments": {"x2": {"type": "plain_text_input", "value": "Great framework!"}}}""");
+```
 
 Requests come from user `U1` in channel `C1` of workspace `T1`. `asUser`, `inChannel` and `inTeam`
 return a sender for another one, and `inEnterprise` one for an organization-wide installation.

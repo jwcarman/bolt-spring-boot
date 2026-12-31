@@ -120,11 +120,14 @@ abstract class SmokeScenarios {
         .submitView(
             "ticket",
             """
-            {"ticket": {
-              "title": {"type": "plain_text_input", "value": "Coffee"},
-              "priority": {"type": "static_select", "selected_option": {"value": "HIGH"}}}}""");
+            {"title": {"x1": {"type": "plain_text_input", "value": "Coffee"}},
+             "priority-block": {
+               "x2": {"type": "static_select", "selected_option": {"value": "HIGH"}}},
+             "b3": {"due-date": {"type": "datepicker", "selected_date": "2026-12-31"}},
+             "hours": {"from": {"type": "timepicker", "selected_time": "08:00"},
+                       "to": {"type": "timepicker", "selected_time": "17:30"}}}""");
 
-    assertSaid("Coffee is HIGH");
+    assertSaid("Coffee is HIGH, due 2026-12-31 from 08:00 to 17:30");
   }
 
   @Test
