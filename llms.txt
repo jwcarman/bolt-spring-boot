@@ -2,7 +2,7 @@
 
 > bolt-spring-boot is a Spring Boot starter for Slack's Bolt for Java: methods of `@SlackController` classes handle slash commands, events, actions, shortcuts and modals through annotations, and parameter annotations inject only the values each method needs.
 
-Maven coordinates: `org.jwcarman.slack:bolt-spring-boot-starter`. Requires Java 21 and Spring Boot 4.
+Maven coordinates: `org.jwcarman.slack:bolt-spring-boot-starter`. Requires Java 25 and Spring Boot 4.
 Pre-1.0: a minor version may change the API; check the
 [changelog](https://github.com/jwcarman/bolt-spring-boot/blob/main/CHANGELOG.md) against the version
 in use. The rules an agent needs:

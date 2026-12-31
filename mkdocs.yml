@@ -87,7 +87,7 @@ plugins:
   - llmstxt:
       full_output: llms-full.txt
       markdown_description: |
-        bolt-spring-boot is a Spring Boot 4 starter for Slack's Bolt for Java, for Java 21 and later:
+        bolt-spring-boot is a Spring Boot 4 starter for Slack's Bolt for Java, for Java 25 and later:
         @SlackController classes with annotated handler methods replace manual App registration, and
         parameter annotations inject only the values a method needs. Maven coordinates:
         `org.jwcarman.slack:bolt-spring-boot-starter`. Pre-1.0: a minor version may change the API.

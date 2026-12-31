@@ -40,7 +40,7 @@ A handler is a plain method that takes plain values, so a test calls it directly
 
 ## Requirements
 
-Java 21 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
+Java 25 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
 
 ## Modules
 

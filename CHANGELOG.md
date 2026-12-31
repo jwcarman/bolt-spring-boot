@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Changed
 
+- **Breaking:** requires Java 25
 - **Breaking:** the annotations moved from `org.jwcarman.slack.bolt.autoconfigure.annotations` to
   `org.jwcarman.slack.bolt.annotation`, and the parameter annotations from
   `...autoconfigure.annotations.bind` to `...annotation.bind`. To upgrade, replace
