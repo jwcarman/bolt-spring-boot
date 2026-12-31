@@ -1,0 +1,97 @@
+#
+# Copyright © 2026 James Carman
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Builds a native image of bolt-spring-boot-native-smoke with Spring Boot's buildpacks, as an
+# application would, and runs the scenarios against it that the normal build runs on the JVM. It
+# fails when a native image lacks a hint. Weekly too, because the buildpacks move on their own.
+name: Native
+
+on:
+  pull_request:
+    branches:
+      - "main"
+    paths:
+      - "**/src/**"
+      - "**/pom.xml"
+      - ".github/workflows/native.yml"
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+# Maven Central throttles GitHub's shared runners with HTTP 429; these give Maven room to retry.
+# Copied from jwcarman/.github's maven-ci.yml (1.6.0).
+env:
+  MAVEN_ARGS: >-
+    -Daether.connector.http.retryHandler.count=10
+    -Daether.connector.http.retryHandler.interval=10000
+    -Daether.connector.http.retryHandler.intervalMax=60000
+    -Daether.transport.http.retryHandler.count=10
+    -Daether.transport.http.retryHandler.interval=10000
+    -Daether.transport.http.retryHandler.intervalMax=60000
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # For Maven only: the buildpacks bring their own GraalVM.
+      - name: Set up JDK 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: "25"
+          distribution: "liberica"
+
+      # The wrapper downloads Maven with wget, which gives up on the first HTTP 429.
+      - name: Retry the Maven wrapper's download
+        run: printf '%s\n' 'tries = 15' 'waitretry = 30' 'retry_on_http_error = 429,500,502,503,504' >> ~/.wgetrc
+
+      # Only the CI workflow saves this cache.
+      - name: Restore the Maven cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-v1-${{ runner.os }}-ci-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-v1-${{ runner.os }}-ci-
+
+      - name: Build the native image and test it
+        run: >-
+          ./mvnw -B -Pnative verify
+          -pl bolt-spring-boot-native-smoke -am
+          -Dit.test=NativeSmokeIT
+          -Dfailsafe.failIfNoSpecifiedTests=false
+
+      - name: Upload the test reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-smoke
+          path: bolt-spring-boot-native-smoke/target/failsafe-reports
+          if-no-files-found: ignore
+          retention-days: 5

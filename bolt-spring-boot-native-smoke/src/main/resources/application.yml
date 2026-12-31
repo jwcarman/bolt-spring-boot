@@ -1,0 +1,20 @@
+# Nothing here is a secret: the application only ever talks to a mock of Slack.
+slack:
+  signing-secret: smoke
+  client-id: smoke
+  client-secret: smoke
+  oauth:
+    scope: commands,chat:write
+
+bulla:
+  keys:
+    main:
+      alg: LOCAL-HKDF-SHA256
+      kid: smoke
+      secret: ${BULLA_LOCAL_KEY}
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:smoke
+  liquibase:
+    enabled: false
