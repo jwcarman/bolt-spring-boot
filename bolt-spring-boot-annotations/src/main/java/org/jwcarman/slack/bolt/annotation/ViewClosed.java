@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations;
+package org.jwcarman.slack.bolt.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,22 +21,21 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a method as a Slack block suggestion handler, registered with {@link
- * com.slack.api.bolt.App#blockSuggestion(String,
- * com.slack.api.bolt.handler.builtin.BlockSuggestionHandler)}.
+ * Marks a method as a Slack view closed handler, registered with {@link
+ * com.slack.api.bolt.App#viewClosed(String, com.slack.api.bolt.handler.builtin.ViewClosedHandler)}.
  *
- * <p>The method must accept {@code (BlockSuggestionRequest, SuggestionContext)} and return {@code
+ * <p>The method must accept {@code (ViewClosedRequest, ViewClosedContext)} and return {@code
  * Response}.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface BlockSuggestion {
+public @interface ViewClosed {
   /**
-   * The action ID to handle.
+   * The callback ID to handle.
    *
    * <p>{@code ${...}} property placeholders are resolved.
    *
-   * @return the action ID
+   * @return the callback ID
    */
   String value();
 }

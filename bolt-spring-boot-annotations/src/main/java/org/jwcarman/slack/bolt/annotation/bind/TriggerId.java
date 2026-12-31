@@ -13,14 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations.bind;
+package org.jwcarman.slack.bolt.annotation.bind;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Binds the user ID from the Slack request. */
+/** Binds the trigger ID from the Slack request, used for opening modals. */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface UserId {}
+public @interface TriggerId {}

@@ -19,16 +19,16 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.Optional;
 
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ActionValue;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.Block;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ChannelId;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.CommandText;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.MessageText;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ResponseUrl;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.TeamId;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.TriggerId;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.UserId;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.UserName;
+import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
+import org.jwcarman.slack.bolt.annotation.bind.Block;
+import org.jwcarman.slack.bolt.annotation.bind.ChannelId;
+import org.jwcarman.slack.bolt.annotation.bind.CommandText;
+import org.jwcarman.slack.bolt.annotation.bind.MessageText;
+import org.jwcarman.slack.bolt.annotation.bind.ResponseUrl;
+import org.jwcarman.slack.bolt.annotation.bind.TeamId;
+import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
+import org.jwcarman.slack.bolt.annotation.bind.UserName;
 import org.jwcarman.slack.bolt.autoconfigure.reflect.Types;
 import org.springframework.core.convert.ConversionService;
 

@@ -13,14 +13,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations.bind;
+package org.jwcarman.slack.bolt.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Binds the message text from an event or message handler. */
-@Target(ElementType.PARAMETER)
+/**
+ * Marks a method as a Slack global shortcut handler, registered with {@link
+ * com.slack.api.bolt.App#globalShortcut(String,
+ * com.slack.api.bolt.handler.builtin.GlobalShortcutHandler)}.
+ *
+ * <p>The method must accept {@code (GlobalShortcutRequest, GlobalShortcutContext)} and return
+ * {@code Response}.
+ */
+@Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface MessageText {}
+public @interface GlobalShortcut {
+  /**
+   * The callback ID to handle.
+   *
+   * <p>{@code ${...}} property placeholders are resolved.
+   *
+   * @return the callback ID
+   */
+  String value();
+}

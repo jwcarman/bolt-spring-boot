@@ -25,8 +25,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.jwcarman.slack.bolt.annotation.bind.ActionId;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ActionId;
 import org.springframework.core.convert.support.DefaultConversionService;
 
 import com.slack.api.model.File;

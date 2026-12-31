@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ActionId;
+import org.jwcarman.slack.bolt.annotation.bind.ActionId;
 import org.jwcarman.slack.bolt.autoconfigure.reflect.Types;
 import org.springframework.core.convert.ConversionService;
 

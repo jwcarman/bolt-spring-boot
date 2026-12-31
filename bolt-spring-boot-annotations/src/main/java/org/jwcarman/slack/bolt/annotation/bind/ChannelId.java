@@ -13,30 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations;
+package org.jwcarman.slack.bolt.annotation.bind;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/**
- * Marks a method as a Slack view submission handler, registered with {@link
- * com.slack.api.bolt.App#viewSubmission(String,
- * com.slack.api.bolt.handler.builtin.ViewSubmissionHandler)}.
- *
- * <p>The method must accept {@code (ViewSubmissionRequest, ViewSubmissionContext)} and return
- * {@code Response}.
- */
-@Target(ElementType.METHOD)
+/** Binds the channel ID from the Slack request. */
+@Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ViewSubmission {
-  /**
-   * The callback ID to handle.
-   *
-   * <p>{@code ${...}} property placeholders are resolved.
-   *
-   * @return the callback ID
-   */
-  String value();
-}
+public @interface ChannelId {}

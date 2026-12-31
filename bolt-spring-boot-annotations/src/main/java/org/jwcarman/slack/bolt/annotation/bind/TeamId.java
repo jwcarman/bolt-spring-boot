@@ -13,27 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations;
+package org.jwcarman.slack.bolt.annotation.bind;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/**
- * Marks a method as a Slack event handler. The annotated method is registered with {@link
- * com.slack.api.bolt.App#event(Class, com.slack.api.bolt.handler.BoltEventHandler)}.
- *
- * <p>The method must accept {@code (EventsApiPayload<E>, EventContext)} and return {@code
- * Response}.
- */
-@Target(ElementType.METHOD)
+/** Binds the team/workspace ID from the Slack request. */
+@Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface Event {
-  /**
-   * The event type to handle (e.g., {@code AppMentionEvent.class}).
-   *
-   * @return the event type class
-   */
-  Class<? extends com.slack.api.model.event.Event> value();
-}
+public @interface TeamId {}

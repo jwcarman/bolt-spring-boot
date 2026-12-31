@@ -15,8 +15,8 @@
  */
 package org.jwcarman.slack.example;
 
-import org.jwcarman.slack.bolt.autoconfigure.annotations.Event;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.SlackController;
+import org.jwcarman.slack.bolt.annotation.Event;
+import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
