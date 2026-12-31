@@ -35,7 +35,7 @@ calls to Slack, without a Slack workspace:
 <dependency>
     <groupId>org.jwcarman.slack</groupId>
     <artifactId>bolt-spring-boot-test</artifactId>
-    <version>${bolt-spring-boot.version}</version>
+    <version>0.4.0</version>
     <scope>test</scope>
 </dependency>
 ```

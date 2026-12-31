@@ -48,6 +48,35 @@ Up to 0.3.0 there was only HTTP, with `bolt-spring-boot-starter`.
 An application can have both starters. It uses Socket Mode when `slack.app-token` is set, and HTTP
 otherwise, so the same build can run on a laptop and behind a public URL.
 
+### Use one version
+
+With more than one module, such as a starter and `bolt-spring-boot-test`, import the BOM and leave the
+version out everywhere else:
+
+=== "Maven"
+
+    ```xml
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.jwcarman.slack</groupId>
+                <artifactId>bolt-spring-boot-bom</artifactId>
+                <version>0.4.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    ```
+
+=== "Gradle"
+
+    ```kotlin
+    implementation(platform("org.jwcarman.slack:bolt-spring-boot-bom:0.4.0"))
+    ```
+
+It only sets the versions of this library's modules, not those of Bolt or Spring Boot.
+
 ## Choose who installs the app
 
 | | Single-team mode | OAuth mode |

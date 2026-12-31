@@ -53,6 +53,7 @@ Java 25 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
 | `bolt-spring-boot-autoconfigure` | The auto-configuration, properties, servlet registration and Socket Mode connection |
 | `bolt-spring-boot-jdbc` | Optional: keeps the installations of an OAuth app in your database, encrypted |
 | `bolt-spring-boot-test` | Optional, for tests: sends the application signed requests, with a mock in place of Slack |
+| `bolt-spring-boot-bom` | [One version](guides/getting-started.md#use-one-version) for all of these |
 
 The group ID is `org.jwcarman.slack`. The repository also has three runnable
 [example apps](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples), which

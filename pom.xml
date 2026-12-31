@@ -47,6 +47,7 @@
     </scm>
 
     <modules>
+        <module>bolt-spring-boot-bom</module>
         <module>bolt-spring-boot-annotations</module>
         <module>bolt-spring-boot-core</module>
         <module>bolt-spring-boot-jdbc</module>
