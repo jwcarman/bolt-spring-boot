@@ -17,12 +17,18 @@ package org.jwcarman.slack.bolt.autoconfigure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Map;
+
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.context.properties.source.MapConfigurationPropertySource;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.env.StandardEnvironment;
+import org.springframework.core.env.SystemEnvironmentPropertySource;
 import org.springframework.test.context.TestPropertySource;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -32,14 +38,14 @@ import org.springframework.test.context.TestPropertySource;
       "slack.client-id=test-client-id",
       "slack.client-secret=test-client-secret",
       "slack.signing-secret=test-signing-secret",
-      "slack.scope=chat:write,commands",
-      "slack.user-scope=identity.basic",
+      "slack.oauth.scope=chat:write,commands",
+      "slack.oauth.user-scope=identity.basic",
       "slack.events-path=/custom/events",
-      "slack.oauth-install-path=/custom/install",
-      "slack.oauth-redirect-uri-path=/custom/redirect",
+      "slack.oauth.install-path=/custom/install",
+      "slack.oauth.redirect-uri-path=/custom/redirect",
       "slack.bot-token=xoxb-test-token",
-      "slack.oauth-completion-url=https://example.com/done",
-      "slack.oauth-cancellation-url=https://example.com/cancel"
+      "slack.oauth.completion-url=https://example.com/done",
+      "slack.oauth.cancellation-url=https://example.com/cancel"
     })
 class SlackPropertiesTest {
 
@@ -50,26 +56,60 @@ class SlackPropertiesTest {
 
   @Test
   void binds_all_properties() {
-    assertThat(properties.getClientId()).isEqualTo("test-client-id");
-    assertThat(properties.getClientSecret()).isEqualTo("test-client-secret");
-    assertThat(properties.getSigningSecret()).isEqualTo("test-signing-secret");
-    assertThat(properties.getScope()).isEqualTo("chat:write,commands");
-    assertThat(properties.getUserScope()).isEqualTo("identity.basic");
-    assertThat(properties.getEventsPath()).isEqualTo("/custom/events");
-    assertThat(properties.getOauthInstallPath()).isEqualTo("/custom/install");
-    assertThat(properties.getOauthRedirectUriPath()).isEqualTo("/custom/redirect");
-    assertThat(properties.getOauthCompletionUrl()).isEqualTo("https://example.com/done");
-    assertThat(properties.getBotToken()).isEqualTo("xoxb-test-token");
-    assertThat(properties.getOauthCancellationUrl()).isEqualTo("https://example.com/cancel");
+    assertThat(properties.clientId()).isEqualTo("test-client-id");
+    assertThat(properties.clientSecret()).isEqualTo("test-client-secret");
+    assertThat(properties.signingSecret()).isEqualTo("test-signing-secret");
+    assertThat(properties.oauth().scope()).isEqualTo("chat:write,commands");
+    assertThat(properties.oauth().userScope()).isEqualTo("identity.basic");
+    assertThat(properties.eventsPath()).isEqualTo("/custom/events");
+    assertThat(properties.oauth().installPath()).isEqualTo("/custom/install");
+    assertThat(properties.oauth().redirectUriPath()).isEqualTo("/custom/redirect");
+    assertThat(properties.oauth().completionUrl()).isEqualTo("https://example.com/done");
+    assertThat(properties.botToken()).isEqualTo("xoxb-test-token");
+    assertThat(properties.oauth().cancellationUrl()).isEqualTo("https://example.com/cancel");
   }
 
   @Test
   void has_defaults() {
-    SlackProperties defaults = new SlackProperties();
-    assertThat(defaults.getEventsPath()).isEqualTo(SlackProperties.DEFAULT_EVENTS_PATH);
-    assertThat(defaults.getOauthInstallPath())
-        .isEqualTo(SlackProperties.DEFAULT_OAUTH_INSTALL_PATH);
-    assertThat(defaults.getOauthRedirectUriPath())
-        .isEqualTo(SlackProperties.DEFAULT_OAUTH_REDIRECT_URI_PATH);
+    var defaults =
+        new Binder(new MapConfigurationPropertySource())
+            .bindOrCreate("slack", SlackProperties.class);
+
+    assertThat(defaults.eventsPath()).isEqualTo("/slack/events");
+    assertThat(defaults.oauth().installPath()).isEqualTo("/slack/install");
+    assertThat(defaults.oauth().redirectUriPath()).isEqualTo("/slack/oauth_redirect");
+  }
+
+  @Test
+  void binds_environment_variables() {
+    var environment = new StandardEnvironment();
+    environment
+        .getPropertySources()
+        .replace(
+            StandardEnvironment.SYSTEM_ENVIRONMENT_PROPERTY_SOURCE_NAME,
+            new SystemEnvironmentPropertySource(
+                StandardEnvironment.SYSTEM_ENVIRONMENT_PROPERTY_SOURCE_NAME,
+                Map.of(
+                    "SLACK_BOT_TOKEN", "xoxb-env",
+                    "SLACK_OAUTH_SCOPE", "commands",
+                    "SLACK_OAUTH_USER_SCOPE", "identify",
+                    "SLACK_OAUTH_INSTALL_PATH", "/env/install",
+                    "SLACK_OAUTH_REDIRECT_URI_PATH", "/env/redirect")));
+
+    var bound = Binder.get(environment).bindOrCreate("slack", SlackProperties.class);
+
+    assertThat(bound.botToken()).isEqualTo("xoxb-env");
+    assertThat(bound.oauth())
+        .isEqualTo(
+            new SlackProperties.Oauth(
+                "commands", "identify", "/env/install", "/env/redirect", null, null));
+  }
+
+  @Test
+  void does_not_print_its_secrets() {
+    assertThat(properties)
+        .asString()
+        .contains("/custom/events", "/custom/install")
+        .doesNotContain("test-client-secret", "test-signing-secret", "xoxb-test-token");
   }
 }

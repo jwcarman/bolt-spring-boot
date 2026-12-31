@@ -17,50 +17,65 @@ package org.jwcarman.slack.bolt.autoconfigure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.beans.BeanInfo;
-import java.beans.Introspector;
-import java.beans.PropertyDescriptor;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.Parameter;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-/** The metadata is written by hand, so this keeps it in step with {@link SlackProperties}. */
+/** The metadata is written by hand, so this keeps it in step with the records it describes. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class SlackConfigurationMetadataTest {
 
-  private static Map<String, JsonObject> listed() throws IOException {
+  private static Map<String, JsonObject> listed(boolean deprecated) throws IOException {
     try (var in =
         SlackProperties.class
             .getClassLoader()
             .getResourceAsStream("META-INF/spring-configuration-metadata.json")) {
       assertThat(in).as("the configuration metadata resource").isNotNull();
-      Map<String, JsonObject> byName = new HashMap<>();
       var root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+      Map<String, JsonObject> byName = new HashMap<>();
       for (var element : root.getAsJsonObject().getAsJsonArray("properties")) {
         var property = element.getAsJsonObject();
-        byName.put(property.get("name").getAsString(), property);
+        if (property.has("deprecation") == deprecated) {
+          byName.put(property.get("name").getAsString(), property);
+        }
       }
       return byName;
     }
   }
 
-  private static Map<String, PropertyDescriptor> bound() throws Exception {
-    BeanInfo info = Introspector.getBeanInfo(SlackProperties.class, Object.class);
-    Map<String, PropertyDescriptor> byName = new HashMap<>();
-    for (PropertyDescriptor property : info.getPropertyDescriptors()) {
-      byName.put("slack." + kebab(property.getName()), property);
-    }
+  private static Map<String, Parameter> bound() {
+    Map<String, Parameter> byName = new HashMap<>();
+    Stream.of(SlackProperties.class)
+        .forEach(
+            type -> add(type.getAnnotation(ConfigurationProperties.class).value(), type, byName));
     return byName;
+  }
+
+  private static void add(String prefix, Class<?> type, Map<String, Parameter> byName) {
+    for (var parameter : type.getDeclaredConstructors()[0].getParameters()) {
+      var name = prefix + "." + kebab(parameter.getName());
+      if (parameter.getType().isRecord()) {
+        add(name, parameter.getType(), byName);
+      } else {
+        byName.put(name, parameter);
+      }
+    }
   }
 
   private static String kebab(String name) {
@@ -69,32 +84,43 @@ class SlackConfigurationMetadataTest {
 
   @Test
   void every_property_is_listed_and_nothing_else() throws Exception {
-    assertThat(listed()).containsOnlyKeys(bound().keySet());
+    assertThat(listed(false)).containsOnlyKeys(bound().keySet());
   }
 
   @Test
-  void every_property_has_its_type_and_a_description() throws Exception {
+  void every_property_has_its_type_a_description_and_its_default() throws Exception {
     var bound = bound();
-    listed()
+    listed(false)
         .forEach(
             (name, property) -> {
+              var parameter = bound.get(name);
               assertThat(property.get("type").getAsString())
                   .as(name)
-                  .isEqualTo(bound.get(name).getPropertyType().getName());
+                  .isEqualTo(parameter.getType().getName());
               assertThat(property.get("description").getAsString()).as(name).isNotBlank();
+              assertThat(
+                      property.has("defaultValue")
+                          ? property.get("defaultValue").getAsString()
+                          : null)
+                  .as(name)
+                  .isEqualTo(defaultOf(parameter));
             });
   }
 
+  private static String defaultOf(Parameter parameter) {
+    return Optional.ofNullable(parameter.getAnnotation(DefaultValue.class))
+        .flatMap(value -> Arrays.stream(value.value()).findFirst())
+        .orElse(null);
+  }
+
   @Test
-  void the_listed_defaults_are_the_real_defaults() throws Exception {
-    var defaults = new SlackProperties();
-    var listed = listed();
-    for (var entry : bound().entrySet()) {
-      var actual = entry.getValue().getReadMethod().invoke(defaults);
-      var documented = listed.get(entry.getKey()).get("defaultValue");
-      assertThat(documented == null ? null : documented.getAsString())
-          .as(entry.getKey())
-          .isEqualTo(actual);
-    }
+  void every_renamed_property_names_the_one_that_replaced_it() throws Exception {
+    assertThat(listed(true).values())
+        .hasSize(6)
+        .allSatisfy(
+            property ->
+                assertThat(bound())
+                    .containsKey(
+                        property.getAsJsonObject("deprecation").get("replacement").getAsString()));
   }
 }

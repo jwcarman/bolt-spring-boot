@@ -118,13 +118,13 @@ public class SlackAutoConfiguration {
   @Bean
   @ConditionalOnMissingBean({App.class, AppConfig.class})
   public AppConfig appConfig(SlackProperties props, ApplicationContext applicationContext) {
-    if (!StringUtils.hasText(props.getSigningSecret())) {
+    if (!StringUtils.hasText(props.signingSecret())) {
       throw new IllegalStateException(
           "slack.signing-secret is blank. Bolt needs it to verify that requests come from Slack.");
     }
     var hasOAuthCredentials =
-        StringUtils.hasText(props.getClientId()) && StringUtils.hasText(props.getClientSecret());
-    if (StringUtils.hasText(props.getBotToken())) {
+        StringUtils.hasText(props.clientId()) && StringUtils.hasText(props.clientSecret());
+    if (StringUtils.hasText(props.botToken())) {
       if (hasOAuthCredentials) {
         log.warn("slack.bot-token is set, so slack.client-id and slack.client-secret are ignored");
       }
@@ -144,8 +144,8 @@ public class SlackAutoConfiguration {
   private static AppConfig singleTeam(SlackProperties props) {
     log.info("Configuring Slack Bolt in single-team mode");
     return AppConfig.builder()
-        .signingSecret(props.getSigningSecret())
-        .singleTeamBotToken(props.getBotToken())
+        .signingSecret(props.signingSecret())
+        .singleTeamBotToken(props.botToken())
         .clientId(null)
         .clientSecret(null)
         .build();
@@ -154,17 +154,17 @@ public class SlackAutoConfiguration {
   private static AppConfig oauth(SlackProperties props, String contextPath) {
     log.info("Configuring Slack Bolt in OAuth mode");
     return AppConfig.builder()
-        .clientId(props.getClientId())
-        .clientSecret(props.getClientSecret())
-        .signingSecret(props.getSigningSecret())
+        .clientId(props.clientId())
+        .clientSecret(props.clientSecret())
+        .signingSecret(props.signingSecret())
         .singleTeamBotToken(null)
-        .scope(props.getScope())
-        .userScope(props.getUserScope())
+        .scope(props.oauth().scope())
+        .userScope(props.oauth().userScope())
         .appPath(contextPath)
-        .oauthInstallPath(props.getOauthInstallPath())
-        .oauthRedirectUriPath(props.getOauthRedirectUriPath())
-        .oauthCompletionUrl(props.getOauthCompletionUrl())
-        .oauthCancellationUrl(props.getOauthCancellationUrl())
+        .oauthInstallPath(props.oauth().installPath())
+        .oauthRedirectUriPath(props.oauth().redirectUriPath())
+        .oauthCompletionUrl(props.oauth().completionUrl())
+        .oauthCancellationUrl(props.oauth().cancellationUrl())
         .build();
   }
 
@@ -224,7 +224,7 @@ public class SlackAutoConfiguration {
     @ConditionalOnMissingBean(name = "slackEventsServlet")
     public ServletRegistrationBean<SlackAppServlet> slackEventsServlet(
         App app, SlackProperties props) {
-      return new ServletRegistrationBean<>(new SlackAppServlet(app), props.getEventsPath());
+      return new ServletRegistrationBean<>(new SlackAppServlet(app), props.eventsPath());
     }
 
     /**
@@ -241,8 +241,8 @@ public class SlackAutoConfiguration {
         App app, SlackProperties props) {
       return new ServletRegistrationBean<>(
           new SlackOAuthAppServlet(app),
-          props.getOauthInstallPath(),
-          props.getOauthRedirectUriPath());
+          props.oauth().installPath(),
+          props.oauth().redirectUriPath());
     }
   }
 
