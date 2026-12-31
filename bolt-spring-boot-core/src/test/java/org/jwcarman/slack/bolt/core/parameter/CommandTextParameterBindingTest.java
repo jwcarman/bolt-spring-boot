@@ -26,17 +26,20 @@ import org.jwcarman.slack.bolt.core.TestRequests;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class CommandTextParameterBindingTest {
 
-  private final ParameterBinding binding = new CommandTextParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(Object request, Object context) {
+    return new CommandTextParameterBinding(request.getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("text=hello");
-    assertThat(binding.resolve(req, null)).isEqualTo("hello");
+    assertThat(resolve(req, null)).isEqualTo("hello");
   }
 
   @Test
   void throws_for_unsupported_request() {
-    assertThatThrownBy(() -> binding.resolve("not a request", null))
+    assertThatThrownBy(() -> resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

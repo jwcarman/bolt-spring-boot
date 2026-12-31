@@ -53,10 +53,16 @@ import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
  */
 public final class TeamIdParameterBinding extends RequestValueBinding {
 
-  /** Creates the binding. */
-  public TeamIdParameterBinding() {
+  /**
+   * Creates the binding for the requests of a handler.
+   *
+   * @param requestType the class of the requests
+   * @throws IllegalArgumentException if such a request never has the value
+   */
+  public TeamIdParameterBinding(Class<?> requestType) {
     super(
         TeamId.class,
+        requestType,
         from(SlashCommandRequest.class, r -> r.getPayload().getTeamId()),
         from(
                 BlockActionRequest.class,

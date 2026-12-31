@@ -22,7 +22,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
@@ -47,8 +46,8 @@ import com.slack.api.model.view.ViewState;
  * @param actionId the value of {@link ActionId}, or {@code null}
  */
 record InputField(
-    String name,
-    String blockName,
+    InputName name,
+    InputName blockName,
     String actionId,
     Class<?> targetType,
     TypeDescriptor targetDescriptor,
@@ -76,8 +75,8 @@ record InputField(
     var block = component.getAnnotation(Block.class);
     var action = component.getAnnotation(ActionId.class);
     return new InputField(
-        component.getName(),
-        block == null ? null : blockName(block, component.getName()),
+        InputName.of(component.getName()),
+        block == null ? null : InputName.of(blockName(block, component.getName())),
         action == null ? null : action.value(),
         component.getType(),
         descriptor(
@@ -96,7 +95,7 @@ record InputField(
   static InputField of(
       String name, MethodParameter parameter, ConversionService conversionService) {
     return new InputField(
-        name,
+        InputName.of(name),
         null,
         null,
         parameter.getParameterType(),
@@ -113,15 +112,15 @@ record InputField(
     return new TypeDescriptor(type, ClassUtils.resolvePrimitiveIfNecessary(rawType), annotations);
   }
 
-  /** The block that the annotation on something with this name means. */
-  static String blockName(Block block, String name) {
+  /** The block that the annotation on a component with this name means. */
+  private static String blockName(Block block, String name) {
     return block.value().isEmpty() ? name : block.value();
   }
 
   /** The action ID among these that this component means. */
   Optional<String> findActionId(Set<String> candidates) {
     return actionId == null
-        ? resolveName(name, candidates)
+        ? name.findIn(candidates)
         : Optional.of(actionId).filter(candidates::contains);
   }
 
@@ -183,33 +182,5 @@ record InputField(
 
   private static <T> List<T> orEmpty(List<T> values) {
     return values == null ? List.of() : values;
-  }
-
-  static Optional<String> resolveName(String javaName, Set<String> candidates) {
-    if (candidates.contains(javaName)) {
-      return Optional.of(javaName);
-    }
-    String kebab = toKebabCase(javaName);
-    if (candidates.contains(kebab)) {
-      return Optional.of(kebab);
-    }
-    String snake = toSnakeCase(javaName);
-    if (candidates.contains(snake)) {
-      return Optional.of(snake);
-    }
-    for (String candidate : candidates) {
-      if (candidate.equalsIgnoreCase(javaName)) {
-        return Optional.of(candidate);
-      }
-    }
-    return Optional.empty();
-  }
-
-  private static String toKebabCase(String javaName) {
-    return javaName.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase(Locale.ROOT);
-  }
-
-  private static String toSnakeCase(String javaName) {
-    return javaName.replaceAll("([a-z])([A-Z])", "$1_$2").toLowerCase(Locale.ROOT);
   }
 }

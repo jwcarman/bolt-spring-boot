@@ -26,12 +26,15 @@ import org.jwcarman.slack.bolt.core.TestRequests;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class TriggerIdParameterBindingTest {
 
-  private final ParameterBinding binding = new TriggerIdParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(Object request, Object context) {
+    return new TriggerIdParameterBinding(request.getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("trigger_id=tr12345");
-    assertThat(binding.resolve(req, null)).isEqualTo("tr12345");
+    assertThat(resolve(req, null)).isEqualTo("tr12345");
   }
 
   @Test
@@ -41,7 +44,7 @@ class TriggerIdParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "trigger_id":"tr67890","actions":[]}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("tr67890");
+    assertThat(resolve(req, null)).isEqualTo("tr67890");
   }
 
   @Test
@@ -51,7 +54,7 @@ class TriggerIdParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "trigger_id":"tr11111","view":{"state":{"values":{}}}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("tr11111");
+    assertThat(resolve(req, null)).isEqualTo("tr11111");
   }
 
   @Test
@@ -61,7 +64,7 @@ class TriggerIdParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "trigger_id":"tr22222"}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("tr22222");
+    assertThat(resolve(req, null)).isEqualTo("tr22222");
   }
 
   @Test
@@ -71,7 +74,7 @@ class TriggerIdParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "trigger_id":"tr33333"}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("tr33333");
+    assertThat(resolve(req, null)).isEqualTo("tr33333");
   }
 
   @Test
@@ -81,12 +84,12 @@ class TriggerIdParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "trigger_id":"tr44444"}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("tr44444");
+    assertThat(resolve(req, null)).isEqualTo("tr44444");
   }
 
   @Test
   void throws_for_unsupported_request() {
-    assertThatThrownBy(() -> binding.resolve("not a request", null))
+    assertThatThrownBy(() -> resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

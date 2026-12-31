@@ -26,12 +26,15 @@ import org.jwcarman.slack.bolt.core.TestRequests;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class UserIdParameterBindingTest {
 
-  private final ParameterBinding binding = new UserIdParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(Object request, Object context) {
+    return new UserIdParameterBinding(request.getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("user_id=U12345");
-    assertThat(binding.resolve(req, null)).isEqualTo("U12345");
+    assertThat(resolve(req, null)).isEqualTo("U12345");
   }
 
   @Test
@@ -40,7 +43,7 @@ class UserIdParameterBindingTest {
         TestRequests.blockAction(
             """
         {"user":{"id":"U67890"},"team":{"id":"T1"},"actions":[]}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U67890");
+    assertThat(resolve(req, null)).isEqualTo("U67890");
   }
 
   @Test
@@ -49,7 +52,7 @@ class UserIdParameterBindingTest {
         TestRequests.viewSubmission(
             """
         {"user":{"id":"U11111"},"team":{"id":"T1"},"view":{"state":{"values":{}}}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U11111");
+    assertThat(resolve(req, null)).isEqualTo("U11111");
   }
 
   @Test
@@ -58,7 +61,7 @@ class UserIdParameterBindingTest {
         TestRequests.globalShortcut(
             """
         {"user":{"id":"U22222"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U22222");
+    assertThat(resolve(req, null)).isEqualTo("U22222");
   }
 
   @Test
@@ -67,7 +70,7 @@ class UserIdParameterBindingTest {
         TestRequests.messageShortcut(
             """
         {"user":{"id":"U33333"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U33333");
+    assertThat(resolve(req, null)).isEqualTo("U33333");
   }
 
   @Test
@@ -76,7 +79,7 @@ class UserIdParameterBindingTest {
         TestRequests.dialogSubmission(
             """
         {"user":{"id":"U44444"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U44444");
+    assertThat(resolve(req, null)).isEqualTo("U44444");
   }
 
   @Test
@@ -85,7 +88,7 @@ class UserIdParameterBindingTest {
         TestRequests.dialogSuggestion(
             """
         {"user":{"id":"U55555"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U55555");
+    assertThat(resolve(req, null)).isEqualTo("U55555");
   }
 
   @Test
@@ -94,7 +97,7 @@ class UserIdParameterBindingTest {
         TestRequests.dialogCancellation(
             """
         {"user":{"id":"U66666"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U66666");
+    assertThat(resolve(req, null)).isEqualTo("U66666");
   }
 
   @Test
@@ -103,7 +106,7 @@ class UserIdParameterBindingTest {
         TestRequests.attachmentAction(
             """
         {"user":{"id":"U77777"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U77777");
+    assertThat(resolve(req, null)).isEqualTo("U77777");
   }
 
   @Test
@@ -112,7 +115,7 @@ class UserIdParameterBindingTest {
         TestRequests.blockSuggestion(
             """
         {"user":{"id":"U88888"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U88888");
+    assertThat(resolve(req, null)).isEqualTo("U88888");
   }
 
   @Test
@@ -121,12 +124,12 @@ class UserIdParameterBindingTest {
         TestRequests.viewClosed(
             """
         {"user":{"id":"U99999"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("U99999");
+    assertThat(resolve(req, null)).isEqualTo("U99999");
   }
 
   @Test
   void throws_for_unsupported_request() {
-    assertThatThrownBy(() -> binding.resolve("not a request", null))
+    assertThatThrownBy(() -> resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

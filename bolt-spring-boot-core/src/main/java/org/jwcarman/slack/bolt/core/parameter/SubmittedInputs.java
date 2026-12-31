@@ -29,20 +29,18 @@ final class SubmittedInputs {
   private SubmittedInputs() {}
 
   /** The inputs by block ID, and in each block by action ID. */
-  static Map<String, Map<String, ViewState.Value>> of(String annotation, Object request) {
-    if (!(request instanceof ViewSubmissionRequest submission)) {
-      throw new IllegalArgumentException(
-          "@" + annotation + " not supported for " + request.getClass().getSimpleName());
-    }
+  static Map<String, Map<String, ViewState.Value>> of(Object request) {
+    var submission = (ViewSubmissionRequest) request;
     return Optional.ofNullable(submission.getPayload().getView().getState())
         .map(ViewState::getValues)
         .orElseGet(Map::of);
   }
 
   /** The inputs of the block with this name, by action ID. */
-  static Map<String, ViewState.Value> ofBlock(String blockName, Object request) {
-    var blocks = of("Block", request);
-    return InputField.resolveName(blockName, blocks.keySet())
+  static Map<String, ViewState.Value> ofBlock(InputName blockName, Object request) {
+    var blocks = of(request);
+    return blockName
+        .findIn(blocks.keySet())
         .map(blocks::get)
         .orElseThrow(
             () ->
@@ -54,7 +52,9 @@ final class SubmittedInputs {
       InputField field, Map<String, Map<String, ViewState.Value>> blocks) {
     return field.blockName() == null
         ? findAnywhere(field, blocks)
-        : InputField.resolveName(field.blockName(), blocks.keySet())
+        : field
+            .blockName()
+            .findIn(blocks.keySet())
             .flatMap(blockId -> findInBlock(field, blocks.get(blockId)));
   }
 
@@ -77,7 +77,9 @@ final class SubmittedInputs {
       InputField field, Map<String, Map<String, ViewState.Value>> blocks) {
     if (field.actionId() == null) {
       var only =
-          InputField.resolveName(field.name(), blocks.keySet())
+          field
+              .name()
+              .findIn(blocks.keySet())
               .map(blocks::get)
               .filter(inputs -> inputs.size() == 1);
       if (only.isPresent()) {

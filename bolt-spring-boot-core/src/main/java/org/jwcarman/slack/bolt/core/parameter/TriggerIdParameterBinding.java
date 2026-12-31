@@ -27,10 +27,16 @@ import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 /** Extracts the trigger ID from the Slack request. */
 public final class TriggerIdParameterBinding extends RequestValueBinding {
 
-  /** Creates the binding. */
-  public TriggerIdParameterBinding() {
+  /**
+   * Creates the binding for the requests of a handler.
+   *
+   * @param requestType the class of the requests
+   * @throws IllegalArgumentException if such a request never has the value
+   */
+  public TriggerIdParameterBinding(Class<?> requestType) {
     super(
         TriggerId.class,
+        requestType,
         from(SlashCommandRequest.class, r -> r.getPayload().getTriggerId()),
         from(BlockActionRequest.class, r -> r.getPayload().getTriggerId()),
         from(ViewSubmissionRequest.class, r -> r.getPayload().getTriggerId()),

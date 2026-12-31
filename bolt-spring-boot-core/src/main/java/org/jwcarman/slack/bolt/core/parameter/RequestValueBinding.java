@@ -16,55 +16,52 @@
 package org.jwcarman.slack.bolt.core.parameter;
 
 import java.lang.annotation.Annotation;
-import java.util.List;
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
 import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.bolt.context.builtin.EventContext;
+import com.slack.api.model.event.Event;
 
 /**
- * Reads one text value, such as the user's ID, from each type of request that has it. The types are
- * known up front, so a handler that asks for a value its request never has is rejected at startup.
+ * Reads one text value, such as the user's ID, from the requests of a handler. The type of the
+ * requests is known at startup, so that is when the way to read them is chosen, and when a handler
+ * that asks for a value its requests never have is rejected.
  */
 abstract class RequestValueBinding implements ParameterBinding {
 
-  private final Class<? extends Annotation> annotationType;
-  private final List<Reader> readers;
+  private final BiFunction<Object, Object, String> value;
 
-  RequestValueBinding(Class<? extends Annotation> annotationType, Reader... readers) {
-    this.annotationType = annotationType;
-    this.readers = List.of(readers);
-  }
-
-  /** Whether requests of this type can have the value. */
-  final boolean supports(Class<?> requestType) {
-    return readers.stream().anyMatch(reader -> reader.requestType().isAssignableFrom(requestType));
+  /** Chooses the reader for the type: that of the requests, or of the events in them. */
+  RequestValueBinding(
+      Class<? extends Annotation> annotationType, Class<?> type, Reader... readers) {
+    this.value =
+        Arrays.stream(readers)
+            .filter(reader -> reader.type().isAssignableFrom(type))
+            .findFirst()
+            .orElseThrow(
+                () ->
+                    new IllegalArgumentException(
+                        String.format(
+                            "A %s has no value for @%s.",
+                            type.getSimpleName(), annotationType.getSimpleName())))
+            .value();
   }
 
   @Override
   public final String resolve(Object request, Object context) {
-    return readers.stream()
-        .filter(reader -> reader.requestType().isInstance(request))
-        .findFirst()
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    String.format(
-                        "@%s not supported for %s",
-                        annotationType.getSimpleName(), request.getClass().getSimpleName())))
-        .value()
-        .apply(request, context);
+    return value.apply(request, context);
   }
 
-  /** How to read the value from a request of one type and its context. */
-  record Reader(Class<?> requestType, BiFunction<Object, Object, String> value) {
+  /** How to read the value from a request, or an event in one, of a type and from its context. */
+  record Reader(Class<?> type, BiFunction<Object, Object, String> value) {
 
     /** Reads the value from another part of the same request when this one does not have it. */
     Reader or(Reader other) {
       return new Reader(
-          requestType,
+          type,
           (request, context) ->
               Optional.ofNullable(value.apply(request, context))
                   .orElseGet(() -> other.value().apply(request, context)));
@@ -85,6 +82,14 @@ abstract class RequestValueBinding implements ParameterBinding {
   static Reader fromEvent(Function<EventContext, String> value) {
     return new Reader(
         EventsApiPayload.class, (request, context) -> value.apply((EventContext) context));
+  }
+
+  /** Reads the value from events of one type. */
+  static <E extends Event> Reader fromEventOf(Class<E> eventType, Function<E, String> value) {
+    return new Reader(
+        eventType,
+        (request, context) ->
+            value.apply(eventType.cast(((EventsApiPayload<?>) request).getEvent())));
   }
 
   /** Reads the value from an event as Slack sent it. */

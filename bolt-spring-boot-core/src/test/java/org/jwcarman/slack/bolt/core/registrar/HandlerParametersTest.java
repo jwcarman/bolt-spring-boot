@@ -95,6 +95,14 @@ class HandlerParametersTest {
     }
   }
 
+  @SlackController
+  static class MessageOfACommand {
+    @SlashCommand("/text")
+    void command(@MessageText String text) {
+      RECEIVED.add(text);
+    }
+  }
+
   record Form(String title) {}
 
   @SlackController
@@ -145,6 +153,11 @@ class HandlerParametersTest {
     @Test
     void stops_startup_for_the_text_of_an_event_without_text() {
       assertRejected(TextOfAReaction.class, "@MessageText", "ReactionAddedEvent");
+    }
+
+    @Test
+    void stops_startup_for_the_text_of_a_message_in_a_command() {
+      assertRejected(MessageOfACommand.class, "@MessageText", "SlashCommandRequest");
     }
 
     @Test

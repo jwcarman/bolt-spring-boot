@@ -36,12 +36,15 @@ import com.slack.api.bolt.request.Request;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class TeamIdParameterBindingTest {
 
-  private final ParameterBinding binding = new TeamIdParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(Object request, Object context) {
+    return new TeamIdParameterBinding(request.getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("team_id=T12345");
-    assertThat(binding.resolve(req, null)).isEqualTo("T12345");
+    assertThat(resolve(req, null)).isEqualTo("T12345");
   }
 
   @Test
@@ -50,7 +53,7 @@ class TeamIdParameterBindingTest {
         TestRequests.blockAction(
             """
         {"user":{"id":"U1"},"team":{"id":"T67890"},"actions":[]}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T67890");
+    assertThat(resolve(req, null)).isEqualTo("T67890");
   }
 
   @Test
@@ -60,7 +63,7 @@ class TeamIdParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T11111"},\
         "view":{"state":{"values":{}}}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T11111");
+    assertThat(resolve(req, null)).isEqualTo("T11111");
   }
 
   @Test
@@ -69,7 +72,7 @@ class TeamIdParameterBindingTest {
         TestRequests.globalShortcut(
             """
         {"user":{"id":"U1"},"team":{"id":"T22222"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T22222");
+    assertThat(resolve(req, null)).isEqualTo("T22222");
   }
 
   @Test
@@ -78,7 +81,7 @@ class TeamIdParameterBindingTest {
         TestRequests.messageShortcut(
             """
         {"user":{"id":"U1"},"team":{"id":"T33333"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T33333");
+    assertThat(resolve(req, null)).isEqualTo("T33333");
   }
 
   @Test
@@ -87,7 +90,7 @@ class TeamIdParameterBindingTest {
         TestRequests.dialogSubmission(
             """
         {"user":{"id":"U1"},"team":{"id":"T44444"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T44444");
+    assertThat(resolve(req, null)).isEqualTo("T44444");
   }
 
   @Test
@@ -96,7 +99,7 @@ class TeamIdParameterBindingTest {
         TestRequests.dialogSuggestion(
             """
         {"user":{"id":"U1"},"team":{"id":"T55000"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T55000");
+    assertThat(resolve(req, null)).isEqualTo("T55000");
   }
 
   @Test
@@ -105,7 +108,7 @@ class TeamIdParameterBindingTest {
         TestRequests.dialogCancellation(
             """
         {"user":{"id":"U1"},"team":{"id":"T55555"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T55555");
+    assertThat(resolve(req, null)).isEqualTo("T55555");
   }
 
   @Test
@@ -114,7 +117,7 @@ class TeamIdParameterBindingTest {
         TestRequests.attachmentAction(
             """
         {"user":{"id":"U1"},"team":{"id":"T66666"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T66666");
+    assertThat(resolve(req, null)).isEqualTo("T66666");
   }
 
   @Test
@@ -123,7 +126,7 @@ class TeamIdParameterBindingTest {
         TestRequests.blockSuggestion(
             """
         {"user":{"id":"U1"},"team":{"id":"T77777"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T77777");
+    assertThat(resolve(req, null)).isEqualTo("T77777");
   }
 
   @Test
@@ -132,7 +135,7 @@ class TeamIdParameterBindingTest {
         TestRequests.viewClosed(
             """
         {"user":{"id":"U1"},"team":{"id":"T88888"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("T88888");
+    assertThat(resolve(req, null)).isEqualTo("T88888");
   }
 
   /** What Slack sends when the app is installed for a whole organization. */
@@ -161,18 +164,18 @@ class TeamIdParameterBindingTest {
     @ParameterizedTest
     @MethodSource("interactions")
     void an_interaction_has_the_workspace_with_the_user(Request<?> request) {
-      assertThat(binding.resolve(request, null)).isEqualTo("T1");
+      assertThat(resolve(request, null)).isEqualTo("T1");
     }
 
     @Test
     void an_event_has_the_workspace_outside_the_authorization() {
-      assertThat(binding.resolve(event("T1", null), null)).isEqualTo("T1");
+      assertThat(resolve(event("T1", null), null)).isEqualTo("T1");
     }
   }
 
   @Test
   void the_authorized_workspace_of_an_event_comes_first() {
-    assertThat(binding.resolve(event("T-that-shares-the-channel", "T1"), null)).isEqualTo("T1");
+    assertThat(resolve(event("T-that-shares-the-channel", "T1"), null)).isEqualTo("T1");
   }
 
   private static AppMentionPayload event(String team, String authorizedTeam) {
@@ -186,7 +189,7 @@ class TeamIdParameterBindingTest {
 
   @Test
   void throws_for_unsupported_request() {
-    assertThatThrownBy(() -> binding.resolve("not a request", null))
+    assertThatThrownBy(() -> resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

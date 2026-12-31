@@ -20,6 +20,7 @@ import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -59,17 +60,18 @@ public class ParameterBindingFactory {
   /** Shared empty parameters constant, returned when resolving an empty bindings array. */
   public static final Object[] EMPTY_PARAMETERS = new Object[0];
 
-  private static final Map<Class<? extends Annotation>, RequestValueBinding> REQUEST_VALUES =
-      Map.of(
-          UserId.class, new UserIdParameterBinding(),
-          UserName.class, new UserNameParameterBinding(),
-          TeamId.class, new TeamIdParameterBinding(),
-          ChannelId.class, new ChannelIdParameterBinding(),
-          TriggerId.class, new TriggerIdParameterBinding(),
-          ResponseUrl.class, new ResponseUrlParameterBinding(),
-          CommandText.class, new CommandTextParameterBinding(),
-          ActionValue.class, new ActionValueParameterBinding(),
-          MessageText.class, new MessageTextParameterBinding());
+  private static final Map<Class<? extends Annotation>, Function<Class<?>, ParameterBinding>>
+      REQUEST_VALUES =
+          Map.of(
+              UserId.class, UserIdParameterBinding::new,
+              UserName.class, UserNameParameterBinding::new,
+              TeamId.class, TeamIdParameterBinding::new,
+              ChannelId.class, ChannelIdParameterBinding::new,
+              TriggerId.class, TriggerIdParameterBinding::new,
+              ResponseUrl.class, ResponseUrlParameterBinding::new,
+              CommandText.class, CommandTextParameterBinding::new,
+              ActionValue.class, ActionValueParameterBinding::new,
+              MessageText.class, MessageTextParameterBinding::new);
 
   private final ConversionService conversionService;
 
@@ -157,7 +159,7 @@ public class ParameterBindingFactory {
       Class<?> requestType,
       Class<? extends Context> contextType,
       Class<? extends Event> eventType) {
-    return annotated(parameter, requestType)
+    return annotated(parameter, requestType, eventType)
         .or(() -> byType(parameter, requestType, contextType, eventType))
         .or(() -> input(parameter, requestType))
         .orElseThrow(
@@ -171,10 +173,14 @@ public class ParameterBindingFactory {
                         choices(requestType, contextType, eventType))));
   }
 
-  private Optional<ParameterBinding> annotated(MethodParameter parameter, Class<?> requestType) {
+  private Optional<ParameterBinding> annotated(
+      MethodParameter parameter, Class<?> requestType, Class<? extends Event> eventType) {
     for (var entry : REQUEST_VALUES.entrySet()) {
       if (parameter.hasParameterAnnotation(entry.getKey())) {
-        return Optional.of(requestValue(parameter, entry.getKey(), entry.getValue(), requestType));
+        // the text of a message depends on the event
+        var source =
+            MessageText.class.equals(entry.getKey()) && eventType != null ? eventType : requestType;
+        return Optional.of(requestValue(parameter, entry.getKey(), entry.getValue(), source));
       }
     }
     if (parameter.hasParameterAnnotation(Form.class)) {
@@ -253,17 +259,20 @@ public class ParameterBindingFactory {
   private static void requireSubmission(
       MethodParameter parameter, Class<? extends Annotation> annotationType, Class<?> requestType) {
     if (!ViewSubmissionRequest.class.equals(requestType)) {
-      throw unsupported(parameter, annotationType, requestType);
+      throw unsupported(parameter, annotationType, requestType, null);
     }
   }
 
   private static ParameterBinding requestValue(
       MethodParameter parameter,
       Class<? extends Annotation> annotationType,
-      RequestValueBinding binding,
-      Class<?> requestType) {
-    if (!binding.supports(requestType)) {
-      throw unsupported(parameter, annotationType, requestType);
+      Function<Class<?>, ParameterBinding> bindingFor,
+      Class<?> type) {
+    ParameterBinding binding;
+    try {
+      binding = bindingFor.apply(type);
+    } catch (IllegalArgumentException e) {
+      throw unsupported(parameter, annotationType, type, e);
     }
     if (!parameter.getParameterType().isAssignableFrom(String.class)) {
       throw new IllegalArgumentException(
@@ -283,10 +292,14 @@ public class ParameterBindingFactory {
   }
 
   private static IllegalArgumentException unsupported(
-      MethodParameter parameter, Class<? extends Annotation> annotationType, Class<?> requestType) {
+      MethodParameter parameter,
+      Class<? extends Annotation> annotationType,
+      Class<?> requestType,
+      Exception cause) {
     return new IllegalArgumentException(
         String.format(
             "The @%s parameter of %s has no value: a %s does not have one.",
-            annotationType.getSimpleName(), parameter.getMethod(), requestType.getSimpleName()));
+            annotationType.getSimpleName(), parameter.getMethod(), requestType.getSimpleName()),
+        cause);
   }
 }

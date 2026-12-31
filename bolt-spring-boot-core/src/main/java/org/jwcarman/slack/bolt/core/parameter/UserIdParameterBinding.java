@@ -43,10 +43,16 @@ import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 /** Extracts the user ID from the Slack request. */
 public final class UserIdParameterBinding extends RequestValueBinding {
 
-  /** Creates the binding. */
-  public UserIdParameterBinding() {
+  /**
+   * Creates the binding for the requests of a handler.
+   *
+   * @param requestType the class of the requests
+   * @throws IllegalArgumentException if such a request never has the value
+   */
+  public UserIdParameterBinding(Class<?> requestType) {
     super(
         UserId.class,
+        requestType,
         from(SlashCommandRequest.class, r -> r.getPayload().getUserId()),
         from(
             BlockActionRequest.class,

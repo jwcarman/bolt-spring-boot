@@ -16,7 +16,10 @@
 package org.jwcarman.slack.bolt.core.reflect;
 
 import java.lang.reflect.RecordComponent;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 import org.springframework.util.ReflectionUtils;
 
@@ -24,26 +27,29 @@ import org.springframework.util.ReflectionUtils;
 public class Types {
 
   /**
-   * Creates a new instance of the given record type using its canonical constructor.
+   * Finds the canonical constructor of a record type.
    *
-   * @param recordType the record class to instantiate
-   * @param args the constructor arguments, matching the record components in order
-   * @return the new record instance
-   * @throws IllegalArgumentException if the type is not a record or cannot be constructed
+   * @param recordType the record class
+   * @return a function that creates a record from the constructor's arguments, which match the
+   *     record components in order. It throws an {@link IllegalArgumentException} if the
+   *     constructor fails
    */
-  public static Object newRecord(Class<?> recordType, Object[] args) {
-    try {
-      RecordComponent[] components = recordType.getRecordComponents();
-      Class<?>[] paramTypes = new Class<?>[components.length];
-      for (int i = 0; i < components.length; i++) {
-        paramTypes[i] = components[i].getType();
+  public static Function<Object[], Object> recordFactory(Class<?> recordType) {
+    var components =
+        Arrays.stream(recordType.getRecordComponents()).map(RecordComponent::getType).toList();
+    var constructor =
+        Arrays.stream(recordType.getDeclaredConstructors())
+            .filter(candidate -> components.equals(List.of(candidate.getParameterTypes())))
+            .findFirst()
+            .orElseThrow();
+    ReflectionUtils.makeAccessible(constructor);
+    return arguments -> {
+      try {
+        return constructor.newInstance(arguments);
+      } catch (ReflectiveOperationException e) {
+        throw new IllegalArgumentException("Failed to construct " + recordType.getSimpleName(), e);
       }
-      var constructor = recordType.getDeclaredConstructor(paramTypes);
-      ReflectionUtils.makeAccessible(constructor);
-      return constructor.newInstance(args);
-    } catch (ReflectiveOperationException e) {
-      throw new IllegalArgumentException("Failed to construct " + recordType.getSimpleName(), e);
-    }
+    };
   }
 
   // ------------------------------ FIELDS ------------------------------

@@ -26,12 +26,15 @@ import org.jwcarman.slack.bolt.core.TestRequests;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ResponseUrlParameterBindingTest {
 
-  private final ParameterBinding binding = new ResponseUrlParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(Object request, Object context) {
+    return new ResponseUrlParameterBinding(request.getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("response_url=https://hooks.slack.com/1");
-    assertThat(binding.resolve(req, null)).isEqualTo("https://hooks.slack.com/1");
+    assertThat(resolve(req, null)).isEqualTo("https://hooks.slack.com/1");
   }
 
   @Test
@@ -41,7 +44,7 @@ class ResponseUrlParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "response_url":"https://hooks.slack.com/2","actions":[]}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("https://hooks.slack.com/2");
+    assertThat(resolve(req, null)).isEqualTo("https://hooks.slack.com/2");
   }
 
   @Test
@@ -51,7 +54,7 @@ class ResponseUrlParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "response_url":"https://hooks.slack.com/3"}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("https://hooks.slack.com/3");
+    assertThat(resolve(req, null)).isEqualTo("https://hooks.slack.com/3");
   }
 
   @Test
@@ -61,7 +64,7 @@ class ResponseUrlParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "response_url":"https://hooks.slack.com/4"}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("https://hooks.slack.com/4");
+    assertThat(resolve(req, null)).isEqualTo("https://hooks.slack.com/4");
   }
 
   @Test
@@ -71,7 +74,7 @@ class ResponseUrlParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "response_url":"https://hooks.slack.com/5"}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("https://hooks.slack.com/5");
+    assertThat(resolve(req, null)).isEqualTo("https://hooks.slack.com/5");
   }
 
   @Test
@@ -81,12 +84,12 @@ class ResponseUrlParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "response_url":"https://hooks.slack.com/6"}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("https://hooks.slack.com/6");
+    assertThat(resolve(req, null)).isEqualTo("https://hooks.slack.com/6");
   }
 
   @Test
   void throws_for_unsupported_request() {
-    assertThatThrownBy(() -> binding.resolve("not a request", null))
+    assertThatThrownBy(() -> resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

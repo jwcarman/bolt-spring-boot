@@ -26,7 +26,10 @@ import org.jwcarman.slack.bolt.core.TestRequests;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ActionValueParameterBindingTest {
 
-  private final ParameterBinding binding = new ActionValueParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(Object request, Object context) {
+    return new ActionValueParameterBinding(request.getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_block_action() {
@@ -35,13 +38,12 @@ class ActionValueParameterBindingTest {
             """
         {"user":{"id":"U1"},"team":{"id":"T1"},\
         "actions":[{"action_id":"btn","value":"clicked_value"}]}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("clicked_value");
+    assertThat(resolve(req, null)).isEqualTo("clicked_value");
   }
 
   @Test
   void throws_for_unsupported_request() {
     var req = TestRequests.slashCommand("text=hello");
-    assertThatThrownBy(() -> binding.resolve(req, null))
-        .isInstanceOf(IllegalArgumentException.class);
+    assertThatThrownBy(() -> resolve(req, null)).isInstanceOf(IllegalArgumentException.class);
   }
 }

@@ -26,12 +26,15 @@ import org.jwcarman.slack.bolt.core.TestRequests;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class UserNameParameterBindingTest {
 
-  private final ParameterBinding binding = new UserNameParameterBinding();
+  /** A handler's binding is created at startup, when the type of its requests is known. */
+  private static Object resolve(Object request, Object context) {
+    return new UserNameParameterBinding(request.getClass()).resolve(request, context);
+  }
 
   @Test
   void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("user_name=jsmith");
-    assertThat(binding.resolve(req, null)).isEqualTo("jsmith");
+    assertThat(resolve(req, null)).isEqualTo("jsmith");
   }
 
   @Test
@@ -41,7 +44,7 @@ class UserNameParameterBindingTest {
         TestRequests.blockAction(
             """
         {"user":{"id":"U1","username":"jdoe"},"team":{"id":"T1"},"actions":[]}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("jdoe");
+    assertThat(resolve(req, null)).isEqualTo("jdoe");
   }
 
   @Test
@@ -51,7 +54,7 @@ class UserNameParameterBindingTest {
         TestRequests.dialogSubmission(
             """
         {"user":{"id":"U1","name":"alice"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("alice");
+    assertThat(resolve(req, null)).isEqualTo("alice");
   }
 
   @Test
@@ -60,7 +63,7 @@ class UserNameParameterBindingTest {
         TestRequests.dialogSuggestion(
             """
         {"user":{"id":"U1","name":"bob"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("bob");
+    assertThat(resolve(req, null)).isEqualTo("bob");
   }
 
   @Test
@@ -69,7 +72,7 @@ class UserNameParameterBindingTest {
         TestRequests.dialogCancellation(
             """
         {"user":{"id":"U1","name":"carol"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("carol");
+    assertThat(resolve(req, null)).isEqualTo("carol");
   }
 
   @Test
@@ -79,7 +82,7 @@ class UserNameParameterBindingTest {
         TestRequests.attachmentAction(
             """
         {"user":{"id":"U1","name":"dave"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("dave");
+    assertThat(resolve(req, null)).isEqualTo("dave");
   }
 
   @Test
@@ -89,7 +92,7 @@ class UserNameParameterBindingTest {
         TestRequests.blockSuggestion(
             """
         {"user":{"id":"U1","name":"eve"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("eve");
+    assertThat(resolve(req, null)).isEqualTo("eve");
   }
 
   @Test
@@ -100,7 +103,7 @@ class UserNameParameterBindingTest {
             """
         {"user":{"id":"U1","name":"frank"},"team":{"id":"T1"},\
         "view":{"state":{"values":{}}}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("frank");
+    assertThat(resolve(req, null)).isEqualTo("frank");
   }
 
   @Test
@@ -109,7 +112,7 @@ class UserNameParameterBindingTest {
         TestRequests.viewClosed(
             """
         {"user":{"id":"U1","name":"grace"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("grace");
+    assertThat(resolve(req, null)).isEqualTo("grace");
   }
 
   @Test
@@ -119,7 +122,7 @@ class UserNameParameterBindingTest {
         TestRequests.globalShortcut(
             """
         {"user":{"id":"U1","username":"heidi"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("heidi");
+    assertThat(resolve(req, null)).isEqualTo("heidi");
   }
 
   @Test
@@ -129,12 +132,12 @@ class UserNameParameterBindingTest {
         TestRequests.messageShortcut(
             """
         {"user":{"id":"U1","name":"ivan"},"team":{"id":"T1"}}""");
-    assertThat(binding.resolve(req, null)).isEqualTo("ivan");
+    assertThat(resolve(req, null)).isEqualTo("ivan");
   }
 
   @Test
   void throws_for_unsupported_request() {
-    assertThatThrownBy(() -> binding.resolve("not a request", null))
+    assertThatThrownBy(() -> resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }
