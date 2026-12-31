@@ -31,7 +31,10 @@ import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 
+import com.slack.api.Slack;
+import com.slack.api.SlackConfig;
 import com.slack.api.bolt.App;
+import com.slack.api.bolt.AppConfig;
 import com.slack.api.bolt.jakarta_servlet.SlackAppServlet;
 import com.slack.api.bolt.jakarta_socket_mode.SocketModeApp;
 
@@ -66,6 +69,27 @@ class SocketModeSelectionTest {
               assertThat(context).hasNotFailed().hasSingleBean(App.class);
               assertThat(context.getBean(ServletRegistrationBean.class).isEnabled()).isFalse();
             });
+  }
+
+  /** Has nobody listening in place of Slack. */
+  static class UnreachableSlack {
+    @Bean
+    AppConfig appConfig() {
+      var client = new SlackConfig();
+      client.setMethodsEndpointUrlPrefix("http://localhost:1/");
+      return AppConfig.builder().slack(Slack.getInstance(client)).build();
+    }
+  }
+
+  @Test
+  void the_application_does_not_start_when_it_cannot_reach_slack() {
+    web.withUserConfiguration(UnreachableSlack.class)
+        .withPropertyValues(APP_TOKEN)
+        .run(
+            context ->
+                assertThat(context)
+                    .getFailure()
+                    .hasStackTraceContaining("Could not connect to Slack in Socket Mode"));
   }
 
   @Test

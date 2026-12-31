@@ -15,6 +15,7 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure;
 
+import java.io.IOException;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 
@@ -87,7 +88,7 @@ final class SlackSocketConnection implements SmartLifecycle, DisposableBean {
     log.info("Connected to Slack in Socket Mode");
   }
 
-  private Connection open(SocketModeClient client) throws Exception {
+  private Connection open(SocketModeClient client) throws IOException {
     var requests = new SocketModeRequests(app, concurrency);
     var connection = new Connection(client, requests, new CompletableFuture<>());
     try {
@@ -98,7 +99,7 @@ final class SlackSocketConnection implements SmartLifecycle, DisposableBean {
         throw new IllegalStateException("The WebSocket did not open. Slack's client logged why.");
       }
       return connection;
-    } catch (Exception e) {
+    } catch (IOException | RuntimeException e) {
       close(connection);
       throw e;
     }
