@@ -114,7 +114,7 @@ class SlackControllerAotProcessorTest {
     }
 
     @Event(CustomEvent.class)
-    void custom() {
+    void custom(CustomEvent event) {
       // only its signature matters
     }
 
