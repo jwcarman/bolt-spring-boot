@@ -113,7 +113,62 @@ class FormParameterBindingTest {
         }
       }""";
 
+  /** The same modal, with only its title and priority filled in. */
+  private static final String SENT_BY_SLACK_WITHOUT_OPTIONAL_INPUTS =
+      """
+      {
+        "hours": {
+          "from": {
+            "type": "timepicker"
+          },
+          "to": {
+            "type": "timepicker"
+          }
+        },
+        "title": {
+          "n4gLT": {
+            "type": "plain_text_input",
+            "value": "My Title"
+          }
+        },
+        "priority-block": {
+          "hU+XQ": {
+            "type": "static_select",
+            "selected_option": {
+              "text": {
+                "type": "plain_text",
+                "text": "Low",
+                "emoji": true
+              },
+              "value": "LOW"
+            }
+          }
+        },
+        "due-date": {
+          "ol+T3": {
+            "type": "datepicker"
+          }
+        },
+        "c5KHF": {
+          "how-many": {
+            "type": "number_input"
+          }
+        },
+        "topics": {
+          "jYWnH": {
+            "type": "checkboxes",
+            "selected_options": []
+          }
+        },
+        "comments": {
+          "SUDcW": {
+            "type": "plain_text_input"
+          }
+        }
+      }""";
+
   enum Priority {
+    LOW,
     HIGH
   }
 
@@ -159,6 +214,13 @@ class FormParameterBindingTest {
                 "This is a comment!",
                 LocalTime.of(5, 0),
                 LocalTime.of(8, 0)));
+  }
+
+  @Test
+  void inputs_that_nobody_touched_are_null_or_empty() {
+    assertThat(bind(SentTicket.class, SENT_BY_SLACK_WITHOUT_OPTIONAL_INPUTS))
+        .isEqualTo(
+            new SentTicket("My Title", Priority.LOW, null, null, Set.of(), null, null, null));
   }
 
   @Nested
