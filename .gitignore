@@ -10,3 +10,6 @@ site/
 .flattened-pom.xml
 .DS_Store
 .env
+
+# The database of the OAuth example
+bolt-spring-boot-examples/oauth/data/

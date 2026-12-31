@@ -2,6 +2,9 @@
 
 A working Slack app that demonstrates all features of the Bolt Spring Boot starter.
 
+It runs in one workspace. For an app that many workspaces install, see the
+[OAuth example](../oauth).
+
 ## Features Demonstrated
 
 | Feature | Handler | File |
@@ -48,7 +51,7 @@ Note the forwarding URL (e.g., `https://xxxx-xx-xx-xxx-xxx.ngrok-free.app`).
 export SLACK_BOT_TOKEN=xoxb-your-token
 export SLACK_SIGNING_SECRET=your-signing-secret
 ./mvnw install -DskipTests
-./mvnw spring-boot:run -pl bolt-spring-boot-example
+./mvnw spring-boot:run -pl bolt-spring-boot-examples/single-team
 ```
 
 The app starts on port 8080.

@@ -1,0 +1,22 @@
+slack:
+  signing-secret: ${SLACK_SIGNING_SECRET}
+  client-id: ${SLACK_CLIENT_ID}
+  client-secret: ${SLACK_CLIENT_SECRET}
+  oauth:
+    scope: commands
+
+# Encrypts the installations in the database
+bulla:
+  keys:
+    main:
+      alg: LOCAL-HKDF-SHA256
+      kid: main-2027
+      secret: ${BULLA_LOCAL_KEY}
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/slack
+  # This application has no changelog of its own. Migratory still creates the tables of
+  # bolt-spring-boot-jdbc.
+  liquibase:
+    enabled: false

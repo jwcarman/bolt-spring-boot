@@ -49,9 +49,10 @@ Java 25 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
 | `bolt-spring-boot-starter` | What an application adds: the auto-configuration, Bolt and the web starter |
 | `bolt-spring-boot-annotations` | The annotations alone, for a library that defines handlers without the auto-configuration |
 | `bolt-spring-boot-autoconfigure` | The auto-configuration, handler scanning and servlet registration |
+| `bolt-spring-boot-jdbc` | Optional: keeps the installations of an OAuth app in your database, encrypted |
 
-The group ID is `org.jwcarman.slack`. The repository also has a runnable
-[example app](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-example),
-which is not published.
+The group ID is `org.jwcarman.slack`. The repository also has two runnable
+[example apps](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples), which
+are not published.
 
 Start with [Getting Started](guides/getting-started.md).

@@ -23,5 +23,5 @@ A modal's form is a record, so a test constructs one:
 handlers.onFeedbackSubmit("U456", new FeedbackForm("Great framework!"));
 ```
 
-The [example app's tests](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-example/src/test/java/org/jwcarman/slack/example)
+The [single-team example's tests](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/single-team/src/test/java/org/jwcarman/slack/example)
 work this way.

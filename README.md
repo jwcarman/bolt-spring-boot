@@ -64,7 +64,9 @@ many workspaces install.
 - [Configuration](https://jwcarman.org/bolt-spring-boot/guides/configuration/): every `slack.*` property
 - [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/): handlers as plain methods
 
-The [example app](bolt-spring-boot-example) is a runnable Slack app with a manifest for setup.
+Two runnable Slack apps come with a manifest for setup: [one for a single
+workspace](bolt-spring-boot-examples/single-team), which shows every kind of handler, and [one that many workspaces
+install](bolt-spring-boot-examples/oauth) through OAuth.
 
 ## Modules
 
@@ -74,7 +76,7 @@ The [example app](bolt-spring-boot-example) is a runnable Slack app with a manif
 | Autoconfigure | `bolt-spring-boot-autoconfigure` | Auto-configuration, handler scanning, servlet registration |
 | JDBC | `bolt-spring-boot-jdbc` | Optional: keeps OAuth installations in your database, encrypted |
 | Starter | `bolt-spring-boot-starter` | Dependency aggregator (add this to your project) |
-| Example | `bolt-spring-boot-example` | Runnable example app (not published) |
+| Examples | `bolt-spring-boot-examples` | Runnable apps for one workspace and for OAuth (not published) |
 
 A library that defines handler interfaces can depend on the annotations module alone. It brings in
 Bolt and Spring, but not Spring Boot or the auto-configuration.
