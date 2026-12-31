@@ -1,18 +1,18 @@
 classPath:
-- {name: org.jwcarman.slack.bolt.annotation.AttachmentAction, hash: 3531506559, hierarchicalHash: d27e837f}
-- {name: org.jwcarman.slack.bolt.annotation.BlockAction, hash: 3529932601, hierarchicalHash: d2667f39}
-- {name: org.jwcarman.slack.bolt.annotation.BlockSuggestion, hash: 2791473877, hierarchicalHash: a66282d5}
-- {name: org.jwcarman.slack.bolt.annotation.DialogCancellation, hash: 1313834223, hierarchicalHash: 4e4f84ef}
-- {name: org.jwcarman.slack.bolt.annotation.DialogSubmission, hash: 119767977, hierarchicalHash: 72383a9}
-- {name: org.jwcarman.slack.bolt.annotation.DialogSuggestion, hash: 4241523617, hierarchicalHash: fcd083a1}
+- {name: org.jwcarman.slack.bolt.annotation.AttachmentAction, hash: 38047427, hierarchicalHash: 2448ec3}
+- {name: org.jwcarman.slack.bolt.annotation.BlockAction, hash: 444828285, hierarchicalHash: 1a838a7d}
+- {name: org.jwcarman.slack.bolt.annotation.BlockSuggestion, hash: 2950794777, hierarchicalHash: afe18e19}
+- {name: org.jwcarman.slack.bolt.annotation.DialogCancellation, hash: 3474755635, hierarchicalHash: cf1c9033}
+- {name: org.jwcarman.slack.bolt.annotation.DialogSubmission, hash: 1037274861, hierarchicalHash: 3dd38eed}
+- {name: org.jwcarman.slack.bolt.annotation.DialogSuggestion, hash: 842764005, hierarchicalHash: 323b8ee5}
 - {name: org.jwcarman.slack.bolt.annotation.Event, hash: 2017628542, hierarchicalHash: 7842917e}
-- {name: org.jwcarman.slack.bolt.annotation.GlobalShortcut, hash: 1317962247, hierarchicalHash: 4e8e8207}
+- {name: org.jwcarman.slack.bolt.annotation.GlobalShortcut, hash: 735808843, hierarchicalHash: 2bdb8d4b}
 - {name: org.jwcarman.slack.bolt.annotation.Message, hash: 3421469737, hierarchicalHash: cbef7c29}
-- {name: org.jwcarman.slack.bolt.annotation.MessageShortcut, hash: 3404104433, hierarchicalHash: cae682f1}
+- {name: org.jwcarman.slack.bolt.annotation.MessageShortcut, hash: 3641413173, hierarchicalHash: d90b8e35}
 - {name: org.jwcarman.slack.bolt.annotation.SlackController, hash: 1454289401, hierarchicalHash: 56aeb1f9}
-- {name: org.jwcarman.slack.bolt.annotation.SlashCommand, hash: 1110016029, hierarchicalHash: 4229801d}
-- {name: org.jwcarman.slack.bolt.annotation.ViewClosed, hash: 2958589583, hierarchicalHash: b0587e8f}
-- {name: org.jwcarman.slack.bolt.annotation.ViewSubmission, hash: 2460254779, hierarchicalHash: 92a4823b}
+- {name: org.jwcarman.slack.bolt.annotation.SlashCommand, hash: 3121646433, hierarchicalHash: ba108b61}
+- {name: org.jwcarman.slack.bolt.annotation.ViewClosed, hash: 3526265299, hierarchicalHash: d22e89d3}
+- {name: org.jwcarman.slack.bolt.annotation.ViewSubmission, hash: 2022935935, hierarchicalHash: 78938d7f}
 - {name: org.jwcarman.slack.bolt.annotation.bind.ActionId, hash: 4016931735, hierarchicalHash: ef6d8397}
 - {name: org.jwcarman.slack.bolt.annotation.bind.ActionValue, hash: 4176706288, hierarchicalHash: f8f37af0}
 - {name: org.jwcarman.slack.bolt.annotation.bind.Block, hash: 989563937, hierarchicalHash: 3afb8c21}
@@ -253,12 +253,14 @@ classPath:
   hierarchicalHash: 1042c7bf7}
 - {name: org.jwcarman.slack.bolt.core.reflect.TypesTest$ValidRecord, hash: 490444317,
   hierarchicalHash: b3d36869}
-- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer, hash: 514846626,
-  hierarchicalHash: 1eafefa2}
+- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer, hash: 4115251711,
+  hierarchicalHash: f549c1ff}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Controller,
-  hash: 3073458842, hierarchicalHash: d5e1323c}
+  hash: 1595294461, hierarchicalHash: 1546004fc}
+- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Id, hash: 53703519,
+  hierarchicalHash: f87d355e}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Registrar,
-  hash: 539076274, hierarchicalHash: 3ed19654}
+  hash: 1447995326, hierarchicalHash: 14b9869bd}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, hash: 3212030907,
   hierarchicalHash: bf73b3bb}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest$A_message_pattern,
@@ -279,10 +281,14 @@ classPath:
   hash: 85529486, hierarchicalHash: c48cc749}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest$When_the_property_is_missing,
   hash: 3634324596, hierarchicalHash: 19813182f}
-- {name: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, hash: 2722694984,
-  hierarchicalHash: a2490748}
+- {name: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, hash: 663939352,
+  hierarchicalHash: '2792e918'}
 - {name: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest$EveryHandler,
-  hash: 801295243, hierarchicalHash: d20bd2d3}
+  hash: 2384380595, hierarchicalHash: 1b49a5ba3}
+- {name: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest$EveryPatternHandler,
+  hash: 1750783789, hierarchicalHash: 18ed6701d}
+- {name: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest$Received, hash: 4276662232,
+  hierarchicalHash: 1267b98f0}
 - {name: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, hash: 2844797304,
   hierarchicalHash: a9902978}
 - {name: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest$A_controller_with_an_interface,
@@ -387,6 +393,24 @@ classPath:
   hierarchicalHash: effcc069}
 - {name: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest$TriggerOfAnEvent,
   hash: 1571040731, hierarchicalHash: 905abf1c}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers, hash: 880891375, hierarchicalHash: 348155ef}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers$PatternHandler, hash: 3187851415,
+  hierarchicalHash: f2841686}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest, hash: 3014510797, hierarchicalHash: b3adc8cd}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest$Both, hash: 4092252487,
+  hierarchicalHash: 1a7989a14}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest$Decisions, hash: 2918897306,
+  hierarchicalHash: 161a89f67}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest$Invalid, hash: 144953727,
+  hierarchicalHash: bc519a4c}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest$Neither, hash: 1606929609,
+  hierarchicalHash: '113759596'}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest$Overlapping, hash: 1817699511,
+  hierarchicalHash: 12005ad84}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest$Placeholder, hash: 4269398665,
+  hierarchicalHash: 1b227a356}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest$SamePattern, hash: 2712133191,
+  hierarchicalHash: 15555a714}
 files:
 - name: AbstractMethodBinding.java
   classes:
@@ -403,7 +427,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 48
       method: <init>
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)V
@@ -415,7 +439,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 55
       method: <init>
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)V
@@ -427,7 +451,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 64
       method: invoke
       methodDesc: (Ljava/lang/Object;Lcom/slack/api/bolt/context/Context;)Lcom/slack/api/bolt/response/Response;
@@ -438,7 +462,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
 - name: ActionValueParameterBinding.java
   classes:
   - name: org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBinding
@@ -451,7 +475,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBindingTest]/[method:extracts_from_block_action()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBindingTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBindingTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ActionValueParameterBindingTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
 - name: AnnotationDrivenAppCustomizer.java
   classes:
   - name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer
@@ -466,7 +491,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 112
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
@@ -477,130 +502,324 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 113
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [46]
+      indexes: [47]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:When_the_property_is_missing]/[method:fails_at_startup_when_there_is_no_default()]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 119
-      method: customize
-      methodDesc: (Lcom/slack/api/bolt/App;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [56]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 115
+      method: lambda$customize$0
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/SlashCommand;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#2]
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:When_the_property_is_missing]/[method:fails_at_startup_when_there_is_no_default()]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 118
+      method: lambda$customize$1
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/SlashCommandRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 120
+      method: customize
+      methodDesc: (Lcom/slack/api/bolt/App;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [58]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:two_patterns_for_the_same_id_are_an_error()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 122
+      method: lambda$customize$3
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/BlockAction;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:two_patterns_for_the_same_id_are_an_error()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 125
+      method: lambda$customize$4
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/BlockActionRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:two_patterns_for_the_same_id_are_an_error()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 127
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [66]
+      indexes: [69]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#3]
-      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]/[test-template:is_called_for_an_id_that_matches_its_pattern(java.lang.String,
+        com.slack.api.bolt.request.Request)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 131
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 129
+      method: lambda$customize$6
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/BlockSuggestion;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 132
+      method: lambda$customize$7
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/BlockSuggestionRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 134
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [76]
+      indexes: [80]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 137
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 136
+      method: lambda$customize$9
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/GlobalShortcut;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 139
+      method: lambda$customize$10
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/GlobalShortcutRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 141
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [86]
+      indexes: [91]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]/[test-template:is_called_with_its_request(java.lang.String,
-        com.slack.api.bolt.request.Request)]/[test-template-invocation:#5]
-      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 143
+      method: lambda$customize$12
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/MessageShortcut;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 146
+      method: lambda$customize$13
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/MessageShortcutRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 148
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [96]
+      indexes: [102]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_return_type_Slack_cannot_use]/[method:fails_at_startup_when_it_is_text_from_a_modal()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 150
+      method: lambda$customize$15
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/ViewSubmission;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_return_type_Slack_cannot_use]/[method:fails_at_startup_when_it_is_text_from_a_modal()]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 149
+    - line: 153
+      method: lambda$customize$16
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/ViewSubmissionRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [7]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 155
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [106]
+      indexes: [113]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 155
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 157
+      method: lambda$customize$18
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/ViewClosed;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 160
+      method: lambda$customize$19
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/ViewClosedRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [7]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 162
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [116]
+      indexes: [124]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#8]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 161
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 164
+      method: lambda$customize$21
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/DialogSubmission;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 167
+      method: lambda$customize$22
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogSubmissionRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 169
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [126]
+      indexes: [135]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 167
-      method: customize
-      methodDesc: (Lcom/slack/api/bolt/App;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [136]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 171
+      method: lambda$customize$24
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/DialogSuggestion;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#10]
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 173
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 174
+      method: lambda$customize$25
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogSuggestionRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 176
       method: customize
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [146]
       status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#10]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 178
+      method: lambda$customize$27
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/DialogCancellation;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 181
+      method: lambda$customize$28
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/DialogCancellationRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 183
+      method: customize
+      methodDesc: (Lcom/slack/api/bolt/App;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [157]
+      status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 183
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 185
+      method: lambda$customize$30
+      methodDesc: (Lorg/jwcarman/slack/bolt/annotation/AttachmentAction;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 188
+      method: lambda$customize$31
+      methodDesc: (Lcom/slack/api/bolt/request/builtin/AttachmentActionRequest;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest]
+    - line: 194
       method: resolve
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -610,10 +829,10 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
   - name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Controller
     mutants:
-    - line: 189
+    - line: 200
       method: of
       methodDesc: (Ljava/lang/Object;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -623,8 +842,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 193
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 204
       method: handlers
       methodDesc: (Ljava/lang/Class;)Ljava/util/Map;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -634,8 +853,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 196
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 207
       method: lambda$handlers$0
       methodDesc: (Ljava/lang/Class;Ljava/lang/reflect/Method;)Ljava/lang/annotation/Annotation;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -645,10 +864,45 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+  - name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Id
+    mutants:
+    - line: 215
+      method: describe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_package_private_controller]/[method:has_its_package_private_methods_called()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 215
+      method: describe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:the_same_pattern_twice_stops_startup()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 215
+      method: describe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:the_same_pattern_twice_stops_startup()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
   - name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Registrar
     mutants:
-    - line: 214
+    - line: 235
       method: registerMessages
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -658,8 +912,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 217
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 238
       method: lambda$registerMessages$0
       methodDesc: (Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Lcom/slack/api/bolt/App;Ljava/lang/reflect/Method;Lorg/jwcarman/slack/bolt/annotation/Message;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -668,7 +922,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 230
+    - line: 251
       method: registerEvents
       methodDesc: (Lcom/slack/api/bolt/App;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -678,8 +932,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 232
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 253
       method: lambda$registerEvents$0
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/reflect/Method;Lorg/jwcarman/slack/bolt/annotation/Event;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -689,7 +943,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 234
+    - line: 255
       method: lambda$registerEvents$0
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/reflect/Method;Lorg/jwcarman/slack/bolt/annotation/Event;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -699,40 +953,116 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 254
+    - line: 277
       method: register
-      methodDesc: (Ljava/lang/Class;Ljava/util/function/Function;Ljava/lang/Class;Ljava/lang/Class;Ljava/util/function/BiConsumer;)V
+      methodDesc: (Ljava/lang/Class;Ljava/util/function/Function;Ljava/lang/Class;Ljava/lang/Class;Ljava/util/function/Function;Ljava/util/function/BiConsumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [33]
+      indexes: [42]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_return_type_Slack_cannot_use]/[method:fails_at_startup_when_it_is_text_from_a_modal()]
-      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:When_the_property_is_missing]/[method:fails_at_startup_when_there_is_no_default()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 257
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 280
       method: lambda$register$0
-      methodDesc: (Ljava/util/function/Function;Ljava/lang/Class;Ljava/util/function/BiConsumer;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/reflect/Method;Ljava/lang/annotation/Annotation;)V
+      methodDesc: (Ljava/util/function/Function;Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/reflect/Method;Ljava/lang/annotation/Annotation;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [19]
+      indexes: [21]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:Two_handlers_for_the_same_thing]/[method:fail_at_startup()]
-      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:the_same_pattern_twice_stops_startup()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 258
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 284
       method: lambda$register$0
-      methodDesc: (Ljava/util/function/Function;Ljava/lang/Class;Ljava/util/function/BiConsumer;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/reflect/Method;Ljava/lang/annotation/Annotation;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [39]
+      methodDesc: (Ljava/util/function/Function;Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/reflect/Method;Ljava/lang/annotation/Annotation;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [43]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_package_private_controller]/[method:has_its_package_private_methods_called()]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 268
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 284
+      method: lambda$register$0
+      methodDesc: (Ljava/util/function/Function;Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/reflect/Method;Ljava/lang/annotation/Annotation;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:an_invalid_pattern_stops_startup()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 285
+      method: lambda$register$0
+      methodDesc: (Ljava/util/function/Function;Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/reflect/Method;Ljava/lang/annotation/Annotation;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_package_private_controller]/[method:has_its_package_private_methods_called()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 287
+      method: lambda$register$0
+      methodDesc: (Ljava/util/function/Function;Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers;Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Controller;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/reflect/Method;Ljava/lang/annotation/Annotation;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [61]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:placeholders_are_resolved()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 291
+      method: register
+      methodDesc: (Ljava/lang/Class;Ljava/util/function/Function;Ljava/lang/Class;Ljava/lang/Class;Ljava/util/function/Function;Ljava/util/function/BiConsumer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [51]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_package_private_controller]/[method:has_its_package_private_methods_called()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 295
+      method: resolveId
+      methodDesc: (Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;Ljava/lang/String;Ljava/lang/reflect/Method;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[test-template:an_annotation_needs_either_an_id_or_a_pattern(java.lang.Class)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 295
+      method: resolveId
+      methodDesc: (Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;Ljava/lang/String;Ljava/lang/reflect/Method;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest]/[nested-class:When_the_property_is_missing]/[method:fails_at_startup_when_there_is_no_default()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 299
+      method: resolveId
+      methodDesc: (Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;Ljava/lang/String;Ljava/lang/reflect/Method;)Lorg/jwcarman/slack/bolt/core/registrar/AnnotationDrivenAppCustomizer$Id;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [46]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_return_type_Slack_cannot_use]/[method:fails_at_startup_when_it_is_primitive()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 304
       method: claim
       methodDesc: (Ljava/lang/String;Ljava/lang/reflect/Method;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -742,8 +1072,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
-    - line: 268
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 304
       method: claim
       methodDesc: (Ljava/lang/String;Ljava/lang/reflect/Method;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -753,7 +1083,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
 - name: BlockParameterBinding.java
   classes:
   - name: org.jwcarman.slack.bolt.core.parameter.BlockParameterBinding
@@ -1138,6 +1468,161 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]/[nested-class:A_modal_parameter_without_an_annotation]/[method:gets_the_input_with_its_name()]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+- name: IdHandlers.java
+  classes:
+  - name: org.jwcarman.slack.bolt.core.registrar.IdHandlers
+    mutants:
+    - line: 62
+      method: annotation
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:the_same_pattern_twice_stops_startup()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 74
+      method: lambda$register$0
+      methodDesc: (Ljava/util/function/BiConsumer;Ljava/lang/String;Lorg/jwcarman/slack/bolt/core/method/MethodBinding;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_package_private_controller]/[method:has_its_package_private_methods_called()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 74
+      method: register
+      methodDesc: (Ljava/util/function/BiConsumer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]/[nested-class:A_package_private_controller]/[method:has_its_package_private_methods_called()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 75
+      method: register
+      methodDesc: (Ljava/util/function/BiConsumer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:placeholders_are_resolved()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 77
+      method: lambda$register$1
+      methodDesc: (Ljava/util/function/BiConsumer;Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers$PatternHandler;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:placeholders_are_resolved()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 80
+      method: lambda$register$2
+      methodDesc: (Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers$PatternHandler;Ljava/lang/Object;Lcom/slack/api/bolt/context/Context;)Lcom/slack/api/bolt/response/Response;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:two_patterns_for_the_same_id_are_an_error()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 81
+      method: lambda$register$2
+      methodDesc: (Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers$PatternHandler;Ljava/lang/Object;Lcom/slack/api/bolt/context/Context;)Lcom/slack/api/bolt/response/Response;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[test-template:the_handler_for_the_exact_id_goes_first(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 87
+      method: withoutHandledIds
+      methodDesc: (Ljava/util/regex/Pattern;)Ljava/util/regex/Pattern;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 87
+      method: withoutHandledIds
+      methodDesc: (Ljava/util/regex/Pattern;)Ljava/util/regex/Pattern;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 88
+      method: withoutHandledIds
+      methodDesc: (Ljava/util/regex/Pattern;)Ljava/util/regex/Pattern;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:placeholders_are_resolved()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 91
+      method: withoutHandledIds
+      methodDesc: (Ljava/util/regex/Pattern;)Ljava/util/regex/Pattern;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[test-template:the_handler_for_the_exact_id_goes_first(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 97
+      method: lambda$requireOnePattern$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers$PatternHandler;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:two_patterns_for_the_same_id_are_an_error()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 97
+      method: lambda$requireOnePattern$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/core/registrar/IdHandlers$PatternHandler;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:overlapping_patterns_still_handle_the_ids_only_one_of_them_matches()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 98
+      method: requireOnePattern
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:placeholders_are_resolved()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
+    - line: 98
+      method: requireOnePattern
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]/[method:two_patterns_for_the_same_id_are_an_error()]
+      killingTestClass: org.jwcarman.slack.bolt.core.registrar.IdPatternsTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
 - name: InputField.java
   classes:
   - name: org.jwcarman.slack.bolt.core.parameter.InputField
@@ -1713,7 +2198,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 69
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1724,7 +2210,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 70
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1757,7 +2244,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 95
       method: createForEvent
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1779,7 +2267,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 101
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1790,7 +2279,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 102
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1810,7 +2300,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 104
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1821,7 +2312,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 105
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1842,7 +2334,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 107
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1853,7 +2346,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 108
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1864,7 +2358,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 110
       method: create
       methodDesc: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;)Lorg/jwcarman/slack/bolt/core/method/MethodBinding;
@@ -1956,7 +2451,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.reflect.MethodsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.reflect.MethodsTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 53
       method: invoke
       methodDesc: (Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -1990,7 +2486,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 114
       method: createEventBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2013,7 +2510,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 123
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2025,7 +2523,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 124
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2036,7 +2535,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.MethodBindingFactoryTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.AnnotationPlaceholdersTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 129
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2047,7 +2546,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 129
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2058,7 +2558,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 133
       method: createBindings
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;)[Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2069,7 +2570,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 147
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2080,7 +2582,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 147
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2091,7 +2594,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 148
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2101,7 +2605,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest]/[method:resolve_empty_array_returns_empty_array()]
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
-        org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest]
+        org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 151
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2112,7 +2617,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 151
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2123,7 +2628,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 154
       method: resolve
       methodDesc: ([Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2134,7 +2639,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 162
       method: resolveParameter
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2145,7 +2650,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 167
       method: lambda$resolveParameter$2
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/IllegalArgumentException;
@@ -2166,7 +2672,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 179
       method: annotated
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Ljava/util/Optional;
@@ -2177,7 +2684,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.BlockValueParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 182
       method: annotated
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Ljava/util/Optional;
@@ -2188,7 +2696,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 182
       method: annotated
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Ljava/util/Optional;
@@ -2209,7 +2717,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 186
       method: annotated
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/lang/Class;)Ljava/util/Optional;
@@ -2594,7 +3102,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 277
       method: requestValue
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/util/function/Function;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2605,7 +3113,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 285
       method: requestValue
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;Ljava/util/function/Function;Ljava/lang/Class;)Lorg/jwcarman/slack/bolt/core/parameter/ParameterBinding;
@@ -2616,7 +3124,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactoryTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 291
       method: accepts
       methodDesc: (Lorg/springframework/core/MethodParameter;Ljava/lang/Class;)Z
@@ -2695,7 +3203,8 @@ files:
         org.jwcarman.slack.bolt.core.parameter.ResponseUrlParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 42
       method: lambda$new$0
       methodDesc: (Ljava/lang/Class;Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;)Z
@@ -2710,7 +3219,8 @@ files:
         org.jwcarman.slack.bolt.core.parameter.ResponseUrlParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 46
       method: lambda$new$1
       methodDesc: (Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/IllegalArgumentException;
@@ -2739,7 +3249,8 @@ files:
         org.jwcarman.slack.bolt.core.parameter.ResponseUrlParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest, org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest, org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest,
+        org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 72
       method: from
       methodDesc: (Ljava/lang/Class;Ljava/util/function/Function;)Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;
@@ -2754,7 +3265,7 @@ files:
         org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 72
       method: lambda$from$0
       methodDesc: (Ljava/util/function/Function;Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
@@ -2769,7 +3280,7 @@ files:
         org.jwcarman.slack.bolt.core.parameter.TeamIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.TriggerIdParameterBindingTest,
         org.jwcarman.slack.bolt.core.parameter.UserIdParameterBindingTest, org.jwcarman.slack.bolt.core.parameter.UserNameParameterBindingTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]
     - line: 77
       method: from
       methodDesc: (Ljava/lang/Class;Ljava/util/function/Function;Ljava/util/function/Function;)Lorg/jwcarman/slack/bolt/core/parameter/RequestValueBinding$Reader;
@@ -4140,4 +4651,4 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest,
         org.jwcarman.slack.bolt.core.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.core.registrar.HandlerDispatchTest,
-        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest]
+        org.jwcarman.slack.bolt.core.registrar.HandlerParametersTest, org.jwcarman.slack.bolt.core.registrar.IdPatternsTest]

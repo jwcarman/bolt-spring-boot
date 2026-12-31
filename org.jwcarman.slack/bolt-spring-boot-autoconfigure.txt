@@ -1,18 +1,18 @@
 classPath:
-- {name: org.jwcarman.slack.bolt.annotation.AttachmentAction, hash: 3531506559, hierarchicalHash: d27e837f}
-- {name: org.jwcarman.slack.bolt.annotation.BlockAction, hash: 3529932601, hierarchicalHash: d2667f39}
-- {name: org.jwcarman.slack.bolt.annotation.BlockSuggestion, hash: 2791473877, hierarchicalHash: a66282d5}
-- {name: org.jwcarman.slack.bolt.annotation.DialogCancellation, hash: 1313834223, hierarchicalHash: 4e4f84ef}
-- {name: org.jwcarman.slack.bolt.annotation.DialogSubmission, hash: 119767977, hierarchicalHash: 72383a9}
-- {name: org.jwcarman.slack.bolt.annotation.DialogSuggestion, hash: 4241523617, hierarchicalHash: fcd083a1}
+- {name: org.jwcarman.slack.bolt.annotation.AttachmentAction, hash: 38047427, hierarchicalHash: 2448ec3}
+- {name: org.jwcarman.slack.bolt.annotation.BlockAction, hash: 444828285, hierarchicalHash: 1a838a7d}
+- {name: org.jwcarman.slack.bolt.annotation.BlockSuggestion, hash: 2950794777, hierarchicalHash: afe18e19}
+- {name: org.jwcarman.slack.bolt.annotation.DialogCancellation, hash: 3474755635, hierarchicalHash: cf1c9033}
+- {name: org.jwcarman.slack.bolt.annotation.DialogSubmission, hash: 1037274861, hierarchicalHash: 3dd38eed}
+- {name: org.jwcarman.slack.bolt.annotation.DialogSuggestion, hash: 842764005, hierarchicalHash: 323b8ee5}
 - {name: org.jwcarman.slack.bolt.annotation.Event, hash: 2017628542, hierarchicalHash: 7842917e}
-- {name: org.jwcarman.slack.bolt.annotation.GlobalShortcut, hash: 1317962247, hierarchicalHash: 4e8e8207}
+- {name: org.jwcarman.slack.bolt.annotation.GlobalShortcut, hash: 735808843, hierarchicalHash: 2bdb8d4b}
 - {name: org.jwcarman.slack.bolt.annotation.Message, hash: 3421469737, hierarchicalHash: cbef7c29}
-- {name: org.jwcarman.slack.bolt.annotation.MessageShortcut, hash: 3404104433, hierarchicalHash: cae682f1}
+- {name: org.jwcarman.slack.bolt.annotation.MessageShortcut, hash: 3641413173, hierarchicalHash: d90b8e35}
 - {name: org.jwcarman.slack.bolt.annotation.SlackController, hash: 1454289401, hierarchicalHash: 56aeb1f9}
-- {name: org.jwcarman.slack.bolt.annotation.SlashCommand, hash: 1110016029, hierarchicalHash: 4229801d}
-- {name: org.jwcarman.slack.bolt.annotation.ViewClosed, hash: 2958589583, hierarchicalHash: b0587e8f}
-- {name: org.jwcarman.slack.bolt.annotation.ViewSubmission, hash: 2460254779, hierarchicalHash: 92a4823b}
+- {name: org.jwcarman.slack.bolt.annotation.SlashCommand, hash: 3121646433, hierarchicalHash: ba108b61}
+- {name: org.jwcarman.slack.bolt.annotation.ViewClosed, hash: 3526265299, hierarchicalHash: d22e89d3}
+- {name: org.jwcarman.slack.bolt.annotation.ViewSubmission, hash: 2022935935, hierarchicalHash: 78938d7f}
 - {name: org.jwcarman.slack.bolt.annotation.bind.ActionId, hash: 4016931735, hierarchicalHash: ef6d8397}
 - {name: org.jwcarman.slack.bolt.annotation.bind.ActionValue, hash: 4176706288, hierarchicalHash: f8f37af0}
 - {name: org.jwcarman.slack.bolt.annotation.bind.Block, hash: 989563937, hierarchicalHash: 3afb8c21}
@@ -184,12 +184,17 @@ classPath:
   hierarchicalHash: 126f12b82}
 - {name: org.jwcarman.slack.bolt.core.reflect.Methods, hash: 2851409068, hierarchicalHash: a9f50cac}
 - {name: org.jwcarman.slack.bolt.core.reflect.Types, hash: 3268744245, hierarchicalHash: c2d51435}
-- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer, hash: 514846626,
-  hierarchicalHash: 1eafefa2}
+- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer, hash: 4115251711,
+  hierarchicalHash: f549c1ff}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Controller,
-  hash: 3073458842, hierarchicalHash: d5e1323c}
+  hash: 1595294461, hierarchicalHash: 1546004fc}
+- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Id, hash: 53703519,
+  hierarchicalHash: f87d355e}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Registrar,
-  hash: 539076274, hierarchicalHash: 3ed19654}
+  hash: 1447995326, hierarchicalHash: 14b9869bd}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers, hash: 880891375, hierarchicalHash: 348155ef}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers$PatternHandler, hash: 3187851415,
+  hierarchicalHash: f2841686}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService, hash: 884716490, hierarchicalHash: 34bbb3ca}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$BotKey, hash: 3792827137,
   hierarchicalHash: 116cda6cb}
