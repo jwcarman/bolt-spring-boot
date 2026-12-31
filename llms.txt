@@ -1,0 +1,45 @@
+# bolt-spring-boot
+
+> bolt-spring-boot is a Spring Boot starter for Slack's Bolt for Java: methods of `@SlackController` classes handle slash commands, events, actions, shortcuts and modals through annotations, and parameter annotations inject only the values each method needs.
+
+Maven coordinates: `org.jwcarman.slack:bolt-spring-boot-starter`. Requires Java 21 and Spring Boot 4.
+Pre-1.0: a minor version may change the API; check the
+[changelog](https://github.com/jwcarman/bolt-spring-boot/blob/main/CHANGELOG.md) against the version
+in use. The rules an agent needs:
+
+- Set `slack.signing-secret` and one mode's credentials: `slack.bot-token` for one workspace, or
+  `slack.client-id` and `slack.client-secret` for OAuth. Without the signing secret nothing is
+  configured.
+- Never define an `App` bean or register Bolt's servlets; the starter does. To reach the `App`,
+  declare a `SlackAppCustomizer` bean.
+- The handler annotations, in `org.jwcarman.slack.bolt.autoconfigure.annotations`, are
+  `@SlashCommand`, `@Event`, `@Message`, `@BlockAction`, `@BlockSuggestion`, `@GlobalShortcut`,
+  `@MessageShortcut`, `@ViewSubmission`, `@ViewClosed`, `@DialogSubmission`, `@DialogSuggestion`,
+  `@DialogCancellation` and `@AttachmentAction`. `@Event` takes an event class, `@Message` a regular
+  expression, the others an ID or command name.
+- The parameter annotations are in the `annotations.bind` package. `@UserId`, `@UserName`, `@TeamId`,
+  `@ChannelId`, `@TriggerId` and `@ResponseUrl` do not work in `@Event` or `@Message` handlers, and
+  an unsupported combination throws `IllegalArgumentException` when the handler is called, not at
+  startup. In event handlers take `EventsApiPayload<E>` and read the event.
+- Return `void` to acknowledge, `String` for a text response, `Response` for full control. Any other
+  type is acknowledged as JSON.
+- `@Block("block-id")` binds a modal's input block to a record in a `@ViewSubmission` handler. A
+  component's name matches an action ID as written, in kebab case, in snake case, or ignoring case;
+  `@ActionId` names one exactly. Checkboxes, radio buttons and date-time pickers are not supported.
+- Test handlers by calling them as plain methods; there is no test helper module.
+
+## Setup
+
+- [Getting Started](https://jwcarman.org/bolt-spring-boot/guides/getting-started/index.md): the dependency, creating the Slack app, both modes, a first handler
+- [Configuration](https://jwcarman.org/bolt-spring-boot/guides/configuration/index.md): every `slack.*` property
+
+## Writing handlers
+
+- [Handlers](https://jwcarman.org/bolt-spring-boot/guides/handlers/index.md): each annotation's request and context types, return types, `SlackAppCustomizer`
+- [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/index.md): which parameter annotation works with which handler, and `@Block` records
+- [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/index.md): testing handlers as plain methods
+
+## Optional
+
+- [API (Javadoc)](https://jwcarman.org/bolt-spring-boot/api/latest/)
+- [Every page in one file](https://jwcarman.org/bolt-spring-boot/llms-full.txt)

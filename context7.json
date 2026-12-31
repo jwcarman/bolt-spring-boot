@@ -1,0 +1,22 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/jwcarman/bolt-spring-boot",
+  "projectTitle": "bolt-spring-boot (Slack Bolt for Java as a Spring Boot starter)",
+  "description": "bolt-spring-boot (org.jwcarman.slack) is a Spring Boot 4 starter for Slack's Bolt for Java, for Java 21 and later. Methods of @SlackController classes handle slash commands, events, actions, shortcuts and modals through annotations, and declare only the values they need as annotated parameters.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFolders": [
+    "docs/plans",
+    "docs/stylesheets",
+    "docs/assets",
+    "docs/overrides"
+  ],
+  "rules": [
+    "Add org.jwcarman.slack:bolt-spring-boot-starter and set slack.signing-secret plus either slack.bot-token (one workspace) or slack.client-id and slack.client-secret (OAuth). Never define an App bean or register Bolt servlets yourself.",
+    "Put handlers on @SlackController classes and annotate each method with one handler annotation, such as @SlashCommand(\"/hello\"). To reach the App itself, declare a SlackAppCustomizer bean.",
+    "@UserId, @UserName, @TeamId, @ChannelId, @TriggerId and @ResponseUrl do not work in @Event or @Message handlers and throw when called; take EventsApiPayload<E> there and read the event.",
+    "Return void to acknowledge, String for a text response, Response for full control; any other type is acknowledged as JSON.",
+    "Bind a modal's input block to a record with @Block(\"block-id\") in a @ViewSubmission handler. Checkboxes, radio buttons and date-time pickers are not supported; read them from ViewSubmissionRequest."
+  ]
+}
