@@ -48,6 +48,7 @@ import org.springframework.core.type.classreading.MetadataReader;
 import org.springframework.util.ClassUtils;
 
 import com.slack.api.bolt.context.builtin.ViewSubmissionContext;
+import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 import com.slack.api.bolt.response.Response;
 import com.slack.api.model.event.AppMentionEvent;
 
@@ -63,6 +64,12 @@ class SlackControllerAotProcessorTest {
   record Ticket(String title, Priority priority) {}
 
   record Survey(String answer) {}
+
+  record Order(String item) {}
+
+  enum Size {
+    SMALL
+  }
 
   record Detail(int count) {}
 
@@ -88,6 +95,11 @@ class SlackControllerAotProcessorTest {
 
     @ViewSubmission("survey")
     void survey(@Form Survey survey) {
+      // only its signature matters
+    }
+
+    @ViewSubmission("order")
+    void order(Order order, List<Size> sizes, ViewSubmissionRequest request) {
       // only its signature matters
     }
 
@@ -145,6 +157,17 @@ class SlackControllerAotProcessorTest {
     assertThat(
             reflection().onConstructorInvocation(Survey.class.getDeclaredConstructor(String.class)))
         .accepts(hints(Controller.class));
+  }
+
+  @Test
+  void inputs_without_an_annotation_can_be_created() throws NoSuchMethodException {
+    var hints = hints(Controller.class);
+
+    assertThat(
+            reflection().onConstructorInvocation(Order.class.getDeclaredConstructor(String.class)))
+        .accepts(hints);
+    assertThat(reflection().onType(Size.class)).accepts(hints);
+    assertThat(reflection().onType(ViewSubmissionRequest.class).negate()).accepts(hints);
   }
 
   @Test

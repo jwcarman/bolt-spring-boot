@@ -22,23 +22,21 @@ import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.methods.SlackApiException;
 import com.slack.api.model.event.AppMentionEvent;
 import com.slack.api.model.event.MessageEvent;
 
-/** Demonstrates event handlers with the raw EventsApiPayload and EventContext. */
+/** Demonstrates event handlers that take the event itself and the EventContext. */
 @SlackController
 public class EventHandlers {
 
   private static final Logger log = LoggerFactory.getLogger(EventHandlers.class);
 
-  /** Responds to app mentions — demonstrates mixing raw payload with context. */
+  /** Responds to app mentions — demonstrates taking the event and the context. */
   @Event(AppMentionEvent.class)
-  public void onMention(EventsApiPayload<AppMentionEvent> payload, EventContext ctx)
+  public void onMention(AppMentionEvent event, EventContext ctx)
       throws IOException, SlackApiException {
-    var event = payload.getEvent();
     log.info("Mentioned by {} in {}: {}", event.getUser(), event.getChannel(), event.getText());
     ctx.say("You mentioned me! You said: " + event.getText());
     ctx.ack();

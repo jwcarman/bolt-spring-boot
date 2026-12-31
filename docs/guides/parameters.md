@@ -1,9 +1,13 @@
 ---
-description: Ask for the user, channel, command text or a modal's fields by annotation, and which handlers support each.
+description: What a handler's parameters can be. A modal's fields by name, and the user, channel or command text by annotation.
 ---
 # Parameters
 
-Annotate a parameter and the starter reads its value from the request:
+A parameter gets its value in one of three ways:
+
+1. **By type:** the request, the context or, in an event handler, the event itself.
+2. **By name:** in a `@ViewSubmission` handler, [the modal's fields](#a-modals-fields).
+3. **By annotation:** everything else, such as the user or the text of a command.
 
 ```java
 @SlashCommand("/greet")
@@ -43,7 +47,7 @@ Three more read one kind of request each:
 | `@ActionValue` | `@BlockAction` | The value of the first action |
 | `@MessageText` | `@Message`, and `@Event` for `MessageEvent` and `AppMentionEvent` | The message's text |
 
-The parameter has to be a `String`. An annotation the handler's request does not support, or a
+A parameter with one of these annotations has to be a `String`. An annotation the handler's request does not support, or a
 parameter the starter cannot fill, stops the application from starting.
 
 A value the request leaves out is `null`: a button in a modal, for example, has no channel. The user
@@ -55,15 +59,22 @@ don't take it for proof of who your customer is.
 
 ## A modal's fields
 
-In a `@ViewSubmission` handler, `@Form` fills a record with everything the user entered:
+In a `@ViewSubmission` handler, a record gets everything the user entered:
 
 ```java
 public record TicketForm(String title, Integer priority) {}
 
 @ViewSubmission("create-ticket")
-public void onSubmit(@Form TicketForm ticket) {
+public void onSubmit(TicketForm ticket) {
   tickets.create(ticket.title(), ticket.priority());
 }
+```
+
+A parameter that isn't a record gets the field with its name:
+
+```java
+@ViewSubmission("create-ticket")
+public void onSubmit(@UserId String userId, String title, Integer priority) { ... }
 ```
 
 Slack allows one input in an input block, so this modal has two of them, with the block IDs `title` and
@@ -73,12 +84,12 @@ Slack allows one input in an input block, so this modal has two of them, with th
 input(i -> i.blockId("title").label(plainText("Title")).element(plainTextInput(t -> t)))
 ```
 
-A component gets the input of the block with its name. If there is no such block, or it has several
-inputs, the component gets the input whose action ID is its name. A name is tried as written, then in
+A parameter or component gets the input of the block with its name. If there is no such block, or it has several
+inputs, it gets the input whose action ID is its name. A name is tried as written, then in
 kebab case, then in snake case, then ignoring case, so `dueDate` finds `dueDate`, `due-date` or
 `due_date`.
 
-When a component's name can't match, name the block with `@Block`, or the action ID with `@ActionId`,
+When the name can't match, name the block with `@Block`, or the action ID with `@ActionId`,
 which matches exactly:
 
 ```java
@@ -87,9 +98,16 @@ public record ContactForm(
     @ActionId("email-address-input") String email) {}
 ```
 
-An action ID only has to be unique in its block. If several blocks have the one a component asks for,
+On a parameter, use `@Block`. `@ActionId` is only for components.
+
+An action ID only has to be unique in its block. If several blocks have the one that is asked for,
 name the block with `@Block`. That, or an input that isn't there, throws an
-`IllegalArgumentException`.
+`IllegalArgumentException`. If you forget an annotation such as `@UserId`, that is what happens when the modal is
+submitted: the application can't know the fields of your modals when it starts.
+
+Up to 0.4.0, a record needs the `@Form` annotation. It still works.
+
+Names need the `-parameters` compiler flag, which Spring Boot's Maven parent and Gradle plugin turn on.
 
 ### A single block
 
@@ -122,8 +140,7 @@ public void fromChanged() {}
 public void toChanged() {}
 ```
 
-Without a value, `@Block` uses the parameter's own name. That needs the `-parameters` compiler flag,
-which Spring Boot's Maven parent and Gradle plugin turn on.
+Without a value, `@Block` uses the parameter's own name.
 
 ### Input types
 
@@ -161,7 +178,7 @@ public record TicketForm(@NotBlank String title, @Max(5) Integer priority) {}
 public class TicketHandlers {
 
   @ViewSubmission("create-ticket")
-  public void onSubmit(@Form @Valid TicketForm ticket) { ... }
+  public void onSubmit(@Valid TicketForm ticket) { ... }
 }
 ```
 

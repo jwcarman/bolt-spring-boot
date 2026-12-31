@@ -61,6 +61,8 @@
 
     <properties>
         <java.release>25</java.release>
+        <!-- As in an application on Spring Boot's parent: @Block and modal inputs use the names -->
+        <maven.compiler.parameters>true</maven.compiler.parameters>
         <automatic.module.name>org.jwcarman.slack.bolt.example</automatic.module.name>
 
         <!-- Dependency Versions -->

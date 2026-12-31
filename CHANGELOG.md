@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- Modal fields without an annotation. In a `@ViewSubmission` handler, a record gets all inputs, and any
+  other parameter the input with its name: `onSubmit(@UserId String userId, String title)`.
+  `@Form` still works, and is no longer needed
+- `@Event` and `@Message` handlers can take the event itself, such as `AppMentionEvent`, instead of
+  the `EventsApiPayload` around it
+
+### Changed
+
+- A `@Block` without a value stops the application from starting when the class was compiled without
+  parameter names. Before, it failed when the modal was submitted
+
 ## [0.4.0] - 2026-12-31
 
 ### Breaking changes

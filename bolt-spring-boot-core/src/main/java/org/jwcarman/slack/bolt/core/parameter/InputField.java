@@ -35,6 +35,7 @@ import org.springframework.core.convert.ConversionService;
 import org.springframework.core.convert.TypeDescriptor;
 import org.springframework.util.ClassUtils;
 
+import com.slack.api.model.block.RichTextBlock;
 import com.slack.api.model.view.ViewState;
 
 /**
@@ -52,6 +53,10 @@ record InputField(
     Class<?> targetType,
     TypeDescriptor targetDescriptor,
     ConversionService conversionService) {
+
+  /** Slack's own types, and those that need no conversion service. */
+  private static final Set<Class<?>> KNOWN_TYPES =
+      Set.of(LocalDate.class, LocalTime.class, Instant.class, RichTextBlock.class);
 
   /** The components of the record that a parameter with the annotation asks for. */
   static List<InputField> of(
@@ -80,6 +85,11 @@ record InputField(
             component.getType(),
             component.getAnnotations()),
         conversionService);
+  }
+
+  /** Whether an input's value can become this type. */
+  static boolean canBecome(Class<?> type, ConversionService conversionService) {
+    return KNOWN_TYPES.contains(type) || conversionService.canConvert(String.class, type);
   }
 
   /** A parameter that a single input fills. */

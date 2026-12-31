@@ -16,7 +16,7 @@ the [Socket Mode example](../socket-mode). For an app that many workspaces insta
 | `@BlockAction` with `@ActionValue` | `feedback-rating` | `InteractiveHandlers` |
 | `@BlockAction` with object return (JSON) | `get-status` | `InteractiveHandlers` |
 | `@GlobalShortcut` opening a modal | `open-feedback-form` | `InteractiveHandlers` |
-| `@ViewSubmission` with `@Form` record | `submit-feedback` | `InteractiveHandlers` |
+| `@ViewSubmission` with a record | `submit-feedback` | `InteractiveHandlers` |
 | `@Message` pattern matching | `(?i)hello` | `InteractiveHandlers` |
 | `@Event` with raw payload | `AppMentionEvent` | `EventHandlers` |
 | Programmatic `SlackAppCustomizer` | logging | `CustomizerConfig` |
@@ -71,7 +71,7 @@ The app starts on port 8080.
 2. Search for **Open Feedback Form**
 3. Click it — a modal opens
 4. Choose a rating, type a comment and click **Submit**
-5. Check the app logs — your feedback is bound to a `FeedbackForm` record via `@Form`
+5. Check the app logs — your feedback is bound to a `FeedbackForm`  record
 
 ### Events
 

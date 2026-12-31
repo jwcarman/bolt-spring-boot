@@ -36,7 +36,6 @@ import org.jwcarman.slack.bolt.annotation.ViewSubmission;
 import org.jwcarman.slack.bolt.annotation.bind.ActionId;
 import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
-import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
 import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
@@ -118,7 +117,7 @@ class SmokeHandlers {
   }
 
   @ViewSubmission("ticket")
-  void ticket(@Form Ticket ticket, @Block("hours") Hours hours, Context context)
+  void ticket(Ticket ticket, @Block("hours") Hours hours, Context context)
       throws IOException, SlackApiException {
     say(
         context,

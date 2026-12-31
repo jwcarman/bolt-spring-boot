@@ -52,7 +52,6 @@ import org.springframework.core.MethodIntrospector;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.core.annotation.AnnotatedMethod;
 
-import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.bolt.App;
 import com.slack.api.bolt.context.Context;
 import com.slack.api.bolt.context.builtin.ActionContext;
@@ -62,7 +61,6 @@ import com.slack.api.bolt.context.builtin.DefaultContext;
 import com.slack.api.bolt.context.builtin.DialogCancellationContext;
 import com.slack.api.bolt.context.builtin.DialogSubmissionContext;
 import com.slack.api.bolt.context.builtin.DialogSuggestionContext;
-import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.context.builtin.GlobalShortcutContext;
 import com.slack.api.bolt.context.builtin.MessageShortcutContext;
 import com.slack.api.bolt.context.builtin.SlashCommandContext;
@@ -78,6 +76,7 @@ import com.slack.api.bolt.request.builtin.MessageShortcutRequest;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.request.builtin.ViewClosedRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
+import com.slack.api.model.event.MessageEvent;
 
 /**
  * Scans for {@link SlackController}-annotated beans and registers their handler methods with the
@@ -221,8 +220,8 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
                   var pattern = resolve(annotation.value());
                   claim("@Message(\"" + pattern + "\")", method);
                   var binding =
-                      methodBindingFactory.create(
-                          controller.bean(), method, EventsApiPayload.class, EventContext.class);
+                      methodBindingFactory.createForEvent(
+                          controller.bean(), method, MessageEvent.class);
                   app.message(Pattern.compile(pattern), binding::invoke);
                 });
       }
@@ -236,12 +235,15 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
                 (method, annotation) -> {
                   claim("@Event(" + annotation.value().getSimpleName() + ".class)", method);
                   requireText(annotation.value(), method);
-                  var binding =
-                      methodBindingFactory.create(
-                          controller.bean(), method, EventsApiPayload.class, EventContext.class);
-                  app.event(annotation.value(), binding::invoke);
+                  registerEvent(app, controller, method, annotation.value());
                 });
       }
+    }
+
+    private <E extends com.slack.api.model.event.Event> void registerEvent(
+        App app, Controller controller, Method method, Class<E> eventType) {
+      var binding = methodBindingFactory.createForEvent(controller.bean(), method, eventType);
+      app.event(eventType, binding::invoke);
     }
 
     private void requireText(Class<?> type, Method method) {

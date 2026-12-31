@@ -142,8 +142,8 @@ Slack. If it also uses WebSockets for something else, check that this gets the o
 ## Native images
 
 An application can run as a [GraalVM native image](https://docs.spring.io/spring-boot/reference/packaging/native-image/index.html),
-over HTTP or in Socket Mode. The library brings the hints for Slack: your handlers, their `@Form` and `@Block`
-records, the objects they return, and Bolt itself. Its own build sends simulated requests to a native
+over HTTP or in Socket Mode. The library brings the hints for Slack: your handlers, the records
+and other types that a modal's inputs fill, the objects they return, and Bolt itself. Its own build sends simulated requests to a native
 image, in both modes.
 
 The build is the usual one for Spring Boot:

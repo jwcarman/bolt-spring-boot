@@ -18,6 +18,7 @@ package org.jwcarman.slack.bolt.core.registrar;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +30,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.annotation.BlockAction;
 import org.jwcarman.slack.bolt.annotation.Event;
+import org.jwcarman.slack.bolt.annotation.Message;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
@@ -48,9 +50,12 @@ import com.slack.api.app_backend.events.payload.AppMentionPayload;
 import com.slack.api.bolt.App;
 import com.slack.api.bolt.AppConfig;
 import com.slack.api.bolt.context.Context;
+import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.context.builtin.SlashCommandContext;
+import com.slack.api.bolt.context.builtin.ViewSubmissionContext;
 import com.slack.api.bolt.request.RequestHeaders;
 import com.slack.api.bolt.request.builtin.EventRequest;
+import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 import com.slack.api.model.event.AppMentionEvent;
 import com.slack.api.model.event.MessageEvent;
 import com.slack.api.model.event.ReactionAddedEvent;
@@ -200,6 +205,143 @@ class HandlerParametersTest {
       app(CharSequenceUser.class).run(TestRequests.slashCommand("command=/chars&user_id=U1"));
 
       assertThat(RECEIVED).containsExactly("U1");
+    }
+  }
+
+  enum Priority {
+    LOW,
+    HIGH
+  }
+
+  record Ticket(String title, Priority priority) {}
+
+  @SlackController
+  static class PlainModalParameters {
+    @ViewSubmission("record")
+    void whole(@UserId String user, Ticket ticket, ViewSubmissionContext context) {
+      RECEIVED.addAll(List.of(user, ticket, context.getClass()));
+    }
+
+    @ViewSubmission("values")
+    void values(String title, Priority priority, LocalDate dueDate) {
+      RECEIVED.addAll(List.of(title, priority, dueDate));
+    }
+
+    @ViewSubmission("missing")
+    void missing(String userId) {
+      RECEIVED.add(userId);
+    }
+  }
+
+  @SlackController
+  static class ObjectOfAModal {
+    @ViewSubmission("object")
+    void submitted(Object title) {
+      RECEIVED.add(title);
+    }
+  }
+
+  @SlackController
+  static class OtherContextOfAModal {
+    @ViewSubmission("context")
+    void submitted(SlashCommandContext context) {
+      RECEIVED.add(context);
+    }
+  }
+
+  @Nested
+  class A_modal_parameter_without_an_annotation {
+
+    @Test
+    void gets_all_inputs_as_a_record() throws Exception {
+      app(PlainModalParameters.class).run(submission("record"));
+
+      assertThat(RECEIVED)
+          .containsExactly("U1", new Ticket("Printer", Priority.HIGH), ViewSubmissionContext.class);
+    }
+
+    @Test
+    void gets_the_input_with_its_name() throws Exception {
+      app(PlainModalParameters.class).run(submission("values"));
+
+      assertThat(RECEIVED).containsExactly("Printer", Priority.HIGH, LocalDate.of(2026, 12, 31));
+    }
+
+    @Test
+    void says_which_inputs_there_are_when_none_has_its_name() {
+      var app = app(PlainModalParameters.class);
+      var request = submission("missing");
+
+      assertThatThrownBy(() -> app.run(request))
+          .hasStackTraceContaining("No input for 'userId'")
+          .hasStackTraceContaining("title")
+          .hasStackTraceContaining("needs an annotation, such as @UserId");
+    }
+
+    @Test
+    void stops_startup_when_it_can_be_anything() {
+      assertThatThrownBy(() -> app(ObjectOfAModal.class))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("a record of the modal's inputs");
+    }
+
+    @Test
+    void stops_startup_when_no_input_can_become_its_type() {
+      assertThatThrownBy(() -> app(OtherContextOfAModal.class))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("ViewSubmissionRequest, ViewSubmissionContext, a record");
+    }
+
+    private ViewSubmissionRequest submission(String callbackId) {
+      return TestRequests.viewSubmission(
+          """
+          {"type":"view_submission","user":{"id":"U1"},"view":{"callback_id":"%s","state":{"values":{
+          "title":{"x":{"type":"plain_text_input","value":"Printer"}},
+          "priority":{"x":{"type":"static_select","selected_option":{"value":"HIGH"}}},
+          "due-date":{"x":{"type":"datepicker","selected_date":"2026-12-31"}}}}}}"""
+              .formatted(callbackId));
+    }
+  }
+
+  @SlackController
+  static class PlainEvents {
+    @Event(AppMentionEvent.class)
+    void mentioned(AppMentionEvent mention, EventContext context) {
+      RECEIVED.add("mention " + mention.getText() + " in " + context.getChannelId());
+    }
+
+    @Message("hi")
+    void said(MessageEvent message) {
+      RECEIVED.add("message " + message.getText());
+    }
+  }
+
+  @SlackController
+  static class AnotherEvent {
+    @Event(AppMentionEvent.class)
+    void mentioned(MessageEvent message) {
+      RECEIVED.add(message);
+    }
+  }
+
+  @Nested
+  class An_event_parameter_without_an_annotation {
+
+    @Test
+    void gets_the_event() throws Exception {
+      var app = app(PlainEvents.class);
+
+      app.run(event("app_mention"));
+      app.run(event("message"));
+
+      assertThat(RECEIVED).containsExactly("mention hi in C1", "message hi");
+    }
+
+    @Test
+    void stops_startup_for_another_event() {
+      assertThatThrownBy(() -> app(AnotherEvent.class))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("EventsApiPayload, EventContext, AppMentionEvent");
     }
   }
 
