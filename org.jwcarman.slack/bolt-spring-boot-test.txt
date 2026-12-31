@@ -1,7 +1,7 @@
 classPath:
 - {name: org.jwcarman.slack.bolt.test.AutoConfigureMockSlack, hash: 4028153770, hierarchicalHash: f018bfaa}
 - {name: org.jwcarman.slack.bolt.test.MockSlack, hash: 917691798, hierarchicalHash: 36b2dd96}
-- {name: org.jwcarman.slack.bolt.test.MockSlackConfiguration, hash: 1590257441, hierarchicalHash: 5ec96721}
+- {name: org.jwcarman.slack.bolt.test.MockSlackConfiguration, hash: 2065130310, hierarchicalHash: 7b176346}
 - {name: org.jwcarman.slack.bolt.test.MockSlackIT, hash: 1259125010, hierarchicalHash: 4b0cb912}
 - {name: org.jwcarman.slack.bolt.test.MockSlackIT$Application, hash: 3813593637, hierarchicalHash: 12e5b8b37}
 - {name: org.jwcarman.slack.bolt.test.MockSlackIT$Comments, hash: 3300751161, hierarchicalHash: 10fca304b}
@@ -366,7 +366,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT]
     - line: 43
       method: mockSlackCustomizer
-      methodDesc: (Lorg/jwcarman/slack/bolt/test/MockSlack;)Lorg/jwcarman/slack/bolt/autoconfigure/SlackAppCustomizer;
+      methodDesc: (Lorg/jwcarman/slack/bolt/test/MockSlack;)Lorg/jwcarman/slack/bolt/core/SlackAppCustomizer;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [5]
       status: SURVIVED
