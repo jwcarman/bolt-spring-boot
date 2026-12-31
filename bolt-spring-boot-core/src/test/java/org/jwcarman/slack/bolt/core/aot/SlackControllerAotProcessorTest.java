@@ -71,13 +71,17 @@ class SlackControllerAotProcessorTest {
 
   static class Inherited {
     @SlashCommand("/inherited")
-    void inherited() {}
+    void inherited() {
+      // only its signature matters
+    }
   }
 
   @SlackController
   static class Controller extends Inherited {
     @ViewSubmission("ticket")
-    void ticket(ViewSubmissionContext context, @Block("ticket") Ticket ticket) {}
+    void ticket(ViewSubmissionContext context, @Block("ticket") Ticket ticket) {
+      // only its signature matters
+    }
 
     @BlockAction("status")
     Status status() {
@@ -90,14 +94,20 @@ class SlackControllerAotProcessorTest {
     }
 
     @Event(CustomEvent.class)
-    void custom() {}
+    void custom() {
+      // only its signature matters
+    }
 
-    void helper() {}
+    void helper() {
+      // only its signature matters
+    }
   }
 
   static class NoController {
     @SlashCommand("/ignored")
-    void ignored() {}
+    void ignored() {
+      // only its signature matters
+    }
   }
 
   @Test
@@ -149,8 +159,8 @@ class SlackControllerAotProcessorTest {
 
   @Test
   void every_handler_annotation_is_known() {
-    assertThat(SlackControllerAotProcessor.HANDLER_ANNOTATIONS)
-        .containsExactlyInAnyOrderElementsOf(methodAnnotations());
+    assertThat(methodAnnotations())
+        .containsExactlyInAnyOrderElementsOf(SlackControllerAotProcessor.HANDLER_ANNOTATIONS);
   }
 
   @Test
