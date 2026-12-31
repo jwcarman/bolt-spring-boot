@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Documentation site at <https://jwcarman.org/bolt-spring-boot/>, with the API docs of each release
+- Descriptions for every `slack.*` property in the configuration metadata, shown by IDEs
+- Releases carry a CycloneDX SBOM for each module and SLSA build provenance
+
+### Fixed
+
+- The documentation no longer says that `@UserId` and the other universal parameter annotations work
+  in every handler: they do not work in `@Event` or `@Message` handlers
+
 ## [0.3.0] - 2026-04-04
 
 ### Added
@@ -68,6 +81,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Maven Central publishing via GitHub Actions
 - CI with SonarCloud analysis and JaCoCo coverage
 
+[Unreleased]: https://github.com/jwcarman/bolt-spring-boot/compare/0.3.0...HEAD
 [0.3.0]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.3.0
 [0.2.2]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.2.2
 [0.2.1]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.2.1

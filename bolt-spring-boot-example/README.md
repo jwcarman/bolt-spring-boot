@@ -47,7 +47,8 @@ Note the forwarding URL (e.g., `https://xxxx-xx-xx-xxx-xxx.ngrok-free.app`).
 ```bash
 export SLACK_BOT_TOKEN=xoxb-your-token
 export SLACK_SIGNING_SECRET=your-signing-secret
-mvn spring-boot:run -pl bolt-spring-boot-example
+./mvnw install -DskipTests
+./mvnw spring-boot:run -pl bolt-spring-boot-example
 ```
 
 The app starts on port 8080.
