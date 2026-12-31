@@ -37,7 +37,10 @@ import com.google.gson.JsonParser;
 final class MockSocket extends WebSocketServer implements SlackTransport {
 
   /** Slack tells the user that the application did not respond after this time. */
-  private static final long TIMEOUT_SECONDS = 3;
+  private static final long TIMEOUT_MILLIS = 3_000;
+
+  /** How long to wait for a reply before {@link #waitFor asking again} to write the request. */
+  private static final long WRITE_AGAIN_MILLIS = 100;
 
   /** How long to wait for replies that are still on their way when this stops. */
   private static final Duration LAST_REPLIES = Duration.ofSeconds(1);
@@ -141,8 +144,27 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
     envelope.add(PAYLOAD, payload);
     var reply = new CompletableFuture<SlackReply>();
     replies.put(id, reply);
-    connected().send(envelope.toString());
-    return reply.completeOnTimeout(SlackReply.NONE, TIMEOUT_SECONDS, TimeUnit.SECONDS).join();
+    var application = connected();
+    application.send(envelope.toString());
+    return waitFor(reply, application);
+  }
+
+  /**
+   * Waits for the reply. When the server's thread finishes writing something else, such as a pong,
+   * just as a request is queued, it stops writing and leaves the request in the queue. So this asks
+   * it to write again, which does nothing if the queue is empty.
+   */
+  private SlackReply waitFor(CompletableFuture<SlackReply> reply, WebSocket application) {
+    for (var waited = 0L;
+        waited < TIMEOUT_MILLIS && !reply.isDone();
+        waited += WRITE_AGAIN_MILLIS) {
+      onWriteDemand(application);
+      reply
+          .copy()
+          .completeOnTimeout(SlackReply.NONE, WRITE_AGAIN_MILLIS, TimeUnit.MILLISECONDS)
+          .join();
+    }
+    return reply.getNow(SlackReply.NONE);
   }
 
   @Override
