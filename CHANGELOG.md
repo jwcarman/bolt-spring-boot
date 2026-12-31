@@ -6,6 +6,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
+### Breaking changes
+
+- Requires Java 25
+- `bolt-spring-boot-starter` is now `bolt-http-spring-boot-starter`. Change the artifact ID
+  in your build
+- `bolt-spring-boot-autoconfigure` no longer brings in the web starter and Bolt's
+  servlets. The HTTP starter does
+- The properties of the OAuth installation are grouped under `slack.oauth`. The
+  application's credentials, `slack.client-id` and `slack.client-secret` included, keep their names.
+
+  | Before | Now |
+  |---|---|
+  | `slack.scope` | `slack.oauth.scope` |
+  | `slack.user-scope` | `slack.oauth.user-scope` |
+  | `slack.oauth-install-path` | `slack.oauth.install-path` |
+  | `slack.oauth-redirect-uri-path` | `slack.oauth.redirect-uri-path` |
+  | `slack.oauth-completion-url` | `slack.oauth.completion-url` |
+  | `slack.oauth-cancellation-url` | `slack.oauth.cancellation-url` |
+
+  As environment variables, `SLACK_SCOPE` and `SLACK_USER_SCOPE` become `SLACK_OAUTH_SCOPE` and
+  `SLACK_OAUTH_USER_SCOPE`. Names such as `SLACK_OAUTH_INSTALL_PATH` stay as they are. Spring Boot's
+  `spring-boot-properties-migrator` reports the old names at startup.
+- The annotations moved from `org.jwcarman.slack.bolt.autoconfigure.annotations` to
+  `org.jwcarman.slack.bolt.annotation`, and the parameter annotations from
+  `...autoconfigure.annotations.bind` to `...annotation.bind`. To upgrade, replace
+  `slack.bolt.autoconfigure.annotations` with `slack.bolt.annotation` in your imports.
+- Handler scanning and parameter binding moved to a new module, `bolt-spring-boot-core`,
+  which the starter brings in and which does not need Spring Boot. `SlackAppCustomizer` and
+  `SlackHandlerInvocationException` are now in `org.jwcarman.slack.bolt.core`. To see handlers logged as
+  they are registered, set that package to `DEBUG`.
+
 ### Added
 
 - [Socket Mode](https://docs.slack.dev/apis/events-api/using-socket-mode): with
@@ -39,31 +72,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Changed
 
-- **Breaking:** requires Java 25
-- **Breaking:** `bolt-spring-boot-starter` is now `bolt-http-spring-boot-starter`. Change the artifact ID
-  in your build
-- **Breaking:** `bolt-spring-boot-autoconfigure` no longer brings in the web starter and Bolt's
-  servlets. The HTTP starter does
-- **Breaking:** the properties of the OAuth installation are grouped under `slack.oauth`. The
-  application's credentials, `slack.client-id` and `slack.client-secret` included, keep their names.
-
-  | Before | Now |
-  |---|---|
-  | `slack.scope` | `slack.oauth.scope` |
-  | `slack.user-scope` | `slack.oauth.user-scope` |
-  | `slack.oauth-install-path` | `slack.oauth.install-path` |
-  | `slack.oauth-redirect-uri-path` | `slack.oauth.redirect-uri-path` |
-  | `slack.oauth-completion-url` | `slack.oauth.completion-url` |
-  | `slack.oauth-cancellation-url` | `slack.oauth.cancellation-url` |
-
-  As environment variables, `SLACK_SCOPE` and `SLACK_USER_SCOPE` become `SLACK_OAUTH_SCOPE` and
-  `SLACK_OAUTH_USER_SCOPE`. Names such as `SLACK_OAUTH_INSTALL_PATH` stay as they are. Spring Boot's `spring-boot-properties-migrator`
-  reports the old names at startup.
 - `SlackProperties` is a record
-- **Breaking:** the annotations moved from `org.jwcarman.slack.bolt.autoconfigure.annotations` to
-  `org.jwcarman.slack.bolt.annotation`, and the parameter annotations from
-  `...autoconfigure.annotations.bind` to `...annotation.bind`. To upgrade, replace
-  `slack.bolt.autoconfigure.annotations` with `slack.bolt.annotation` in your imports.
 - Built with Spring Boot 4.2.1 and Slack SDK 1.61.0, which the starter now brings in. Spring Boot
   4.0 and Bolt for Java 1.48 still work.
 - Unchecked exceptions, `IOException` and `SlackApiException` thrown by a handler reach Bolt as they
@@ -74,10 +83,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   handler's request does not support; a `@Block` parameter that is not a record;
   a blank `slack.signing-secret`; a signing secret with neither mode's credentials.
 - `SlackAppCustomizer` beans run once all beans exist, rather than while the `App` is created.
-- **Breaking:** handler scanning and parameter binding moved to a new module, `bolt-spring-boot-core`,
-  which the starter brings in and which does not need Spring Boot. `SlackAppCustomizer` and
-  `SlackHandlerInvocationException` are now in `org.jwcarman.slack.bolt.core`. To see handlers logged as
-  they are registered, set that package to `DEBUG`.
 - Each jar has an `Automatic-Module-Name`, and no package is split across jars.
 
 ### Fixed
@@ -162,7 +167,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Maven Central publishing via GitHub Actions
 - CI with SonarCloud analysis and JaCoCo coverage
 
-[Unreleased]: https://github.com/jwcarman/bolt-spring-boot/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/jwcarman/bolt-spring-boot/compare/0.4.0...HEAD
+[0.4.0]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.4.0
 [0.3.0]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.3.0
 [0.2.2]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.2.2
 [0.2.1]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.2.1
