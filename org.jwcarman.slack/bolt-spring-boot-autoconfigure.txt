@@ -95,6 +95,11 @@ classPath:
 - {name: org.jwcarman.slack.bolt.core.SlackAppCustomizer, hash: 182865173, hierarchicalHash: ae64d15}
 - {name: org.jwcarman.slack.bolt.core.SlackHandlerInvocationException, hash: 3676411344,
   hierarchicalHash: db2195d0}
+- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints, hash: 708396886, hierarchicalHash: 2a394756}
+- {name: org.jwcarman.slack.bolt.core.aot.BoltRuntimeHints$JsonTypeScanner, hash: 1789798612,
+  hierarchicalHash: fba4f06c}
+- {name: org.jwcarman.slack.bolt.core.aot.SlackControllerAotProcessor, hash: 692207566,
+  hierarchicalHash: 29423fce}
 - {name: org.jwcarman.slack.bolt.core.method.AbstractMethodBinding, hash: 1332389915,
   hierarchicalHash: 4f6aa81b}
 - {name: org.jwcarman.slack.bolt.core.method.JsonMethodBinding, hash: 2293622107, hierarchicalHash: d8208d76}
