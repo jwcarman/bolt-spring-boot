@@ -280,35 +280,38 @@ class FormParameterBindingTest {
 
     @Test
     void when_no_input_has_the_name() {
-      assertThatThrownBy(() -> bind(Name.class, "{\"b1\": {\"title\": %s}}".formatted(text("x"))))
+      var values = "{\"b1\": {\"title\": %s}}".formatted(text("x"));
+
+      assertThatThrownBy(() -> bind(Name.class, values))
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessage("No input for 'firstName'. The modal has these, by block ID: {b1=[title]}");
     }
 
     @Test
     void when_the_named_block_is_missing() {
-      assertThatThrownBy(
-              () -> bind(NamedBlock.class, "{\"b1\": {\"title\": %s}}".formatted(text("x"))))
+      var values = "{\"b1\": {\"title\": %s}}".formatted(text("x"));
+
+      assertThatThrownBy(() -> bind(NamedBlock.class, values))
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("No input for 'title'");
     }
 
     @Test
     void when_the_named_block_lacks_the_named_action() {
-      assertThatThrownBy(
-              () -> bind(NamedBoth.class, "{\"b2\": {\"title\": %s}}".formatted(text("x"))))
+      var values = "{\"b2\": {\"title\": %s}}".formatted(text("x"));
+
+      assertThatThrownBy(() -> bind(NamedBoth.class, values))
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("No input for 'title'");
     }
 
     @Test
     void when_several_blocks_have_the_input() {
-      assertThatThrownBy(
-              () ->
-                  bind(
-                      NamedAction.class,
-                      "{\"b1\": {\"the-title\": %s}, \"b2\": {\"the-title\": %s}}"
-                          .formatted(text("x"), text("y"))))
+      var values =
+          "{\"b1\": {\"the-title\": %s}, \"b2\": {\"the-title\": %s}}"
+              .formatted(text("x"), text("y"));
+
+      assertThatThrownBy(() -> bind(NamedAction.class, values))
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("Name the block with @Block");
     }
