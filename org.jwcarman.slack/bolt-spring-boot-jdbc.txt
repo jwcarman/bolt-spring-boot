@@ -1,0 +1,490 @@
+classPath:
+- {name: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest, hash: 1378515798, hierarchicalHash: 94aaa01f}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService, hash: 2827933248, hierarchicalHash: a88ed640}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$BotKey, hash: 339407410,
+  hierarchicalHash: bcc9c872}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$InstallerKey, hash: 3969455754,
+  hierarchicalHash: 19527ecca}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$Key, hash: 2775029490,
+  hierarchicalHash: 14df66d32}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$Place, hash: 1811392969,
+  hierarchicalHash: '114868009'}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$Table, hash: 3059809028,
+  hierarchicalHash: 15eefd144}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract, hash: 1115694281,
+  hierarchicalHash: 428024c9}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract$An_installation,
+  hash: 875262918, hierarchicalHash: 76ab988f}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract$Deleting, hash: 1542116117,
+  hierarchicalHash: 9e6af7de}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationServiceContract$In_an_organization,
+  hash: 1840200811, hierarchicalHash: b02f6134}
+- {name: org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT, hash: 1482692161,
+  hierarchicalHash: 9ae03b0a}
+files:
+- name: JdbcInstallationService.java
+  classes:
+  - name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService
+    mutants:
+    - line: 125
+      method: isHistoricalDataEnabled
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:has_no_history()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 135
+      method: setHistoricalDataEnabled
+      methodDesc: (Z)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:has_no_history()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 135
+      method: setHistoricalDataEnabled
+      methodDesc: (Z)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:has_no_history()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 142
+      method: saveInstallerAndBot
+      methodDesc: (Lcom/slack/api/bolt/model/Installer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 144
+      method: lambda$saveInstallerAndBot$0
+      methodDesc: (Lcom/slack/api/bolt/model/Installer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_found_by_workspace_and_user()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 146
+      method: lambda$saveInstallerAndBot$0
+      methodDesc: (Lcom/slack/api/bolt/model/Installer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 146
+      method: lambda$saveInstallerAndBot$0
+      methodDesc: (Lcom/slack/api/bolt/model/Installer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:keeps_the_bot_when_a_user_installs_without_bot_scopes()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 147
+      method: lambda$saveInstallerAndBot$0
+      methodDesc: (Lcom/slack/api/bolt/model/Installer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 154
+      method: lambda$saveBot$0
+      methodDesc: (Lcom/slack/api/bolt/model/Bot;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:a_bot_from_before_the_workspace_joined_is_found_refreshed_and_deleted()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 154
+      method: saveBot
+      methodDesc: (Lcom/slack/api/bolt/model/Bot;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:a_bot_from_before_the_workspace_joined_is_found_refreshed_and_deleted()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 158
+      method: saveInstaller
+      methodDesc: (Lcom/slack/api/bolt/model/Installer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_found_by_workspace_and_user()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 162
+      method: saveOneBot
+      methodDesc: (Lcom/slack/api/bolt/model/Bot;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 183
+      method: deleteAll
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:Deleting]/[method:a_workspace_leaves_nothing_of_it_behind()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 183
+      method: deleteAll
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:Deleting]/[method:a_workspace_leaves_nothing_of_it_behind()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 186
+      method: deleteAll
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:Deleting]/[method:a_workspace_leaves_the_organization_wide_installation()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 188
+      method: lambda$deleteAll$0
+      methodDesc: (Ljava/util/ArrayList;Lorg/springframework/transaction/TransactionStatus;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:Deleting]/[method:a_workspace_leaves_the_organization_wide_installation()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 197
+      method: findBot
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lcom/slack/api/bolt/model/Bot;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 198
+      method: lambda$findBot$0
+      methodDesc: (Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Place;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 206
+      method: findInstaller
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/slack/api/bolt/model/Installer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_found_by_workspace_and_user()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 209
+      method: lambda$findInstaller$0
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Place;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_found_by_workspace_and_user()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 224
+      method: places
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [4]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 224
+      method: places
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 225
+      method: places
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_found_by_workspace_and_user()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 227
+      method: places
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [18]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 227
+      method: places
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 228
+      method: places
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_organization_wide_bot_comes_first()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 230
+      method: places
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [47]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 241
+      method: save
+      methodDesc: (Ljava/lang/Runnable;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [9]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 241
+      method: save
+      methodDesc: (Ljava/lang/Runnable;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[method:instances_can_save_the_same_installation_at_once()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 243
+      method: lambda$save$0
+      methodDesc: (Ljava/lang/Runnable;Lorg/springframework/transaction/TransactionStatus;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 243
+      method: save
+      methodDesc: (Ljava/lang/Runnable;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 249
+      method: lambda$save$1
+      methodDesc: (Ljava/lang/Runnable;Lorg/springframework/transaction/TransactionStatus;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]
+    - line: 249
+      method: save
+      methodDesc: (Ljava/lang/Runnable;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [41]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]
+    - line: 256
+      method: write
+      methodDesc: (Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Table;Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Key;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 256
+      method: write
+      methodDesc: (Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Table;Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Key;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:replaces_the_earlier_one()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 262
+      method: read
+      methodDesc: (Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Table;Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Key;Ljava/lang/Class;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 263
+      method: lambda$read$0
+      methodDesc: (Ljava/sql/ResultSet;I)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 266
+      method: lambda$read$1
+      methodDesc: (Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Table;Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$Key;Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_found_by_workspace_and_user()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 267
+      method: lambda$read$2
+      methodDesc: (Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_found_by_workspace_and_user()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 271
+      method: key
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$BotKey;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_null_when_there_is_none()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 275
+      method: key
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$InstallerKey;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_null_when_there_is_none()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 279
+      method: key
+      methodDesc: (Lcom/slack/api/bolt/model/Installer;)Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService$InstallerKey;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:belongs_to_one_app()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 283
+      method: orNone
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:belongs_to_one_app()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 283
+      method: orNone
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:In_an_organization]/[method:the_bot_of_the_workspace_is_found()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+    - line: 283
+      method: orNone
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:belongs_to_one_app()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+  - name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$BotKey
+    mutants:
+    - line: 295
+      method: columns
+      methodDesc: ()[Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_null_when_there_is_none()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]
+  - name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$InstallerKey
+    mutants:
+    - line: 303
+      method: columns
+      methodDesc: ()[Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest]/[nested-class:An_installation]/[method:is_null_when_there_is_none()]
+      killingTestClass: org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.jdbc.H2InstallationServiceTest,
+        org.jwcarman.slack.bolt.jdbc.PostgresInstallationServiceIT]

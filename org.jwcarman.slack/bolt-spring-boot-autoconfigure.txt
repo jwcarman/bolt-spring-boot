@@ -24,6 +24,12 @@ classPath:
 - {name: org.jwcarman.slack.bolt.annotation.bind.TriggerId, hash: 1462073656, hierarchicalHash: '57257938'}
 - {name: org.jwcarman.slack.bolt.annotation.bind.UserId, hash: 2582017736, hierarchicalHash: 99e676c8}
 - {name: org.jwcarman.slack.bolt.annotation.bind.UserName, hash: 614430836, hierarchicalHash: 249f7874}
+- {name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfiguration, hash: 3746465205,
+  hierarchicalHash: df4e85b5}
+- {name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+  hash: 4163674105, hierarchicalHash: f82c9ff9}
+- {name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest$OwnStore,
+  hash: 2326398749, hierarchicalHash: 182d6a716}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer, hash: 166809840,
   hierarchicalHash: 9f150f0}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, hash: 3818069742,
@@ -59,9 +65,9 @@ classPath:
   hierarchicalHash: 22fded32}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackPropertiesTest$Config, hash: 522699630,
   hierarchicalHash: 4225b0a0}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, hash: 3093542066, hierarchicalHash: b863b4b2}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT$Application, hash: 4215514374,
-  hierarchicalHash: 1b3a759b8}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, hash: 1575937357, hierarchicalHash: 5deee54d}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT$Application, hash: 4232553738,
+  hierarchicalHash: 15a368a57}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, hash: 171351622, hierarchicalHash: a369e46}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest$A_bean_of_the_application,
   hash: 2095354098, hierarchicalHash: 871b2f38}
@@ -347,6 +353,17 @@ classPath:
   hash: 2017079607, hierarchicalHash: 1231b6cc2}
 - {name: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest$TriggerOfAnEvent,
   hash: 3800052357, hierarchicalHash: 18d616e10}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService, hash: 2827933248, hierarchicalHash: a88ed640}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$BotKey, hash: 339407410,
+  hierarchicalHash: bcc9c872}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$InstallerKey, hash: 3969455754,
+  hierarchicalHash: 19527ecca}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$Key, hash: 2775029490,
+  hierarchicalHash: 14df66d32}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$Place, hash: 1811392969,
+  hierarchicalHash: '114868009'}
+- {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$Table, hash: 3059809028,
+  hierarchicalHash: 15eefd144}
 files:
 - name: AbstractMethodBinding.java
   classes:
@@ -431,10 +448,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:A_message_pattern]/[method:is_resolved_before_it_is_compiled()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 117
@@ -445,10 +462,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]/[nested-class:A_parameter_the_request_cannot_supply]/[method:stops_startup_for_the_text_of_an_event_without_text()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 118
@@ -459,10 +476,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:When_the_property_is_missing]/[method:fails_at_startup_when_there_is_no_default()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 124
@@ -473,10 +490,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]/[nested-class:A_part_missing_from_the_request]/[method:is_null()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 130
@@ -487,10 +504,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 136
@@ -501,10 +518,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 142
@@ -515,10 +532,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 148
@@ -529,10 +546,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest]/[nested-class:A_return_type_Slack_cannot_use]/[method:fails_at_startup_when_it_is_text_from_a_modal()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 154
@@ -543,10 +560,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 160
@@ -557,10 +574,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#8]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 166
@@ -571,10 +588,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 172
@@ -585,10 +602,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#10]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 178
@@ -599,10 +616,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest]/[nested-class:Every_annotation_with_a_string_value]/[test-template:uses_the_property(java.lang.String)]/[test-template-invocation:#11]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
-        org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest, org.jwcarman.slack.bolt.autoconfigure.registrar.AnnotationPlaceholdersTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerAnnotationsTest, org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerDispatchTest,
         org.jwcarman.slack.bolt.autoconfigure.registrar.HandlerParametersTest]
     - line: 188
@@ -1475,6 +1492,20 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.ValidationTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactoryTest]
+- name: JdbcInstallationAutoConfiguration.java
+  classes:
+  - name: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfiguration
+    mutants:
+    - line: 60
+      method: slackInstallationService
+      methodDesc: (Ljavax/sql/DataSource;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/jwcarman/bulla/Bulla;)Lorg/jwcarman/slack/bolt/jdbc/JdbcInstallationService;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest]/[method:stores_installations_in_OAuth_mode()]
+      killingTestClass: org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT]
 - name: JsonMethodBinding.java
   classes:
   - name: org.jwcarman.slack.bolt.autoconfigure.method.JsonMethodBinding
@@ -2403,8 +2434,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest]/[method:throws_for_unsupported_request()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ActionValueParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.CommandTextParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.MessageTextParameterBindingTest,
@@ -2442,8 +2473,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest]/[method:throws_for_unsupported_request()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.UserNameParameterBindingTest]
@@ -2468,8 +2499,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest]/[method:throws_for_unsupported_request()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.parameter.ChannelIdParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.TeamIdParameterBindingTest,
         org.jwcarman.slack.bolt.autoconfigure.parameter.UserIdParameterBindingTest]
     - line: 77
@@ -2566,9 +2597,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
     - line: 93
       method: methodBindingFactory
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/parameter/ParameterBindingFactory;)Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBindingFactory;
@@ -2577,9 +2609,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
     - line: 107
       method: annotationDrivenAppCustomizer
       methodDesc: (Lorg/springframework/context/ApplicationContext;Lorg/jwcarman/slack/bolt/autoconfigure/method/MethodBindingFactory;)Lorg/jwcarman/slack/bolt/autoconfigure/registrar/AnnotationDrivenAppCustomizer;
@@ -2588,9 +2621,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_handlers]/[method:are_registered_when_beans_are_lazy()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
     - line: 121
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2599,9 +2633,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_properties]/[method:with_a_blank_signing_secret_fail()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 121
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2610,9 +2644,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 126
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2621,9 +2655,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 126
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2632,9 +2666,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 127
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2643,9 +2677,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 127
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2654,25 +2688,25 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 128
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [44]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 128
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [44]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 131
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2681,8 +2715,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 133
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2691,9 +2725,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 133
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2702,9 +2736,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_properties]/[method:of_neither_mode_fail_with_the_ones_to_set()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 134
       method: appConfig
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/context/ApplicationContext;)Lcom/slack/api/bolt/AppConfig;
@@ -2713,9 +2747,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_config_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 146
       method: singleTeam
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;)Lcom/slack/api/bolt/AppConfig;
@@ -2724,8 +2758,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 156
       method: oauth
       methodDesc: (Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Ljava/lang/String;)Lcom/slack/api/bolt/AppConfig;
@@ -2734,9 +2768,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:creates_app_bean()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 188
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
@@ -2745,18 +2779,18 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:A_bean_of_the_application]/[method:stores_the_installations_and_the_OAuth_state()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 188
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [12]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 190
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
@@ -2765,9 +2799,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:A_bean_of_the_application]/[method:stores_the_installations_and_the_OAuth_state()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 191
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
@@ -2776,9 +2810,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:A_bean_of_the_application]/[method:stores_the_installations_and_the_OAuth_state()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 193
       method: slackApp
       methodDesc: (Lcom/slack/api/bolt/AppConfig;Lorg/springframework/beans/factory/ObjectProvider;Lorg/springframework/beans/factory/ObjectProvider;)Lcom/slack/api/bolt/App;
@@ -2787,9 +2821,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest]/[method:single_team_mode_registers_events_servlet()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]
     - line: 208
       method: lambda$slackAppInitializer$0
       methodDesc: (Lorg/springframework/beans/factory/ObjectProvider;Lcom/slack/api/bolt/App;)V
@@ -2798,9 +2832,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_handlers]/[method:are_registered_when_beans_are_lazy()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
     - line: 208
       method: lambda$slackAppInitializer$1
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackAppCustomizer;)V
@@ -2809,9 +2844,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_handlers]/[method:are_registered_when_beans_are_lazy()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
     - line: 208
       method: slackAppInitializer
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/springframework/beans/factory/ObjectProvider;)Lorg/springframework/beans/factory/SmartInitializingSingleton;
@@ -2820,9 +2856,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest]/[nested-class:The_handlers]/[method:are_registered_when_beans_are_lazy()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest,
-        org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
-        org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
   - name: org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfiguration$OnOAuthMode
     mutants:
     - line: 254
