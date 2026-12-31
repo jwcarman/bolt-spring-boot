@@ -15,10 +15,14 @@
  */
 package org.jwcarman.slack.bolt.test;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import java.io.IOException;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
@@ -32,6 +36,7 @@ import org.jwcarman.slack.bolt.annotation.bind.UserId;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -64,6 +69,16 @@ class SocketModeIT {
     @SlashCommand("/hello")
     String hello(@UserId String user) {
       return "Hello, " + user;
+    }
+
+    private final CountDownLatch slowStarted = new CountDownLatch(1);
+
+    @SlashCommand("/slow")
+    String slow() throws InterruptedException {
+      slowStarted.countDown();
+      // Longer than it takes to begin closing the context, which must not interrupt this
+      TimeUnit.MILLISECONDS.sleep(700);
+      return "done";
     }
 
     @BlockAction("status")
@@ -168,6 +183,36 @@ class SocketModeIT {
                       .getFailure()
                       .rootCause()
                       .hasMessageContaining("did not open"));
+    }
+  }
+
+  @Test
+  void a_running_handler_replies_before_the_application_stops() throws Exception {
+    var reply = new CompletableFuture<SlackReply>();
+    runner
+        .withUserConfiguration(Application.class)
+        .run(
+            context -> {
+              var sender = context.getBean(SlackSender.class);
+              reply.completeAsync(() -> sender.command("/slow"));
+              assertThat(context.getBean(Handlers.class).slowStarted.await(5, SECONDS)).isTrue();
+            });
+
+    assertThat(reply.get(5, SECONDS)).isEqualTo(new SlackReply(200, "{\"text\":\"done\"}"));
+  }
+
+  @Test
+  void HTTP_does_not_connect_even_when_the_context_is_started_explicitly() throws Exception {
+    try (var slack = new MockSlack()) {
+      new ApplicationContextRunner()
+          .withUserConfiguration(WithPreparedMock.class)
+          .withPropertyValues("slack.signing-secret=secret", "mock.url=" + slack.url())
+          .run(
+              context -> {
+                ((ConfigurableApplicationContext) context).start();
+
+                assertThat(slack.isConnected()).isFalse();
+              });
     }
   }
 

@@ -69,6 +69,11 @@
         </dependency>
         <dependency>
             <groupId>com.slack.api</groupId>
+            <artifactId>slack-jakarta-socket-mode-client</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>com.slack.api</groupId>
             <artifactId>slack-api-client</artifactId>
         </dependency>
         <dependency>

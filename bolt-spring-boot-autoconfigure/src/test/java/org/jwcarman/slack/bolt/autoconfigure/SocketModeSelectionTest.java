@@ -20,10 +20,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.FilteredClassLoader;
+import org.springframework.boot.test.context.runner.AbstractApplicationContextRunner;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.boot.test.context.runner.WebApplicationContextRunner;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 
@@ -32,6 +36,7 @@ import com.slack.api.bolt.jakarta_servlet.SlackAppServlet;
 import com.slack.api.bolt.jakarta_socket_mode.SocketModeApp;
 
 /** Which way to Slack the properties and the class path select. */
+@ExtendWith(OutputCaptureExtension.class)
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class SocketModeSelectionTest {
 
@@ -48,7 +53,7 @@ class SocketModeSelectionTest {
   static class NoConnection {
     @Bean
     SlackSocketConnection slackSocketConnection() {
-      return new SlackSocketConnection(false, () -> null);
+      return new SlackSocketConnection(false, null, 1, () -> null);
     }
   }
 
@@ -90,6 +95,29 @@ class SocketModeSelectionTest {
         .run(
             context ->
                 assertThat(context.getBean(SlackSocketConnection.class).isRunning()).isFalse());
+  }
+
+  @Test
+  void warns_when_nobody_can_install_the_app(CapturedOutput output) {
+    oauth(new ApplicationContextRunner())
+        .run(context -> assertThat(context).hasNotFailed().hasSingleBean(App.class));
+
+    assertThat(output).contains("Workspaces can't install the app");
+  }
+
+  @Test
+  void does_not_warn_when_the_installation_page_exists(CapturedOutput output) {
+    oauth(new WebApplicationContextRunner())
+        .run(context -> assertThat(context).hasNotFailed().hasBean("slackOAuthServlet"));
+
+    assertThat(output).doesNotContain("Workspaces can't install the app");
+  }
+
+  private static <T extends AbstractApplicationContextRunner<T, ?, ?>> T oauth(T runner) {
+    return runner
+        .withConfiguration(AutoConfigurations.of(SlackAutoConfiguration.class))
+        .withUserConfiguration(NoConnection.class)
+        .withPropertyValues(APP_TOKEN, "slack.client-id=id", "slack.client-secret=secret");
   }
 
   @Test

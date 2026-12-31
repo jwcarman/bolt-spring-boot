@@ -51,6 +51,7 @@ import com.slack.api.bolt.jakarta_servlet.SlackOAuthAppServlet;
 import com.slack.api.bolt.jakarta_socket_mode.SocketModeApp;
 import com.slack.api.bolt.service.InstallationService;
 import com.slack.api.bolt.service.OAuthStateService;
+import com.slack.api.jakarta_socket_mode.JakartaSocketModeClientFactory;
 
 /**
  * Autoconfiguration for the Slack Bolt framework. Creates and configures the Bolt {@link App},
@@ -71,9 +72,6 @@ import com.slack.api.bolt.service.OAuthStateService;
 public class SlackAutoConfiguration {
 
   private static final Logger log = LoggerFactory.getLogger(SlackAutoConfiguration.class);
-
-  /** How many of Slack's requests Socket Mode handles at a time, as many as Bolt's own default. */
-  private static final int SOCKET_CONCURRENCY = 10;
 
   /**
    * Creates the parameter binding factory with the application's conversion service, or the shared
@@ -128,7 +126,7 @@ public class SlackAutoConfiguration {
   @Bean
   @ConditionalOnMissingBean({App.class, AppConfig.class})
   public AppConfig appConfig(SlackProperties props, ApplicationContext applicationContext) {
-    if (!props.socketMode() && !StringUtils.hasText(props.signingSecret())) {
+    if (!props.usesSocketMode() && !StringUtils.hasText(props.signingSecret())) {
       throw new IllegalStateException(
           "slack.signing-secret is blank. Bolt needs it to verify that requests come from Slack."
               + " Only Socket Mode, which needs slack.app-token, works without it.");
@@ -142,6 +140,11 @@ public class SlackAutoConfiguration {
       return singleTeam(props);
     }
     if (hasOAuthCredentials) {
+      if (!applicationContext.containsBean("slackOAuthServlet")) {
+        log.warn(
+            "Workspaces can't install the app. Its installation page needs a servlet web server,"
+                + " which bolt-http-spring-boot-starter brings in.");
+      }
       return oauth(props, applicationContext.getApplicationName());
     }
     throw new IllegalStateException(
@@ -233,7 +236,10 @@ public class SlackAutoConfiguration {
     @ConditionalOnMissingBean
     SlackSocketConnection slackSocketConnection(App app, SlackProperties props) {
       return new SlackSocketConnection(
-          props.socketMode(), () -> new SocketModeApp(props.appToken(), app, SOCKET_CONCURRENCY));
+          props.usesSocketMode(),
+          app,
+          props.socketMode().concurrency(),
+          () -> JakartaSocketModeClientFactory.create(app.slack(), props.appToken()));
     }
   }
 
@@ -246,7 +252,7 @@ public class SlackAutoConfiguration {
     @Lazy(false)
     SmartInitializingSingleton slackSocketModeCheck(SlackProperties props) {
       return () -> {
-        if (props.socketMode()) {
+        if (props.usesSocketMode()) {
           throw new IllegalStateException(
               "slack.app-token selects Socket Mode, which needs bolt-socket-spring-boot-starter.");
         }
@@ -274,7 +280,7 @@ public class SlackAutoConfiguration {
         App app, SlackProperties props) {
       var registration =
           new ServletRegistrationBean<>(new SlackAppServlet(app), props.eventsPath());
-      registration.setEnabled(!props.socketMode());
+      registration.setEnabled(!props.usesSocketMode());
       return registration;
     }
 

@@ -10,8 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 - [Socket Mode](https://docs.slack.dev/apis/events-api/using-socket-mode): with
   `bolt-socket-spring-boot-starter` and `slack.app-token`, the application connects to Slack, and needs
-  no web server, public URL or signing secret. It also works in a native image, and in tests with
-  `@AutoConfigureMockSlack`
+  no web server, public URL or signing secret. When it stops, it lets running handlers finish.
+  `slack.socket-mode.concurrency` limits how many run at the same time. It also works in a native
+  image, and in tests with `@AutoConfigureMockSlack`
 - `bolt-spring-boot-bom`, which sets one version for all modules
 - `${...}` property placeholders in the values of the handler annotations, such as
   `@SlashCommand("${myapp.commands.hello:/hello}")`

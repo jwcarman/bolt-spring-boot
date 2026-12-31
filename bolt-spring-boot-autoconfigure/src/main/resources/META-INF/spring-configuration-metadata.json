@@ -10,9 +10,22 @@
       "type": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth",
       "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
       "sourceMethod": "oauth()"
+    },
+    {
+      "name": "slack.socket-mode",
+      "type": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$SocketMode",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "sourceMethod": "socketMode()"
     }
   ],
   "properties": [
+    {
+      "name": "slack.socket-mode.concurrency",
+      "type": "java.lang.Integer",
+      "description": "How many requests to handle at the same time (Socket Mode).",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties$SocketMode",
+      "defaultValue": 10
+    },
     {
       "name": "slack.app-token",
       "type": "java.lang.String",

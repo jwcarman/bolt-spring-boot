@@ -124,23 +124,72 @@ SlackAppCustomizer tokenRevocation() {
 
 An application in Socket Mode opens a WebSocket to Slack when it starts, after everything else, and
 closes it first when it stops. It needs no web server, public URL or Spring Security rule. The
-application does not start if Slack rejects the app token or the WebSocket does not open. Later, Bolt
-reconnects by itself, and logs when it can't.
+application does not start if Slack rejects the app token or the WebSocket does not open. Later, Slack's
+client reconnects by itself. It checks the connection every five seconds, and logs when it can't
+reconnect.
 
-Requests come to one connection only, so several instances share them. A handler that takes longer than
+When the application stops, it first waits for the handlers that are running and sends their replies, up
+to `spring.lifecycle.timeout-per-shutdown-phase` (30 seconds). Then it disconnects.
+
+Requests come to one connection only, so several instances share them. Each handles ten at the same time,
+or what `slack.socket-mode.concurrency` says. A handler that takes longer than
 three seconds, or throws, leaves the request unacknowledged: Slack shows the user an error, and sends an
 event again.
 
+With both starters, the application has two implementations of Jakarta WebSocket: Tomcat's, and Tyrus for
+Slack. If it also uses WebSockets for something else, check that this gets the one it needs.
+
 ## Native images
 
-An application can be compiled to a [GraalVM native image](https://docs.spring.io/spring-boot/reference/packaging/native-image/index.html)
-the usual way for Spring Boot. The library brings the hints for your handlers, their `@Block` records,
-the objects they return and Bolt's own classes. With `spring-boot-starter-parent` as the parent and
-GraalVM's `native-maven-plugin` in the build, this makes a container image:
+An application can run as a [GraalVM native image](https://docs.spring.io/spring-boot/reference/packaging/native-image/index.html),
+over HTTP or in Socket Mode. The library brings the hints for Slack: your handlers, their `@Block`
+records, the objects they return, and Bolt itself. Its own build sends simulated requests to a native
+image, in both modes.
 
-```bash
-SLACK_BOT_TOKEN=any SLACK_SIGNING_SECRET=any ./mvnw -Pnative spring-boot:build-image
+The build is the usual one for Spring Boot:
+
+```xml
+<parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.1</version>
+</parent>
+
+<dependencies>
+    <dependency>
+        <groupId>org.jwcarman.slack</groupId>
+        <artifactId>bolt-socket-spring-boot-starter</artifactId>
+        <version>0.4.0</version>
+    </dependency>
+</dependencies>
+
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.graalvm.buildtools</groupId>
+            <artifactId>native-maven-plugin</artifactId>
+        </plugin>
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+        </plugin>
+    </plugins>
+</build>
 ```
+
+This makes a container image:
+
+=== "HTTP"
+
+    ```bash
+    SLACK_SIGNING_SECRET=any SLACK_BOT_TOKEN=any ./mvnw -Pnative spring-boot:build-image
+    ```
+
+=== "Socket Mode"
+
+    ```bash
+    SLACK_APP_TOKEN=any SLACK_BOT_TOKEN=any ./mvnw -Pnative spring-boot:build-image
+    ```
 
 Spring Boot decides which beans there are while it builds the image. So the build needs the properties
 that the application needs to start: the signing secret or, for Socket Mode, the app token, and the

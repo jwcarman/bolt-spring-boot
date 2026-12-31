@@ -33,6 +33,7 @@ import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
+import org.springframework.util.ClassUtils;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -96,7 +97,7 @@ class SlackConfigurationMetadataTest {
               var parameter = bound.get(name);
               assertThat(property.get("type").getAsString())
                   .as(name)
-                  .isEqualTo(parameter.getType().getName());
+                  .isEqualTo(ClassUtils.resolvePrimitiveIfNecessary(parameter.getType()).getName());
               assertThat(property.get("description").getAsString()).as(name).isNotBlank();
               assertThat(
                       property.has("defaultValue")

@@ -17,6 +17,7 @@ package org.jwcarman.slack.bolt.test;
 
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -40,12 +41,18 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
   private static final String ENVELOPE_ID = "envelope_id";
   private static final String PAYLOAD = "payload";
 
+  private final Duration reconnectTimeout;
   private final CompletableFuture<Integer> port = new CompletableFuture<>();
   private final Map<String, CompletableFuture<SlackReply>> replies = new ConcurrentHashMap<>();
   private final AtomicReference<WebSocket> connection = new AtomicReference<>();
 
   MockSocket() {
+    this(Duration.ofSeconds(20));
+  }
+
+  MockSocket(Duration reconnectTimeout) {
     super(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 1);
+    this.reconnectTimeout = reconnectTimeout;
     setDaemon(true);
     start();
     port.join();
@@ -62,6 +69,30 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
     return current != null && current.isOpen();
   }
 
+  /** Whether the application uses Socket Mode, even if it is reconnecting right now. */
+  boolean wasConnected() {
+    return connection.get() != null;
+  }
+
+  /** Waits for an application that is reconnecting, which Bolt does within about 5 seconds. */
+  private synchronized WebSocket connected() {
+    var deadline = System.nanoTime() + reconnectTimeout.toNanos();
+    try {
+      while (!isConnected()) {
+        var remaining = Duration.ofNanos(deadline - System.nanoTime()).toMillis();
+        if (remaining <= 0) {
+          throw new IllegalStateException(
+              "The application is no longer connected to MockSlack in Socket Mode");
+        }
+        wait(remaining);
+      }
+      return connection.get();
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new IllegalStateException("Interrupted while the application was reconnecting", e);
+    }
+  }
+
   @Override
   public SlackReply send(RequestType type, JsonObject payload) {
     var id = UUID.randomUUID().toString();
@@ -71,7 +102,7 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
     envelope.add(PAYLOAD, payload);
     var reply = new CompletableFuture<SlackReply>();
     replies.put(id, reply);
-    connection.get().send(envelope.toString());
+    connected().send(envelope.toString());
     return reply.completeOnTimeout(SlackReply.NONE, TIMEOUT_SECONDS, TimeUnit.SECONDS).join();
   }
 
@@ -82,9 +113,10 @@ final class MockSocket extends WebSocketServer implements SlackTransport {
 
   /** The last connection counts: Bolt opens a new one before it closes the old one. */
   @Override
-  public void onOpen(WebSocket opened, ClientHandshake handshake) {
+  public synchronized void onOpen(WebSocket opened, ClientHandshake handshake) {
     connection.set(opened);
     opened.send("{\"type\": \"hello\"}");
+    notifyAll();
   }
 
   @Override
