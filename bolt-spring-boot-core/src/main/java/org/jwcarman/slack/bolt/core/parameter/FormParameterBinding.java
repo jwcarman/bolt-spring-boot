@@ -28,7 +28,7 @@ import org.springframework.core.convert.ConversionService;
  */
 public final class FormParameterBinding implements ParameterBinding {
 
-  private final Function<Object[], Object> record;
+  private final Function<Object[], Object> factory;
   private final List<InputField> fields;
 
   /**
@@ -41,13 +41,13 @@ public final class FormParameterBinding implements ParameterBinding {
   public FormParameterBinding(Class<?> recordType, ConversionService conversionService) {
 
     this.fields = InputField.of("Form", recordType, conversionService);
-    this.record = Types.recordFactory(recordType);
+    this.factory = Types.recordFactory(recordType);
   }
 
   @Override
   public Object resolve(Object request, Object context) {
     var blocks = SubmittedInputs.of(request);
-    return record.apply(
+    return factory.apply(
         fields.stream()
             .map(
                 field ->

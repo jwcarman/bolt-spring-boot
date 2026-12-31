@@ -32,7 +32,7 @@ import org.springframework.core.convert.ConversionService;
 public final class BlockParameterBinding implements ParameterBinding {
 
   private final InputName blockName;
-  private final Function<Object[], Object> record;
+  private final Function<Object[], Object> factory;
   private final List<InputField> fields;
 
   /**
@@ -47,7 +47,7 @@ public final class BlockParameterBinding implements ParameterBinding {
       String blockName, Class<?> recordType, ConversionService conversionService) {
     this.blockName = InputName.of(blockName);
     this.fields = InputField.of("Block", recordType, conversionService);
-    this.record = Types.recordFactory(recordType);
+    this.factory = Types.recordFactory(recordType);
     if (fields.stream().anyMatch(field -> field.blockName() != null)) {
       throw new IllegalArgumentException(
           String.format(
@@ -70,7 +70,7 @@ public final class BlockParameterBinding implements ParameterBinding {
                             .map(inputs::get)
                             .orElseThrow(() -> notFound(field))))
             .toArray();
-    return record.apply(arguments);
+    return factory.apply(arguments);
   }
 
   private IllegalArgumentException notFound(InputField field) {
