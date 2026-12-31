@@ -18,6 +18,9 @@ package org.jwcarman.slack.bolt.core.parameter;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
@@ -34,13 +37,16 @@ import org.springframework.core.MethodParameter;
 import org.springframework.core.annotation.AnnotatedMethod;
 import org.springframework.core.convert.ConversionService;
 
+import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.bolt.context.Context;
+import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
+import com.slack.api.model.event.Event;
 
 /**
  * Factory that creates {@link ParameterBinding} arrays for handler methods by inspecting parameter
- * annotations and types. The {@link ConversionService} converts the inputs of a modal to the types
- * of a {@code @Form} or {@code @Block} record.
+ * annotations and types. In a {@code @ViewSubmission} handler, a parameter without an annotation is
+ * filled from the modal's inputs, which the {@link ConversionService} converts.
  *
  * @see ParameterBinding
  */
@@ -89,6 +95,27 @@ public class ParameterBindingFactory {
    */
   public <R, C extends Context> ParameterBinding[] createBindings(
       Method method, Class<R> requestType, Class<C> contextType) {
+    return createBindings(method, requestType, contextType, null);
+  }
+
+  /**
+   * Creates parameter bindings for a method that handles an event. Its parameters can also be the
+   * event itself.
+   *
+   * @param method the handler method to create bindings for
+   * @param eventType the class of the event
+   * @return an array of parameter bindings matching the method's parameters
+   * @throws IllegalArgumentException if a parameter cannot be bound
+   */
+  public ParameterBinding[] createEventBindings(Method method, Class<? extends Event> eventType) {
+    return createBindings(method, EventsApiPayload.class, EventContext.class, eventType);
+  }
+
+  private ParameterBinding[] createBindings(
+      Method method,
+      Class<?> requestType,
+      Class<? extends Context> contextType,
+      Class<? extends Event> eventType) {
     var parameterCount = method.getParameterCount();
     if (parameterCount == 0) {
       return EMPTY_BINDINGS;
@@ -98,7 +125,7 @@ public class ParameterBindingFactory {
     var bindings = new ParameterBinding[parameterCount];
     for (int i = 0; i < parameters.length; i++) {
       var parameter = parameters[i];
-      bindings[i] = resolveParameter(parameter, requestType, contextType);
+      bindings[i] = resolveParameter(parameter, requestType, contextType, eventType);
     }
     return bindings;
   }
@@ -124,8 +151,11 @@ public class ParameterBindingFactory {
     return parameters;
   }
 
-  private <R, C extends Context> ParameterBinding resolveParameter(
-      MethodParameter parameter, Class<R> requestType, Class<C> contextType) {
+  private ParameterBinding resolveParameter(
+      MethodParameter parameter,
+      Class<?> requestType,
+      Class<? extends Context> contextType,
+      Class<? extends Event> eventType) {
     for (var entry : REQUEST_VALUES.entrySet()) {
       if (parameter.hasParameterAnnotation(entry.getKey())) {
         return requestValue(parameter, entry.getKey(), entry.getValue(), requestType);
@@ -138,7 +168,7 @@ public class ParameterBindingFactory {
     var block = parameter.getParameterAnnotation(Block.class);
     if (block != null) {
       requireSubmission(parameter, Block.class, requestType);
-      var blockName = InputField.blockName(block, parameter.getParameter().getName());
+      var blockName = block.value().isEmpty() ? nameOf(parameter) : block.value();
       return parameter.getParameterType().isRecord()
           ? new BlockParameterBinding(blockName, parameter.getParameterType(), conversionService)
           : new BlockValueParameterBinding(blockName, parameter, conversionService);
@@ -149,14 +179,48 @@ public class ParameterBindingFactory {
     if (accepts(parameter, contextType)) {
       return (request, ctx) -> ctx;
     }
+    if (eventType != null && accepts(parameter, eventType)) {
+      return (request, ctx) -> ((EventsApiPayload<?>) request).getEvent();
+    }
+    if (ViewSubmissionRequest.class.equals(requestType) && isInput(parameter.getParameterType())) {
+      return parameter.getParameterType().isRecord()
+          ? new FormParameterBinding(parameter.getParameterType(), conversionService)
+          : new FormValueParameterBinding(nameOf(parameter), parameter, conversionService);
+    }
     throw new IllegalArgumentException(
         String.format(
-            "Unable to bind to parameter %s of %s: it is not annotated, and is neither the %s nor"
-                + " the %s.",
+            "Unable to bind to parameter %s of %s: it is not annotated, and is not one of %s.",
             parameter.getParameter(),
             parameter.getMethod(),
-            requestType.getSimpleName(),
-            contextType.getSimpleName()));
+            choices(requestType, contextType, eventType)));
+  }
+
+  /** What a parameter without an annotation can be, for an error message. */
+  private static String choices(
+      Class<?> requestType, Class<?> contextType, Class<? extends Event> eventType) {
+    var types =
+        Stream.of(requestType, contextType, eventType)
+            .filter(Objects::nonNull)
+            .map(Class::getSimpleName)
+            .collect(Collectors.joining(", "));
+    return ViewSubmissionRequest.class.equals(requestType)
+        ? types + ", a record of the modal's inputs, or a type Spring can convert an input to"
+        : types;
+  }
+
+  private boolean isInput(Class<?> type) {
+    return type.isRecord()
+        || !Object.class.equals(type) && InputField.canBecome(type, conversionService);
+  }
+
+  private static String nameOf(MethodParameter parameter) {
+    if (!parameter.getParameter().isNamePresent()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "%s has a parameter without a name. Compile it with the -parameters flag.",
+              parameter.getMethod()));
+    }
+    return parameter.getParameter().getName();
   }
 
   private static void requireSubmission(

@@ -11,8 +11,8 @@ annotated method on it is registered with the Bolt `App`.
 | Annotation | Value | Request type | Context type |
 |---|---|---|---|
 | `@SlashCommand` | command name | `SlashCommandRequest` | `SlashCommandContext` |
-| `@Event` | event class | `EventsApiPayload<E>` | `EventContext` |
-| `@Message` | regular expression | `EventsApiPayload<MessageEvent>` | `EventContext` |
+| `@Event` | event class | the event, or `EventsApiPayload<E>` | `EventContext` |
+| `@Message` | regular expression | `MessageEvent`, or `EventsApiPayload<MessageEvent>` | `EventContext` |
 | `@BlockAction` | action ID | `BlockActionRequest` | `ActionContext` |
 | `@BlockSuggestion` | action ID | `BlockSuggestionRequest` | `BlockSuggestionContext` |
 | `@GlobalShortcut` | callback ID | `GlobalShortcutRequest` | `GlobalShortcutContext` |
@@ -33,8 +33,8 @@ A method may take the request, the context, both or neither, in any order, and m
 
 ```java
 @Event(AppMentionEvent.class)
-public void onMention(EventsApiPayload<AppMentionEvent> payload, EventContext ctx) throws Exception {
-  ctx.say("You said: " + payload.getEvent().getText());
+public void onMention(AppMentionEvent mention, EventContext ctx) throws Exception {
+  ctx.say("You said: " + mention.getText());
 }
 ```
 

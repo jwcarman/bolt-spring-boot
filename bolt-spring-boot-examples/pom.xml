@@ -50,8 +50,6 @@
         <maven.source.skip>true</maven.source.skip>
         <skipPitest>true</skipPitest>
         <sonar.coverage.exclusions>**/*</sonar.coverage.exclusions>
-        <!-- As spring-boot-starter-parent sets it: Spring resolves arguments by parameter name -->
-        <maven.compiler.parameters>true</maven.compiler.parameters>
     </properties>
 
     <build>

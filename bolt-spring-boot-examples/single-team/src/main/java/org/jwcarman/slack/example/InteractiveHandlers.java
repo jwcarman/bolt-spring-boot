@@ -32,7 +32,6 @@ import org.jwcarman.slack.bolt.annotation.Message;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
 import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
-import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
 import org.jwcarman.slack.bolt.annotation.bind.UserId;
@@ -49,7 +48,7 @@ import com.slack.api.model.view.ViewSubmit;
 import com.slack.api.model.view.ViewTitle;
 
 /**
- * Demonstrates block actions, global shortcuts, view submissions with @Form binding, and message
+ * Demonstrates block actions, global shortcuts, view submissions bound to a record, and message
  * pattern matching.
  */
 @SlackController
@@ -114,9 +113,9 @@ public class InteractiveHandlers {
   /** What the user entered. */
   public record FeedbackForm(Integer rating, String comments) {}
 
-  /** Handles a view submission — demonstrates binding the modal's inputs to a record with @Form. */
+  /** Handles a view submission — demonstrates binding the modal's inputs to a record. */
   @ViewSubmission("submit-feedback")
-  public void onFeedbackSubmit(@UserId String userId, @Form FeedbackForm feedback) {
+  public void onFeedbackSubmit(@UserId String userId, FeedbackForm feedback) {
     log.info("Feedback from {}: {} ({})", userId, feedback.rating(), feedback.comments());
   }
 

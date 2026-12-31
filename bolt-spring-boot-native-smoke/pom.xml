@@ -42,7 +42,6 @@
         <maven.source.skip>true</maven.source.skip>
         <skipPitest>true</skipPitest>
         <sonar.coverage.exclusions>**/*</sonar.coverage.exclusions>
-        <maven.compiler.parameters>true</maven.compiler.parameters>
     </properties>
 
     <dependencyManagement>

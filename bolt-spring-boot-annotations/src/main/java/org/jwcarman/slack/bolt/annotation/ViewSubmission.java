@@ -28,6 +28,10 @@ import java.lang.annotation.Target;
  * <p>The method may take a {@code ViewSubmissionRequest}, a {@code ViewSubmissionContext} and
  * parameters annotated from the {@code bind} package, in any order, and return {@code void}, a
  * {@code Response} or an object to send as JSON.
+ *
+ * <p>A record without an annotation gets all inputs of the modal, as {@link
+ * org.jwcarman.slack.bolt.annotation.bind.Form} describes. Any other parameter without one gets the
+ * input with its name.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

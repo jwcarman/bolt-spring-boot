@@ -31,8 +31,10 @@ in use. The rules an agent needs:
   startup. A value missing from a request is `null`.
 - Return `void` to acknowledge, `String` for a text response, `Response` for full control. Any other
   type is acknowledged as JSON.
-- `@Form` binds a record to all inputs of a modal in a `@ViewSubmission` handler. Slack allows one input
-  per input block, so a modal has a block for each. A component gets the only input of the block with
+- A parameter without an annotation is the request, the context or, in `@Event` and `@Message` handlers, the
+  event itself, such as `AppMentionEvent`. In a `@ViewSubmission` handler, a record gets all inputs of the modal, and
+  any other type the input with the parameter's name (up to 0.4.0, only a record with `@Form`). Slack allows one input
+  per input block, so a modal has a block for each. A component or parameter gets the only input of the block with
   its name, or else the input whose action ID is its name: as written, in kebab case, in snake case, or
   ignoring case. `@Block("id")` on a component names its block, `@ActionId` its action ID.
 - `@Block("block-id")` on a parameter reads one block: a single value converted by Spring, or a record
@@ -53,7 +55,7 @@ in use. The rules an agent needs:
 ## Writing handlers
 
 - [Handlers](https://jwcarman.org/bolt-spring-boot/guides/handlers/index.md): each annotation's request and context types, return types, `SlackAppCustomizer`
-- [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/index.md): which parameter annotation works with which handler, and `@Form` and `@Block`
+- [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/index.md): which parameter annotation works with which handler, and binding a modal's inputs
 - [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/index.md): testing handlers as plain methods, and the application through Bolt with `bolt-spring-boot-test`
 
 ## Optional

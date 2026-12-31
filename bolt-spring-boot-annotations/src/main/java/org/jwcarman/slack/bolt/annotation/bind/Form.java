@@ -21,7 +21,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Binds a record to the inputs of a whole modal, in a {@code @ViewSubmission} handler.
+ * Binds a record to the inputs of a whole modal, in a {@code @ViewSubmission} handler. A record
+ * without an annotation gets them too, so this only says it explicitly.
  *
  * <p>A component of the record gets the input of the block with its name, if that block has just
  * the one. Otherwise it gets the input whose action ID is its name. Names match as written, in

@@ -15,25 +15,14 @@
  */
 package org.jwcarman.slack.bolt.core.parameter;
 
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.Set;
-
 import org.springframework.core.MethodParameter;
 import org.springframework.core.convert.ConversionService;
-
-import com.slack.api.model.block.RichTextBlock;
 
 /**
  * Binds the only input of a block of a submitted modal to a parameter, such as a {@code String} or
  * an enum. Spring's {@link ConversionService} converts the value.
  */
 public final class BlockValueParameterBinding implements ParameterBinding {
-
-  /** Slack's own types, and those that need no conversion service. */
-  private static final Set<Class<?>> KNOWN_TYPES =
-      Set.of(LocalDate.class, LocalTime.class, Instant.class, RichTextBlock.class);
 
   private final String blockName;
   private final InputField field;
@@ -49,7 +38,7 @@ public final class BlockValueParameterBinding implements ParameterBinding {
   public BlockValueParameterBinding(
       String blockName, MethodParameter parameter, ConversionService conversionService) {
     var type = parameter.getParameterType();
-    if (!KNOWN_TYPES.contains(type) && !conversionService.canConvert(String.class, type)) {
+    if (!InputField.canBecome(type, conversionService)) {
       throw new IllegalArgumentException(
           String.format(
               "The @Block parameter of %s must be a record, or a type that Spring can convert a"

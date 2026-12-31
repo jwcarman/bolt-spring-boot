@@ -27,8 +27,8 @@ import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 
 /**
- * Demonstrates unit testing interactive handlers. The @Form record binding means your handler
- * receives a simple record — no Slack API objects needed in tests.
+ * Demonstrates unit testing interactive handlers. The record binding means your handler receives a
+ * simple record — no Slack API objects needed in tests.
  */
 @ExtendWith(OutputCaptureExtension.class)
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -45,7 +45,7 @@ class InteractiveHandlersTest {
 
   @Test
   void on_feedback_submit_logs_the_feedback(CapturedOutput output) {
-    // @Form record binding — test with a plain record, no view state needed
+    // Record binding — test with a plain record, no view state needed
     var feedback = new FeedbackForm(3, "Great framework!");
     handlers.onFeedbackSubmit("U456", feedback);
     assertThat(output).contains("Feedback from U456: 3 (Great framework!)");

@@ -17,6 +17,7 @@ package org.jwcarman.slack.bolt.core.aot;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
+import java.lang.reflect.Parameter;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -48,6 +49,8 @@ import org.springframework.core.MethodIntrospector;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.util.ClassUtils;
 
+import com.slack.api.bolt.context.builtin.ViewSubmissionContext;
+import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 import com.slack.api.bolt.response.Response;
 
 /**
@@ -99,11 +102,9 @@ final class SlackControllerAotProcessor implements BeanRegistrationAotProcessor 
     var reflection = hints.reflection();
     reflection.registerMethod(handler, ExecutableMode.INVOKE);
     Stream.of(handler.getParameters())
-        .filter(
-            parameter ->
-                parameter.isAnnotationPresent(Form.class)
-                    || parameter.isAnnotationPresent(Block.class))
-        .forEach(inputs -> bindings.registerReflectionHints(reflection, inputs.getType()));
+        .filter(parameter -> isInput(handler, parameter))
+        .forEach(
+            input -> bindings.registerReflectionHints(reflection, input.getParameterizedType()));
     if (handler.getReturnType() != Response.class) {
       bindings.registerReflectionHints(reflection, handler.getGenericReturnType());
     }
@@ -112,5 +113,16 @@ final class SlackControllerAotProcessor implements BeanRegistrationAotProcessor 
       // an event that Bolt does not know, but the application does
       BoltRuntimeHints.registerJsonType(hints, TypeReference.of(event.value()));
     }
+  }
+
+  /**
+   * Whether a modal's inputs fill the parameter: its request and context are not annotated either.
+   */
+  private static boolean isInput(Method handler, Parameter parameter) {
+    return parameter.isAnnotationPresent(Form.class)
+        || parameter.isAnnotationPresent(Block.class)
+        || AnnotatedElementUtils.hasAnnotation(handler, ViewSubmission.class)
+            && !parameter.getType().isAssignableFrom(ViewSubmissionRequest.class)
+            && !parameter.getType().isAssignableFrom(ViewSubmissionContext.class);
   }
 }

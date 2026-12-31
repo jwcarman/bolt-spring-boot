@@ -25,9 +25,9 @@ import java.lang.annotation.Target;
  * com.slack.api.bolt.App#message(java.util.regex.Pattern,
  * com.slack.api.bolt.handler.BoltEventHandler)}.
  *
- * <p>The method may take a {@code EventsApiPayload<MessageEvent>}, a {@code EventContext} and
- * parameters annotated from the {@code bind} package, in any order, and return {@code void}, a
- * {@code String}, a {@code Response} or an object to send as JSON.
+ * <p>The method may take the {@code MessageEvent}, a {@code EventsApiPayload<MessageEvent>}, a
+ * {@code EventContext} and parameters annotated from the {@code bind} package, in any order, and
+ * return {@code void}, a {@code String}, a {@code Response} or an object to send as JSON.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

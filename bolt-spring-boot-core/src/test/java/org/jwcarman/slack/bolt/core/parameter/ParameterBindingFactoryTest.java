@@ -195,6 +195,18 @@ class ParameterBindingFactoryTest {
   }
 
   @Test
+  void rejects_a_parameter_whose_name_is_unknown() throws Exception {
+    // the JDK is compiled without the -parameters flag
+    var method = String.class.getMethod("concat", String.class);
+    assertThatThrownBy(
+            () ->
+                factory.createBindings(
+                    method, ViewSubmissionRequest.class, ViewSubmissionContext.class))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("-parameters");
+  }
+
+  @Test
   void resolves_a_form() throws Exception {
     Method method = getClass().getDeclaredMethod("wholeForm", SimpleForm.class);
     ParameterBinding[] bindings =
