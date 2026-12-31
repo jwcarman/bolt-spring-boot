@@ -65,13 +65,15 @@ many workspaces install.
 - [Getting Started](https://jwcarman.org/bolt-spring-boot/guides/getting-started/): the dependency, the Slack app and a first handler
 - [Handlers](https://jwcarman.org/bolt-spring-boot/guides/handlers/): the handler annotations, their Bolt types and what they return
 - [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/): injecting values, and binding a modal's fields to a record
+- [Workflow steps](https://jwcarman.org/bolt-spring-boot/guides/workflow-steps/): custom steps for Workflow Builder
+- [Agents](https://jwcarman.org/bolt-spring-boot/guides/agents/): answering, the working status and the stop button
 - [Configuration](https://jwcarman.org/bolt-spring-boot/guides/configuration/): every `slack.*` property
 - [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/): handlers as plain methods, and the whole app through Bolt
 
-Three runnable Slack apps come with a manifest for setup: [one in Socket
+Four runnable Slack apps come with a manifest for setup: [one in Socket
 Mode](bolt-spring-boot-examples/socket-mode), the quickest to try, [one over
-HTTP](bolt-spring-boot-examples/single-team), which shows every kind of handler, and [one that many workspaces
-install](bolt-spring-boot-examples/oauth) through OAuth.
+HTTP](bolt-spring-boot-examples/single-team), with most kinds of handlers, [one that many workspaces
+install](bolt-spring-boot-examples/oauth) through OAuth, and [an agent](bolt-spring-boot-examples/agent).
 
 ## Modules
 

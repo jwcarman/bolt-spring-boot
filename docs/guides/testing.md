@@ -119,7 +119,7 @@ request's response URL, as `context.respond(...)` sends, are recorded as `MockSl
 Calls and answers are forgotten before each test.
 
 When the application works in the background, as `@Function` handlers do, `slack.awaitCall("chat.postMessage")` waits up to ten
-seconds for a call and returns it.
+seconds for a call and returns it. Let a test wait for the last call of such work, or that call can turn up in the next test.
 
 To see how a handler copes with an error, set the answer:
 
