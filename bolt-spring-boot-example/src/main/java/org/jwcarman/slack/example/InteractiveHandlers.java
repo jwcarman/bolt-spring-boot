@@ -21,9 +21,6 @@ import static com.slack.api.model.block.composition.BlockCompositions.plainText;
 import static com.slack.api.model.block.element.BlockElements.plainTextInput;
 import static com.slack.api.model.view.Views.view;
 
-import com.slack.api.model.view.ViewSubmit;
-import com.slack.api.model.view.ViewTitle;
-
 import org.jwcarman.slack.bolt.autoconfigure.annotations.BlockAction;
 import org.jwcarman.slack.bolt.autoconfigure.annotations.GlobalShortcut;
 import org.jwcarman.slack.bolt.autoconfigure.annotations.Message;
@@ -40,6 +37,8 @@ import org.slf4j.LoggerFactory;
 import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.context.builtin.GlobalShortcutContext;
 import com.slack.api.bolt.response.Response;
+import com.slack.api.model.view.ViewSubmit;
+import com.slack.api.model.view.ViewTitle;
 
 /**
  * Demonstrates block actions, global shortcuts, view submissions with @Block binding, and message
@@ -50,9 +49,7 @@ public class InteractiveHandlers {
 
   private static final Logger log = LoggerFactory.getLogger(InteractiveHandlers.class);
 
-  /**
-   * Handles a block action — demonstrates @ActionValue injection.
-   */
+  /** Handles a block action — demonstrates @ActionValue injection. */
   @BlockAction("feedback-rating")
   public void onFeedbackRating(@UserId String userId, @ActionValue String rating) {
     log.info("User {} rated: {}", userId, rating);
@@ -75,8 +72,16 @@ public class InteractiveHandlers {
                                 v ->
                                     v.type("modal")
                                         .callbackId("submit-feedback")
-                                        .title(ViewTitle.builder().type("plain_text").text("Feedback").build())
-                                        .submit(ViewSubmit.builder().type("plain_text").text("Submit").build())
+                                        .title(
+                                            ViewTitle.builder()
+                                                .type("plain_text")
+                                                .text("Feedback")
+                                                .build())
+                                        .submit(
+                                            ViewSubmit.builder()
+                                                .type("plain_text")
+                                                .text("Submit")
+                                                .build())
                                         .blocks(
                                             asBlocks(
                                                 input(
@@ -90,14 +95,13 @@ public class InteractiveHandlers {
                                                                             .multiline(
                                                                                 true)))))))));
     if (!response.isOk()) {
-      log.error("Failed to open modal: {} - {}", response.getError(), response.getResponseMetadata());
+      log.error(
+          "Failed to open modal: {} - {}", response.getError(), response.getResponseMetadata());
     }
     return ctx.ack();
   }
 
-  /**
-   * Handles a view submission — demonstrates @Block record binding.
-   */
+  /** Handles a view submission — demonstrates @Block record binding. */
   public record FeedbackForm(String comments) {}
 
   @ViewSubmission("submit-feedback")
@@ -106,17 +110,15 @@ public class InteractiveHandlers {
   }
 
   /**
-   * Matches messages containing "hello" (case-insensitive) — demonstrates @Message with
-   * @MessageText.
+   * Matches messages containing "hello" (case-insensitive) — demonstrates @Message
+   * with @MessageText.
    */
   @Message("(?i)hello")
   public void onHello(@MessageText String text, EventContext ctx) throws Exception {
     ctx.say("I heard you say: " + text);
   }
 
-  /**
-   * Returns an object — demonstrates JSON serialization return type.
-   */
+  /** Returns an object — demonstrates JSON serialization return type. */
   @BlockAction("get-status")
   public StatusResponse getStatus(@UserId String userId) {
     return new StatusResponse("ok", userId);

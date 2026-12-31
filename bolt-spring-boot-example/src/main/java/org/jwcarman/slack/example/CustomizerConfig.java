@@ -21,9 +21,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Demonstrates programmatic App customization alongside annotation-driven handlers.
- */
+/** Demonstrates programmatic App customization alongside annotation-driven handlers. */
 @Configuration
 public class CustomizerConfig {
 
@@ -31,6 +29,9 @@ public class CustomizerConfig {
 
   @Bean
   SlackAppCustomizer loggingCustomizer() {
-    return app -> log.info("Slack App customized! App config: {}", app.config().getSigningSecret() != null ? "configured" : "missing");
+    return app ->
+        log.info(
+            "Slack App customized! App config: {}",
+            app.config().getSigningSecret() != null ? "configured" : "missing");
   }
 }

@@ -25,17 +25,13 @@ import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.model.event.AppMentionEvent;
 import com.slack.api.model.event.MessageEvent;
 
-/**
- * Demonstrates event handlers with the raw EventsApiPayload and EventContext.
- */
+/** Demonstrates event handlers with the raw EventsApiPayload and EventContext. */
 @SlackController
 public class EventHandlers {
 
   private static final Logger log = LoggerFactory.getLogger(EventHandlers.class);
 
-  /**
-   * Responds to app mentions — demonstrates mixing raw payload with context.
-   */
+  /** Responds to app mentions — demonstrates mixing raw payload with context. */
   @Event(AppMentionEvent.class)
   public void onMention(EventsApiPayload<AppMentionEvent> payload, EventContext ctx)
       throws Exception {
