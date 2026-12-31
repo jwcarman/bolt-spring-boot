@@ -74,6 +74,12 @@ class BlockInputsTest {
   class An_input_left_empty {
 
     @Test
+    void is_null_for_a_time_picker() {
+      assertThat(bind(Time.class, "{\"type\":\"timepicker\",\"selected_time\":null}"))
+          .isEqualTo(new Time(null));
+    }
+
+    @Test
     void is_null_for_a_select() {
       assertThat(bind(Text.class, "{\"type\":\"static_select\",\"selected_option\":null}"))
           .isEqualTo(new Text(null));
@@ -184,6 +190,12 @@ class BlockInputsTest {
     void is_a_local_time_from_a_time_picker() {
       assertThat(bind(Time.class, "{\"type\":\"timepicker\",\"selected_time\":\"09:30\"}"))
           .isEqualTo(new Time(LocalTime.of(9, 30)));
+    }
+
+    @Test
+    void is_text_from_a_time_picker_when_text_is_wanted() {
+      assertThat(bind(Text.class, "{\"type\":\"timepicker\",\"selected_time\":\"09:30\"}"))
+          .isEqualTo(new Text("09:30"));
     }
 
     @Test

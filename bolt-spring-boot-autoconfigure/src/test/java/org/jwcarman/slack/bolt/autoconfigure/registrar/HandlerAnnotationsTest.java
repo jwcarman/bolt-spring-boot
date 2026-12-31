@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -60,78 +59,73 @@ import com.slack.api.model.event.AppMentionEvent;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class HandlerAnnotationsTest {
 
-  private static final List<String> RECEIVED = new ArrayList<>();
-
-  @BeforeEach
-  void forget_earlier_calls() {
-    RECEIVED.clear();
-  }
-
   @SlackController
   static class EveryHandler {
+    private final List<String> received = new ArrayList<>();
+
     @SlashCommand("/run")
     void slashCommand(@UserId String user) {
-      RECEIVED.add("SlashCommand " + user);
+      received.add("SlashCommand " + user);
     }
 
     @BlockAction("run")
     void blockAction(@UserId String user) {
-      RECEIVED.add("BlockAction " + user);
+      received.add("BlockAction " + user);
     }
 
     @BlockSuggestion("run")
     void blockSuggestion(@UserId String user) {
-      RECEIVED.add("BlockSuggestion " + user);
+      received.add("BlockSuggestion " + user);
     }
 
     @GlobalShortcut("run")
     void globalShortcut(@UserId String user) {
-      RECEIVED.add("GlobalShortcut " + user);
+      received.add("GlobalShortcut " + user);
     }
 
     @MessageShortcut("run")
     void messageShortcut(@UserId String user) {
-      RECEIVED.add("MessageShortcut " + user);
+      received.add("MessageShortcut " + user);
     }
 
     @ViewSubmission("run")
     void viewSubmission(@UserId String user) {
-      RECEIVED.add("ViewSubmission " + user);
+      received.add("ViewSubmission " + user);
     }
 
     @ViewClosed("run")
     void viewClosed(@UserId String user) {
-      RECEIVED.add("ViewClosed " + user);
+      received.add("ViewClosed " + user);
     }
 
     @DialogSubmission("run")
     void dialogSubmission(@UserId String user) {
-      RECEIVED.add("DialogSubmission " + user);
+      received.add("DialogSubmission " + user);
     }
 
     @DialogSuggestion("run")
     void dialogSuggestion(@UserId String user) {
-      RECEIVED.add("DialogSuggestion " + user);
+      received.add("DialogSuggestion " + user);
     }
 
     @DialogCancellation("run")
     void dialogCancellation(@UserId String user) {
-      RECEIVED.add("DialogCancellation " + user);
+      received.add("DialogCancellation " + user);
     }
 
     @AttachmentAction("run")
     void attachmentAction(@UserId String user) {
-      RECEIVED.add("AttachmentAction " + user);
+      received.add("AttachmentAction " + user);
     }
 
     @Event(AppMentionEvent.class)
     void event(@UserId String user) {
-      RECEIVED.add("Event " + user);
+      received.add("Event " + user);
     }
 
     @Message("run")
     void message(@UserId String user) {
-      RECEIVED.add("Message " + user);
+      received.add("Message " + user);
     }
   }
 
@@ -172,7 +166,10 @@ class HandlerAnnotationsTest {
         new App(
             AppConfig.builder().singleTeamBotToken("xoxb-test").signingSecret("test").build(),
             new ArrayList<>());
-    try (var context = new AnnotationConfigApplicationContext(EveryHandler.class)) {
+    var handlers = new EveryHandler();
+    try (var context = new AnnotationConfigApplicationContext()) {
+      context.registerBean(EveryHandler.class, () -> handlers);
+      context.refresh();
       new AnnotationDrivenAppCustomizer(
               context,
               new MethodBindingFactory(
@@ -183,7 +180,7 @@ class HandlerAnnotationsTest {
     var response = app.run(request);
 
     assertThat(response.getStatusCode()).isEqualTo(200);
-    assertThat(RECEIVED).containsExactly(annotation + " U1");
+    assertThat(handlers.received).containsExactly(annotation + " U1");
   }
 
   private static String json(String fields) {

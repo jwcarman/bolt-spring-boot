@@ -253,6 +253,17 @@ abstract class JdbcInstallationServiceContract {
     }
 
     @Test
+    void a_workspace_without_an_organization_leaves_the_others() {
+      service.saveInstallerAndBot(installer(null, "T1", "U1"));
+      service.saveInstallerAndBot(installer(null, "T2", "U1"));
+
+      service.deleteAll(null, "T1");
+
+      assertThat(service.findBot(null, "T1")).isNull();
+      assertThat(service.findBot(null, "T2")).isNotNull();
+    }
+
+    @Test
     void a_workspace_leaves_the_organization_wide_installation() {
       service.saveInstallerAndBot(installer("E1", null, "U1"));
 

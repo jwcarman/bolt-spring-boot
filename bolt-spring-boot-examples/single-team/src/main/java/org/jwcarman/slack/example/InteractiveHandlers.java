@@ -21,6 +21,8 @@ import static com.slack.api.model.block.composition.BlockCompositions.plainText;
 import static com.slack.api.model.block.element.BlockElements.plainTextInput;
 import static com.slack.api.model.view.Views.view;
 
+import java.io.IOException;
+
 import org.jwcarman.slack.bolt.annotation.BlockAction;
 import org.jwcarman.slack.bolt.annotation.GlobalShortcut;
 import org.jwcarman.slack.bolt.annotation.Message;
@@ -37,6 +39,7 @@ import org.slf4j.LoggerFactory;
 import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.context.builtin.GlobalShortcutContext;
 import com.slack.api.bolt.response.Response;
+import com.slack.api.methods.SlackApiException;
 import com.slack.api.model.view.ViewSubmit;
 import com.slack.api.model.view.ViewTitle;
 
@@ -61,7 +64,7 @@ public class InteractiveHandlers {
    */
   @GlobalShortcut("open-feedback-form")
   public Response openFeedbackForm(@TriggerId String triggerId, GlobalShortcutContext ctx)
-      throws Exception {
+      throws IOException, SlackApiException {
     var response =
         ctx.client()
             .viewsOpen(
@@ -114,7 +117,8 @@ public class InteractiveHandlers {
    * with @MessageText. The pattern has to match the whole message, hence the {@code .*}.
    */
   @Message("(?is).*hello.*")
-  public void onHello(@MessageText String text, EventContext ctx) throws Exception {
+  public void onHello(@MessageText String text, EventContext ctx)
+      throws IOException, SlackApiException {
     ctx.say("I heard you say: " + text);
   }
 

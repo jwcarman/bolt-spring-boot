@@ -17,6 +17,16 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
 
+import com.slack.api.app_backend.dialogs.payload.DialogCancellationPayload;
+import com.slack.api.app_backend.dialogs.payload.DialogSubmissionPayload;
+import com.slack.api.app_backend.dialogs.payload.DialogSuggestionPayload;
+import com.slack.api.app_backend.interactive_components.payload.AttachmentActionPayload;
+import com.slack.api.app_backend.interactive_components.payload.BlockActionPayload;
+import com.slack.api.app_backend.interactive_components.payload.BlockSuggestionPayload;
+import com.slack.api.app_backend.interactive_components.payload.GlobalShortcutPayload;
+import com.slack.api.app_backend.interactive_components.payload.MessageShortcutPayload;
+import com.slack.api.app_backend.views.payload.ViewClosedPayload;
+import com.slack.api.app_backend.views.payload.ViewSubmissionPayload;
 import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.request.builtin.AttachmentActionRequest;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
@@ -38,16 +48,43 @@ public final class TeamIdParameterBinding extends RequestValueBinding {
     super(
         TeamId.class,
         from(SlashCommandRequest.class, r -> r.getPayload().getTeamId()),
-        from(BlockActionRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(ViewSubmissionRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(GlobalShortcutRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(MessageShortcutRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(DialogSubmissionRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(DialogSuggestionRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(DialogCancellationRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(AttachmentActionRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(BlockSuggestionRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
-        from(ViewClosedRequest.class, r -> r.getPayload().getTeam(), part -> part.getId()),
+        from(
+            BlockActionRequest.class,
+            r -> r.getPayload().getTeam(),
+            BlockActionPayload.Team::getId),
+        from(
+            ViewSubmissionRequest.class,
+            r -> r.getPayload().getTeam(),
+            ViewSubmissionPayload.Team::getId),
+        from(
+            GlobalShortcutRequest.class,
+            r -> r.getPayload().getTeam(),
+            GlobalShortcutPayload.Team::getId),
+        from(
+            MessageShortcutRequest.class,
+            r -> r.getPayload().getTeam(),
+            MessageShortcutPayload.Team::getId),
+        from(
+            DialogSubmissionRequest.class,
+            r -> r.getPayload().getTeam(),
+            DialogSubmissionPayload.Team::getId),
+        from(
+            DialogSuggestionRequest.class,
+            r -> r.getPayload().getTeam(),
+            DialogSuggestionPayload.Team::getId),
+        from(
+            DialogCancellationRequest.class,
+            r -> r.getPayload().getTeam(),
+            DialogCancellationPayload.Team::getId),
+        from(
+            AttachmentActionRequest.class,
+            r -> r.getPayload().getTeam(),
+            AttachmentActionPayload.Team::getId),
+        from(
+            BlockSuggestionRequest.class,
+            r -> r.getPayload().getTeam(),
+            BlockSuggestionPayload.Team::getId),
+        from(ViewClosedRequest.class, r -> r.getPayload().getTeam(), ViewClosedPayload.Team::getId),
         fromEvent(EventContext::getTeamId));
   }
 }

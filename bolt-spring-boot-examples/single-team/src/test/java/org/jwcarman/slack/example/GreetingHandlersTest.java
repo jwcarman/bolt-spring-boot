@@ -20,12 +20,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
 /**
  * Demonstrates how easy it is to unit test handler methods. Because parameter injection lets you
  * declare simple types (String, etc.), your handlers are plain methods that need no Slack
  * infrastructure to test.
  */
+@ExtendWith(OutputCaptureExtension.class)
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class GreetingHandlersTest {
 
@@ -45,8 +49,8 @@ class GreetingHandlersTest {
   }
 
   @Test
-  void log_does_not_throw() {
-    // void handler — just verify it doesn't throw
+  void log_logs_the_text(CapturedOutput output) {
     handlers.logCommand("U123", "some text");
+    assertThat(output).contains("User U123 said: some text");
   }
 }

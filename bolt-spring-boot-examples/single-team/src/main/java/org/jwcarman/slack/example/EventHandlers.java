@@ -15,6 +15,8 @@
  */
 package org.jwcarman.slack.example;
 
+import java.io.IOException;
+
 import org.jwcarman.slack.bolt.annotation.Event;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.slf4j.Logger;
@@ -22,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.slack.api.app_backend.events.payload.EventsApiPayload;
 import com.slack.api.bolt.context.builtin.EventContext;
+import com.slack.api.methods.SlackApiException;
 import com.slack.api.model.event.AppMentionEvent;
 import com.slack.api.model.event.MessageEvent;
 
@@ -34,7 +37,7 @@ public class EventHandlers {
   /** Responds to app mentions — demonstrates mixing raw payload with context. */
   @Event(AppMentionEvent.class)
   public void onMention(EventsApiPayload<AppMentionEvent> payload, EventContext ctx)
-      throws Exception {
+      throws IOException, SlackApiException {
     var event = payload.getEvent();
     log.info("Mentioned by {} in {}: {}", event.getUser(), event.getChannel(), event.getText());
     ctx.say("You mentioned me! You said: " + event.getText());

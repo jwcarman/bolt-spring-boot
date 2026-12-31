@@ -17,6 +17,16 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 
 import org.jwcarman.slack.bolt.annotation.bind.UserId;
 
+import com.slack.api.app_backend.dialogs.payload.DialogCancellationPayload;
+import com.slack.api.app_backend.dialogs.payload.DialogSubmissionPayload;
+import com.slack.api.app_backend.dialogs.payload.DialogSuggestionPayload;
+import com.slack.api.app_backend.interactive_components.payload.AttachmentActionPayload;
+import com.slack.api.app_backend.interactive_components.payload.BlockActionPayload;
+import com.slack.api.app_backend.interactive_components.payload.BlockSuggestionPayload;
+import com.slack.api.app_backend.interactive_components.payload.GlobalShortcutPayload;
+import com.slack.api.app_backend.interactive_components.payload.MessageShortcutPayload;
+import com.slack.api.app_backend.views.payload.ViewClosedPayload;
+import com.slack.api.app_backend.views.payload.ViewSubmissionPayload;
 import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.request.builtin.AttachmentActionRequest;
 import com.slack.api.bolt.request.builtin.BlockActionRequest;
@@ -38,16 +48,43 @@ public final class UserIdParameterBinding extends RequestValueBinding {
     super(
         UserId.class,
         from(SlashCommandRequest.class, r -> r.getPayload().getUserId()),
-        from(BlockActionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(ViewSubmissionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(GlobalShortcutRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(MessageShortcutRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(DialogSubmissionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(DialogSuggestionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(DialogCancellationRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(AttachmentActionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(BlockSuggestionRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
-        from(ViewClosedRequest.class, r -> r.getPayload().getUser(), part -> part.getId()),
+        from(
+            BlockActionRequest.class,
+            r -> r.getPayload().getUser(),
+            BlockActionPayload.User::getId),
+        from(
+            ViewSubmissionRequest.class,
+            r -> r.getPayload().getUser(),
+            ViewSubmissionPayload.User::getId),
+        from(
+            GlobalShortcutRequest.class,
+            r -> r.getPayload().getUser(),
+            GlobalShortcutPayload.User::getId),
+        from(
+            MessageShortcutRequest.class,
+            r -> r.getPayload().getUser(),
+            MessageShortcutPayload.User::getId),
+        from(
+            DialogSubmissionRequest.class,
+            r -> r.getPayload().getUser(),
+            DialogSubmissionPayload.User::getId),
+        from(
+            DialogSuggestionRequest.class,
+            r -> r.getPayload().getUser(),
+            DialogSuggestionPayload.User::getId),
+        from(
+            DialogCancellationRequest.class,
+            r -> r.getPayload().getUser(),
+            DialogCancellationPayload.User::getId),
+        from(
+            AttachmentActionRequest.class,
+            r -> r.getPayload().getUser(),
+            AttachmentActionPayload.User::getId),
+        from(
+            BlockSuggestionRequest.class,
+            r -> r.getPayload().getUser(),
+            BlockSuggestionPayload.User::getId),
+        from(ViewClosedRequest.class, r -> r.getPayload().getUser(), ViewClosedPayload.User::getId),
         fromEvent(EventContext::getRequestUserId));
   }
 }

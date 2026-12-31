@@ -18,6 +18,7 @@ package org.jwcarman.slack.example.oauth;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -27,17 +28,20 @@ import java.time.Instant;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.slack.bolt.autoconfigure.SlackAppCustomizer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Bean;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import com.slack.api.app_backend.SlackSignature;
 import com.slack.api.bolt.model.builtin.DefaultInstaller;
 import com.slack.api.bolt.service.InstallationService;
 
-/** The whole application over HTTP, with signed requests in place of Slack. */
+/** The whole application over HTTP, with a fake in place of Slack. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 @SpringBootTest(
     webEnvironment = WebEnvironment.RANDOM_PORT,
@@ -51,6 +55,20 @@ import com.slack.api.bolt.service.InstallationService;
 class OAuthExampleAppIT {
 
   static final String SIGNING_SECRET = "my-signing-secret";
+
+  /** Sends Bolt's calls to the fake instead of Slack. */
+  @TestConfiguration
+  static class UseFakeSlack {
+    @Bean
+    FakeSlack fakeSlack() throws IOException {
+      return new FakeSlack();
+    }
+
+    @Bean
+    SlackAppCustomizer callFakeSlack(FakeSlack slack) {
+      return app -> app.config().getSlack().getConfig().setMethodsEndpointUrlPrefix(slack.url());
+    }
+  }
 
   @LocalServerPort private int port;
   @Autowired private InstallationService installations;
@@ -78,6 +96,23 @@ class OAuthExampleAppIT {
   }
 
   @Test
+  void a_command_is_answered_for_the_workspace_that_sent_it() throws Exception {
+    install("T4");
+    install("T5");
+
+    assertThat(command("T4").body()).contains("Hello, <@U1>! Your workspace is T4.");
+    assertThat(command("T5").body()).contains("Hello, <@U1>! Your workspace is T5.");
+  }
+
+  @Test
+  void a_command_from_a_workspace_without_the_app_is_not_answered() throws Exception {
+    var response = command("T6");
+
+    assertThat(response.statusCode()).isEqualTo(401);
+    assertThat(response.body()).doesNotContain("Hello");
+  }
+
+  @Test
   void uninstalling_the_app_deletes_the_tokens_of_that_workspace() throws Exception {
     install("T2");
     install("T3");
@@ -86,6 +121,7 @@ class OAuthExampleAppIT {
     var response =
         send(
             signed(
+                "application/json",
                 """
                 {"type": "event_callback", "team_id": "T2", "api_app_id": "A1",\
                  "event": {"type": "app_uninstalled"}}\
@@ -110,14 +146,21 @@ class OAuthExampleAppIT {
     installations.saveInstallerAndBot(installer);
   }
 
-  private HttpRequest.Builder signed(String event) {
+  private HttpResponse<String> command(String teamId) throws Exception {
+    return send(
+        signed(
+            "application/x-www-form-urlencoded",
+            "command=/hello-oauth&user_id=U1&team_id=" + teamId));
+  }
+
+  private HttpRequest.Builder signed(String contentType, String body) {
     var timestamp = String.valueOf(Instant.now().getEpochSecond());
-    var signature = new SlackSignature.Generator(SIGNING_SECRET).generate(timestamp, event);
+    var signature = new SlackSignature.Generator(SIGNING_SECRET).generate(timestamp, body);
     return request("/slack/events")
-        .header("Content-Type", "application/json")
+        .header("Content-Type", contentType)
         .header(SlackSignature.HeaderNames.X_SLACK_REQUEST_TIMESTAMP, timestamp)
         .header(SlackSignature.HeaderNames.X_SLACK_SIGNATURE, signature)
-        .POST(HttpRequest.BodyPublishers.ofString(event));
+        .POST(HttpRequest.BodyPublishers.ofString(body));
   }
 
   private HttpRequest.Builder request(String path) {
