@@ -37,6 +37,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   handler's request does not support; a `@Block` parameter that is not a record;
   a blank `slack.signing-secret`; a signing secret with neither mode's credentials.
 - `SlackAppCustomizer` beans run once all beans exist, rather than while the `App` is created.
+- `SlackHandlerInvocationException` is in the `bolt-spring-boot-autoconfigure` jar, in the same package
+  as before, so that no package is split across jars. Each jar has an `Automatic-Module-Name`.
 
 ### Fixed
 
@@ -68,7 +70,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Flexible return types: `Response`, `String` (auto-ack with text), `void` (auto-ack), or any object (JSON serialization)
 - Mixed parameter support: annotated params and raw request/context in the same method
 - `ParameterBindingFactory` and `MethodBindingFactory` as Spring beans
-- All Bolt input element types supported in `@Block` binding (text, select, multi-select, datepicker, timepicker, file, rich text, etc.)
+- `@Block` binding of text, select, multi-select, datepicker, timepicker, file and rich text inputs
 
 ### Changed
 

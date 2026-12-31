@@ -24,12 +24,16 @@
     <parent>
         <groupId>org.jwcarman.slack</groupId>
         <artifactId>bolt-spring-boot</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <version>0.4.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>bolt-spring-boot-annotations</artifactId>
     <name>Bolt Spring Boot - Annotations</name>
     <description>Annotation definitions for the Slack Bolt Spring Boot starter</description>
+
+    <properties>
+        <automatic.module.name>org.jwcarman.slack.bolt.annotation</automatic.module.name>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -47,16 +51,6 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.assertj</groupId>
-            <artifactId>assertj-core</artifactId>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 

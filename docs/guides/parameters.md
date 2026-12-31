@@ -98,3 +98,28 @@ Spring's `ConversionService` turns the value into the component's type, such as 
 An optional input that the user left empty is `null`, or an empty collection where several values are
 possible. A primitive component gets `0` or `false`, so use `Integer` rather than `int` to tell an
 empty number from zero.
+
+## Validation
+
+Spring's method validation works on handlers. Add `spring-boot-starter-validation`, put `@Validated`
+on the controller, and constrain the parameters:
+
+```java
+public record TicketForm(@NotBlank String title, @Max(5) Integer priority) {}
+
+@Validated
+@SlackController
+public class TicketHandlers {
+
+  @ViewSubmission("create-ticket")
+  public void onSubmit(@Block("ticket-details") @Valid TicketForm ticket) { ... }
+}
+```
+
+An invalid value throws a `ConstraintViolationException` before your method runs, and Slack shows the
+user a general error. To show a message next to an input instead, check the value in the handler and
+return Slack's errors, keyed by block ID:
+
+```java
+return ctx.ackWithErrors(Map.of("ticket-details", "Choose a priority up to 5"));
+```

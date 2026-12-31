@@ -20,6 +20,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.lang.reflect.Method;
 import java.util.Map;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.parameter.ParameterBindingFactory;
 import org.springframework.core.convert.support.DefaultConversionService;
@@ -28,7 +30,7 @@ import com.slack.api.bolt.context.builtin.SlashCommandContext;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.response.Response;
 
-@SuppressWarnings("unused")
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class MethodBindingFactoryTest {
 
   // --- Public static test bean so reflection can access across packages ---
@@ -58,7 +60,7 @@ class MethodBindingFactoryTest {
           new ParameterBindingFactory(DefaultConversionService.getSharedInstance()));
 
   @Test
-  void createsResponseMethodBinding() throws Exception {
+  void creates_response_method_binding() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("responseMethod");
     MethodBinding<SlashCommandRequest, SlashCommandContext> binding =
         factory.create(bean, method, SlashCommandRequest.class, SlashCommandContext.class);
@@ -66,7 +68,7 @@ class MethodBindingFactoryTest {
   }
 
   @Test
-  void createsStringMethodBinding() throws Exception {
+  void creates_string_method_binding() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("stringMethod");
     MethodBinding<SlashCommandRequest, SlashCommandContext> binding =
         factory.create(bean, method, SlashCommandRequest.class, SlashCommandContext.class);
@@ -74,7 +76,7 @@ class MethodBindingFactoryTest {
   }
 
   @Test
-  void createsVoidMethodBinding() throws Exception {
+  void creates_void_method_binding() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("voidMethod");
     MethodBinding<SlashCommandRequest, SlashCommandContext> binding =
         factory.create(bean, method, SlashCommandRequest.class, SlashCommandContext.class);
@@ -82,7 +84,7 @@ class MethodBindingFactoryTest {
   }
 
   @Test
-  void createsJsonMethodBindingForOtherReturnTypes() throws Exception {
+  void creates_json_method_binding_for_other_return_types() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("jsonMethod");
     MethodBinding<SlashCommandRequest, SlashCommandContext> binding =
         factory.create(bean, method, SlashCommandRequest.class, SlashCommandContext.class);

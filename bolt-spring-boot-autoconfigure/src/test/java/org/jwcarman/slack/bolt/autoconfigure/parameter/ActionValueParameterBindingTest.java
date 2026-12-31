@@ -18,15 +18,18 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ActionValueParameterBindingTest {
 
   private final ParameterBinding binding = new ActionValueParameterBinding();
 
   @Test
-  void extractsFromBlockAction() {
+  void extracts_from_block_action() {
     var req =
         TestRequests.blockAction(
             """
@@ -36,7 +39,7 @@ class ActionValueParameterBindingTest {
   }
 
   @Test
-  void throwsForUnsupportedRequest() {
+  void throws_for_unsupported_request() {
     var req = TestRequests.slashCommand("text=hello");
     assertThatThrownBy(() -> binding.resolve(req, null))
         .isInstanceOf(IllegalArgumentException.class);

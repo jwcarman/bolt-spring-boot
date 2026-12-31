@@ -18,21 +18,24 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class CommandTextParameterBindingTest {
 
   private final ParameterBinding binding = new CommandTextParameterBinding();
 
   @Test
-  void extractsFromSlashCommand() {
+  void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("text=hello");
     assertThat(binding.resolve(req, null)).isEqualTo("hello");
   }
 
   @Test
-  void throwsForUnsupportedRequest() {
+  void throws_for_unsupported_request() {
     assertThatThrownBy(() -> binding.resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }

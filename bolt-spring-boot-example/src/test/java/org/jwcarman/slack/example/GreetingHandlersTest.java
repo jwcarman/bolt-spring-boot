@@ -17,6 +17,8 @@ package org.jwcarman.slack.example;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -24,25 +26,26 @@ import org.junit.jupiter.api.Test;
  * declare simple types (String, etc.), your handlers are plain methods that need no Slack
  * infrastructure to test.
  */
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class GreetingHandlersTest {
 
   private final GreetingHandlers handlers = new GreetingHandlers();
 
   @Test
-  void helloReturnsGreeting() {
+  void hello_returns_greeting() {
     var result = handlers.hello("James");
     assertThat(result).isEqualTo("Hello, James!");
   }
 
   @Test
-  void echoReturnsResponseWithText() {
+  void echo_returns_response_with_text() {
     var response = handlers.echo("test message");
     assertThat(response.getStatusCode()).isEqualTo(200);
     assertThat(response.getBody()).contains("test message");
   }
 
   @Test
-  void logDoesNotThrow() {
+  void log_does_not_throw() {
     // void handler — just verify it doesn't throw
     handlers.logCommand("U123", "some text");
   }

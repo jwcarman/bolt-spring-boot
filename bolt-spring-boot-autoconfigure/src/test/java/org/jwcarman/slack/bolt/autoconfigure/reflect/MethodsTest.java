@@ -20,9 +20,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.reflect.Method;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.SlackHandlerInvocationException;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class MethodsTest {
 
   // --- Public static test bean so reflection can access it ---
@@ -41,14 +44,14 @@ class MethodsTest {
   private final TestBean bean = new TestBean();
 
   @Test
-  void invokesPublicMethod() throws Exception {
+  void invokes_public_method() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("hello");
     String result = Methods.invoke(String.class, bean, method, new Object[0]);
     assertThat(result).isEqualTo("world");
   }
 
   @Test
-  void throwsSlackHandlerInvocationExceptionOnError() throws Exception {
+  void throws_slack_handler_invocation_exception_on_error() throws Exception {
     Method method = TestBean.class.getDeclaredMethod("throwsException");
     assertThatThrownBy(() -> Methods.invoke(String.class, bean, method, new Object[0]))
         .isInstanceOf(SlackHandlerInvocationException.class)

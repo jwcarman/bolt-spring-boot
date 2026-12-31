@@ -17,6 +17,8 @@ package org.jwcarman.slack.example;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.example.InteractiveHandlers.FeedbackForm;
 import org.jwcarman.slack.example.InteractiveHandlers.StatusResponse;
@@ -25,25 +27,26 @@ import org.jwcarman.slack.example.InteractiveHandlers.StatusResponse;
  * Demonstrates unit testing interactive handlers. The @Block record binding means your handler
  * receives a simple record — no Slack API objects needed in tests.
  */
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class InteractiveHandlersTest {
 
   private final InteractiveHandlers handlers = new InteractiveHandlers();
 
   @Test
-  void onFeedbackRatingDoesNotThrow() {
+  void on_feedback_rating_does_not_throw() {
     // void handler with @UserId and @ActionValue — just call with values
     handlers.onFeedbackRating("U123", "5");
   }
 
   @Test
-  void onFeedbackSubmitDoesNotThrow() {
+  void on_feedback_submit_does_not_throw() {
     // @Block record binding — test with a plain record, no view state needed
     var feedback = new FeedbackForm("Great framework!");
     handlers.onFeedbackSubmit("U456", feedback);
   }
 
   @Test
-  void getStatusReturnsResponse() {
+  void get_status_returns_response() {
     // JSON return type — returns a record
     StatusResponse response = handlers.getStatus("U789");
     assertThat(response.status()).isEqualTo("ok");

@@ -18,21 +18,24 @@ package org.jwcarman.slack.bolt.autoconfigure.parameter;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.autoconfigure.TestRequests;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ResponseUrlParameterBindingTest {
 
   private final ParameterBinding binding = new ResponseUrlParameterBinding();
 
   @Test
-  void extractsFromSlashCommand() {
+  void extracts_from_slash_command() {
     var req = TestRequests.slashCommand("response_url=https://hooks.slack.com/1");
     assertThat(binding.resolve(req, null)).isEqualTo("https://hooks.slack.com/1");
   }
 
   @Test
-  void extractsFromBlockAction() {
+  void extracts_from_block_action() {
     var req =
         TestRequests.blockAction(
             """
@@ -42,7 +45,7 @@ class ResponseUrlParameterBindingTest {
   }
 
   @Test
-  void extractsFromMessageShortcut() {
+  void extracts_from_message_shortcut() {
     var req =
         TestRequests.messageShortcut(
             """
@@ -52,7 +55,7 @@ class ResponseUrlParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogSubmission() {
+  void extracts_from_dialog_submission() {
     var req =
         TestRequests.dialogSubmission(
             """
@@ -62,7 +65,7 @@ class ResponseUrlParameterBindingTest {
   }
 
   @Test
-  void extractsFromDialogCancellation() {
+  void extracts_from_dialog_cancellation() {
     var req =
         TestRequests.dialogCancellation(
             """
@@ -72,7 +75,7 @@ class ResponseUrlParameterBindingTest {
   }
 
   @Test
-  void extractsFromAttachmentAction() {
+  void extracts_from_attachment_action() {
     var req =
         TestRequests.attachmentAction(
             """
@@ -82,7 +85,7 @@ class ResponseUrlParameterBindingTest {
   }
 
   @Test
-  void throwsForUnsupportedRequest() {
+  void throws_for_unsupported_request() {
     assertThatThrownBy(() -> binding.resolve("not a request", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
