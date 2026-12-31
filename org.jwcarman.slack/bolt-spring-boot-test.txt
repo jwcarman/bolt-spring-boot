@@ -1,60 +1,61 @@
 classPath:
 - {name: org.jwcarman.slack.bolt.test.AutoConfigureMockSlack, hash: 4028153770, hierarchicalHash: f018bfaa}
-- {name: org.jwcarman.slack.bolt.test.MockSlack, hash: 2307657255, hierarchicalHash: 898c0e27}
+- {name: org.jwcarman.slack.bolt.test.MockSlack, hash: 3028100567, hierarchicalHash: b47d25d7}
 - {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT, hash: 3784090733, hierarchicalHash: e18ca46d}
-- {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$ClientFromAnAppOfItsOwn, hash: 3672220700,
-  hierarchicalHash: 1bc6e4889}
-- {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$ClientFromTheApp, hash: 1192620825,
-  hierarchicalHash: 128a29786}
+- {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$ClientFromAnAppOfItsOwn, hash: 64006946,
+  hierarchicalHash: e55d4f8f}
+- {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$ClientFromTheApp, hash: 3008166367,
+  hierarchicalHash: 194d99e4c}
 - {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$ClientFromTheConfiguration,
-  hash: 1764108953, hierarchicalHash: 14ab2cf06}
+  hash: 1047343473, hierarchicalHash: 11ff9d5de}
 - {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$Taken_from_an_app_of_its_own,
-  hash: 29476100, hierarchicalHash: e34e6971}
-- {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$Taken_from_the_app, hash: 3820531785,
-  hierarchicalHash: 1c54554b6}
+  hash: 1693631946, hierarchicalHash: 1467f6a37}
+- {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$Taken_from_the_app, hash: 267694351,
+  hierarchicalHash: f181557c}
 - {name: org.jwcarman.slack.bolt.test.MockSlackClientsIT$Taken_from_the_configuration,
-  hash: 484362781, hierarchicalHash: fe6b6e8a}
-- {name: org.jwcarman.slack.bolt.test.MockSlackConfiguration, hash: 63768142, hierarchicalHash: 3cd064e}
-- {name: org.jwcarman.slack.bolt.test.MockSlackConfiguration$1, hash: 2515705495, hierarchicalHash: 99bfa4e5}
-- {name: org.jwcarman.slack.bolt.test.MockSlackIT, hash: 1259125010, hierarchicalHash: 4b0cb912}
-- {name: org.jwcarman.slack.bolt.test.MockSlackIT$Application, hash: 3813593637, hierarchicalHash: 12e5b8b37}
-- {name: org.jwcarman.slack.bolt.test.MockSlackIT$Comments, hash: 3300751161, hierarchicalHash: 10fca304b}
-- {name: org.jwcarman.slack.bolt.test.MockSlackIT$Handlers, hash: 1581181363, hierarchicalHash: a94ba2c5}
-- {name: org.jwcarman.slack.bolt.test.MockSlackResetListener, hash: 2118648031, hierarchicalHash: 7e4800df}
+  hash: 3431385827, hierarchicalHash: 1ae136f50}
+- {name: org.jwcarman.slack.bolt.test.MockSlackConfiguration, hash: 3365015207, hierarchicalHash: c8920ea7}
+- {name: org.jwcarman.slack.bolt.test.MockSlackConfiguration$1, hash: 657368901, hierarchicalHash: efc0b5ec}
+- {name: org.jwcarman.slack.bolt.test.MockSlackIT, hash: 3678585130, hierarchicalHash: db42c12a}
+- {name: org.jwcarman.slack.bolt.test.MockSlackIT$Application, hash: 3813593637, hierarchicalHash: 1be91934f}
+- {name: org.jwcarman.slack.bolt.test.MockSlackIT$Comments, hash: 3375462274, hierarchicalHash: 1a47438ac}
+- {name: org.jwcarman.slack.bolt.test.MockSlackIT$Handlers, hash: 1419183029, hierarchicalHash: 12fd9c4df}
+- {name: org.jwcarman.slack.bolt.test.MockSlackResetListener, hash: 3511093220, hierarchicalHash: d14707e4}
 - {name: org.jwcarman.slack.bolt.test.MockSlackResetListenerTest, hash: 4147381349,
   hierarchicalHash: f7340465}
 - {name: org.jwcarman.slack.bolt.test.MockSlackResetListenerTest$TestWithoutAContext,
   hash: 1800835470, hierarchicalHash: 1628a95f3}
-- {name: org.jwcarman.slack.bolt.test.MockSlackTest, hash: 2006969259, hierarchicalHash: 779febab}
-- {name: org.jwcarman.slack.bolt.test.MockSlackTest$1, hash: 1231675932, hierarchicalHash: c109cdc7}
-- {name: org.jwcarman.slack.bolt.test.MockSocket, hash: 824006611, hierarchicalHash: 75a73045}
-- {name: org.jwcarman.slack.bolt.test.MockSocketTest, hash: 2336183354, hierarchicalHash: 8b3f543a}
-- {name: org.jwcarman.slack.bolt.test.MockSocketTest$Application, hash: 1262730582,
-  hierarchicalHash: d6831190}
-- {name: org.jwcarman.slack.bolt.test.MockSocketTest$SlowApplication, hash: 3577714233,
-  hierarchicalHash: 1abc2a7c9}
+- {name: org.jwcarman.slack.bolt.test.MockSlackTest, hash: 2632971228, hierarchicalHash: 9ceff3dc}
+- {name: org.jwcarman.slack.bolt.test.MockSlackTest$1, hash: 1314578995, hierarchicalHash: eb4ad60f}
+- {name: org.jwcarman.slack.bolt.test.MockSocket, hash: 3260574012, hierarchicalHash: 106e241ae}
+- {name: org.jwcarman.slack.bolt.test.MockSocketTest, hash: 4142684997, hierarchicalHash: f6ec5b45}
+- {name: org.jwcarman.slack.bolt.test.MockSocketTest$Application, hash: 4124689660,
+  hierarchicalHash: 1ecc62041}
+- {name: org.jwcarman.slack.bolt.test.MockSocketTest$SlowApplication, hash: 2698354163,
+  hierarchicalHash: 28d9bbe34}
 - {name: org.jwcarman.slack.bolt.test.OrganizationWideIT, hash: 3918704221, hierarchicalHash: e992ae5d}
 - {name: org.jwcarman.slack.bolt.test.OrganizationWideIT$Application, hash: 73458785,
   hierarchicalHash: edf392be}
-- {name: org.jwcarman.slack.bolt.test.OrganizationWideIT$Handlers, hash: 4085682830,
-  hierarchicalHash: 1dd1940eb}
-- {name: org.jwcarman.slack.bolt.test.SlackApiCall, hash: 921314984, hierarchicalHash: 36ea26a8}
-- {name: org.jwcarman.slack.bolt.test.SlackEndpoint, hash: 2673329832, hierarchicalHash: 9f57c6a8}
-- {name: org.jwcarman.slack.bolt.test.SlackEndpoint$1, hash: 2658401386, hierarchicalHash: 13dcbc312}
+- {name: org.jwcarman.slack.bolt.test.OrganizationWideIT$Handlers, hash: 1546952232,
+  hierarchicalHash: 145c74c85}
+- {name: org.jwcarman.slack.bolt.test.SlackApiCall, hash: 471672726, hierarchicalHash: 1c1d2796}
+- {name: org.jwcarman.slack.bolt.test.SlackEndpoint, hash: 3126841442, hierarchicalHash: ba5fd062}
+- {name: org.jwcarman.slack.bolt.test.SlackEndpoint$1, hash: 2658401386, hierarchicalHash: 158d3cccc}
 - {name: org.jwcarman.slack.bolt.test.SlackEndpointTest, hash: 302093810, hierarchicalHash: 120195f2}
-- {name: org.jwcarman.slack.bolt.test.SlackReply, hash: 1265723151, hierarchicalHash: 4b71670f}
-- {name: org.jwcarman.slack.bolt.test.SlackSender, hash: 2455475806, hierarchicalHash: 925b965e}
-- {name: org.jwcarman.slack.bolt.test.SlackSender$Sender, hash: 1759103108, hierarchicalHash: fb355ee2}
-- {name: org.jwcarman.slack.bolt.test.SlackSenderTest, hash: 662445929, hierarchicalHash: 277c1f69}
-- {name: org.jwcarman.slack.bolt.test.SlackTransport, hash: 1769110805, hierarchicalHash: 69727d15}
-- {name: org.jwcarman.slack.bolt.test.SlackTransport$RequestType, hash: 496797331, hierarchicalHash: 870f03a8}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT, hash: 4065586453, hierarchicalHash: f253ed15}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Application, hash: 1810172452, hierarchicalHash: 15e38f739}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Handlers, hash: 67787812, hierarchicalHash: f65e4939}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Handlers$Status, hash: 280992940,
-  hierarchicalHash: 14c9f8d0}
-- {name: org.jwcarman.slack.bolt.test.SocketModeIT$WithPreparedMock, hash: 1504965102,
-  hierarchicalHash: 14c07df03}
+- {name: org.jwcarman.slack.bolt.test.SlackReply, hash: 1919706990, hierarchicalHash: 726c676e}
+- {name: org.jwcarman.slack.bolt.test.SlackSender, hash: 434944233, hierarchicalHash: 19ecb8e9}
+- {name: org.jwcarman.slack.bolt.test.SlackSender$Sender, hash: 3021261029, hierarchicalHash: ce0181ce}
+- {name: org.jwcarman.slack.bolt.test.SlackSenderTest, hash: 2292066187, hierarchicalHash: 889e278b}
+- {name: org.jwcarman.slack.bolt.test.SlackTransport, hash: 2618067091, hierarchicalHash: 9c0c8893}
+- {name: org.jwcarman.slack.bolt.test.SlackTransport$RequestType, hash: 1740541988,
+  hierarchicalHash: 103cb18b7}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT, hash: 2155738263, hierarchicalHash: 807df497}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Application, hash: 1810172452, hierarchicalHash: ec62febb}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Handlers, hash: 656631016, hierarchicalHash: a7a1597f}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT$Handlers$Status, hash: 2876415221,
+  hierarchicalHash: d29601dd}
+- {name: org.jwcarman.slack.bolt.test.SocketModeIT$WithPreparedMock, hash: 2274752762,
+  hierarchicalHash: 10813ed91}
 - {name: org.jwcarman.slack.bolt.test.package-info, hash: 1083384874, hierarchicalHash: 4093242a}
 files:
 - name: MockSlack.java
@@ -167,7 +168,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_mention_reaches_its_handler()]
+      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[test-template:every_test_starts_without_calls_and_answers()]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT]
@@ -177,7 +178,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[test-template:every_test_starts_without_calls_and_answers()]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[test-template:every_test_starts_without_calls_and_answers()]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT]
@@ -272,9 +273,7 @@ files:
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [6]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
-      killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 170
@@ -679,7 +678,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [19]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[test-template:every_test_starts_without_calls_and_answers()]/[test-template-invocation:#2]
+      killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_call_is_recorded_with_its_token_and_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT]
@@ -2187,7 +2186,5 @@ files:
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.SocketModeIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SocketModeIT]/[method:requests_and_replies_go_through_the_connection()]
-      killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
