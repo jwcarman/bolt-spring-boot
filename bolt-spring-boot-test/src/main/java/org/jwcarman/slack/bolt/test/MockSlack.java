@@ -1,0 +1,174 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.slack.bolt.test;
+
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.regex.Pattern;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+
+/**
+ * Stands in for Slack's Web API. It accepts every call the application makes and remembers it.
+ *
+ * <p>Bolt asks Slack which workspace a bot token belongs to before it runs a handler. Here, the
+ * token {@code xoxb-T2} belongs to the workspace {@code T2}, and every token that does not name a
+ * workspace this way belongs to {@link SlackSender#DEFAULT_TEAM_ID}.
+ */
+public final class MockSlack implements AutoCloseable {
+
+  /** The {@link SlackApiCall#method()} of a reply to a request's response URL. */
+  public static final String RESPONSE_URL = "response_url";
+
+  private static final String AUTH_TEST = "auth.test";
+  private static final Pattern WORKSPACE_TOKEN = Pattern.compile("xoxb-(T[A-Z0-9]+)");
+
+  private final List<SlackApiCall> calls = new CopyOnWriteArrayList<>();
+  private final Map<String, String> answers = new ConcurrentHashMap<>();
+  private final HttpServer server;
+
+  /**
+   * Starts the mock on a free port of this computer.
+   *
+   * @throws IOException if it cannot listen there
+   */
+  public MockSlack() throws IOException {
+    server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+    server.createContext("/", this::answer);
+    server.start();
+  }
+
+  /**
+   * Where the mock listens, for Bolt's {@code methodsEndpointUrlPrefix}.
+   *
+   * @return the URL, with a slash at its end
+   */
+  public String url() {
+    return "http://localhost:" + server.getAddress().getPort() + "/";
+  }
+
+  /**
+   * The calls the application has made, oldest first. Bolt's own {@code auth.test} calls are left
+   * out.
+   *
+   * @return the calls since the test began
+   */
+  public List<SlackApiCall> calls() {
+    return calls.stream().filter(call -> !AUTH_TEST.equals(call.method())).toList();
+  }
+
+  /**
+   * The calls the application has made to one method, oldest first.
+   *
+   * @param method the method, such as {@code chat.postMessage}, or {@link #RESPONSE_URL}
+   * @return the calls since the test began
+   */
+  public List<SlackApiCall> calls(String method) {
+    return calls.stream().filter(call -> method.equals(call.method())).toList();
+  }
+
+  /**
+   * Sets what a method answers for the rest of the test. Without this, every method answers {@code
+   * {"ok": true}}.
+   *
+   * @param method the method, such as {@code views.open}
+   * @param json the answer, such as {@code {"ok": false, "error": "expired_trigger_id"}}
+   */
+  public void answer(String method, String json) {
+    answers.put(method, json);
+  }
+
+  /** Forgets the calls and the answers. This happens by itself before each test. */
+  public void reset() {
+    calls.clear();
+    answers.clear();
+  }
+
+  @Override
+  public void close() {
+    server.stop(0);
+  }
+
+  String responseUrl() {
+    return url() + RESPONSE_URL;
+  }
+
+  private void answer(HttpExchange exchange) throws IOException {
+    try (exchange) {
+      var method = exchange.getRequestURI().getPath().substring(1);
+      var token = token(exchange);
+      calls.add(new SlackApiCall(method, token, parameters(exchange)));
+
+      var answer = answers.getOrDefault(method, defaultAnswer(method, token));
+      var body = answer.getBytes(StandardCharsets.UTF_8);
+      exchange.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");
+      exchange.sendResponseHeaders(200, body.length);
+      exchange.getResponseBody().write(body);
+    }
+  }
+
+  private static String defaultAnswer(String method, String token) {
+    if (!AUTH_TEST.equals(method)) {
+      return "{\"ok\": true}";
+    }
+    var workspace = WORKSPACE_TOKEN.matcher(Objects.toString(token, ""));
+    return "{\"ok\": true, \"team_id\": \"%s\", \"user_id\": \"UBOT\", \"bot_id\": \"BBOT\"}"
+        .formatted(workspace.matches() ? workspace.group(1) : SlackSender.DEFAULT_TEAM_ID);
+  }
+
+  private static String token(HttpExchange exchange) {
+    var authorization = exchange.getRequestHeaders().getFirst("Authorization");
+    return authorization == null ? null : authorization.replaceFirst("^Bearer ", "");
+  }
+
+  private static Map<String, String> parameters(HttpExchange exchange) throws IOException {
+    var contentType = Objects.toString(exchange.getRequestHeaders().getFirst("Content-Type"), "");
+    var body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+    var parameters = new HashMap<String, String>();
+    if (contentType.startsWith("application/json")) {
+      JsonParser.parseString(body)
+          .getAsJsonObject()
+          .asMap()
+          .forEach((name, value) -> parameters.put(name, text(value)));
+    } else if (contentType.startsWith("application/x-www-form-urlencoded") && !body.isEmpty()) {
+      for (var parameter : body.split("&")) {
+        var parts = parameter.split("=", 2);
+        parameters.put(decode(parts[0]), decode(parts[1]));
+      }
+    }
+    return parameters;
+  }
+
+  private static String text(JsonElement value) {
+    return value.isJsonPrimitive() ? value.getAsString() : value.toString();
+  }
+
+  private static String decode(String value) {
+    return URLDecoder.decode(value, StandardCharsets.UTF_8);
+  }
+}

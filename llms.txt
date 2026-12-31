@@ -30,7 +30,9 @@ in use. The rules an agent needs:
   component's name matches an action ID as written, in kebab case, in snake case, or ignoring case;
   `@ActionId` names one exactly. An input left empty is `null`,
   an empty collection, or zero for a primitive.
-- Test handlers by calling them as plain methods; there is no test helper module.
+- Test handlers by calling them as plain methods. To test the application through Bolt, add
+  `bolt-spring-boot-test` in test scope and put `@AutoConfigureMockSlack` on a `@SpringBootTest` with
+  `RANDOM_PORT`: `SlackSender` sends signed requests, `MockSlack` records the calls to Slack.
 
 ## Setup
 
@@ -42,7 +44,7 @@ in use. The rules an agent needs:
 
 - [Handlers](https://jwcarman.org/bolt-spring-boot/guides/handlers/index.md): each annotation's request and context types, return types, `SlackAppCustomizer`
 - [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/index.md): which parameter annotation works with which handler, and `@Block` records
-- [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/index.md): testing handlers as plain methods
+- [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/index.md): testing handlers as plain methods, and the application through Bolt with `bolt-spring-boot-test`
 
 ## Optional
 

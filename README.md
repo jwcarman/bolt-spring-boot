@@ -62,7 +62,7 @@ many workspaces install.
 - [Handlers](https://jwcarman.org/bolt-spring-boot/guides/handlers/): the handler annotations, their Bolt types and what they return
 - [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/): injecting values, and binding a modal's fields to a record
 - [Configuration](https://jwcarman.org/bolt-spring-boot/guides/configuration/): every `slack.*` property
-- [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/): handlers as plain methods
+- [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/): handlers as plain methods, and the whole app through Bolt
 
 Two runnable Slack apps come with a manifest for setup: [one for a single
 workspace](bolt-spring-boot-examples/single-team), which shows every kind of handler, and [one that many workspaces
@@ -76,6 +76,7 @@ install](bolt-spring-boot-examples/oauth) through OAuth.
 | Autoconfigure | `bolt-spring-boot-autoconfigure` | Auto-configuration, handler scanning, servlet registration |
 | JDBC | `bolt-spring-boot-jdbc` | Optional: keeps OAuth installations in your database, encrypted |
 | Starter | `bolt-spring-boot-starter` | Dependency aggregator (add this to your project) |
+| Test | `bolt-spring-boot-test` | Optional, for tests: sends your app signed requests, with a mock in place of Slack |
 | Examples | `bolt-spring-boot-examples` | Runnable apps for one workspace and for OAuth (not published) |
 
 A library that defines handler interfaces can depend on the annotations module alone. It brings in
