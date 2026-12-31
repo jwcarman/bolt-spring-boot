@@ -25,34 +25,26 @@ import org.slf4j.LoggerFactory;
 
 import com.slack.api.bolt.response.Response;
 
-/**
- * Demonstrates slash command handlers with different return types and parameter injection.
- */
+/** Demonstrates slash command handlers with different return types and parameter injection. */
 @SlackController
 public class GreetingHandlers {
 
   private static final Logger log = LoggerFactory.getLogger(GreetingHandlers.class);
 
-  /**
-   * Returns a String — the framework wraps it in Response.ok(text) automatically.
-   */
+  /** Returns a String — the framework wraps it in Response.ok(text) automatically. */
   @SlashCommand("/hello")
   public String hello(@UserName String name) {
     log.info("Received /hello from {}", name);
     return "Hello, " + name + "!";
   }
 
-  /**
-   * Returns void — the framework auto-acknowledges for you.
-   */
+  /** Returns void — the framework auto-acknowledges for you. */
   @SlashCommand("/log")
   public void logCommand(@UserId String userId, @CommandText String text) {
     log.info("User {} said: {}", userId, text);
   }
 
-  /**
-   * Returns a Response for full control over the response.
-   */
+  /** Returns a Response for full control over the response. */
   @SlashCommand("/echo")
   public Response echo(@CommandText String text) {
     return Response.ok(":mega: " + text);
