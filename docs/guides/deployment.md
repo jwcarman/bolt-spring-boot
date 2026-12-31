@@ -79,6 +79,9 @@ To [change the key](https://jwcarman.org/bulla/concepts/key-rotation/), add the 
 `bulla.seal.keys` and set the old one's `state` to `decrypt-only`. An installation moves to the new
 key when it is next saved, so keep the old key configured.
 
+The [OAuth example](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/oauth)
+puts all of this together.
+
 ### Somewhere else
 
 An `InstallationService` bean of your own takes precedence. Bolt has one for Amazon S3,

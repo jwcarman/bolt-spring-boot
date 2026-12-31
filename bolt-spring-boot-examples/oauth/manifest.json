@@ -1,0 +1,47 @@
+{
+  "_metadata": {
+    "major_version": 2,
+    "minor_version": 1
+  },
+  "display_information": {
+    "name": "Bolt Spring Boot OAuth Example",
+    "description": "Example Slack app that many workspaces can install",
+    "background_color": "#2c2d30"
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Bolt OAuth Example",
+      "always_online": false
+    },
+    "slash_commands": [
+      {
+        "command": "/hello-oauth",
+        "url": "https://your-domain/slack/events",
+        "description": "Get a greeting",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": {
+    "redirect_urls": [
+      "https://your-domain/slack/oauth_redirect"
+    ],
+    "scopes": {
+      "bot": [
+        "commands"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "request_url": "https://your-domain/slack/events",
+      "bot_events": [
+        "app_uninstalled",
+        "tokens_revoked"
+      ]
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false,
+    "token_rotation_enabled": false
+  }
+}

@@ -51,7 +51,7 @@
         <module>bolt-spring-boot-jdbc</module>
         <module>bolt-spring-boot-autoconfigure</module>
         <module>bolt-spring-boot-starter</module>
-        <module>bolt-spring-boot-example</module>
+        <module>bolt-spring-boot-examples</module>
     </modules>
 
     <properties>

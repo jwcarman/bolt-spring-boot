@@ -27,16 +27,22 @@
         <version>0.4.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>bolt-spring-boot-example</artifactId>
-    <name>Bolt Spring Boot - Example</name>
-    <description>Example Slack app demonstrating the Bolt Spring Boot starter</description>
+    <artifactId>bolt-spring-boot-examples</artifactId>
+    <packaging>pom</packaging>
+    <name>Bolt Spring Boot - Examples</name>
+    <description>Runnable Slack apps that show the Bolt Spring Boot starter in use</description>
+
+    <modules>
+        <module>single-team</module>
+        <module>oauth</module>
+    </modules>
 
     <properties>
         <!-- Never published: the shared publish workflow deploys every module, so the Central
-             plugin leaves this one out, and it makes no SBOM for the GitHub release to pick up. -->
+             plugin leaves these out, and they make no SBOM for the GitHub release to pick up. -->
         <skipPublishing>true</skipPublishing>
         <cyclonedx.skip>true</cyclonedx.skip>
-        <!-- Declares its dependencies through starters, the way an application does, so
+        <!-- They declare their dependencies through starters, the way an application does, so
              dependency:analyze does not apply. -->
         <mdep.analyze.skip>true</mdep.analyze.skip>
         <maven.javadoc.skip>true</maven.javadoc.skip>
@@ -47,21 +53,16 @@
         <maven.compiler.parameters>true</maven.compiler.parameters>
     </properties>
 
-    <dependencies>
-        <dependency>
-            <groupId>org.jwcarman.slack</groupId>
-            <artifactId>bolt-spring-boot-starter</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
-
     <build>
         <plugins>
+            <!-- As spring-boot-starter-parent sets it: the repackaged jar hides the classes. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <classesDirectory>${project.build.outputDirectory}</classesDirectory>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

@@ -97,7 +97,11 @@ public class MySlackHandlers {
 Start the application and run `/hello` in Slack. Next: [Handlers](handlers.md) lists what a method
 can handle and return, and [Parameters](parameters.md) what it can ask for.
 
-## Run the example
+## Run an example
 
-The [example app](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-example)
-uses commands, events, shortcuts and modals, and comes with a Slack app manifest.
+Both example apps come with a Slack app manifest:
+
+- [Single-team](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/single-team):
+  commands, events, shortcuts and modals
+- [OAuth](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/oauth): an app
+  that many workspaces install, with its installations in a database

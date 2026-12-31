@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `bolt-spring-boot-jdbc`: keeps the installations of an app in OAuth mode in the application's
   database, encrypted by [Bulla](https://jwcarman.org/bulla/). Migratory or Liquibase can create its
   tables, or an SQL script
+- An example app for OAuth, next to the one for a single workspace in `bolt-spring-boot-examples`
 - A deployment guide: Spring Security, context paths and storing installations
 
 ### Changed
