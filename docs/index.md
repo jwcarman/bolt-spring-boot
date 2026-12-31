@@ -1,0 +1,52 @@
+---
+description: Build Slack apps in Spring Boot with annotated handler methods instead of hand-wired Bolt registrations.
+---
+<div class="jw-hero" markdown>
+
+# bolt-spring-boot
+
+<p class="jw-hero__tagline">Slack apps as Spring controllers.</p>
+
+</div>
+
+bolt-spring-boot is a Spring Boot starter for Slack's
+[Bolt for Java](https://docs.slack.dev/tools/java-sdk-bolt/). Annotate a class with
+`@SlackController`, annotate its methods with the commands, events and actions they handle, and
+declare only the values each method needs. The starter configures the Bolt `App`, registers the
+servlets and calls your methods.
+
+```java
+@SlackController
+public class GreetingHandlers {
+
+  @SlashCommand("/hello")
+  public String hello(@UserName String name) {
+    return "Hello, " + name + "!";
+  }
+}
+```
+
+A handler is a plain method that takes plain values, so a test calls it directly.
+
+!!! warning "bolt-spring-boot is young"
+    Until 1.0, a new minor version may change the API. The
+    [changelog](https://github.com/jwcarman/bolt-spring-boot/blob/main/CHANGELOG.md) says what has
+    changed.
+
+## Requirements
+
+Java 21 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
+
+## Modules
+
+| Module | What it is for |
+|---|---|
+| `bolt-spring-boot-starter` | What an application adds: the auto-configuration, Bolt and the web starter |
+| `bolt-spring-boot-annotations` | The annotations alone, for a library that defines handlers without the auto-configuration |
+| `bolt-spring-boot-autoconfigure` | The auto-configuration, handler scanning and servlet registration |
+
+The group ID is `org.jwcarman.slack`. The repository also has a runnable
+[example app](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-example),
+which is not published.
+
+Start with [Getting Started](guides/getting-started.md).

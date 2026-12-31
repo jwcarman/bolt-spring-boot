@@ -6,3 +6,7 @@ target/
 *.ipr
 *.iws
 out/
+site/
+.flattened-pom.xml
+.DS_Store
+.env

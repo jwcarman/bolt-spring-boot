@@ -1,0 +1,115 @@
+#
+# Copyright © 2026 James Carman
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+site_name: bolt-spring-boot
+site_description: Slack apps as Spring controllers. A Spring Boot starter for Slack Bolt for Java.
+site_url: https://jwcarman.org/bolt-spring-boot/
+repo_url: https://github.com/jwcarman/bolt-spring-boot
+repo_name: jwcarman/bolt-spring-boot
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+
+validation:
+  anchors: warn
+  links:
+    absolute_links: warn
+
+exclude_docs: |
+  /plans/
+  /requirements.*
+  overrides/
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  # Added with the logo (the oss-brand-kit skill):
+  # logo: assets/logo/{{mark}}-small-dark.svg
+  # favicon: assets/logo/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+
+# Declaring plugins replaces MkDocs' default list, so search is named here too.
+plugins:
+  - search
+  # https://llmstxt.org: an index of the docs for coding agents at /llms.txt, every page in
+  # one file at /llms-full.txt, and a Markdown copy of each page beside its HTML.
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: |
+        bolt-spring-boot is a Spring Boot 4 starter for Slack's Bolt for Java, for Java 21 and later:
+        @SlackController classes with annotated handler methods replace manual App registration, and
+        parameter annotations inject only the values a method needs. Maven coordinates:
+        `org.jwcarman.slack:bolt-spring-boot-starter`. Pre-1.0: a minor version may change the API.
+      sections:
+        Start here:
+          - index.md: what bolt-spring-boot is and its modules
+          - guides/getting-started.md: the dependency, creating the Slack app, single-team and OAuth modes, a first handler
+        Guides:
+          - guides/handlers.md: the thirteen handler annotations with their Bolt request and context types, return types, SlackAppCustomizer
+          - guides/parameters.md: which parameter annotation works with which handler, @Block records for modals, @ActionId, supported inputs
+          - guides/configuration.md: every slack.* property with its default and mode
+          - guides/testing.md: testing handlers as plain methods
+
+extra_css:
+  - stylesheets/jwcarman.css
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Getting Started: guides/getting-started.md
+      - Handlers: guides/handlers.md
+      - Parameters: guides/parameters.md
+      - Configuration: guides/configuration.md
+      - Testing: guides/testing.md
+  - API: https://jwcarman.org/bolt-spring-boot/api/latest/
