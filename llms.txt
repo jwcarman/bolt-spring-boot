@@ -19,7 +19,7 @@ in use. The rules an agent needs:
 - The handler annotations, in `org.jwcarman.slack.bolt.annotation`, are
   `@SlashCommand`, `@Event`, `@Message`, `@BlockAction`, `@BlockSuggestion`, `@GlobalShortcut`,
   `@MessageShortcut`, `@ViewSubmission`, `@ViewClosed`, `@DialogSubmission`, `@DialogSuggestion`,
-  `@DialogCancellation` and `@AttachmentAction`. `@Event` takes an event class, `@Message` a regular
+  `@DialogCancellation`, `@AttachmentAction` and `@Function`. `@Event` takes an event class, `@Message` a regular
   expression, the others an ID or command name. All but `@Event` resolve `${property:default}`
   placeholders (not in 0.3.0 or earlier).
 - Instead of a value, the annotations for an ID or command take a regular expression that has to match all of
@@ -32,7 +32,13 @@ in use. The rules an agent needs:
   `@ChannelId`, `@UserName`, `@TriggerId` and `@ResponseUrl` work where the request has the value;
   the first three also work in `@Event` and `@Message` handlers. An unsupported combination stops
   startup. A value missing from a request is `null`.
-- Return `void` to acknowledge, `String` for a text response, `Response` for full control. Any other
+- `@Function("callback-id")` is a custom step of Workflow Builder (not in 0.4.0 or earlier). Its parameters
+  are the step's inputs by name, or a record with all of them; `@FunctionInput("name")` names one that does not
+  match. It returns the outputs as a record or a `Map`; `void` means that the application calls `complete` or `fail` on
+  the context later. An exception fails the step; Slack only gets the message of
+  a `FunctionFailedException`. It runs in the background. The manifest declares the function, with
+  `function_runtime: remote`, `org_deploy_enabled: true` and the bot event `function_executed`.
+- Otherwise return `void` to acknowledge, `String` for a text response, `Response` for full control. Any other
   type is acknowledged as JSON.
 - A parameter without an annotation is the request, the context or, in `@Event` and `@Message` handlers, the
   event itself, such as `AppMentionEvent`. In a `@ViewSubmission` handler, a record gets all inputs of the modal, and
@@ -59,6 +65,7 @@ in use. The rules an agent needs:
 
 - [Handlers](https://jwcarman.org/bolt-spring-boot/guides/handlers/index.md): each annotation's request and context types, return types, `SlackAppCustomizer`
 - [Parameters](https://jwcarman.org/bolt-spring-boot/guides/parameters/index.md): which parameter annotation works with which handler, and binding a modal's inputs
+- [Workflow steps](https://jwcarman.org/bolt-spring-boot/guides/workflow-steps/index.md): custom steps for Workflow Builder with `@Function`
 - [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/index.md): testing handlers as plain methods, and the application through Bolt with `bolt-spring-boot-test`
 
 ## Optional

@@ -20,6 +20,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +28,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
 import com.google.gson.JsonElement;
@@ -113,6 +115,38 @@ public final class MockSlack implements AutoCloseable {
   }
 
   /**
+   * Waits up to ten seconds until the application has called a method. A workflow function runs in
+   * the background, for example, and calls {@code functions.completeSuccess} at its end.
+   *
+   * @param method the method, such as {@code functions.completeSuccess}, or {@link #RESPONSE_URL}
+   * @return the first call to it since the test began
+   * @throws AssertionError if the application does not call it
+   */
+  public SlackApiCall awaitCall(String method) {
+    return awaitCall(method, Duration.ofSeconds(10));
+  }
+
+  SlackApiCall awaitCall(String method, Duration timeout) {
+    var deadline = System.nanoTime() + timeout.toNanos();
+    synchronized (calls) {
+      while (calls(method).isEmpty()) {
+        var left = TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime());
+        if (left <= 0) {
+          throw new AssertionError(
+              "The application did not call %s, only these: %s".formatted(method, calls()));
+        }
+        try {
+          calls.wait(left);
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          throw new AssertionError("Interrupted while waiting for a call to " + method, e);
+        }
+      }
+      return calls(method).getFirst();
+    }
+  }
+
+  /**
    * Sets what a method answers for the rest of the test. Without this, every method answers {@code
    * {"ok": true}}.
    *
@@ -163,7 +197,11 @@ public final class MockSlack implements AutoCloseable {
     try (exchange) {
       var method = exchange.getRequestURI().getPath().substring(1);
       var token = token(exchange);
-      calls.add(new SlackApiCall(method, token, parameters(exchange)));
+      var call = new SlackApiCall(method, token, parameters(exchange));
+      synchronized (calls) {
+        calls.add(call);
+        calls.notifyAll();
+      }
 
       var answer = answers.getOrDefault(method, defaultAnswer(exchange, method, token));
       var body = answer.getBytes(StandardCharsets.UTF_8);

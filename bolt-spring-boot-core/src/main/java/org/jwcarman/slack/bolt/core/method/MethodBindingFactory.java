@@ -16,7 +16,9 @@
 package org.jwcarman.slack.bolt.core.method;
 
 import java.lang.reflect.Method;
+import java.util.Map;
 import java.util.concurrent.CompletionStage;
+import java.util.concurrent.Executor;
 import java.util.concurrent.Future;
 
 import org.jwcarman.slack.bolt.core.parameter.ParameterBinding;
@@ -28,6 +30,7 @@ import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 import com.slack.api.bolt.response.Response;
 import com.slack.api.model.event.Event;
+import com.slack.api.model.event.FunctionExecutedEvent;
 
 /**
  * Factory that creates {@link MethodBinding} instances by delegating parameter resolution to a
@@ -93,6 +96,35 @@ public class MethodBindingFactory {
   public <E extends Event> MethodBinding<EventsApiPayload<E>, EventContext> createForEvent(
       Object bean, Method method, Class<E> eventType) {
     return create(bean, method, parameterBindingFactory.createEventBindings(method, eventType));
+  }
+
+  /**
+   * Creates a {@link MethodBinding} for a bean method that is a workflow function. It acknowledges
+   * the event at once, runs the method with the executor, and tells Slack how the step ended.
+   *
+   * @param bean the target bean instance
+   * @param method the handler method
+   * @param executor runs the method
+   * @return a method binding that can invoke the handler
+   * @throws IllegalArgumentException if a parameter cannot be bound, or the method returns
+   *     something other than a record, a {@code Map} or {@code void}
+   */
+  public MethodBinding<EventsApiPayload<FunctionExecutedEvent>, EventContext> createForFunction(
+      Object bean, Method method, Executor executor) {
+    var returnType = method.getReturnType();
+    var completesItself = Void.TYPE.equals(returnType);
+    if (!completesItself && !returnType.isRecord() && !Map.class.isAssignableFrom(returnType)) {
+      throw new IllegalArgumentException(
+          String.format(
+              "%s returns %s. A @Function returns its outputs as a record or a Map, or void to"
+                  + " complete the step itself.",
+              method, returnType.getSimpleName()));
+    }
+    var bindings = parameterBindingFactory.createFunctionBindings(method);
+    return new FunctionMethodBinding(
+        new HandlerMethod<>(bean, method, returnType, bindings),
+        completesItself ? null : new FunctionOutputs(returnType),
+        executor);
   }
 
   private static <R, C extends Context> MethodBinding<R, C> create(

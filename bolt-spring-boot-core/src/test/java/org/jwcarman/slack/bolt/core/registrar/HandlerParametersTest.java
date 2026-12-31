@@ -36,6 +36,7 @@ import org.jwcarman.slack.bolt.annotation.SlashCommand;
 import org.jwcarman.slack.bolt.annotation.ViewSubmission;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
 import org.jwcarman.slack.bolt.annotation.bind.ChannelId;
+import org.jwcarman.slack.bolt.annotation.bind.Form;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
 import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
@@ -56,6 +57,7 @@ import com.slack.api.bolt.context.builtin.ViewSubmissionContext;
 import com.slack.api.bolt.request.RequestHeaders;
 import com.slack.api.bolt.request.builtin.EventRequest;
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
+import com.slack.api.model.block.RichTextBlock;
 import com.slack.api.model.event.AppMentionEvent;
 import com.slack.api.model.event.MessageEvent;
 import com.slack.api.model.event.ReactionAddedEvent;
@@ -103,12 +105,12 @@ class HandlerParametersTest {
     }
   }
 
-  record Form(String title) {}
+  record Fields(String title) {}
 
   @SlackController
   static class BlockOfACommand {
     @SlashCommand("/form")
-    void command(@Block("form") Form form) {
+    void command(@Block("form") Fields form) {
       RECEIVED.add(form);
     }
   }
@@ -292,10 +294,30 @@ class HandlerParametersTest {
     }
 
     @Test
+    void can_be_rich_text() throws Exception {
+      app(RichTextOfAModal.class)
+          .run(
+              TestRequests.viewSubmission(
+                  """
+              {"type":"view_submission","user":{"id":"U1"},"view":{"callback_id":"note",
+              "state":{"values":{"note":{"x":{"type":"rich_text_input",
+              "rich_text_value":{"type":"rich_text","block_id":"b1","elements":[]}}}}}}}"""));
+
+      assertThat(RECEIVED).containsExactly("b1");
+    }
+
+    @Test
+    void stops_startup_for_a_form_that_is_no_record() {
+      assertThatThrownBy(() -> app(TextForm.class))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("A @Form parameter must be a record");
+    }
+
+    @Test
     void stops_startup_when_it_can_be_anything() {
       assertThatThrownBy(() -> app(ObjectOfAModal.class))
           .isInstanceOf(IllegalArgumentException.class)
-          .hasMessageContaining("a record of the modal's inputs");
+          .hasMessageContaining("a record of the inputs");
     }
 
     @Test
@@ -355,6 +377,22 @@ class HandlerParametersTest {
       assertThatThrownBy(() -> app(AnotherEvent.class))
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("EventsApiPayload, EventContext, AppMentionEvent");
+    }
+  }
+
+  @SlackController
+  static class RichTextOfAModal {
+    @ViewSubmission("note")
+    void note(RichTextBlock note) {
+      RECEIVED.add(note.getBlockId());
+    }
+  }
+
+  @SlackController
+  static class TextForm {
+    @ViewSubmission("form")
+    void form(@Form String form) {
+      RECEIVED.add(form);
     }
   }
 
@@ -443,7 +481,8 @@ class HandlerParametersTest {
       new AnnotationDrivenAppCustomizer(
               context,
               new MethodBindingFactory(
-                  new ParameterBindingFactory(DefaultConversionService.getSharedInstance())))
+                  new ParameterBindingFactory(DefaultConversionService.getSharedInstance())),
+              Runnable::run)
           .customize(app);
     }
     return app;

@@ -27,6 +27,7 @@ import java.time.LocalTime;
 
 import org.jwcarman.slack.bolt.annotation.BlockAction;
 import org.jwcarman.slack.bolt.annotation.Event;
+import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.GlobalShortcut;
 import org.jwcarman.slack.bolt.annotation.Message;
 import org.jwcarman.slack.bolt.annotation.MessageShortcut;
@@ -65,6 +66,10 @@ class SmokeHandlers {
   record Status(String state, Detail detail) {}
 
   record Detail(int open) {}
+
+  record Order(String item, Priority priority) {}
+
+  record Receipt(String orderId, Priority priority) {}
 
   @SlashCommand("/where")
   String where(@TeamId String team) {
@@ -123,6 +128,11 @@ class SmokeHandlers {
         context,
         "%s is %s, due %s from %s to %s"
             .formatted(ticket.title(), ticket.priority(), ticket.due(), hours.from(), hours.to()));
+  }
+
+  @Function("place-order")
+  Receipt placeOrder(Order order, @TeamId String team) {
+    return new Receipt(team + "-" + order.item(), order.priority());
   }
 
   @Message("ping .*")

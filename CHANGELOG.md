@@ -13,9 +13,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   `@Form` still works, and is no longer needed
 - `@Event` and `@Message` handlers can take the event itself, such as `AppMentionEvent`, instead of
   the `EventsApiPayload` around it
-
 - Handlers for the IDs that match a pattern: `@BlockAction(pattern = "approve-.*")`, and the same for every
   other annotation with a command, action ID or callback ID. A handler for the exact ID goes first
+- `@Function`: custom steps for Slack's Workflow Builder. The method's parameters are the step's inputs, and the
+  record or `Map` it returns has the outputs. See
+  [Workflow steps](https://jwcarman.org/bolt-spring-boot/guides/workflow-steps/)
+- `bolt-spring-boot-test`: `SlackSender.runFunction` runs such a step, and `MockSlack.awaitCall` waits for a call that the
+  application makes in the background
 
 ### Changed
 

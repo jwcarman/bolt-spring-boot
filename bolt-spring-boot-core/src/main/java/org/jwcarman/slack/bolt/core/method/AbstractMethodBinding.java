@@ -19,10 +19,6 @@ import java.io.IOException;
 import java.lang.reflect.Method;
 
 import org.jwcarman.slack.bolt.core.parameter.ParameterBinding;
-import org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactory;
-import org.jwcarman.slack.bolt.core.reflect.Methods;
-import org.springframework.aop.support.AopUtils;
-import org.springframework.util.ReflectionUtils;
 
 import com.slack.api.bolt.context.Context;
 import com.slack.api.bolt.response.Response;
@@ -38,10 +34,7 @@ import com.slack.api.methods.SlackApiException;
 public abstract class AbstractMethodBinding<T, R, C extends Context>
     implements MethodBinding<R, C> {
 
-  private final Object target;
-  private final Method method;
-  private final Class<T> returnType;
-  private final ParameterBinding[] parameterBindings;
+  private final HandlerMethod<T> handler;
 
   AbstractMethodBinding(
       Object target, Method method, Class<T> returnType, ParameterBinding[] parameterBindings) {
@@ -49,19 +42,12 @@ public abstract class AbstractMethodBinding<T, R, C extends Context>
       throw new IllegalArgumentException(
           String.format("Method %s does not return expected type %s", method, returnType));
     }
-    this.target = target;
-    // The method was found on the controller's class. A proxy may offer it through an interface.
-    this.method = AopUtils.selectInvocableMethod(method, target.getClass());
-    ReflectionUtils.makeAccessible(this.method);
-    this.returnType = returnType;
-    this.parameterBindings = parameterBindings;
+    this.handler = new HandlerMethod<>(target, method, returnType, parameterBindings);
   }
 
   @Override
   public Response invoke(R request, C ctx) throws IOException, SlackApiException {
-    var parameters = ParameterBindingFactory.resolve(parameterBindings, request, ctx);
-    var returnValue = Methods.invoke(returnType, target, method, parameters);
-    return toResponse(ctx, returnValue);
+    return toResponse(ctx, handler.call(request, ctx));
   }
 
   /**

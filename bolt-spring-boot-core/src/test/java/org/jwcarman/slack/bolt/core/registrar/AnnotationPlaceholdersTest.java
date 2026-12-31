@@ -209,7 +209,7 @@ class AnnotationPlaceholdersTest {
           new MethodBindingFactory(
               new ParameterBindingFactory(DefaultConversionService.getSharedInstance()));
       var app = new RecordingApp();
-      new AnnotationDrivenAppCustomizer(context, bindings).customize(app);
+      new AnnotationDrivenAppCustomizer(context, bindings, Runnable::run).customize(app);
       return app;
     }
   }

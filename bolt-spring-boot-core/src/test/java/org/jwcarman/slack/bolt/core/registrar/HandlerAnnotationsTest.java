@@ -254,7 +254,8 @@ class HandlerAnnotationsTest {
       new AnnotationDrivenAppCustomizer(
               context,
               new MethodBindingFactory(
-                  new ParameterBindingFactory(DefaultConversionService.getSharedInstance())))
+                  new ParameterBindingFactory(DefaultConversionService.getSharedInstance())),
+              Runnable::run)
           .customize(app);
     }
 

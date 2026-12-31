@@ -26,9 +26,11 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.context.SmartLifecycle;
 import org.springframework.core.env.Environment;
 
 /** Requests over HTTP to an application that runs under a context path. */
@@ -53,6 +55,16 @@ class SlackServletsIT {
   static class Application {}
 
   @Autowired private Environment environment;
+
+  @Test
+  void functions_stop_between_the_last_request_and_the_web_server(
+      @Autowired SlackFunctions functions,
+      @Autowired @Qualifier("webServerGracefulShutdown") SmartLifecycle lastRequest,
+      @Autowired @Qualifier("webServerStartStop") SmartLifecycle webServer) {
+    assertThat(functions.getPhase())
+        .isLessThan(lastRequest.getPhase())
+        .isGreaterThan(webServer.getPhase());
+  }
 
   @Test
   void the_install_page_links_to_Slack() throws Exception {

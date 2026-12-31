@@ -97,6 +97,7 @@ when the application acknowledged the request, and 504 when it did not within th
 | `globalShortcut("callback-id")` | `@GlobalShortcut` |
 | `messageShortcut("callback-id", "text")` | `@MessageShortcut` |
 | `submitView("callback-id", values)` | `@ViewSubmission` |
+| `runFunction("callback-id", inputs, "output")` | `@Function` |
 | `interaction(json)` | every other interaction, such as `@ViewClosed` |
 
 `submitView` takes what Slack sends: the inputs by block ID, and in each block by action ID. It rejects
@@ -116,6 +117,9 @@ return a sender for another one, and `inEnterprise` one for an organization-wide
 `MockSlack` answers every Web API method with `{"ok": true}` and records the call. Replies to a
 request's response URL, as `context.respond(...)` sends, are recorded as `MockSlack.RESPONSE_URL`.
 Calls and answers are forgotten before each test.
+
+When the application works in the background, as `@Function` handlers do, `slack.awaitCall("chat.postMessage")` waits up to ten
+seconds for a call and returns it.
 
 To see how a handler copes with an error, set the answer:
 

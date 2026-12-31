@@ -112,6 +112,7 @@ nav:
       - Getting Started: guides/getting-started.md
       - Handlers: guides/handlers.md
       - Parameters: guides/parameters.md
+      - Workflow Steps: guides/workflow-steps.md
       - Configuration: guides/configuration.md
       - Deployment: guides/deployment.md
       - Testing: guides/testing.md

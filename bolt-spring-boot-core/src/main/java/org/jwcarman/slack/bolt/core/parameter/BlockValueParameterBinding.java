@@ -15,6 +15,7 @@
  */
 package org.jwcarman.slack.bolt.core.parameter;
 
+import org.jwcarman.slack.bolt.core.reflect.SlackName;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.convert.ConversionService;
 
@@ -24,7 +25,7 @@ import org.springframework.core.convert.ConversionService;
  */
 public final class BlockValueParameterBinding implements ParameterBinding {
 
-  private final InputName blockName;
+  private final SlackName blockName;
   private final InputField field;
 
   /**
@@ -45,7 +46,7 @@ public final class BlockValueParameterBinding implements ParameterBinding {
                   + " String to, and %s is neither.",
               parameter.getMethod(), type.getName()));
     }
-    this.blockName = InputName.of(blockName);
+    this.blockName = SlackName.of(blockName);
     this.field = InputField.of(blockName, parameter, conversionService);
   }
 

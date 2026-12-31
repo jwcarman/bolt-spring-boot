@@ -31,6 +31,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.slack.bolt.annotation.bind.ActionId;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
 import org.jwcarman.slack.bolt.core.TestRequests;
+import org.jwcarman.slack.bolt.core.reflect.SlackName;
 import org.springframework.core.convert.support.DefaultConversionService;
 
 import com.slack.api.model.File;
@@ -327,7 +328,7 @@ class BlockParameterBindingTest {
   @Test
   void resolve_name_returns_empty_when_no_match() {
     // Directly test the static method
-    var result = InputName.of("myField").findIn(Set.of("unrelated"));
+    var result = SlackName.of("myField").findIn(Set.of("unrelated"));
     assertThat(result).isEmpty();
   }
 

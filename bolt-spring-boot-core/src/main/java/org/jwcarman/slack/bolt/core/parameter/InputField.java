@@ -15,11 +15,7 @@
  */
 package org.jwcarman.slack.bolt.core.parameter;
 
-import java.lang.annotation.Annotation;
 import java.lang.reflect.RecordComponent;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -27,12 +23,9 @@ import java.util.Set;
 
 import org.jwcarman.slack.bolt.annotation.bind.ActionId;
 import org.jwcarman.slack.bolt.annotation.bind.Block;
-import org.jwcarman.slack.bolt.core.reflect.Types;
+import org.jwcarman.slack.bolt.core.reflect.SlackName;
 import org.springframework.core.MethodParameter;
-import org.springframework.core.ResolvableType;
 import org.springframework.core.convert.ConversionService;
-import org.springframework.core.convert.TypeDescriptor;
-import org.springframework.util.ClassUtils;
 
 import com.slack.api.model.block.RichTextBlock;
 import com.slack.api.model.view.ViewState;
@@ -45,17 +38,7 @@ import com.slack.api.model.view.ViewState;
  * @param blockName the block that {@link Block} names, or {@code null} without one
  * @param actionId the value of {@link ActionId}, or {@code null}
  */
-record InputField(
-    InputName name,
-    InputName blockName,
-    String actionId,
-    Class<?> targetType,
-    TypeDescriptor targetDescriptor,
-    ConversionService conversionService) {
-
-  /** Slack's own types, and those that need no conversion service. */
-  private static final Set<Class<?>> KNOWN_TYPES =
-      Set.of(LocalDate.class, LocalTime.class, Instant.class, RichTextBlock.class);
+record InputField(SlackName name, SlackName blockName, String actionId, InputType type) {
 
   /** The components of the record that a parameter with the annotation asks for. */
   static List<InputField> of(
@@ -75,41 +58,22 @@ record InputField(
     var block = component.getAnnotation(Block.class);
     var action = component.getAnnotation(ActionId.class);
     return new InputField(
-        InputName.of(component.getName()),
-        block == null ? null : InputName.of(blockName(block, component.getName())),
+        SlackName.of(component.getName()),
+        block == null ? null : SlackName.of(blockName(block, component.getName())),
         action == null ? null : action.value(),
-        component.getType(),
-        descriptor(
-            ResolvableType.forType(component.getGenericType()),
-            component.getType(),
-            component.getAnnotations()),
-        conversionService);
+        InputType.of(component, conversionService));
   }
 
   /** Whether an input's value can become this type. */
   static boolean canBecome(Class<?> type, ConversionService conversionService) {
-    return KNOWN_TYPES.contains(type) || conversionService.canConvert(String.class, type);
+    return RichTextBlock.class.equals(type) || InputType.acceptsText(type, conversionService);
   }
 
   /** A parameter that a single input fills. */
   static InputField of(
       String name, MethodParameter parameter, ConversionService conversionService) {
     return new InputField(
-        InputName.of(name),
-        null,
-        null,
-        parameter.getParameterType(),
-        descriptor(
-            ResolvableType.forMethodParameter(parameter),
-            parameter.getParameterType(),
-            parameter.getParameterAnnotations()),
-        conversionService);
-  }
-
-  /** Naming the element type of a List makes the conversion service convert the elements too. */
-  private static TypeDescriptor descriptor(
-      ResolvableType type, Class<?> rawType, Annotation[] annotations) {
-    return new TypeDescriptor(type, ClassUtils.resolvePrimitiveIfNecessary(rawType), annotations);
+        SlackName.of(name), null, null, InputType.of(parameter, conversionService));
   }
 
   /** The block that the annotation on a component with this name means. */
@@ -126,13 +90,7 @@ record InputField(
 
   /** What the user entered, as the component's type. */
   Object read(ViewState.Value value) {
-    return convert(extractValue(value));
-  }
-
-  private Object convert(Object rawValue) {
-    var converted =
-        conversionService.convert(rawValue, TypeDescriptor.forObject(rawValue), targetDescriptor);
-    return converted == null ? Types.nullValue(targetType) : converted;
+    return type.convert(extractValue(value));
   }
 
   /** Reads what the user entered: {@code null} or an empty list when they left the input empty. */
@@ -140,9 +98,9 @@ record InputField(
     return switch (value.getType()) {
       case "plain_text_input", "url_text_input", "email_text_input", "number_input" ->
           value.getValue();
-      case "datepicker" -> date(value.getSelectedDate());
-      case "timepicker" -> time(value.getSelectedTime());
-      case "datetimepicker" -> dateTime(value.getSelectedDateTime());
+      case "datepicker" -> type.date(value.getSelectedDate());
+      case "timepicker" -> type.time(value.getSelectedTime());
+      case "datetimepicker" -> type.dateTime(value.getSelectedDateTime());
       case "static_select", "external_select", "radio_buttons" ->
           Optional.ofNullable(value.getSelectedOption())
               .map(ViewState.SelectedOption::getValue)
@@ -161,23 +119,6 @@ record InputField(
       case "file_input" -> orEmpty(value.getFiles());
       default -> throw new IllegalArgumentException("Unknown input type: " + value.getType());
     };
-  }
-
-  // Slack's dates and times are always ISO. A conversion service may expect the locale's format.
-
-  private Object date(String date) {
-    return date != null && LocalDate.class.equals(targetType) ? LocalDate.parse(date) : date;
-  }
-
-  private Object time(String time) {
-    return time != null && LocalTime.class.equals(targetType) ? LocalTime.parse(time) : time;
-  }
-
-  /** Slack sends seconds, where Spring's own conversion to an {@link Instant} takes millis. */
-  private Object dateTime(Integer seconds) {
-    return seconds != null && Instant.class.equals(targetType)
-        ? Instant.ofEpochSecond(seconds)
-        : seconds;
   }
 
   private static <T> List<T> orEmpty(List<T> values) {

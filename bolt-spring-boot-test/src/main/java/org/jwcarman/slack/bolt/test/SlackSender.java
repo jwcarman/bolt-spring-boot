@@ -15,6 +15,8 @@
  */
 package org.jwcarman.slack.bolt.test;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Set;
 
 import org.jwcarman.slack.bolt.test.SlackTransport.RequestType;
@@ -50,6 +52,9 @@ public final class SlackSender {
 
   /** The trigger ID of every request that has one. */
   public static final String TRIGGER_ID = "trigger-1";
+
+  /** The ID of every run of a workflow function, which completes or fails it. */
+  public static final String FUNCTION_EXECUTION_ID = "Fx1";
 
   private static final String CALLBACK_ID = "callback_id";
   private static final String CHANNEL = "channel";
@@ -190,6 +195,43 @@ public final class SlackSender {
    */
   public SlackReply mention(String text) {
     return event(textEvent("app_mention", text));
+  }
+
+  /**
+   * Runs a workflow function, as a step of a workflow does. The reply only acknowledges that: the
+   * function runs in the background. {@link MockSlack#awaitCall} waits for it to call {@code
+   * functions.completeSuccess} or {@code functions.completeError}.
+   *
+   * @param callbackId the function's callback ID
+   * @param inputs the inputs by name, such as <code>{"title": "Printer", "priority": 2}</code>
+   * @param outputNames the names of the outputs, as the app's manifest declares them
+   * @return the application's reply
+   */
+  public SlackReply runFunction(String callbackId, String inputs, String... outputNames) {
+    var values = object(inputs);
+    var function = id("Fn1");
+    function.addProperty(CALLBACK_ID, callbackId);
+    function.addProperty(TYPE, "app");
+    function.add("input_parameters", parameters(values.keySet()));
+    function.add("output_parameters", parameters(List.of(outputNames)));
+    var event = payload("function_executed");
+    event.add("function", function);
+    event.add("inputs", values);
+    event.addProperty("function_execution_id", FUNCTION_EXECUTION_ID);
+    event.addProperty("workflow_execution_id", "Wx1");
+    event.addProperty("event_ts", TIMESTAMP);
+    event.addProperty("bot_access_token", "xwfp-1");
+    return event(event);
+  }
+
+  private static JsonArray parameters(Collection<String> names) {
+    var parameters = new JsonArray();
+    for (var name : names) {
+      var parameter = new JsonObject();
+      parameter.addProperty("name", name);
+      parameters.add(parameter);
+    }
+    return parameters;
   }
 
   /**

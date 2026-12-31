@@ -20,6 +20,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.jwcarman.slack.bolt.core.reflect.SlackName;
+
 import com.slack.api.bolt.request.builtin.ViewSubmissionRequest;
 import com.slack.api.model.view.ViewState;
 
@@ -37,7 +39,7 @@ final class SubmittedInputs {
   }
 
   /** The inputs of the block with this name, by action ID. */
-  static Map<String, ViewState.Value> ofBlock(InputName blockName, Object request) {
+  static Map<String, ViewState.Value> ofBlock(SlackName blockName, Object request) {
     var blocks = of(request);
     return blockName
         .findIn(blocks.keySet())

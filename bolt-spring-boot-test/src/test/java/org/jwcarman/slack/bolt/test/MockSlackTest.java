@@ -16,6 +16,7 @@
 package org.jwcarman.slack.bolt.test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.awaitility.Awaitility.await;
 
 import java.net.URI;
@@ -23,7 +24,10 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.WebSocket;
+import java.time.Duration;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -73,6 +77,34 @@ class MockSlackTest {
       socket.abort();
     }
     await().untilAsserted(() -> assertThat(slack.isConnected()).isFalse());
+  }
+
+  @Test
+  void waits_for_a_call() throws Exception {
+    var waiting = CompletableFuture.supplyAsync(() -> slack.awaitCall("api.test"));
+
+    call("chat.update", "xoxb-1", "text/plain", "");
+    call("api.test", "xoxb-1", "text/plain", "");
+
+    assertThat(waiting.get(10, TimeUnit.SECONDS).method()).isEqualTo("api.test");
+  }
+
+  @Test
+  void names_the_other_calls_when_the_one_it_waits_for_does_not_come() throws Exception {
+    call("chat.update", "xoxb-1", "text/plain", "");
+    var timeout = Duration.ofMillis(1);
+
+    assertThatThrownBy(() -> slack.awaitCall("api.test", timeout))
+        .isInstanceOf(AssertionError.class)
+        .hasMessageContainingAll("did not call api.test", "chat.update");
+  }
+
+  @Test
+  void stops_waiting_when_interrupted() {
+    Thread.currentThread().interrupt();
+
+    assertThatThrownBy(() -> slack.awaitCall("api.test")).hasMessageContaining("Interrupted");
+    assertThat(Thread.interrupted()).isTrue();
   }
 
   @Test
