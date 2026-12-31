@@ -44,6 +44,7 @@ import org.springframework.test.context.TestPropertySource;
       "slack.oauth.install-path=/custom/install",
       "slack.oauth.redirect-uri-path=/custom/redirect",
       "slack.bot-token=xoxb-test-token",
+      "slack.app-token=xapp-test-token",
       "slack.oauth.completion-url=https://example.com/done",
       "slack.oauth.cancellation-url=https://example.com/cancel"
     })
@@ -65,6 +66,7 @@ class SlackPropertiesTest {
     assertThat(properties.oauth().installPath()).isEqualTo("/custom/install");
     assertThat(properties.oauth().redirectUriPath()).isEqualTo("/custom/redirect");
     assertThat(properties.oauth().completionUrl()).isEqualTo("https://example.com/done");
+    assertThat(properties.appToken()).isEqualTo("xapp-test-token");
     assertThat(properties.botToken()).isEqualTo("xoxb-test-token");
     assertThat(properties.oauth().cancellationUrl()).isEqualTo("https://example.com/cancel");
   }

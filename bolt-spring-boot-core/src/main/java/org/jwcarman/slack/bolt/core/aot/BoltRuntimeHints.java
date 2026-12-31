@@ -42,6 +42,8 @@ final class BoltRuntimeHints implements RuntimeHintsRegistrar {
           "com.slack.api.bolt.model",
           // has a private class for the envelope of an event
           "com.slack.api.bolt.util",
+          // has the envelope of a request in Socket Mode
+          "com.slack.api.bolt.jakarta_socket_mode.request",
           "com.slack.api.webhook",
           "com.slack.api.audit.response",
           "com.slack.api.scim.model",

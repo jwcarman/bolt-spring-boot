@@ -75,7 +75,13 @@
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.slack</groupId>
-            <artifactId>bolt-spring-boot-starter</artifactId>
+            <artifactId>bolt-http-spring-boot-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <!-- One image uses HTTP or Socket Mode, depending on whether it gets an app token. -->
+        <dependency>
+            <groupId>org.jwcarman.slack</groupId>
+            <artifactId>bolt-socket-spring-boot-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
@@ -126,7 +132,7 @@
                 <configuration>
                     <classesDirectory>${project.build.outputDirectory}</classesDirectory>
                     <excludes>
-                        <exclude>**/NativeSmokeIT.java</exclude>
+                        <exclude>**/NativeSmokeIT*</exclude>
                     </excludes>
                     <systemPropertyVariables>
                         <smoke.image>${smoke.image}</smoke.image>
@@ -153,7 +159,7 @@
         <!-- Builds the image with Spring Boot's buildpacks and tests it:
 
              ./mvnw -Pnative verify -pl bolt-spring-boot-native-smoke -am \
-               -Dit.test=NativeSmokeIT -Dfailsafe.failIfNoSpecifiedTests=false -->
+               -Dit.test='NativeSmokeIT*' -Dfailsafe.failIfNoSpecifiedTests=false -->
         <profile>
             <id>native</id>
             <build>

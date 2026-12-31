@@ -13,7 +13,7 @@
     "docs/overrides"
   ],
   "rules": [
-    "Add org.jwcarman.slack:bolt-spring-boot-starter and set slack.signing-secret plus either slack.bot-token (one workspace) or slack.client-id and slack.client-secret (OAuth). Never define an App bean or register Bolt servlets yourself.",
+    "For HTTP add org.jwcarman.slack:bolt-http-spring-boot-starter and set slack.signing-secret; for Socket Mode add org.jwcarman.slack:bolt-socket-spring-boot-starter and set slack.app-token, without a web server or signing secret. Also set either slack.bot-token (one workspace) or slack.client-id and slack.client-secret (OAuth). Never define an App bean register Bolt servlets or start a SocketModeApp yourself.",
     "Put handlers on @SlackController classes and annotate each method with one handler annotation, such as @SlashCommand(\"/hello\"). To reach the App itself, declare a SlackAppCustomizer bean.",
     "@UserId, @UserName, @TeamId, @ChannelId, @TriggerId and @ResponseUrl do not work in @Event or @Message handlers and throw when called; take EventsApiPayload<E> there and read the event.",
     "Return void to acknowledge, String for a text response, Response for full control; any other type is acknowledged as JSON.",

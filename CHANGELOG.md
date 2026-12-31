@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
+- [Socket Mode](https://docs.slack.dev/apis/events-api/using-socket-mode): with
+  `bolt-socket-spring-boot-starter` and `slack.app-token`, the application connects to Slack, and needs
+  no web server, public URL or signing secret. It also works in a native image, and in tests with
+  `@AutoConfigureMockSlack`
 - `${...}` property placeholders in the values of the handler annotations, such as
   `@SlashCommand("${myapp.commands.hello:/hello}")`
 - Documentation site at <https://jwcarman.org/bolt-spring-boot/>, with the API docs of each release
@@ -27,12 +31,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   organization-wide installation, and a `MockSlack`, which records the calls to the Web API
 - Applications can be compiled to GraalVM native images: the library brings the hints for handlers and
   for Bolt's own classes
-- An example app for OAuth, next to the one for a single workspace in `bolt-spring-boot-examples`
+- Example apps for OAuth and for Socket Mode, next to the one for a single workspace in
+  `bolt-spring-boot-examples`
 - A deployment guide: Spring Security, context paths, storing installations and native images
 
 ### Changed
 
 - **Breaking:** requires Java 25
+- **Breaking:** `bolt-spring-boot-starter` is now `bolt-http-spring-boot-starter`. Change the artifact ID
+  in your build
+- **Breaking:** `bolt-spring-boot-autoconfigure` no longer brings in the web starter and Bolt's
+  servlets. The HTTP starter does
 - **Breaking:** the properties of the OAuth installation are grouped under `slack.oauth`. The
   application's credentials, `slack.client-id` and `slack.client-secret` included, keep their names.
 

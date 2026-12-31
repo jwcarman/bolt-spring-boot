@@ -56,9 +56,20 @@
             <groupId>com.slack.api</groupId>
             <artifactId>bolt</artifactId>
         </dependency>
+        <!-- What each starter brings: a web server for HTTP, or the client for Socket Mode. -->
         <dependency>
             <groupId>com.slack.api</groupId>
             <artifactId>bolt-jakarta-servlet</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>com.slack.api</groupId>
+            <artifactId>bolt-jakarta-socket-mode</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>com.slack.api</groupId>
+            <artifactId>slack-api-client</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -71,6 +82,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>

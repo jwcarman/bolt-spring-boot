@@ -14,8 +14,9 @@
 # limitations under the License.
 
 # Builds a native image of bolt-spring-boot-native-smoke with Spring Boot's buildpacks, as an
-# application would, and runs the scenarios against it that the normal build runs on the JVM. It
-# fails when a native image lacks a hint. Weekly too, because the buildpacks move on their own.
+# application would, and runs the scenarios against it that the normal build runs on the JVM,
+# over HTTP and through Socket Mode. It fails when a native image lacks a hint. Weekly too, because
+# the buildpacks move on their own.
 name: Native
 
 on:
@@ -84,7 +85,7 @@ jobs:
         run: >-
           ./mvnw -B -Pnative verify
           -pl bolt-spring-boot-native-smoke -am
-          -Dit.test=NativeSmokeIT
+          -Dit.test='NativeSmokeIT*'
           -Dfailsafe.failIfNoSpecifiedTests=false
 
       - name: Upload the test reports

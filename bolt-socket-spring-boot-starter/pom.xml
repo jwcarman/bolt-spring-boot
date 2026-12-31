@@ -27,12 +27,12 @@
         <version>0.4.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>bolt-spring-boot-starter</artifactId>
-    <name>Bolt Spring Boot - Starter</name>
-    <description>Spring Boot starter for the Slack Bolt Java SDK</description>
+    <artifactId>bolt-socket-spring-boot-starter</artifactId>
+    <name>Bolt Spring Boot - Socket Mode Starter</name>
+    <description>Spring Boot starter for Slack apps that use Socket Mode</description>
 
     <properties>
-        <automatic.module.name>org.jwcarman.slack.bolt.starter</automatic.module.name>
+        <automatic.module.name>org.jwcarman.slack.bolt.starter.socket</automatic.module.name>
     </properties>
 
     <dependencies>
@@ -42,11 +42,16 @@
         </dependency>
         <dependency>
             <groupId>com.slack.api</groupId>
-            <artifactId>bolt-jakarta-servlet</artifactId>
+            <artifactId>bolt-jakarta-socket-mode</artifactId>
+        </dependency>
+        <!-- The WebSocket client that Bolt uses, and expects the application to bring. -->
+        <dependency>
+            <groupId>org.glassfish.tyrus.bundles</groupId>
+            <artifactId>tyrus-standalone-client</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter</artifactId>
         </dependency>
     </dependencies>
 
@@ -63,8 +68,9 @@
                         <configuration>
                             <ignoredUnusedDeclaredDependencies combine.children="append">
                                 <ignoredUnusedDeclaredDependency>org.jwcarman.slack:bolt-spring-boot-autoconfigure</ignoredUnusedDeclaredDependency>
-                                <ignoredUnusedDeclaredDependency>com.slack.api:bolt-jakarta-servlet</ignoredUnusedDeclaredDependency>
-                                <ignoredUnusedDeclaredDependency>org.springframework.boot:spring-boot-starter-web</ignoredUnusedDeclaredDependency>
+                                <ignoredUnusedDeclaredDependency>com.slack.api:bolt-jakarta-socket-mode</ignoredUnusedDeclaredDependency>
+                                <ignoredUnusedDeclaredDependency>org.glassfish.tyrus.bundles:tyrus-standalone-client</ignoredUnusedDeclaredDependency>
+                                <ignoredUnusedDeclaredDependency>org.springframework.boot:spring-boot-starter</ignoredUnusedDeclaredDependency>
                             </ignoredUnusedDeclaredDependencies>
                         </configuration>
                     </execution>

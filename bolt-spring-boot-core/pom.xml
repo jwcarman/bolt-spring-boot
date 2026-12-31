@@ -81,6 +81,16 @@
             <artifactId>slf4j-api</artifactId>
         </dependency>
         <dependency>
+            <groupId>com.slack.api</groupId>
+            <artifactId>bolt-jakarta-socket-mode</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.tyrus.bundles</groupId>
+            <artifactId>tyrus-standalone-client</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-test</artifactId>
             <scope>test</scope>
@@ -110,7 +120,7 @@
     <build>
         <plugins>
             <!-- ApplicationContext extends types of spring-beans, so the code does not compile without
-                 it, but only the tests use it directly. -->
+                 it, but only the tests use it directly. The Socket Mode client is only used by name. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
@@ -118,6 +128,10 @@
                     <execution>
                         <id>analyze-dependencies</id>
                         <configuration>
+                            <ignoredUnusedDeclaredDependencies combine.children="append">
+                                <ignoredUnusedDeclaredDependency>com.slack.api:bolt-jakarta-socket-mode</ignoredUnusedDeclaredDependency>
+                                <ignoredUnusedDeclaredDependency>org.glassfish.tyrus.bundles:tyrus-standalone-client</ignoredUnusedDeclaredDependency>
+                            </ignoredUnusedDeclaredDependencies>
                             <ignoredNonTestScopedDependencies combine.children="append">
                                 <ignoredNonTestScopedDependency>org.springframework:spring-beans</ignoredNonTestScopedDependency>
                             </ignoredNonTestScopedDependencies>

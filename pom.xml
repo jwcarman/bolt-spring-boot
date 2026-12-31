@@ -51,7 +51,8 @@
         <module>bolt-spring-boot-core</module>
         <module>bolt-spring-boot-jdbc</module>
         <module>bolt-spring-boot-autoconfigure</module>
-        <module>bolt-spring-boot-starter</module>
+        <module>bolt-http-spring-boot-starter</module>
+        <module>bolt-socket-spring-boot-starter</module>
         <module>bolt-spring-boot-test</module>
         <module>bolt-spring-boot-examples</module>
         <module>bolt-spring-boot-native-smoke</module>
@@ -64,6 +65,9 @@
         <!-- Dependency Versions -->
         <spring-boot.version>4.2.1</spring-boot.version>
         <slack-sdk.version>1.61.0</slack-sdk.version>
+        <!-- The version bolt-jakarta-socket-mode is built with -->
+        <tyrus.version>2.2.0</tyrus.version>
+        <java-websocket.version>1.6.1</java-websocket.version>
         <bulla.version>0.3.3</bulla.version>
         <junit-bom.version>6.1.3</junit-bom.version>
 
@@ -111,6 +115,21 @@
                 <groupId>com.slack.api</groupId>
                 <artifactId>bolt-jakarta-servlet</artifactId>
                 <version>${slack-sdk.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.slack.api</groupId>
+                <artifactId>bolt-jakarta-socket-mode</artifactId>
+                <version>${slack-sdk.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.tyrus.bundles</groupId>
+                <artifactId>tyrus-standalone-client</artifactId>
+                <version>${tyrus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.java-websocket</groupId>
+                <artifactId>Java-WebSocket</artifactId>
+                <version>${java-websocket.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.slack.api</groupId>

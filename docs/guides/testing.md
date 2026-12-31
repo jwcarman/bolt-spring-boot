@@ -40,7 +40,7 @@ calls to Slack, without a Slack workspace:
 </dependency>
 ```
 
-Put `@AutoConfigureMockSlack` on a `@SpringBootTest` with a running server, and give the application a
+Put `@AutoConfigureMockSlack` on a `@SpringBootTest`. Over HTTP it needs a running server, and give the application a
 signing secret and a bot token. Any values will do:
 
 ```java
@@ -71,10 +71,21 @@ class ExampleAppIT {
 }
 ```
 
+For an application in Socket Mode, set `slack.app-token` to any value instead of the signing secret. It
+connects to the mock, and the test needs no server:
+
+```java
+@AutoConfigureMockSlack
+@SpringBootTest(
+    webEnvironment = WebEnvironment.NONE,
+    properties = {"slack.app-token=xapp-test", "slack.bot-token=xoxb-test"})
+```
+
 ### Sending requests
 
-`SlackSender` sends what Slack would, signed with the application's own signing secret, and returns the
-status and body of the application's reply.
+`SlackSender` sends what Slack would, and returns the status and body of the application's reply. Over
+HTTP it signs the request with the application's own signing secret. Socket Mode has no status: it is 200
+when the application acknowledged the request, and 504 when it did not within three seconds.
 
 | Method | Reaches |
 |---|---|
@@ -115,7 +126,8 @@ no team ID and the token `xoxb-E1`, and send with `sender.inEnterprise("E1")`. S
 then: a click, for example, has no `team`. The sender follows what Slack sent to an app installed in a
 real organization.
 
-Both examples have such a test:
+The examples have such tests:
+[Socket Mode](https://github.com/jwcarman/bolt-spring-boot/blob/main/bolt-spring-boot-examples/socket-mode/src/test/java/org/jwcarman/slack/example/socket/SocketModeExampleAppIT.java),
 [single-team](https://github.com/jwcarman/bolt-spring-boot/blob/main/bolt-spring-boot-examples/single-team/src/test/java/org/jwcarman/slack/example/ExampleAppIT.java)
 and
 [OAuth](https://github.com/jwcarman/bolt-spring-boot/blob/main/bolt-spring-boot-examples/oauth/src/test/java/org/jwcarman/slack/example/oauth/OAuthExampleAppIT.java).

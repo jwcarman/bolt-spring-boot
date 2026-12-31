@@ -29,7 +29,7 @@
 
     <artifactId>bolt-spring-boot-example-oauth</artifactId>
     <name>Bolt Spring Boot - OAuth Example</name>
-    <description>Example Slack app that many workspaces can install</description>
+    <description>Example Slack app that many workspaces can install, over HTTP</description>
 
     <dependencyManagement>
         <dependencies>
@@ -56,7 +56,7 @@
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.slack</groupId>
-            <artifactId>bolt-spring-boot-starter</artifactId>
+            <artifactId>bolt-http-spring-boot-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>

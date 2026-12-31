@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.regex.Pattern;
@@ -34,7 +35,8 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 /**
- * Stands in for Slack's Web API. It accepts every call the application makes and remembers it.
+ * Stands in for Slack's Web API. It accepts every call the application makes and remembers it. An
+ * application in Socket Mode connects to it as well.
  *
  * <p>Bolt asks Slack which workspace a bot token belongs to before it runs a handler. Here, the
  * token {@code xoxb-T2} belongs to the workspace {@code T2}, the token {@code xoxb-E2} to the whole
@@ -46,12 +48,15 @@ public final class MockSlack implements AutoCloseable {
   public static final String RESPONSE_URL = "response_url";
 
   private static final String AUTH_TEST = "auth.test";
+  private static final String CONNECTIONS_OPEN = "apps.connections.open";
+  private static final Set<String> BOLTS_OWN = Set.of(AUTH_TEST, CONNECTIONS_OPEN);
   private static final Pattern WORKSPACE_TOKEN = Pattern.compile("xoxb-(T[A-Z0-9]+)");
   private static final Pattern ORGANIZATION_TOKEN = Pattern.compile("xoxb-(E[A-Z0-9]+)");
 
   private final List<SlackApiCall> calls = new CopyOnWriteArrayList<>();
   private final Map<String, String> answers = new ConcurrentHashMap<>();
   private final HttpServer server;
+  private final MockSocket socket = new MockSocket();
 
   /**
    * Starts the mock on a free port of this computer.
@@ -74,13 +79,27 @@ public final class MockSlack implements AutoCloseable {
   }
 
   /**
-   * The calls the application has made, oldest first. Bolt's own {@code auth.test} calls are left
-   * out.
+   * Where the mock accepts connections in Socket Mode. The application gets this address from
+   * {@code apps.connections.open}, under the name of the host it called.
+   *
+   * @return the URL
+   */
+  public String webSocketUrl() {
+    return webSocketUrl("localhost");
+  }
+
+  private String webSocketUrl(String host) {
+    return "ws://" + host + ":" + socket.port();
+  }
+
+  /**
+   * The calls the application has made, oldest first. Bolt's own calls to {@code auth.test} and
+   * {@code apps.connections.open} are left out.
    *
    * @return the calls since the test began
    */
   public List<SlackApiCall> calls() {
-    return calls.stream().filter(call -> !AUTH_TEST.equals(call.method())).toList();
+    return calls.stream().filter(call -> !BOLTS_OWN.contains(call.method())).toList();
   }
 
   /**
@@ -112,7 +131,24 @@ public final class MockSlack implements AutoCloseable {
 
   @Override
   public void close() {
-    server.stop(0);
+    try {
+      socket.stop();
+      server.stop(0);
+    } catch (InterruptedException _) {
+      // Stopping the server would clear the interrupt
+      server.stop(0);
+      Thread.currentThread().interrupt();
+    }
+  }
+
+  /** Whether an application is connected in Socket Mode. */
+  boolean isConnected() {
+    return socket.isConnected();
+  }
+
+  /** Through Socket Mode if the application is connected that way, otherwise over HTTP. */
+  SlackTransport transport(SlackTransport http) {
+    return (type, payload) -> (isConnected() ? socket : http).send(type, payload);
   }
 
   String responseUrl() {
@@ -125,7 +161,7 @@ public final class MockSlack implements AutoCloseable {
       var token = token(exchange);
       calls.add(new SlackApiCall(method, token, parameters(exchange)));
 
-      var answer = answers.getOrDefault(method, defaultAnswer(method, token));
+      var answer = answers.getOrDefault(method, defaultAnswer(exchange, method, token));
       var body = answer.getBytes(StandardCharsets.UTF_8);
       exchange.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");
       exchange.sendResponseHeaders(200, body.length);
@@ -133,7 +169,11 @@ public final class MockSlack implements AutoCloseable {
     }
   }
 
-  private static String defaultAnswer(String method, String token) {
+  private String defaultAnswer(HttpExchange exchange, String method, String token) {
+    if (CONNECTIONS_OPEN.equals(method)) {
+      var host = exchange.getRequestHeaders().getFirst("Host").replaceFirst(":\\d+$", "");
+      return "{\"ok\": true, \"url\": \"%s\"}".formatted(webSocketUrl(host));
+    }
     if (!AUTH_TEST.equals(method)) {
       return "{\"ok\": true}";
     }

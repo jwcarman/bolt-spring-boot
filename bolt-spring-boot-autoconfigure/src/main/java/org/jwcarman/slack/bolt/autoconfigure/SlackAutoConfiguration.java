@@ -24,7 +24,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.AnyNestedCondition;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -45,26 +48,32 @@ import com.slack.api.bolt.App;
 import com.slack.api.bolt.AppConfig;
 import com.slack.api.bolt.jakarta_servlet.SlackAppServlet;
 import com.slack.api.bolt.jakarta_servlet.SlackOAuthAppServlet;
+import com.slack.api.bolt.jakarta_socket_mode.SocketModeApp;
 import com.slack.api.bolt.service.InstallationService;
 import com.slack.api.bolt.service.OAuthStateService;
 
 /**
  * Autoconfiguration for the Slack Bolt framework. Creates and configures the Bolt {@link App},
- * registers event and OAuth servlets, and applies all {@link SlackAppCustomizer} beans.
+ * connects it to Slack, and applies all {@link SlackAppCustomizer} beans.
  *
- * <p>Activated when {@code slack.signing-secret} is present. A bot token selects single-team mode,
- * even when the OAuth credentials are set too; a client ID and secret select OAuth mode. An {@link
- * App} or {@link AppConfig} bean of the application replaces the one created here.
+ * <p>Activated when {@code slack.signing-secret} or {@code slack.app-token} is present. With an app
+ * token, Slack's requests arrive through Socket Mode, otherwise over HTTP. A bot token selects
+ * single-team mode, even when the OAuth credentials are set too; a client ID and secret select
+ * OAuth mode. An {@link App} or {@link AppConfig} bean of the application replaces the one created
+ * here.
  *
  * @see SlackProperties
  * @see SlackAppCustomizer
  */
 @AutoConfiguration
 @EnableConfigurationProperties(SlackProperties.class)
-@ConditionalOnProperty(prefix = "slack", name = "signing-secret")
+@Conditional(SlackAutoConfiguration.OnSlack.class)
 public class SlackAutoConfiguration {
 
   private static final Logger log = LoggerFactory.getLogger(SlackAutoConfiguration.class);
+
+  /** How many of Slack's requests Socket Mode handles at a time, as many as Bolt's own default. */
+  private static final int SOCKET_CONCURRENCY = 10;
 
   /**
    * Creates the parameter binding factory with the application's conversion service, or the shared
@@ -114,14 +123,15 @@ public class SlackAutoConfiguration {
    * @param props the Slack configuration properties
    * @param applicationContext the Spring application context, which knows the servlet context path
    * @return the configured {@link AppConfig}
-   * @throws IllegalStateException if the signing secret is blank or the properties select no mode
+   * @throws IllegalStateException if HTTP has no signing secret or the properties select no mode
    */
   @Bean
   @ConditionalOnMissingBean({App.class, AppConfig.class})
   public AppConfig appConfig(SlackProperties props, ApplicationContext applicationContext) {
-    if (!StringUtils.hasText(props.signingSecret())) {
+    if (!props.socketMode() && !StringUtils.hasText(props.signingSecret())) {
       throw new IllegalStateException(
-          "slack.signing-secret is blank. Bolt needs it to verify that requests come from Slack.");
+          "slack.signing-secret is blank. Bolt needs it to verify that requests come from Slack."
+              + " Only Socket Mode, which needs slack.app-token, works without it.");
     }
     var hasOAuthCredentials =
         StringUtils.hasText(props.clientId()) && StringUtils.hasText(props.clientSecret());
@@ -209,13 +219,50 @@ public class SlackAutoConfiguration {
     return () -> customizers.orderedStream().forEach(customizer -> customizer.customize(app));
   }
 
+  /** The connection through which Slack sends requests in Socket Mode. */
+  @Configuration(proxyBeanMethods = false)
+  @ConditionalOnClass(SocketModeApp.class)
+  static class SocketModeConfiguration {
+
+    /**
+     * Creates the connection. It only opens if there is an app token, which is no condition on this
+     * bean: a native image decides those while it is built.
+     */
+    @Bean
+    @Lazy(false)
+    @ConditionalOnMissingBean
+    SlackSocketConnection slackSocketConnection(App app, SlackProperties props) {
+      return new SlackSocketConnection(
+          props.socketMode(), () -> new SocketModeApp(props.appToken(), app, SOCKET_CONCURRENCY));
+    }
+  }
+
+  /** Explains what is missing, rather than leaving Slack's requests unanswered. */
+  @Configuration(proxyBeanMethods = false)
+  @ConditionalOnMissingClass("com.slack.api.bolt.jakarta_socket_mode.SocketModeApp")
+  static class NoSocketModeConfiguration {
+
+    @Bean
+    @Lazy(false)
+    SmartInitializingSingleton slackSocketModeCheck(SlackProperties props) {
+      return () -> {
+        if (props.socketMode()) {
+          throw new IllegalStateException(
+              "slack.app-token selects Socket Mode, which needs bolt-socket-spring-boot-starter.");
+        }
+      };
+    }
+  }
+
   /** The servlets that receive Slack's requests. */
   @Configuration(proxyBeanMethods = false)
+  @ConditionalOnClass(SlackAppServlet.class)
   @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
   static class ServletConfiguration {
 
     /**
-     * Registers the Slack events servlet at the configured events path.
+     * Registers the Slack events servlet at the configured events path. Socket Mode does not use
+     * it.
      *
      * @param app the Bolt application
      * @param props the Slack configuration properties
@@ -225,7 +272,10 @@ public class SlackAutoConfiguration {
     @ConditionalOnMissingBean(name = "slackEventsServlet")
     public ServletRegistrationBean<SlackAppServlet> slackEventsServlet(
         App app, SlackProperties props) {
-      return new ServletRegistrationBean<>(new SlackAppServlet(app), props.eventsPath());
+      var registration =
+          new ServletRegistrationBean<>(new SlackAppServlet(app), props.eventsPath());
+      registration.setEnabled(!props.socketMode());
+      return registration;
     }
 
     /**
@@ -245,6 +295,20 @@ public class SlackAutoConfiguration {
           props.oauth().installPath(),
           props.oauth().redirectUriPath());
     }
+  }
+
+  /** Matches when the properties say how Slack's requests arrive. */
+  static class OnSlack extends AnyNestedCondition {
+
+    OnSlack() {
+      super(ConfigurationPhase.PARSE_CONFIGURATION);
+    }
+
+    @ConditionalOnProperty(prefix = "slack", name = "signing-secret")
+    interface OnHttp {}
+
+    @ConditionalOnProperty(prefix = "slack", name = "app-token")
+    interface OnSocketMode {}
   }
 
   /** Matches when the properties select OAuth mode. */

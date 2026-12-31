@@ -35,6 +35,7 @@
     <modules>
         <module>single-team</module>
         <module>oauth</module>
+        <module>socket-mode</module>
     </modules>
 
     <properties>

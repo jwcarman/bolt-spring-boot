@@ -41,6 +41,14 @@ import org.testcontainers.containers.wait.strategy.Wait;
 @SpringBootTest(classes = NativeSmokeIT.Slack.class, webEnvironment = WebEnvironment.NONE)
 class NativeSmokeIT extends SmokeScenarios {
 
+  /** The same image, which the app token alone switches to Socket Mode. */
+  static class SocketModeIT extends NativeSmokeIT {
+    @Override
+    String appToken() {
+      return "xapp-smoke";
+    }
+  }
+
   private static final int HTTP = 8080;
 
   private static final GenericContainer<?> APP =
@@ -58,10 +66,16 @@ class NativeSmokeIT extends SmokeScenarios {
     properties.add("local.server.port", () -> APP.getMappedPort(HTTP));
   }
 
+  /** Blank for HTTP. */
+  String appToken() {
+    return "";
+  }
+
   @BeforeAll
   void start_the_image() {
-    Testcontainers.exposeHostPorts(URI.create(slack.url()).getPort());
-    APP.withEnv("SMOKE_SLACK_URL", slackUrl()).start();
+    Testcontainers.exposeHostPorts(
+        URI.create(slack.url()).getPort(), URI.create(slack.webSocketUrl()).getPort());
+    APP.withEnv("SMOKE_SLACK_URL", slackUrl()).withEnv("SLACK_APP_TOKEN", appToken()).start();
   }
 
   @AfterAll
