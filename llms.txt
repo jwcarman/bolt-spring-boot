@@ -2,14 +2,18 @@
 
 > bolt-spring-boot is a Spring Boot starter for Slack's Bolt for Java: methods of `@SlackController` classes handle slash commands, events, actions, shortcuts and modals through annotations, and parameter annotations inject only the values each method needs.
 
-Maven coordinates: `org.jwcarman.slack:bolt-spring-boot-starter`. Requires Java 25 and Spring Boot 4.
+Maven coordinates: `org.jwcarman.slack:bolt-http-spring-boot-starter`, or
+`org.jwcarman.slack:bolt-socket-spring-boot-starter` for Socket Mode (up to 0.3.0:
+`bolt-spring-boot-starter`, HTTP only). Requires Java 25 and Spring Boot 4.
 Pre-1.0: a minor version may change the API; check the
 [changelog](https://github.com/jwcarman/bolt-spring-boot/blob/main/CHANGELOG.md) against the version
 in use. The rules an agent needs:
 
-- Set `slack.signing-secret` and one mode's credentials: `slack.bot-token` for one workspace, or
-  `slack.client-id` and `slack.client-secret` for OAuth. Without the signing secret nothing is
-  configured.
+- Set `slack.signing-secret` for HTTP, or `slack.app-token` (`xapp-...`) for Socket Mode, which needs no
+  web server, public URL or signing secret. Without either nothing is configured; with both, Socket
+  Mode is used.
+- Set one mode's credentials: `slack.bot-token` for one workspace, or `slack.client-id` and
+  `slack.client-secret` for OAuth, which needs a web server for its installation page.
 - Never define an `App` bean or register Bolt's servlets; the starter does. To reach the `App`,
   declare a `SlackAppCustomizer` bean.
 - The handler annotations, in `org.jwcarman.slack.bolt.annotation`, are
@@ -33,13 +37,13 @@ in use. The rules an agent needs:
   an empty collection, or zero for a primitive.
 - Test handlers by calling them as plain methods. To test the application through Bolt, add
   `bolt-spring-boot-test` in test scope and put `@AutoConfigureMockSlack` on a `@SpringBootTest` with
-  `RANDOM_PORT`: `SlackSender` sends signed requests, `MockSlack` records the calls to Slack.
+  `RANDOM_PORT`, or `NONE` in Socket Mode: `SlackSender` sends requests as Slack does, `MockSlack` records the calls to Slack.
 
 ## Setup
 
-- [Getting Started](https://jwcarman.org/bolt-spring-boot/guides/getting-started/index.md): the dependency, creating the Slack app, both modes, a first handler
+- [Getting Started](https://jwcarman.org/bolt-spring-boot/guides/getting-started/index.md): HTTP or Socket Mode, the dependency, creating the Slack app, one workspace or OAuth, a first handler
 - [Configuration](https://jwcarman.org/bolt-spring-boot/guides/configuration/index.md): every `slack.*` property
-- [Deployment](https://jwcarman.org/bolt-spring-boot/guides/deployment/index.md): Spring Security rules, context paths, storing OAuth installations, in a database with `bolt-spring-boot-jdbc`, native images
+- [Deployment](https://jwcarman.org/bolt-spring-boot/guides/deployment/index.md): Spring Security rules, context paths, storing OAuth installations, in a database with `bolt-spring-boot-jdbc`, Socket Mode, native images
 
 ## Writing handlers
 

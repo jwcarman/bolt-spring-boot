@@ -120,6 +120,17 @@ SlackAppCustomizer tokenRevocation() {
 }
 ```
 
+## Socket Mode
+
+An application in Socket Mode opens a WebSocket to Slack when it starts, after everything else, and
+closes it first when it stops. It needs no web server, public URL or Spring Security rule. The
+application does not start if Slack rejects the app token or the WebSocket does not open. Later, Bolt
+reconnects by itself, and logs when it can't.
+
+Requests come to one connection only, so several instances share them. A handler that takes longer than
+three seconds, or throws, leaves the request unacknowledged: Slack shows the user an error, and sends an
+event again.
+
 ## Native images
 
 An application can be compiled to a [GraalVM native image](https://docs.spring.io/spring-boot/reference/packaging/native-image/index.html)
@@ -132,6 +143,9 @@ SLACK_BOT_TOKEN=any SLACK_SIGNING_SECRET=any ./mvnw -Pnative spring-boot:build-i
 ```
 
 Spring Boot decides which beans there are while it builds the image. So the build needs the properties
-that the application needs to start: the signing secret, and the credentials of the mode it will run
-in, which can't be changed afterwards. Any value will do. The image reads the real ones when it
+that the application needs to start: the signing secret or, for Socket Mode, the app token, and the
+credentials of single-team or OAuth mode. Any value will do. The image reads the real ones when it
 starts.
+
+Single-team or OAuth mode can't be changed afterwards. HTTP or Socket Mode can: an image with both
+starters uses Socket Mode when it starts with an app token.

@@ -15,11 +15,7 @@
  */
 package org.jwcarman.slack.bolt.test;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.stream.Collectors;
+import org.jwcarman.slack.bolt.test.SlackTransport.RequestType;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
@@ -27,8 +23,9 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 /**
- * Sends requests to the application under test as Slack does: over HTTP, signed with the
- * application's signing secret. Each method returns once the application has answered.
+ * Sends requests to the application under test as Slack does: through Socket Mode if the
+ * application is connected that way, otherwise over HTTP, signed with its signing secret. Each
+ * method returns once the application has answered.
  *
  * <p>Requests come from the user {@link #DEFAULT_USER_ID} in the channel {@link
  * #DEFAULT_CHANNEL_ID} of the workspace {@link #DEFAULT_TEAM_ID}, unless {@link #asUser}, {@link
@@ -62,7 +59,7 @@ public final class SlackSender {
   private static final String TYPE = "type";
   private static final String TIMESTAMP = "1700000000.000100";
 
-  private final SlackEndpoint endpoint;
+  private final SlackTransport transport;
   private final String responseUrl;
   private final Sender sender;
 
@@ -70,15 +67,15 @@ public final class SlackSender {
   private record Sender(
       String enterpriseId, String teamId, String channelId, String userId, String userName) {}
 
-  SlackSender(SlackEndpoint endpoint, String responseUrl) {
+  SlackSender(SlackTransport transport, String responseUrl) {
     this(
-        endpoint,
+        transport,
         responseUrl,
         new Sender(null, DEFAULT_TEAM_ID, DEFAULT_CHANNEL_ID, DEFAULT_USER_ID, DEFAULT_USER_NAME));
   }
 
-  private SlackSender(SlackEndpoint endpoint, String responseUrl, Sender sender) {
-    this.endpoint = endpoint;
+  private SlackSender(SlackTransport transport, String responseUrl, Sender sender) {
+    this.transport = transport;
     this.responseUrl = responseUrl;
     this.sender = sender;
   }
@@ -150,20 +147,20 @@ public final class SlackSender {
    * @return the application's reply
    */
   public SlackReply command(String command, String text) {
-    var form = new LinkedHashMap<String, String>();
-    form.put("command", command);
-    form.put(TEXT, text);
-    form.put(TEAM_ID, sender.teamId());
-    form.put("channel_id", sender.channelId());
-    form.put("user_id", sender.userId());
-    form.put("user_name", sender.userName());
-    form.put("trigger_id", TRIGGER_ID);
-    form.put("response_url", responseUrl);
+    var form = new JsonObject();
+    form.addProperty("command", command);
+    form.addProperty(TEXT, text);
+    form.addProperty(TEAM_ID, sender.teamId());
+    form.addProperty("channel_id", sender.channelId());
+    form.addProperty("user_id", sender.userId());
+    form.addProperty("user_name", sender.userName());
+    form.addProperty("trigger_id", TRIGGER_ID);
+    form.addProperty("response_url", responseUrl);
     if (organizationWide()) {
-      form.put(ENTERPRISE_ID, sender.enterpriseId());
-      form.put(IS_ENTERPRISE_INSTALL, "true");
+      form.addProperty(ENTERPRISE_ID, sender.enterpriseId());
+      form.addProperty(IS_ENTERPRISE_INSTALL, "true");
     }
-    return post(form);
+    return transport.send(RequestType.COMMAND, form);
   }
 
   /**
@@ -279,7 +276,7 @@ public final class SlackSender {
   }
 
   private SlackSender with(Sender other) {
-    return new SlackSender(endpoint, responseUrl, other);
+    return new SlackSender(transport, responseUrl, other);
   }
 
   private SlackReply event(JsonObject event) {
@@ -291,7 +288,7 @@ public final class SlackSender {
     } else {
       envelope.addProperty(TEAM_ID, sender.teamId());
     }
-    return endpoint.post("application/json", envelope.toString());
+    return transport.send(RequestType.EVENT, envelope);
   }
 
   /** The two events about the installation itself come from the organization, not a workspace. */
@@ -342,15 +339,7 @@ public final class SlackSender {
     complete.addProperty("trigger_id", TRIGGER_ID);
     complete.addProperty("response_url", responseUrl);
     payload.asMap().forEach(complete::add);
-    return post(Map.of("payload", complete.toString()));
-  }
-
-  private SlackReply post(Map<String, String> form) {
-    return endpoint.post(
-        "application/x-www-form-urlencoded",
-        form.entrySet().stream()
-            .map(entry -> entry.getKey() + "=" + encode(entry.getValue()))
-            .collect(Collectors.joining("&")));
+    return transport.send(RequestType.INTERACTION, complete);
   }
 
   private JsonObject textEvent(String type, String text) {
@@ -376,9 +365,5 @@ public final class SlackSender {
 
   private static JsonObject object(String json) {
     return JsonParser.parseString(json).getAsJsonObject();
-  }
-
-  private static String encode(String value) {
-    return URLEncoder.encode(value, StandardCharsets.UTF_8);
   }
 }

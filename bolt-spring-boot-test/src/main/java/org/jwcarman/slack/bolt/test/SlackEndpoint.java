@@ -18,18 +18,22 @@ package org.jwcarman.slack.bolt.test;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.stream.Collectors;
 
 import org.springframework.core.env.Environment;
 
+import com.google.gson.JsonObject;
 import com.slack.api.app_backend.SlackSignature;
 import com.slack.api.bolt.App;
 
-/** Where the application under test receives requests from Slack. */
-class SlackEndpoint {
+/** Where the application under test receives requests from Slack over HTTP. */
+class SlackEndpoint implements SlackTransport {
 
   private final App app;
   private final String path;
@@ -39,6 +43,31 @@ class SlackEndpoint {
     this.app = app;
     this.path = path;
     this.environment = environment;
+  }
+
+  @Override
+  public SlackReply send(RequestType type, JsonObject payload) {
+    return switch (type) {
+      case COMMAND -> postForm(payload);
+      case INTERACTION -> {
+        var form = new JsonObject();
+        form.addProperty("payload", payload.toString());
+        yield postForm(form);
+      }
+      case EVENT -> post("application/json", payload.toString());
+    };
+  }
+
+  private SlackReply postForm(JsonObject form) {
+    return post(
+        "application/x-www-form-urlencoded",
+        form.entrySet().stream()
+            .map(field -> field.getKey() + "=" + encode(field.getValue().getAsString()))
+            .collect(Collectors.joining("&")));
+  }
+
+  private static String encode(String value) {
+    return URLEncoder.encode(value, StandardCharsets.UTF_8);
   }
 
   /** Sends a body, signed with the application's own signing secret. */

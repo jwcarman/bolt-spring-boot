@@ -1,12 +1,13 @@
 ---
-description: Every slack.* property, its default and the mode it applies to.
+description: Every slack.* property, its default and when it applies.
 ---
 # Configuration
 
-| Property | Default | Mode | What it is |
+| Property | Default | Applies to | What it is |
 |---|---|---|---|
-| `slack.signing-secret` | | both, required | Verifies that requests come from Slack. Without it the starter configures nothing |
-| `slack.events-path` | `/slack/events` | both | Servlet path for events, commands and interactivity |
+| `slack.signing-secret` | | HTTP, required | Verifies that requests come from Slack |
+| `slack.app-token` | | Socket Mode, required | The app-level token, `xapp-...`. Setting it selects Socket Mode |
+| `slack.events-path` | `/slack/events` | HTTP | Servlet path for events, commands and interactivity |
 | `slack.bot-token` | | single-team | The bot token, `xoxb-...` |
 | `slack.client-id` | | OAuth | The app's client ID |
 | `slack.client-secret` | | OAuth | The app's client secret |
@@ -17,7 +18,9 @@ description: Every slack.* property, its default and the mode it applies to.
 | `slack.oauth.completion-url` | | OAuth | Where to go after an installation |
 | `slack.oauth.cancellation-url` | | OAuth | Where to go after a cancelled one |
 
-`slack.bot-token`, `slack.signing-secret` and `slack.client-secret` are secrets. Pass them as
+Without a signing secret or an app token the starter configures nothing.
+
+`slack.app-token`, `slack.bot-token`, `slack.signing-secret` and `slack.client-secret` are secrets. Pass them as
 environment variables (`SLACK_BOT_TOKEN` and so on) rather than committing them.
 
 Quote the client ID if you write it in YAML: `client-id: "1234567890.1234567890123"`. Without the

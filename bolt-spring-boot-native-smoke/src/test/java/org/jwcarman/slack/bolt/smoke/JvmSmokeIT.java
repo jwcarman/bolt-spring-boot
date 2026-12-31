@@ -19,6 +19,7 @@ import org.jwcarman.slack.bolt.test.AutoConfigureMockSlack;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.context.TestPropertySource;
 
 /** Keeps the scenarios right in every build, without a native image. */
 @AutoConfigureMockSlack
@@ -26,6 +27,10 @@ import org.springframework.boot.test.web.server.LocalServerPort;
     webEnvironment = WebEnvironment.RANDOM_PORT,
     properties = "BULLA_LOCAL_KEY=MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=")
 class JvmSmokeIT extends SmokeScenarios {
+
+  /** The same application, connected to the mock. It still listens for installations. */
+  @TestPropertySource(properties = "slack.app-token=xapp-smoke")
+  static class SocketModeIT extends JvmSmokeIT {}
 
   @LocalServerPort private int port;
 

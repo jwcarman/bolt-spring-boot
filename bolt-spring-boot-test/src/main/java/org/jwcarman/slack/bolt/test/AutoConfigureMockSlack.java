@@ -29,8 +29,9 @@ import org.springframework.context.annotation.Import;
  * It adds two beans to inject:
  *
  * <ul>
- *   <li>{@link SlackSender} sends the application signed requests, as Slack does. The test needs a
- *       running server, so {@code webEnvironment = WebEnvironment.RANDOM_PORT}.
+ *   <li>{@link SlackSender} sends the application signed requests, as Slack does. Over HTTP the
+ *       test needs a running server, so {@code webEnvironment = WebEnvironment.RANDOM_PORT}. In
+ *       Socket Mode, with any {@code slack.app-token}, it needs none.
  *   <li>{@link MockSlack} receives the calls the application makes to Slack's Web API. It forgets
  *       them before each test.
  * </ul>

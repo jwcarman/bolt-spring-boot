@@ -1,6 +1,6 @@
 # Bolt Spring Boot OAuth Example
 
-A Slack app that any workspace can install. For an app in one workspace, see the
+A Slack app that any workspace can install. It receives requests over HTTP. For an app in one workspace, see the
 [simpler example](../single-team).
 
 - People install it from `/slack/install`.

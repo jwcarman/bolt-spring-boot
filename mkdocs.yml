@@ -90,11 +90,12 @@ plugins:
         bolt-spring-boot is a Spring Boot 4 starter for Slack's Bolt for Java, for Java 25 and later:
         @SlackController classes with annotated handler methods replace manual App registration, and
         parameter annotations inject only the values a method needs. Maven coordinates:
-        `org.jwcarman.slack:bolt-spring-boot-starter`. Pre-1.0: a minor version may change the API.
+        `org.jwcarman.slack:bolt-http-spring-boot-starter`, or `bolt-socket-spring-boot-starter`
+        for Socket Mode. Pre-1.0: a minor version may change the API.
       sections:
         Start here:
           - index.md: what bolt-spring-boot is and its modules
-          - guides/getting-started.md: the dependency, creating the Slack app, single-team and OAuth modes, a first handler
+          - guides/getting-started.md: HTTP or Socket Mode, the dependency, creating the Slack app, single-team and OAuth modes, a first handler
         Guides:
           - guides/handlers.md: the thirteen handler annotations with their Bolt request and context types, return types, SlackAppCustomizer
           - guides/parameters.md: which parameter annotation works with which handler, @Block records for modals, @ActionId, supported inputs

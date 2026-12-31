@@ -17,20 +17,23 @@ package org.jwcarman.slack.bolt.autoconfigure;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
+import org.springframework.util.StringUtils;
 
 /**
  * Configuration properties for the Slack Bolt integration, bound from {@code slack.*} in the
  * application's configuration.
  *
+ * @param appToken the app-level token, which selects Socket Mode instead of HTTP
  * @param botToken the bot token, which selects single-team mode
- * @param signingSecret the secret that verifies that requests come from Slack
+ * @param signingSecret the secret that verifies that requests come from Slack, over HTTP
  * @param clientId the app's client ID, which selects OAuth mode together with the client secret
  * @param clientSecret the app's client secret
- * @param eventsPath the servlet path for events, commands and interactivity
+ * @param eventsPath the servlet path for events, commands and interactivity, over HTTP
  * @param oauth how workspaces install the app, in OAuth mode
  */
 @ConfigurationProperties("slack")
 public record SlackProperties(
+    String appToken,
     String botToken,
     String signingSecret,
     String clientId,
@@ -47,10 +50,16 @@ public record SlackProperties(
   /** Default path for the OAuth redirect URI callback. */
   public static final String DEFAULT_OAUTH_REDIRECT_URI_PATH = "/slack/oauth_redirect";
 
+  /** Whether Slack's requests arrive through a WebSocket that the application opens. */
+  boolean socketMode() {
+    return StringUtils.hasText(appToken);
+  }
+
   /** Leaves out the credentials, so that they don't end up in a log. */
   @Override
   public String toString() {
-    return "SlackProperties[eventsPath=%s, oauth=%s]".formatted(eventsPath, oauth);
+    return "SlackProperties[socketMode=%s, eventsPath=%s, oauth=%s]"
+        .formatted(socketMode(), eventsPath, oauth);
   }
 
   /**

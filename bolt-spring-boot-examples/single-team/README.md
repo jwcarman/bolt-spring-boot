@@ -1,8 +1,9 @@
 # Bolt Spring Boot Example
 
-A working Slack app that demonstrates all features of the Bolt Spring Boot starter.
+A working Slack app that demonstrates every kind of handler.
 
-It runs in one workspace. For an app that many workspaces install, see the
+It runs in one workspace and receives requests over HTTP. To try the library without a public URL, see
+the [Socket Mode example](../socket-mode). For an app that many workspaces install, see the
 [OAuth example](../oauth).
 
 ## Features Demonstrated

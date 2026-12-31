@@ -16,11 +16,13 @@
 package org.jwcarman.slack.bolt.test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.WebSocket;
 import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
@@ -56,6 +58,30 @@ class MockSlackTest {
   void a_token_can_name_an_organization() throws Exception {
     assertThat(call("auth.test", "xoxb-E42", "text/plain", ""))
         .contains("\"enterprise_id\": \"E42\"", "\"is_enterprise_install\": true");
+  }
+
+  @Test
+  void a_WebSocket_survives_a_message_it_does_not_expect() throws Exception {
+    try (var client = HttpClient.newHttpClient()) {
+      var socket =
+          client
+              .newWebSocketBuilder()
+              .buildAsync(URI.create(slack.webSocketUrl()), new WebSocket.Listener() {})
+              .join();
+      socket.sendText("{\"envelope_id\": \"unknown\"}", true).join();
+      await().untilAsserted(() -> assertThat(slack.isConnected()).isTrue());
+      socket.abort();
+    }
+    await().untilAsserted(() -> assertThat(slack.isConnected()).isFalse());
+  }
+
+  @Test
+  void closing_keeps_the_thread_interrupted() {
+    Thread.currentThread().interrupt();
+
+    slack.close();
+
+    assertThat(Thread.interrupted()).isTrue();
   }
 
   @Test

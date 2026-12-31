@@ -67,6 +67,7 @@ class MockSlackConfiguration {
   SlackSender slackSender(
       App app, SlackProperties properties, Environment environment, MockSlack slack) {
     return new SlackSender(
-        new SlackEndpoint(app, properties.eventsPath(), environment), slack.responseUrl());
+        slack.transport(new SlackEndpoint(app, properties.eventsPath(), environment)),
+        slack.responseUrl());
   }
 }

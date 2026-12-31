@@ -14,6 +14,12 @@
   ],
   "properties": [
     {
+      "name": "slack.app-token",
+      "type": "java.lang.String",
+      "description": "Secret: the app-level token (xapp-...). When set, Slack's requests arrive through Socket Mode instead of HTTP.",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties"
+    },
+    {
       "name": "slack.bot-token",
       "type": "java.lang.String",
       "description": "Secret: the bot token (xoxb-...) for single-team mode. When set, the app runs in single-team mode; otherwise the client ID and secret select OAuth mode.",

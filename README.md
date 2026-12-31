@@ -6,7 +6,7 @@
 </h1>
 
 [![CI](https://github.com/jwcarman/bolt-spring-boot/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/bolt-spring-boot/actions/workflows/maven.yml)
-[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.slack/bolt-spring-boot-starter)](https://central.sonatype.com/namespace/org.jwcarman.slack)
+[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.slack/bolt-spring-boot-autoconfigure)](https://central.sonatype.com/namespace/org.jwcarman.slack)
 [![Javadoc](https://img.shields.io/badge/javadoc-API-blue)](https://jwcarman.org/bolt-spring-boot/api/latest/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/bolt-spring-boot/main/pom.xml&query=//*[local-name()='java.release']/text()&label=Java&color=orange)](https://github.com/jwcarman/bolt-spring-boot/blob/main/pom.xml)
@@ -21,7 +21,7 @@
 
 A Spring Boot starter for Slack's [Bolt for Java](https://docs.slack.dev/tools/java-sdk-bolt/). Write
 Slack handlers as annotated methods that take only the values they need; the starter configures the
-Bolt `App`, registers the servlets and calls your methods.
+Bolt `App`, connects it to Slack, over HTTP or Socket Mode, and calls your methods.
 
 ```java
 @SlackController
@@ -41,17 +41,21 @@ It needs Java 25 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
 ```xml
 <dependency>
     <groupId>org.jwcarman.slack</groupId>
-    <artifactId>bolt-spring-boot-starter</artifactId>
-    <version>0.3.0</version>
+    <artifactId>bolt-socket-spring-boot-starter</artifactId>
+    <version>0.4.0</version>
 </dependency>
 ```
 
-For an app in one workspace, set two environment variables:
+This starter uses Socket Mode: the app connects to Slack, and needs no public URL. For an app in one
+workspace, set two environment variables:
 
 ```bash
+export SLACK_APP_TOKEN=xapp-...
 export SLACK_BOT_TOKEN=xoxb-...
-export SLACK_SIGNING_SECRET=...
 ```
+
+To receive requests over HTTP, use `bolt-http-spring-boot-starter`, and `SLACK_SIGNING_SECRET` instead of
+the app token.
 
 [Getting Started](https://jwcarman.org/bolt-spring-boot/guides/getting-started/) covers creating the Slack app, and OAuth for apps that
 many workspaces install.
@@ -64,8 +68,9 @@ many workspaces install.
 - [Configuration](https://jwcarman.org/bolt-spring-boot/guides/configuration/): every `slack.*` property
 - [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/): handlers as plain methods, and the whole app through Bolt
 
-Two runnable Slack apps come with a manifest for setup: [one for a single
-workspace](bolt-spring-boot-examples/single-team), which shows every kind of handler, and [one that many workspaces
+Three runnable Slack apps come with a manifest for setup: [one in Socket
+Mode](bolt-spring-boot-examples/socket-mode), the quickest to try, [one over
+HTTP](bolt-spring-boot-examples/single-team), which shows every kind of handler, and [one that many workspaces
 install](bolt-spring-boot-examples/oauth) through OAuth.
 
 ## Modules
@@ -74,11 +79,12 @@ install](bolt-spring-boot-examples/oauth) through OAuth.
 |---|---|---|
 | Annotations | `bolt-spring-boot-annotations` | Annotation definitions and `@SlackController` stereotype |
 | Core | `bolt-spring-boot-core` | Handler scanning, parameter binding and registration with Bolt, without Spring Boot |
-| Autoconfigure | `bolt-spring-boot-autoconfigure` | Auto-configuration, properties, servlet registration |
+| Autoconfigure | `bolt-spring-boot-autoconfigure` | Auto-configuration, properties, servlet registration, Socket Mode connection |
 | JDBC | `bolt-spring-boot-jdbc` | Optional: keeps OAuth installations in your database, encrypted |
-| Starter | `bolt-spring-boot-starter` | Dependency aggregator (add this to your project) |
+| HTTP starter | `bolt-http-spring-boot-starter` | Add this to your project to receive requests over HTTP |
+| Socket Mode starter | `bolt-socket-spring-boot-starter` | Or add this one to use Socket Mode, without a web server |
 | Test | `bolt-spring-boot-test` | Optional, for tests: sends your app signed requests, with a mock in place of Slack |
-| Examples | `bolt-spring-boot-examples` | Runnable apps for one workspace and for OAuth (not published) |
+| Examples | `bolt-spring-boot-examples` | Runnable apps for Socket Mode, for HTTP and for OAuth (not published) |
 
 A library that defines handler interfaces can depend on the annotations module alone. It brings in
 Bolt and Spring, but not Spring Boot or the auto-configuration.

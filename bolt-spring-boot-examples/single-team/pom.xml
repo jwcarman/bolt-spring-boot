@@ -29,12 +29,12 @@
 
     <artifactId>bolt-spring-boot-example-single-team</artifactId>
     <name>Bolt Spring Boot - Single-Team Example</name>
-    <description>Example Slack app for one workspace, with every kind of handler</description>
+    <description>Example Slack app for one workspace, with every kind of handler, over HTTP</description>
 
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.slack</groupId>
-            <artifactId>bolt-spring-boot-starter</artifactId>
+            <artifactId>bolt-http-spring-boot-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>

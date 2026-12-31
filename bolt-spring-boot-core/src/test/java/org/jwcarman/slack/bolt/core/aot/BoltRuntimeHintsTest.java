@@ -55,7 +55,8 @@ class BoltRuntimeHintsTest {
         "com.slack.api.app_backend.interactive_components.payload.BlockActionPayload$Action",
         "com.slack.api.app_backend.slash_commands.response.SlashCommandResponse",
         "com.slack.api.bolt.model.builtin.DefaultInstaller",
-        "com.slack.api.bolt.util.EventsApiPayloadParser$BoltEventPayload"
+        "com.slack.api.bolt.util.EventsApiPayloadParser$BoltEventPayload",
+        "com.slack.api.bolt.jakarta_socket_mode.request.SocketModeRequestParser$GenericSocketModeEnvelope"
       })
   void gson_can_read_and_write_a_type_of_bolt(String type) {
     assertThat(
