@@ -96,3 +96,12 @@ SlackAppCustomizer legacyCommand() {
   return app -> app.command("/legacy", (req, ctx) -> ctx.ack("Still works!"));
 }
 ```
+
+Controllers and other beans can inject the `App`. Handlers are registered once all beans exist, so
+it has none yet in a constructor or a `@PostConstruct` method.
+
+## Your own `App`
+
+An `AppConfig` bean replaces the one built from the `slack.*` properties. An `App` bean replaces both,
+and still gets the annotated handlers and the customizers. Either way `slack.signing-secret` has to be
+set, since that switches the starter on.

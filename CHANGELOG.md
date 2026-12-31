@@ -13,10 +13,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Documentation site at <https://jwcarman.org/bolt-spring-boot/>, with the API docs of each release
 - Descriptions for every `slack.*` property in the configuration metadata, shown by IDEs
 - Releases carry a CycloneDX SBOM for each module and SLSA build provenance
-
 - `@UserId`, `@TeamId` and `@ChannelId` work in `@Event` and `@Message` handlers
 - `@Block` records can hold radio buttons, checkboxes and date-time pickers, and collections of
   converted values such as `Set<Priority>`
+- An `App` or `AppConfig` bean replaces the starter's own, and still gets the annotated handlers
+- In OAuth mode, `InstallationService` and `OAuthStateService` beans are used
+- Beans, controllers included, can inject the `App`
+- A deployment guide: Spring Security, context paths and storing installations
 
 ### Changed
 
@@ -31,10 +34,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - These now stop the application from starting, instead of failing later or being ignored: two
   handlers for the same command, ID, event or pattern; a `@ViewSubmission` handler that returns a
   `String`; a handler that returns a primitive or asynchronous type; a parameter annotation the
-  handler's request does not support; a `@Block` parameter that is not a record.
+  handler's request does not support; a `@Block` parameter that is not a record;
+  a blank `slack.signing-secret`; a signing secret with neither mode's credentials.
+- `SlackAppCustomizer` beans run once all beans exist, rather than while the `App` is created.
 
 ### Fixed
 
+- The OAuth install and redirect pages work under a servlet context path
+- With the properties of both modes set, the application starts, in single-team mode
+- An application with several `ConversionService` beans starts
 - Controllers and handler methods that are not public work
 - Controllers behind a JDK proxy work, and annotations on the parameters of interface methods count
 - An `@Event(MessageEvent.class)` handler no longer hides `@Message` handlers
