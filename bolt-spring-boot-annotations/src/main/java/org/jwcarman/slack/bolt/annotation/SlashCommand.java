@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations;
+package org.jwcarman.slack.bolt.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,22 +21,21 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a method as a Slack dialog submission handler, registered with {@link
- * com.slack.api.bolt.App#dialogSubmission(String,
- * com.slack.api.bolt.handler.builtin.DialogSubmissionHandler)}.
+ * Marks a method as a Slack slash command handler. The annotated method is registered with {@link
+ * com.slack.api.bolt.App#command(String, com.slack.api.bolt.handler.builtin.SlashCommandHandler)}.
  *
- * <p>The method must accept {@code (DialogSubmissionRequest, DialogSubmissionContext)} and return
- * {@code Response}.
+ * <p>The method must accept {@code (SlashCommandRequest, SlashCommandContext)} and return {@code
+ * Response}.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface DialogSubmission {
+public @interface SlashCommand {
   /**
-   * The callback ID to handle.
+   * The slash command to handle (e.g., {@code "/deploy"}).
    *
    * <p>{@code ${...}} property placeholders are resolved.
    *
-   * @return the callback ID
+   * @return the slash command pattern
    */
   String value();
 }

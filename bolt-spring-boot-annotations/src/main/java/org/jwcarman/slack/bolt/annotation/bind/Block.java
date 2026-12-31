@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations.bind;
+package org.jwcarman.slack.bolt.annotation.bind;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,17 +21,16 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Overrides the action ID used when binding a record field to a view state value within a {@link
- * Block}. Without this annotation, the field name is matched using convention-based resolution
- * (exact, kebab-case, snake_case, case-insensitive).
+ * Binds a record or POJO to a block's fields from the view submission state. The value specifies
+ * the block name; if empty, the parameter name is used with convention-based matching.
  */
-@Target({ElementType.FIELD, ElementType.RECORD_COMPONENT})
+@Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ActionId {
+public @interface Block {
   /**
-   * The action ID to match in the view state block.
+   * The block name to bind to.
    *
-   * @return the action ID
+   * @return the block name, or empty string to use the parameter name
    */
-  String value();
+  String value() default "";
 }

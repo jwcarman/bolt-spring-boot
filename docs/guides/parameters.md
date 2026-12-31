@@ -12,7 +12,7 @@ public Response greet(@UserId String userId, @CommandText String text, SlashComm
 }
 ```
 
-The annotations are in `org.jwcarman.slack.bolt.autoconfigure.annotations.bind`.
+The annotations are in `org.jwcarman.slack.bolt.annotation.bind`.
 
 ## Which handler supports which
 

@@ -15,11 +15,11 @@
  */
 package org.jwcarman.slack.example;
 
-import org.jwcarman.slack.bolt.autoconfigure.annotations.SlackController;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.SlashCommand;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.CommandText;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.UserId;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.UserName;
+import org.jwcarman.slack.bolt.annotation.SlackController;
+import org.jwcarman.slack.bolt.annotation.SlashCommand;
+import org.jwcarman.slack.bolt.annotation.bind.CommandText;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
+import org.jwcarman.slack.bolt.annotation.bind.UserName;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

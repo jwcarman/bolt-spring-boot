@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations;
+package org.jwcarman.slack.bolt.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,16 +21,16 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a method as a Slack dialog suggestion handler, registered with {@link
- * com.slack.api.bolt.App#dialogSuggestion(String,
- * com.slack.api.bolt.handler.builtin.DialogSuggestionHandler)}.
+ * Marks a method as a Slack dialog submission handler, registered with {@link
+ * com.slack.api.bolt.App#dialogSubmission(String,
+ * com.slack.api.bolt.handler.builtin.DialogSubmissionHandler)}.
  *
- * <p>The method must accept {@code (DialogSuggestionRequest, DialogSuggestionContext)} and return
+ * <p>The method must accept {@code (DialogSubmissionRequest, DialogSubmissionContext)} and return
  * {@code Response}.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface DialogSuggestion {
+public @interface DialogSubmission {
   /**
    * The callback ID to handle.
    *

@@ -13,14 +13,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations.bind;
+package org.jwcarman.slack.bolt.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Binds the team/workspace ID from the Slack request. */
-@Target(ElementType.PARAMETER)
+/**
+ * Marks a method as a Slack block action handler, registered with {@link
+ * com.slack.api.bolt.App#blockAction(String,
+ * com.slack.api.bolt.handler.builtin.BlockActionHandler)}.
+ *
+ * <p>The method must accept {@code (BlockActionRequest, ActionContext)} and return {@code
+ * Response}.
+ */
+@Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface TeamId {}
+public @interface BlockAction {
+  /**
+   * The action ID to handle.
+   *
+   * <p>{@code ${...}} property placeholders are resolved.
+   *
+   * @return the action ID
+   */
+  String value();
+}

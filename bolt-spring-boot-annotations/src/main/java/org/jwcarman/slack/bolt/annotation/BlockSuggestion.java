@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations;
+package org.jwcarman.slack.bolt.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,22 +21,22 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a method as a Slack message shortcut handler, registered with {@link
- * com.slack.api.bolt.App#messageShortcut(String,
- * com.slack.api.bolt.handler.builtin.MessageShortcutHandler)}.
+ * Marks a method as a Slack block suggestion handler, registered with {@link
+ * com.slack.api.bolt.App#blockSuggestion(String,
+ * com.slack.api.bolt.handler.builtin.BlockSuggestionHandler)}.
  *
- * <p>The method must accept {@code (MessageShortcutRequest, MessageShortcutContext)} and return
- * {@code Response}.
+ * <p>The method must accept {@code (BlockSuggestionRequest, SuggestionContext)} and return {@code
+ * Response}.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface MessageShortcut {
+public @interface BlockSuggestion {
   /**
-   * The callback ID to handle.
+   * The action ID to handle.
    *
    * <p>{@code ${...}} property placeholders are resolved.
    *
-   * @return the callback ID
+   * @return the action ID
    */
   String value();
 }

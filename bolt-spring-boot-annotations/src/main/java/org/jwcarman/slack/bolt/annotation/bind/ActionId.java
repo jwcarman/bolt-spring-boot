@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations;
+package org.jwcarman.slack.bolt.annotation.bind;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,22 +21,17 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a method as a Slack global shortcut handler, registered with {@link
- * com.slack.api.bolt.App#globalShortcut(String,
- * com.slack.api.bolt.handler.builtin.GlobalShortcutHandler)}.
- *
- * <p>The method must accept {@code (GlobalShortcutRequest, GlobalShortcutContext)} and return
- * {@code Response}.
+ * Overrides the action ID used when binding a record field to a view state value within a {@link
+ * Block}. Without this annotation, the field name is matched using convention-based resolution
+ * (exact, kebab-case, snake_case, case-insensitive).
  */
-@Target(ElementType.METHOD)
+@Target({ElementType.FIELD, ElementType.RECORD_COMPONENT})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface GlobalShortcut {
+public @interface ActionId {
   /**
-   * The callback ID to handle.
+   * The action ID to match in the view state block.
    *
-   * <p>{@code ${...}} property placeholders are resolved.
-   *
-   * @return the callback ID
+   * @return the action ID
    */
   String value();
 }

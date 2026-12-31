@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations.bind;
+package org.jwcarman.slack.bolt.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,16 +21,22 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Binds a record or POJO to a block's fields from the view submission state. The value specifies
- * the block name; if empty, the parameter name is used with convention-based matching.
+ * Marks a method as a Slack message handler, registered with {@link
+ * com.slack.api.bolt.App#message(java.util.regex.Pattern,
+ * com.slack.api.bolt.handler.BoltEventHandler)}.
+ *
+ * <p>The method must accept {@code (EventsApiPayload<MessageEvent>, EventContext)} and return
+ * {@code Response}.
  */
-@Target(ElementType.PARAMETER)
+@Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface Block {
+public @interface Message {
   /**
-   * The block name to bind to.
+   * The regex pattern to match against message text.
    *
-   * @return the block name, or empty string to use the parameter name
+   * <p>{@code ${...}} property placeholders are resolved before the result is compiled.
+   *
+   * @return the regex pattern
    */
-  String value() default "";
+  String value();
 }

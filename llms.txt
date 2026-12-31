@@ -12,13 +12,15 @@ in use. The rules an agent needs:
   configured.
 - Never define an `App` bean or register Bolt's servlets; the starter does. To reach the `App`,
   declare a `SlackAppCustomizer` bean.
-- The handler annotations, in `org.jwcarman.slack.bolt.autoconfigure.annotations`, are
+- The handler annotations, in `org.jwcarman.slack.bolt.annotation`, are
   `@SlashCommand`, `@Event`, `@Message`, `@BlockAction`, `@BlockSuggestion`, `@GlobalShortcut`,
   `@MessageShortcut`, `@ViewSubmission`, `@ViewClosed`, `@DialogSubmission`, `@DialogSuggestion`,
   `@DialogCancellation` and `@AttachmentAction`. `@Event` takes an event class, `@Message` a regular
   expression, the others an ID or command name. All but `@Event` resolve `${property:default}`
   placeholders (not in 0.3.0 or earlier).
-- The parameter annotations are in the `annotations.bind` package. `@UserId`, `@UserName`, `@TeamId`,
+- Up to 0.3.0 the annotation packages were `org.jwcarman.slack.bolt.autoconfigure.annotations` and
+  its `bind` subpackage.
+- The parameter annotations are in the `annotation.bind` package. `@UserId`, `@UserName`, `@TeamId`,
   `@ChannelId`, `@TriggerId` and `@ResponseUrl` do not work in `@Event` or `@Message` handlers, and
   an unsupported combination throws `IllegalArgumentException` when the handler is called, not at
   startup. In event handlers take `EventsApiPayload<E>` and read the event.

@@ -21,16 +21,16 @@ import static com.slack.api.model.block.composition.BlockCompositions.plainText;
 import static com.slack.api.model.block.element.BlockElements.plainTextInput;
 import static com.slack.api.model.view.Views.view;
 
-import org.jwcarman.slack.bolt.autoconfigure.annotations.BlockAction;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.GlobalShortcut;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.Message;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.SlackController;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.ViewSubmission;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.ActionValue;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.Block;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.MessageText;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.TriggerId;
-import org.jwcarman.slack.bolt.autoconfigure.annotations.bind.UserId;
+import org.jwcarman.slack.bolt.annotation.BlockAction;
+import org.jwcarman.slack.bolt.annotation.GlobalShortcut;
+import org.jwcarman.slack.bolt.annotation.Message;
+import org.jwcarman.slack.bolt.annotation.SlackController;
+import org.jwcarman.slack.bolt.annotation.ViewSubmission;
+import org.jwcarman.slack.bolt.annotation.bind.ActionValue;
+import org.jwcarman.slack.bolt.annotation.bind.Block;
+import org.jwcarman.slack.bolt.annotation.bind.MessageText;
+import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

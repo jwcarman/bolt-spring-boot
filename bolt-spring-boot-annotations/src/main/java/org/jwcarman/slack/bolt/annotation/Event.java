@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.slack.bolt.autoconfigure.annotations;
+package org.jwcarman.slack.bolt.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,22 +21,19 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a method as a Slack message handler, registered with {@link
- * com.slack.api.bolt.App#message(java.util.regex.Pattern,
- * com.slack.api.bolt.handler.BoltEventHandler)}.
+ * Marks a method as a Slack event handler. The annotated method is registered with {@link
+ * com.slack.api.bolt.App#event(Class, com.slack.api.bolt.handler.BoltEventHandler)}.
  *
- * <p>The method must accept {@code (EventsApiPayload<MessageEvent>, EventContext)} and return
- * {@code Response}.
+ * <p>The method must accept {@code (EventsApiPayload<E>, EventContext)} and return {@code
+ * Response}.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface Message {
+public @interface Event {
   /**
-   * The regex pattern to match against message text.
+   * The event type to handle (e.g., {@code AppMentionEvent.class}).
    *
-   * <p>{@code ${...}} property placeholders are resolved before the result is compiled.
-   *
-   * @return the regex pattern
+   * @return the event type class
    */
-  String value();
+  Class<? extends com.slack.api.model.event.Event> value();
 }

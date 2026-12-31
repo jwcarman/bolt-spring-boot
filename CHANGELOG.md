@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Changed
 
+- **Breaking:** the annotations moved from `org.jwcarman.slack.bolt.autoconfigure.annotations` to
+  `org.jwcarman.slack.bolt.annotation`, and the parameter annotations from
+  `...autoconfigure.annotations.bind` to `...annotation.bind`. To upgrade, replace
+  `slack.bolt.autoconfigure.annotations` with `slack.bolt.annotation` in your imports.
 - Built with Spring Boot 4.2.1 and Slack SDK 1.61.0, which the starter now brings in. Spring Boot
   4.0 and Bolt for Java 1.48 still work.
 
