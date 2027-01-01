@@ -43,7 +43,7 @@ there. Any number of instances can share it. It is tested with PostgreSQL, MySQL
 <dependency>
     <groupId>org.jwcarman.slack</groupId>
     <artifactId>bolt-spring-boot-jdbc</artifactId>
-    <version>0.4.0</version>
+    <version>0.5.0</version>
 </dependency>
 ```
 
@@ -161,7 +161,7 @@ The build is the usual one for Spring Boot:
     <dependency>
         <groupId>org.jwcarman.slack</groupId>
         <artifactId>bolt-socket-spring-boot-starter</artifactId>
-        <version>0.4.0</version>
+        <version>0.5.0</version>
     </dependency>
 </dependencies>
 
