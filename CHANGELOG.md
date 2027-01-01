@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   [Workflow steps](https://jwcarman.org/bolt-spring-boot/guides/workflow-steps/)
 - `bolt-spring-boot-test`: `SlackSender.runFunction` runs such a step, and `MockSlack.awaitCall` waits for a call that the
   application makes in the background
+- `bolt-spring-boot-test`: `SlackManifest` compares the app's manifest with the handlers. See
+  [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/#the-manifest)
 - A guide to [agents](https://jwcarman.org/bolt-spring-boot/guides/agents/), and an example of one
 
 ### Changed

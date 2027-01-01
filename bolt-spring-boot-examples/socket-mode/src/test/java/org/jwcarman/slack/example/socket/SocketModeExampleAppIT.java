@@ -17,15 +17,19 @@ package org.jwcarman.slack.example.socket;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.nio.file.Path;
+
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.test.AutoConfigureMockSlack;
 import org.jwcarman.slack.bolt.test.MockSlack;
+import org.jwcarman.slack.bolt.test.SlackManifest;
 import org.jwcarman.slack.bolt.test.SlackSender;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.context.ApplicationContext;
 
 /** The whole application, connected to a mock in place of Slack. It needs no port of its own. */
 @AutoConfigureMockSlack
@@ -35,8 +39,14 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
     properties = {"SLACK_APP_TOKEN=xapp-test", "SLACK_BOT_TOKEN=xoxb-test"})
 class SocketModeExampleAppIT {
 
+  @Autowired private ApplicationContext context;
   @Autowired private SlackSender sender;
   @Autowired private MockSlack slack;
+
+  @Test
+  void the_manifest_matches_the_handlers() {
+    assertThat(SlackManifest.read(Path.of("manifest.json")).problems(context)).isEmpty();
+  }
 
   @Test
   void a_command_rolls_for_everyone_to_see() {

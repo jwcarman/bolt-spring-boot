@@ -174,3 +174,5 @@ Each example app comes with a Slack app manifest:
   commands, events, shortcuts and modals, over HTTP
 - [OAuth](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/oauth): an app
   that many workspaces install, over HTTP, with its installations in a database
+- [Agent](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/agent): answers in its
+  Messages tab, with a stop button, in Socket Mode

@@ -112,6 +112,39 @@ sender.submitView("submit-feedback", """
 Requests come from user `U1` in channel `C1` of workspace `T1`. `asUser`, `inChannel` and `inTeam`
 return a sender for another one, and `inEnterprise` one for an organization-wide installation.
 
+### The manifest
+
+A handler gets nothing as long as the app's manifest doesn't declare its command, shortcut, event or function. A test can
+compare the two:
+
+```java
+@Autowired private ApplicationContext context;
+
+@Test
+void the_manifest_matches_the_handlers() {
+  assertThat(SlackManifest.read(Path.of("manifest.json")).problems(context)).isEmpty();
+}
+```
+
+The test lists everything that is wrong:
+
+```text
+No slash command in the manifest for /tikcet (TicketHandlers.create)
+settings.event_subscriptions.bot_events needs app_mention (TicketHandlers.mention)
+functions.create-ticket has no input for titel (TicketFunctions.createTicket), only [priority, title]
+No handler for the global shortcut open-ticket
+```
+
+It compares commands, shortcuts, events and functions, with the names of a function's inputs and outputs. It also checks
+the settings that functions, interactivity and Socket Mode need. It doesn't look at the scopes, or at the types of
+inputs and outputs, and it reads only JSON.
+
+If the application registers a handler with Bolt's `App` itself, name what it handles:
+
+```java
+SlackManifest.read(Path.of("manifest.json")).handledElsewhere("/legacy", "team_join")
+```
+
 ### Calls to Slack
 
 `MockSlack` answers every Web API method with `{"ok": true}` and records the call. Replies to a

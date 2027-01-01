@@ -38,6 +38,14 @@
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.slack</groupId>
+            <artifactId>bolt-spring-boot-annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jwcarman.slack</groupId>
+            <artifactId>bolt-spring-boot-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jwcarman.slack</groupId>
             <artifactId>bolt-spring-boot-autoconfigure</artifactId>
         </dependency>
         <dependency>
@@ -50,6 +58,10 @@
         </dependency>
         <dependency>
             <groupId>com.slack.api</groupId>
+            <artifactId>slack-api-model</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.slack.api</groupId>
             <artifactId>slack-app-backend</artifactId>
         </dependency>
         <dependency>
@@ -59,6 +71,10 @@
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-aop</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
@@ -89,16 +105,6 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.jwcarman.slack</groupId>
-            <artifactId>bolt-spring-boot-annotations</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.slack.api</groupId>
-            <artifactId>slack-api-model</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-autoconfigure</artifactId>
             <scope>test</scope>
@@ -116,6 +122,11 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

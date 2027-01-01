@@ -98,7 +98,8 @@ Everything that is not an input works as in [other event handlers](parameters.md
 organization's ID (`E...`), because Slack doesn't say which workspace runs the workflow.
 
 A parameter without a matching input fails the step, and the message lists the inputs there are. The application
-can't find that out when it starts, because it doesn't know the manifest.
+can't find that out when it starts, because it doesn't know the manifest, but
+[a test can](testing.md#the-manifest).
 
 ## Outputs
 
