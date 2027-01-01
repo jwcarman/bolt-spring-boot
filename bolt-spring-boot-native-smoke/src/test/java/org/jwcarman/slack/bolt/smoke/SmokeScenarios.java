@@ -83,6 +83,15 @@ abstract class SmokeScenarios {
   }
 
   @Test
+  void a_button_whose_id_matches_a_pattern() {
+    click("approve-42", "tea");
+
+    assertThat(slack.calls(MockSlack.RESPONSE_URL))
+        .extracting(call -> call.parameter("text"))
+        .containsExactly("Approved tea");
+  }
+
+  @Test
   void a_returned_object() {
     assertThat(workspace().clickButton("status", "x").body())
         .isEqualTo("{\"state\":\"fine\",\"detail\":{\"open\":7}}");
@@ -131,6 +140,19 @@ abstract class SmokeScenarios {
   }
 
   @Test
+  void a_modal_bound_to_parameters() {
+    workspace()
+        .submitView(
+            "rename",
+            """
+            {"title": {"x1": {"type": "plain_text_input", "value": "Coffee"}},
+             "priority": {
+               "x2": {"type": "static_select", "selected_option": {"value": "LOW"}}}}""");
+
+    assertSaid("Renamed to Coffee with priority LOW");
+  }
+
+  @Test
   void a_workflow_function() {
     workspace()
         .runFunction(
@@ -139,6 +161,37 @@ abstract class SmokeScenarios {
     // Slack only names the organization for a workflow step
     assertThat(slack.awaitCall("functions.completeSuccess").parameter("outputs"))
         .isEqualTo("{\"order_id\":\"E1-tea\",\"priority\":\"HIGH\"}");
+  }
+
+  @Test
+  void a_workflow_function_without_outputs() {
+    workspace().runFunction("note-order", "{\"item\": \"tea\", \"priority\": \"HIGH\"}");
+
+    assertThat(slack.awaitCall("functions.completeSuccess").parameter("outputs")).isEqualTo("{}");
+    assertSaid("Noted tea with priority HIGH");
+  }
+
+  @Test
+  void a_workflow_function_that_completes_later() {
+    workspace().runFunction("ask-first", "{\"item\": \"tea\"}", "allowed_by");
+
+    assertThat(slack.awaitCall("chat.postMessage").parameter("text")).isEqualTo("May I order tea?");
+    assertThat(slack.calls("functions.completeSuccess")).isEmpty();
+
+    workspace()
+        .interaction(
+            """
+            {"type": "block_actions", "channel": {"id": "C1"},
+             "function_data": {"execution_id": "Fx1", "function": {"callback_id": "ask-first"}},
+             "actions": [{"type": "button", "action_id": "allow", "value": "tea"}]}""");
+
+    assertThat(slack.calls("functions.completeSuccess"))
+        .singleElement()
+        .satisfies(
+            call -> {
+              assertThat(call.parameter("function_execution_id")).isEqualTo("Fx1");
+              assertThat(call.parameter("outputs")).isEqualTo("{\"allowed_by\":\"U1\"}");
+            });
   }
 
   @Test
@@ -153,6 +206,17 @@ abstract class SmokeScenarios {
     workspace().mention("hello");
 
     assertSaid("Mentioned in T7");
+  }
+
+  @Test
+  void an_event_as_a_parameter() {
+    workspace()
+        .event(
+            """
+            {"type": "reaction_added", "user": "U1", "reaction": "tada",
+             "item": {"type": "message", "channel": "C9", "ts": "1.2"}}""");
+
+    assertSaid("tada in C9");
   }
 
   @Test
