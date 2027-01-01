@@ -4283,7 +4283,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [8]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 130
       method: lambda$stop$0
       methodDesc: ()Z
@@ -4292,7 +4292,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_reply_on_its_way_still_arrives_when_the_mock_stops()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 130
       method: lambda$stop$0
       methodDesc: ()Z
@@ -4321,7 +4321,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [9]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 135
       method: hasEveryReply
       methodDesc: ()Z
@@ -4330,7 +4330,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.MockSocketTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSocketTest]/[method:a_reply_on_its_way_still_arrives_when_the_mock_stops()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSocketTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.SocketModeIT]
     - line: 142
       method: send
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
