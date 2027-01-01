@@ -18,7 +18,6 @@ package org.jwcarman.slack.bolt.test;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -29,9 +28,6 @@ import com.google.gson.JsonObject;
 
 /** The fields of a manifest that Slack requires, and those that nobody has filled in yet. */
 final class ManifestFields {
-
-  /** What {@link ManifestStarter} writes. */
-  private static final Pattern TODO = Pattern.compile("(https://)?TODO([:/].*)?");
 
   private static final String DESCRIPTION = "description";
 
@@ -56,8 +52,8 @@ final class ManifestFields {
     }
 
     private boolean isTodo() {
-      return ManifestFields.isTodo(name)
-          || value.isJsonPrimitive() && ManifestFields.isTodo(value.getAsString());
+      return ManifestStarter.isTodo(name)
+          || value.isJsonPrimitive() && ManifestStarter.isTodo(value.getAsString());
     }
 
     private Stream<String> missing(List<String> names) {
@@ -69,10 +65,6 @@ final class ManifestFields {
   }
 
   private ManifestFields() {}
-
-  private static boolean isTodo(String value) {
-    return TODO.matcher(value).matches();
-  }
 
   /** The paths of everything that still has a placeholder. */
   static List<String> todos(JsonObject manifest) {

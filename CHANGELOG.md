@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Breaking changes
+
+Only for code that uses the classes of `bolt-spring-boot-core` and `bolt-spring-boot-autoconfigure` directly, for example
+without Spring Boot:
+
+- The constructor of `AnnotationDrivenAppCustomizer` also takes the `Executor` that runs workflow functions
+- The constructors of the `...ParameterBinding` classes for request values, such as `UserIdParameterBinding`, take the
+  class of the request
+- `MessageTextParameterBinding.supportsEvent` and `Types.newRecord` are gone
+- The record `SlackProperties` has another component, `acknowledgeUnhandledEvents`
+
 ### Added
 
 - Modal fields without an annotation. In a `@ViewSubmission` handler, a record gets all inputs, and any
@@ -16,7 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Handlers for the IDs that match a pattern: `@BlockAction(pattern = "approve-.*")`, and the same for every
   other annotation with a command, action ID or callback ID. A handler for the exact ID goes first
 - `@Function`: custom steps for Slack's Workflow Builder. The method's parameters are the step's inputs, and the
-  record or `Map` it returns has the outputs. See
+  record or `Map` it returns has the outputs. With `completesLater = true`, a step can wait for someone. See
   [Workflow steps](https://jwcarman.org/bolt-spring-boot/guides/workflow-steps/)
 - `bolt-spring-boot-test`: `SlackSender.runFunction` runs such a step, and `MockSlack.awaitCall` waits for a call that the
   application makes in the background

@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -75,6 +76,12 @@ public class ParameterBindingFactory {
               CommandText.class, CommandTextParameterBinding::new,
               ActionValue.class, ActionValueParameterBinding::new,
               MessageText.class, MessageTextParameterBinding::new);
+
+  /**
+   * Bolt's context has these for other events, but Slack does not say who runs a step, or where.
+   */
+  private static final Set<Class<? extends Annotation>> NOT_IN_FUNCTIONS =
+      Set.of(UserId.class, ChannelId.class);
 
   /** The annotations of every {@link InputResolver}. */
   private static final List<Class<? extends Annotation>> INPUT_ANNOTATIONS =
@@ -221,6 +228,14 @@ public class ParameterBindingFactory {
       MethodParameter parameter, Requests requests) {
     for (var entry : REQUEST_VALUES.entrySet()) {
       if (parameter.hasParameterAnnotation(entry.getKey())) {
+        if (FunctionExecutedEvent.class.equals(requests.eventType())
+            && NOT_IN_FUNCTIONS.contains(entry.getKey())) {
+          throw new IllegalArgumentException(
+              String.format(
+                  "The @%s parameter of %s has no value: Slack does not send it to a workflow"
+                      + " function. Declare an input for it in the manifest.",
+                  entry.getKey().getSimpleName(), parameter.getMethod()));
+        }
         // the text of a message depends on the event
         var source =
             MessageText.class.equals(entry.getKey()) && requests.eventType() != null

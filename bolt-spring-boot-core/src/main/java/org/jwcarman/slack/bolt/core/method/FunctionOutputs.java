@@ -34,7 +34,7 @@ import org.springframework.util.ReflectionUtils;
 import com.slack.api.model.event.FunctionExecutedEvent;
 import com.slack.api.model.event.FunctionExecutedEvent.FunctionParameter;
 
-/** Turns what a workflow function returns, a record or a {@code Map}, into its outputs. */
+/** Turns what a workflow function returns, a record, a {@code Map} or nothing, into its outputs. */
 final class FunctionOutputs {
 
   private record Output(SlackName name, Method accessor) {

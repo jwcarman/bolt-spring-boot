@@ -22,6 +22,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -59,6 +60,32 @@ class SlackFunctionsTest {
     assertThat(stopped).isNotDone();
     finish.countDown();
     assertThat(stopped.get(5, TimeUnit.SECONDS)).isTrue();
+  }
+
+  @Test
+  void stopping_again_after_a_restart_still_waits() throws Exception {
+    functions.run(() -> await(finish));
+    var first = new CompletableFuture<Boolean>();
+    functions.stop(() -> first.complete(true));
+    functions.start();
+
+    var second = new CompletableFuture<Boolean>();
+    functions.stop(() -> second.complete(true));
+
+    assertThatThrownBy(() -> second.get(200, TimeUnit.MILLISECONDS))
+        .isInstanceOf(TimeoutException.class);
+    finish.countDown();
+    assertThat(first.get(5, TimeUnit.SECONDS)).isTrue();
+    assertThat(second.get(5, TimeUnit.SECONDS)).isTrue();
+  }
+
+  @Test
+  void stopping_does_not_wait_when_nothing_runs() throws Exception {
+    for (int i = 0; i < 2; i++) {
+      var stopped = new CompletableFuture<Boolean>();
+      functions.stop(() -> stopped.complete(true));
+      assertThat(stopped.get(5, TimeUnit.SECONDS)).isTrue();
+    }
   }
 
   @Test

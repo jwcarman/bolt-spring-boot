@@ -34,7 +34,8 @@ The annotations are in `org.jwcarman.slack.bolt.annotation.bind`.
 | `@DialogSuggestion` | ✓ | ✓ | ✓ | | |
 | `@DialogCancellation` | ✓ | ✓ | ✓ | | ✓ |
 | `@AttachmentAction` | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `@Event`, `@Message`, `@Function` | ✓ | | ✓ | | |
+| `@Event`, `@Message` | ✓ | | ✓ | | |
+| `@Function` | only `@TeamId` | | | | |
 
 Slack has [deprecated](https://docs.slack.dev/interactivity/implementing-slash-commands) the user's name
 in slash commands and says not to rely on it. Use `@UserId`: in a message, `<@U123>` shows that user's

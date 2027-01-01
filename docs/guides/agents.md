@@ -107,8 +107,8 @@ An answer does not end the `processing` status. Set `active` when the agent is d
 user sees it working for an hour, until Slack gives up on it. The status `suspended` means that the agent waits for the user, and
 `closed` that the session is over.
 
-Each new status also changes the question's message, and Slack reports that with a `message_changed` event. It needs a
-handler, even one that does nothing. Without one Bolt answers with an error, and Slack sends the event again:
+Each new status also changes the question's message, and Slack reports that with a `message_changed` event. Without a
+handler it is acknowledged and ignored. Handle it if you want to know about the change:
 
 ```java
 @Event(MessageChangedEvent.class)
@@ -150,8 +150,9 @@ each question:
 AppContext context = message.getAppContext();
 ```
 
-Its entities are in order of relevance, and it can be `null` or empty. The event itself needs a handler too, even if that
-does nothing, for the same reason:
+Its entities are in order of relevance, and it can be `null` or empty. The event itself says when the user opens
+something else. If you don't need that, [the test of your manifest](testing.md#the-manifest) still wants a handler, or
+`handledElsewhere("app_context_changed")`:
 
 ```java
 @Event(AppContextChangedEvent.class)

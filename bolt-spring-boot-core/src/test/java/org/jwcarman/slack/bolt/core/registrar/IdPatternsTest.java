@@ -106,6 +106,27 @@ class IdPatternsTest {
   }
 
   @SlackController
+  static class WithComment {
+    @BlockAction(pattern = "(?x) approve-.* # every approval")
+    void approve() {
+      CALLS.add("approve");
+    }
+
+    @BlockAction("approve-all")
+    void approveAll() {
+      CALLS.add("approve all");
+    }
+  }
+
+  @ParameterizedTest
+  @CsvSource({"approve-1, approve", "approve-all, approve all"})
+  void a_pattern_can_have_a_comment(String actionId, String call) throws Exception {
+    app(WithComment.class).run(click(actionId));
+
+    assertThat(CALLS).containsExactly(call);
+  }
+
+  @SlackController
   static class Overlapping {
     @BlockAction(pattern = "approve-.*")
     void approve() {

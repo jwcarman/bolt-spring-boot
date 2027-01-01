@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import org.jwcarman.slack.bolt.core.method.MethodBinding;
 
@@ -30,8 +29,8 @@ import com.slack.api.bolt.context.Context;
 
 /**
  * The handlers of one annotation, each for an ID or for a pattern of IDs. Bolt calls any of the
- * handlers that match a request, in no particular order. So this keeps the patterns off the IDs
- * that have a handler of their own, and makes it an error when two patterns match the same ID.
+ * handlers that match a request, in no particular order. So whichever it calls, this passes the
+ * request on to the handler for its exact ID, and makes it an error when two patterns match it.
  *
  * @param <R> the request type
  * @param <C> the context type
@@ -80,24 +79,22 @@ final class IdHandlers<R, C extends Context> {
     byPattern.forEach(
         handler ->
             registration.accept(
-                withoutHandledIds(handler.pattern()),
-                (request, context) -> {
-                  requireOnePattern(requestId.of(request));
-                  return handler.binding().invoke(request, context);
-                }));
+                handler.pattern(),
+                (request, context) ->
+                    bindingFor(requestId.of(request), handler.binding()).invoke(request, context)));
   }
 
-  /** Bolt only takes a pattern, so the IDs to leave out have to be part of it. */
-  private Pattern withoutHandledIds(Pattern pattern) {
-    if (byId.isEmpty()) {
-      return pattern;
+  /** Bolt may offer a request to a pattern first although its ID has a handler of its own. */
+  private MethodBinding<R, C> bindingFor(String id, MethodBinding<R, C> matching) {
+    var exact = byId.get(id);
+    if (exact != null) {
+      return exact;
     }
-    var handled = byId.keySet().stream().map(Pattern::quote).collect(Collectors.joining("|"));
-    return Pattern.compile("(?!(?:" + handled + ")\\z)(?:" + pattern.pattern() + ")");
+    requireOnePattern(id);
+    return matching;
   }
 
   private void requireOnePattern(String id) {
-
     var matching =
         byPattern.stream().filter(handler -> handler.pattern().matcher(id).matches()).toList();
     if (matching.size() > 1) {

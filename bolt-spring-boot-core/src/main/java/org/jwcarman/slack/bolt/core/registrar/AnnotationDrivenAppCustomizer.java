@@ -121,7 +121,9 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
     registrar.register(
         Function.class,
         annotation -> new Id(annotation.value(), annotation.pattern()),
-        (bean, method) -> methodBindingFactory.createForFunction(bean, method, functionExecutor),
+        (bean, method) ->
+            methodBindingFactory.createForFunction(
+                bean, method, completesLater(method), functionExecutor),
         request -> request.getEvent().getFunction().getCallbackId(),
         (pattern, binding) -> app.function(pattern, binding::invoke));
     registrar.register(
@@ -190,6 +192,10 @@ public class AnnotationDrivenAppCustomizer implements SlackAppCustomizer {
         handler(AttachmentActionRequest.class, AttachmentActionContext.class),
         request -> request.getPayload().getCallbackId(),
         (pattern, binding) -> app.attachmentAction(pattern, binding::invoke));
+  }
+
+  private static boolean completesLater(Method method) {
+    return AnnotatedElementUtils.findMergedAnnotation(method, Function.class).completesLater();
   }
 
   /** Replaces the {@code ${...}} placeholders in an annotation's value. */

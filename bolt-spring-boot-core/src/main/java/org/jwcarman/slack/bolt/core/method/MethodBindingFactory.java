@@ -104,26 +104,35 @@ public class MethodBindingFactory {
    *
    * @param bean the target bean instance
    * @param method the handler method
+   * @param completesLater whether the application ends the step itself, after the method returned
    * @param executor runs the method
    * @return a method binding that can invoke the handler
    * @throws IllegalArgumentException if a parameter cannot be bound, or the method returns
-   *     something other than a record, a {@code Map} or {@code void}
+   *     something other than a record, a {@code Map} or {@code void}, or returns outputs although
+   *     the step completes later
    */
   public MethodBinding<EventsApiPayload<FunctionExecutedEvent>, EventContext> createForFunction(
-      Object bean, Method method, Executor executor) {
+      Object bean, Method method, boolean completesLater, Executor executor) {
     var returnType = method.getReturnType();
-    var completesItself = Void.TYPE.equals(returnType);
-    if (!completesItself && !returnType.isRecord() && !Map.class.isAssignableFrom(returnType)) {
+    var returnsNothing = Void.TYPE.equals(returnType);
+    if (completesLater && !returnsNothing) {
       throw new IllegalArgumentException(
           String.format(
-              "%s returns %s. A @Function returns its outputs as a record or a Map, or void to"
-                  + " complete the step itself.",
+              "%s returns %s, but its @Function completes later, with the outputs it has then."
+                  + " Return void.",
+              method, returnType.getSimpleName()));
+    }
+    if (!returnsNothing && !returnType.isRecord() && !Map.class.isAssignableFrom(returnType)) {
+      throw new IllegalArgumentException(
+          String.format(
+              "%s returns %s. A @Function returns its outputs as a record or a Map, or void if"
+                  + " it has none.",
               method, returnType.getSimpleName()));
     }
     var bindings = parameterBindingFactory.createFunctionBindings(method);
     return new FunctionMethodBinding(
         new HandlerMethod<>(bean, method, returnType, bindings),
-        completesItself ? null : new FunctionOutputs(returnType),
+        completesLater ? null : new FunctionOutputs(returnType),
         executor);
   }
 

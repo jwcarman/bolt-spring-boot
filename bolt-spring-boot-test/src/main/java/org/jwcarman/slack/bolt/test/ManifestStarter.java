@@ -50,9 +50,14 @@ import com.slack.api.model.event.FunctionExecutedEvent;
  */
 final class ManifestStarter {
 
-  static final String TODO = "TODO";
-  static final String MESSAGES =
-      TODO + ": message.channels, message.groups, message.im or message.mpim";
+  /** In angle brackets, so that nobody's own text looks like it. */
+  private static final String TODO = "<TODO>";
+
+  private static final String MESSAGES =
+      todo("message.channels, message.groups, message.im or message.mpim");
+
+  /** Slack's limit. */
+  private static final int LONGEST_SHORTCUT_NAME = 24;
 
   private static final String DESCRIPTION = "description";
 
@@ -73,6 +78,15 @@ final class ManifestStarter {
 
   boolean usesSocketMode() {
     return hasText("slack.app-token");
+  }
+
+  private static String todo(String hint) {
+    return "<TODO: " + hint + ">";
+  }
+
+  /** Whether a text has a placeholder that nobody has replaced yet. */
+  static boolean isTodo(String text) {
+    return text.contains("<TODO");
   }
 
   private boolean hasText(String property) {
@@ -140,7 +154,12 @@ final class ManifestStarter {
   JsonObject shortcut(String type, IdHandler handler) {
     var id = idOf(handler);
     var shortcut = new JsonObject();
-    shortcut.addProperty("name", title(id));
+    var name = title(id);
+    shortcut.addProperty(
+        "name",
+        name.length() > LONGEST_SHORTCUT_NAME
+            ? todo("at most " + LONGEST_SHORTCUT_NAME + " characters")
+            : name);
     shortcut.addProperty("type", type);
     shortcut.addProperty("callback_id", id);
     shortcut.addProperty(DESCRIPTION, TODO);
@@ -151,7 +170,7 @@ final class ManifestStarter {
   JsonObject function(IdHandler handler) {
     var signature = FunctionSignature.of(handler.method());
     var outputs = parameters(signature.outputs());
-    if (signature.namesOutputsItself()) {
+    if (signature.hasUnknownOutputs()) {
       outputs.getAsJsonObject("properties").add(TODO, parameter(TODO, "string"));
     }
     var function = new JsonObject();
@@ -241,7 +260,7 @@ final class ManifestStarter {
     var scopes = new TreeSet<String>();
     for (var event : handlers.events().keySet()) {
       if (SlackHandlers.MESSAGE.equals(event)) {
-        scopes.add(TODO + ": channels:history, groups:history, im:history or mpim:history");
+        scopes.add(todo("channels:history, groups:history, im:history or mpim:history"));
       } else {
         SlackScopes.ofEvent(event).stream().limit(1).forEach(scopes::add);
       }
@@ -294,18 +313,19 @@ final class ManifestStarter {
   }
 
   private String url(String property, String defaultPath) {
-    return "https://" + TODO + environment.getProperty(property, defaultPath);
+    return "https://"
+        + TODO
+        + environment.getProperty("server.servlet.context-path", "")
+        + environment.getProperty(property, defaultPath);
   }
 
   static String idOf(IdHandler handler) {
-    return handler.hasPattern()
-        ? TODO + ": one that matches " + handler.pattern()
-        : handler.value();
+    return handler.hasPattern() ? todo("one that matches " + handler.pattern()) : handler.value();
   }
 
   /** {@code create-ticket} becomes {@code Create ticket}. */
   private static String title(String id) {
-    return id.startsWith(TODO) ? TODO : StringUtils.capitalize(id.replaceAll("[-_]+", " "));
+    return isTodo(id) ? TODO : StringUtils.capitalize(id.replaceAll("[-_]+", " "));
   }
 
   private static void addUnlessEmpty(JsonObject object, String name, JsonArray value) {

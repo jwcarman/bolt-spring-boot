@@ -39,8 +39,14 @@ final class SlackFunctions implements SmartLifecycle, DisposableBean {
   private final ExecutorService executor =
       Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("slack-function-", 1).factory());
 
-  /** Has one party for each running function, and one that leaves to wait for the others. */
-  private final Phaser running = new Phaser(1);
+  /** Has one party for each running function, and stays in use when there is none. */
+  private final Phaser running =
+      new Phaser() {
+        @Override
+        protected boolean onAdvance(int phase, int registeredParties) {
+          return false;
+        }
+      };
 
   private volatile boolean started;
 
@@ -94,9 +100,12 @@ final class SlackFunctions implements SmartLifecycle, DisposableBean {
     return started;
   }
 
-  /** The phaser stays in use: the application context can start again. */
+  /**
+   * Joins the running functions and leaves at once, to wait until the last of them has left too.
+   */
   private void awaitRunning() {
-    running.awaitAdvance(running.arrive());
+    running.register();
+    running.awaitAdvance(running.arriveAndDeregister());
   }
 
   /** Interrupts the functions that took too long. */

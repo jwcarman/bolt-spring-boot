@@ -32,10 +32,13 @@ in use. The rules an agent needs:
   `@ChannelId`, `@UserName`, `@TriggerId` and `@ResponseUrl` work where the request has the value;
   the first three also work in `@Event` and `@Message` handlers. An unsupported combination stops
   startup. A value missing from a request is `null`.
+- An event without a handler is acknowledged with status 200. `slack.acknowledge-unhandled-events: false` brings back
+  Bolt's 404, as in 0.4.0 and earlier, after which Slack sends the event again.
 - `@Function("callback-id")` is a custom step of Workflow Builder (not in 0.4.0 or earlier). Its parameters
   are the step's inputs by name, or a record with all of them; `@FunctionInput("name")` names one that does not
-  match. It returns the outputs as a record or a `Map`; `void` means that the application calls `complete` or `fail` on
-  the context later. An exception fails the step; Slack only gets the message of
+  match. It returns the outputs as a record or a `Map`; `void` has no outputs. With
+  `completesLater = true` it is `void`, and the application calls `complete` or `fail` on a context later. `@UserId` and
+  `@ChannelId` are not available: declare inputs. An exception fails the step; Slack only gets the message of
   a `FunctionFailedException`. It runs in the background. The manifest declares the function, with
   `function_runtime: remote`, `org_deploy_enabled: true` and the bot event `function_executed`.
 - Otherwise return `void` to acknowledge, `String` for a text response, `Response` for full control. Any other
@@ -55,7 +58,7 @@ in use. The rules an agent needs:
   `bolt-spring-boot-test` in test scope and put `@AutoConfigureMockSlack` on a `@SpringBootTest` with
   `RANDOM_PORT`, or `NONE` in Socket Mode: `SlackSender` sends requests as Slack does, `MockSlack` records the calls to Slack.
   `SlackManifest.read(Path.of("manifest.json")).problems(context)` lists where the app's manifest and the handlers
-  differ, and writes a manifest with `TODO`s if the file does not exist.
+  differ, and writes a manifest with `<TODO>`s if the file does not exist.
   `@AutoConfigureMockSlack(manifest = "manifest.json")` fails a test that calls Slack without a scope for it (neither is
   in 0.4.0 or earlier).
 

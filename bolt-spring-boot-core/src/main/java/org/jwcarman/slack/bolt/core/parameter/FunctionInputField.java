@@ -38,11 +38,10 @@ import com.slack.api.model.event.FunctionExecutedEvent.InputValue;
 /**
  * A parameter, or a component of a record, that an input of a workflow function fills.
  *
- * @param name the parameter's name
- * @param exactName the value of {@link FunctionInput}, or {@code null}
+ * @param name the parameter's name, or the value of its {@link FunctionInput}
  * @param type the parameter's type
  */
-record FunctionInputField(SlackName name, String exactName, InputType type) {
+record FunctionInputField(SlackName name, InputType type) {
 
   /** Fills a record with all the inputs. */
   static ParameterBinding all(Class<?> recordType, ConversionService conversionService) {
@@ -51,8 +50,7 @@ record FunctionInputField(SlackName name, String exactName, InputType type) {
             .map(
                 component ->
                     new FunctionInputField(
-                        SlackName.of(component.getName()),
-                        exactName(component.getAnnotation(FunctionInput.class)),
+                        name(component.getName(), component.getAnnotation(FunctionInput.class)),
                         InputType.of(component, conversionService)))
             .toList();
     var factory = Types.recordFactory(recordType);
@@ -65,14 +63,13 @@ record FunctionInputField(SlackName name, String exactName, InputType type) {
       String name, MethodParameter parameter, ConversionService conversionService) {
     var field =
         new FunctionInputField(
-            SlackName.of(name),
-            exactName(parameter.getParameterAnnotation(FunctionInput.class)),
+            name(name, parameter.getParameterAnnotation(FunctionInput.class)),
             InputType.of(parameter, conversionService));
     return (request, context) -> field.read(event(request));
   }
 
-  private static String exactName(FunctionInput annotation) {
-    return annotation == null ? null : annotation.value();
+  private static SlackName name(String javaName, FunctionInput annotation) {
+    return annotation == null ? SlackName.of(javaName) : SlackName.exactly(annotation.value());
   }
 
   private static FunctionExecutedEvent event(Object request) {
@@ -91,15 +88,14 @@ record FunctionInputField(SlackName name, String exactName, InputType type) {
   }
 
   private String find(Set<String> names) {
-    var found =
-        exactName == null ? name.findIn(names) : Optional.of(exactName).filter(names::contains);
-    return found.orElseThrow(
-        () ->
-            new FunctionFailedException(
-                String.format(
-                    "No input for '%s'. The function has these: %s. A parameter for anything else"
-                        + " needs an annotation, such as @TeamId.",
-                    exactName == null ? name : exactName, names)));
+    return name.findIn(names)
+        .orElseThrow(
+            () ->
+                new FunctionFailedException(
+                    String.format(
+                        "No input for '%s'. The function has these: %s. A parameter for anything else"
+                            + " needs an annotation, such as @TeamId.",
+                        name, names)));
   }
 
   private Object rawValue(InputValue input) {
@@ -111,6 +107,6 @@ record FunctionInputField(SlackName name, String exactName, InputType type) {
       throw new FunctionFailedException(
           String.format("The input for '%s' has a type that Slack's SDK cannot read.", name));
     }
-    return several == null ? type.text(input.getStringValue()) : several;
+    return several == null ? type.text(input.getStringValue()) : type.texts(several);
   }
 }

@@ -45,6 +45,8 @@ final class ManifestCheck {
 
   private static final String GLOBAL = "global";
 
+  private static final String HANDLES_EVENTS = "@Event or @Message";
+
   private static final String MESSAGE_EVENTS =
       "\"message.channels\", \"message.groups\", \"message.im\" or \"message.mpim\"";
 
@@ -179,10 +181,15 @@ final class ManifestCheck {
             .filter(event -> !isForFunctions(event))
             .filter(event -> !handled.containsKey(typeOf(event)))
             .toList();
+    var ofBot = manifest.events("bot");
     describe(
-        new Kind("event", "@Event or @Message", "settings.event_subscriptions.bot_events"),
+        new Kind("event", HANDLES_EVENTS, "settings.event_subscriptions.bot_events"),
         onlyInCode,
-        onlyInManifest);
+        onlyInManifest.stream().filter(ofBot::contains).toList());
+    describe(
+        new Kind("event", HANDLES_EVENTS, "settings.event_subscriptions.user_events"),
+        List.of(),
+        onlyInManifest.stream().filter(event -> !ofBot.contains(event)).toList());
   }
 
   /** The functions have a comparison of their own. */
@@ -210,7 +217,8 @@ final class ManifestCheck {
         handler -> {
           var function = new JsonObject();
           function.add(ManifestStarter.idOf(handler), starter.function(handler));
-          return ManifestStarter.write(function);
+          return ManifestStarter.write(function)
+              + (manifest.isOfFirstVersion() ? "\n(the format of _metadata.major_version 2)" : "");
         });
     ofFunctions.stream().findFirst().ifPresent(this::checkFunctionSettings);
     for (var function : functions.values()) {
@@ -238,7 +246,7 @@ final class ManifestCheck {
   private void compareParameters(ManifestFunction function, IdHandler handler) {
     var signature = FunctionSignature.of(handler.method());
     compareParameters("inputs", function, handler, signature.inputs(), Set.of());
-    if (handler.method().getReturnType().isRecord()) {
+    if (!signature.hasUnknownOutputs()) {
       compareParameters(
           "outputs", function, handler, signature.outputs(), function.requiredOutputs());
     }
