@@ -1,2 +1,2 @@
 org.springframework.test.context.TestExecutionListener=\
-  org.jwcarman.slack.bolt.test.MockSlackResetListener
+  org.jwcarman.slack.bolt.test.MockSlackListener

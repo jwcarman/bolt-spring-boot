@@ -35,7 +35,7 @@ import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.context.ApplicationContext;
 
 /** The whole application over HTTP and through Bolt, with a mock in place of Slack. */
-@AutoConfigureMockSlack
+@AutoConfigureMockSlack(manifest = "manifest.json")
 @ExtendWith(OutputCaptureExtension.class)
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 @SpringBootTest(

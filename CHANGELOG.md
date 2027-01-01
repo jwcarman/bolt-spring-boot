@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `bolt-spring-boot-test`: `SlackManifest` compares the app's manifest with the handlers, and writes one
   for them if there is none yet. See
   [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/#the-manifest)
+- `bolt-spring-boot-test`: `@AutoConfigureMockSlack(manifest = "manifest.json")` fails a test when the
+  application calls Slack without a scope for it
 - A guide to [agents](https://jwcarman.org/bolt-spring-boot/guides/agents/), and an example of one
 
 ### Changed

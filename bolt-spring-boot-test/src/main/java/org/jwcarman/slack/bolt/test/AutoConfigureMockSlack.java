@@ -41,4 +41,14 @@ import org.springframework.context.annotation.Import;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @Import(MockSlackConfiguration.class)
-public @interface AutoConfigureMockSlack {}
+public @interface AutoConfigureMockSlack {
+
+  /**
+   * The app's manifest as JSON, such as {@code manifest.json}, to check its scopes. A test then
+   * fails if the application calls a method of the Web API without a scope for it, which Slack
+   * answers with {@code missing_scope}.
+   *
+   * @return the file, from the directory of the module under test. Empty to check nothing.
+   */
+  String manifest() default "";
+}

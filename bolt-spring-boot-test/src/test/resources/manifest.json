@@ -1,0 +1,12 @@
+{
+  "display_information": {
+    "name": "Test"
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "chat:write"
+      ]
+    }
+  }
+}

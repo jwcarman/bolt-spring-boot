@@ -39,6 +39,11 @@ public record SlackApiCall(String method, String token, Map<String, String> para
     parameters = Map.copyOf(parameters);
   }
 
+  /** Whether the token belongs to a user. Tests can use any token for a bot. */
+  boolean isForUser() {
+    return token != null && token.startsWith("xoxp-");
+  }
+
   /**
    * One of the parameters.
    *

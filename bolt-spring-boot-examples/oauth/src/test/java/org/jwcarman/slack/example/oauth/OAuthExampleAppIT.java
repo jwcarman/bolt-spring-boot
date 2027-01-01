@@ -42,7 +42,7 @@ import com.slack.api.bolt.model.builtin.DefaultInstaller;
 import com.slack.api.bolt.service.InstallationService;
 
 /** The whole application over HTTP, with a mock in place of Slack. */
-@AutoConfigureMockSlack
+@AutoConfigureMockSlack(manifest = "manifest.json")
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 @SpringBootTest(
     webEnvironment = WebEnvironment.RANDOM_PORT,

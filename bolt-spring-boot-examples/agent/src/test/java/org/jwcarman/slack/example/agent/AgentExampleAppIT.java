@@ -33,7 +33,7 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.context.ApplicationContext;
 
 /** The whole agent, connected to a mock in place of Slack. */
-@AutoConfigureMockSlack
+@AutoConfigureMockSlack(manifest = "manifest.json")
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 @SpringBootTest(
     webEnvironment = WebEnvironment.NONE,

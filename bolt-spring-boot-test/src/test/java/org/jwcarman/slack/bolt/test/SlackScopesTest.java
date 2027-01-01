@@ -35,6 +35,14 @@ class SlackScopesTest {
   }
 
   @Test
+  void a_method_can_have_other_scopes_for_a_user() {
+    assertThat(SlackScopes.ofMethod("bot", "conversations.join")).containsExactly("channels:join");
+    assertThat(SlackScopes.ofMethod("user", "conversations.join"))
+        .containsExactly("channels:write");
+    assertThat(SlackScopes.ofMethod("bot", "views.open")).isEmpty();
+  }
+
+  @Test
   void a_missing_list_is_an_error() {
     assertThatThrownBy(() -> SlackScopes.load("missing.properties"))
         .isInstanceOf(UncheckedIOException.class);
