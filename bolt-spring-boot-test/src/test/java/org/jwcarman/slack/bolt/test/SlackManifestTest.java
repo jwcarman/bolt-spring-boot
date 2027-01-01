@@ -1013,17 +1013,27 @@ class SlackManifestTest {
       }
     }
 
-    @Test
-    void leaves_a_name_to_do_that_is_too_long_for_slack() throws Exception {
+    @SlackController
+    static class AnyName {
+      @GlobalShortcut(pattern = "open-a-ticket-for-.*")
+      void open() {
+        // only its annotation counts
+      }
+    }
+
+    @ParameterizedTest
+    @CsvSource({"LongName, <TODO: at most 24 characters>", "AnyName, <TODO>"})
+    void leaves_a_shortcuts_name_to_do_if_the_id_does_not_make_one(String controller, String name)
+        throws Exception {
       assertThat(
-              written(Map.of(), LongName.class)
+              written(Map.of(), Class.forName(A_missing_file.class.getName() + "$" + controller))
                   .getAsJsonObject("features")
                   .getAsJsonArray("shortcuts")
                   .get(0)
                   .getAsJsonObject()
                   .get("name")
                   .getAsString())
-          .isEqualTo("<TODO: at most 24 characters>");
+          .isEqualTo(name);
     }
 
     @Test
