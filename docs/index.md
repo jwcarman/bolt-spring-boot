@@ -15,7 +15,7 @@ description: Build Slack apps in Spring Boot with annotated handler methods inst
 </div>
 
 bolt-spring-boot is a Spring Boot starter for Slack's
-[Bolt for Java](https://docs.slack.dev/tools/java-sdk-bolt/). Annotate a class with
+[Bolt for Java](https://docs.slack.dev/tools/java-slack-sdk/). Annotate a class with
 `@SlackController`, annotate its methods with the commands, events and actions they handle, and
 declare only the values each method needs. The starter configures the Bolt `App`, connects it
 to Slack, over HTTP or [Socket Mode](guides/getting-started.md), and calls your methods.
