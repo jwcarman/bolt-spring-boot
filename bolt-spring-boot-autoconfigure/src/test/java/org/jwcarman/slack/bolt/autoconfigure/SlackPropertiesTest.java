@@ -18,6 +18,7 @@ package org.jwcarman.slack.bolt.autoconfigure;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -28,6 +29,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.boot.context.properties.source.MapConfigurationPropertySource;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.env.StandardEnvironment;
 import org.springframework.core.env.SystemEnvironmentPropertySource;
 import org.springframework.test.context.TestPropertySource;
@@ -119,6 +121,41 @@ class SlackPropertiesTest {
     assertThat(new SlackProperties.SocketMode(1).concurrency()).isEqualTo(1);
     assertThatThrownBy(() -> new SlackProperties.SocketMode(0))
         .hasMessageContaining("slack.socket-mode.concurrency");
+  }
+
+  @Test
+  void a_credential_needs_its_variable() {
+    assertThat(List.of("app-token", "bot-token", "signing-secret", "client-id", "client-secret"))
+        .allSatisfy(
+            name -> {
+              var environment = new StandardEnvironment();
+              environment
+                  .getPropertySources()
+                  .addFirst(
+                      new MapPropertySource(
+                          "test", Map.of("slack." + name, "${NO_SUCH_VARIABLE}")));
+              var binder = Binder.get(environment);
+
+              assertThatThrownBy(() -> binder.bindOrCreate("slack", SlackProperties.class))
+                  .rootCause()
+                  .hasMessage(
+                      "slack.%s needs ${NO_SUCH_VARIABLE}, which is not set. Set it as an"
+                          + " environment variable or property.",
+                      name);
+            });
+  }
+
+  @Test
+  void a_credential_is_not_printed_with_its_missing_variable() {
+    var source =
+        new MapConfigurationPropertySource(
+            Map.of("slack.bot-token", "xoxb-secret-${NO_SUCH_VARIABLE}"));
+    var binder = new Binder(source);
+
+    assertThatThrownBy(() -> binder.bindOrCreate("slack", SlackProperties.class))
+        .rootCause()
+        .hasMessageContaining("${NO_SUCH_VARIABLE}")
+        .hasMessageNotContaining("xoxb-secret");
   }
 
   @Test

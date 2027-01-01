@@ -25,6 +25,15 @@ Without a signing secret or an app token the starter configures nothing.
 `slack.app-token`, `slack.bot-token`, `slack.signing-secret` and `slack.client-secret` are secrets. Pass them as
 environment variables (`SLACK_BOT_TOKEN` and so on) rather than committing them.
 
+To find out at startup that one is missing, name the variables in the configuration. Then the application
+doesn't start without them, and says which one it needs:
+
+```yaml
+slack:
+  app-token: ${SLACK_APP_TOKEN}
+  bot-token: ${SLACK_BOT_TOKEN}
+```
+
 Quote the client ID if you write it in YAML: `client-id: "1234567890.1234567890123"`. Without the
 quotes YAML reads it as a number and changes it. Environment variables don't have this problem.
 
