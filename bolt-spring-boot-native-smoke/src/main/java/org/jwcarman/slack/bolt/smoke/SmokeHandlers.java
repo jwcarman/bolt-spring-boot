@@ -24,6 +24,7 @@ import static com.slack.api.model.view.Views.view;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Map;
 
 import org.jwcarman.slack.bolt.annotation.BlockAction;
 import org.jwcarman.slack.bolt.annotation.Event;
@@ -40,12 +41,14 @@ import org.jwcarman.slack.bolt.annotation.bind.Block;
 import org.jwcarman.slack.bolt.annotation.bind.MessageText;
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
 import org.jwcarman.slack.bolt.annotation.bind.TriggerId;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
 
 import com.slack.api.bolt.context.Context;
 import com.slack.api.bolt.context.builtin.ActionContext;
 import com.slack.api.bolt.context.builtin.EventContext;
 import com.slack.api.methods.SlackApiException;
 import com.slack.api.model.event.AppMentionEvent;
+import com.slack.api.model.event.ReactionAddedEvent;
 
 /** Each kind of handler, with what a native image has to know about: records and JSON. */
 @SlackController
@@ -79,6 +82,11 @@ class SmokeHandlers {
   @BlockAction("respond")
   void respond(@ActionValue String value, ActionContext context) throws IOException {
     context.respond("You chose " + value);
+  }
+
+  @BlockAction(pattern = "approve-.*")
+  void approve(@ActionValue String value, ActionContext context) throws IOException {
+    context.respond("Approved " + value);
   }
 
   @BlockAction("status")
@@ -130,9 +138,31 @@ class SmokeHandlers {
             .formatted(ticket.title(), ticket.priority(), ticket.due(), hours.from(), hours.to()));
   }
 
+  @ViewSubmission("rename")
+  void rename(String title, Priority priority, Context context)
+      throws IOException, SlackApiException {
+    say(context, "Renamed to " + title + " with priority " + priority);
+  }
+
   @Function("place-order")
   Receipt placeOrder(Order order, @TeamId String team) {
     return new Receipt(team + "-" + order.item(), order.priority());
+  }
+
+  @Function("note-order")
+  void noteOrder(String item, Priority priority, Context context)
+      throws IOException, SlackApiException {
+    say(context, "Noted " + item + " with priority " + priority);
+  }
+
+  @Function(value = "ask-first", completesLater = true)
+  void askFirst(String item, Context context) throws IOException, SlackApiException {
+    say(context, "May I order " + item + "?");
+  }
+
+  @BlockAction("allow")
+  void allow(@UserId String user, ActionContext context) throws IOException, SlackApiException {
+    context.complete(Map.of("allowed_by", user));
   }
 
   @Message("ping .*")
@@ -143,6 +173,12 @@ class SmokeHandlers {
   @Event(AppMentionEvent.class)
   void mention(@TeamId String team, EventContext context) throws IOException, SlackApiException {
     context.say("Mentioned in " + team);
+  }
+
+  @Event(ReactionAddedEvent.class)
+  void reaction(ReactionAddedEvent event, EventContext context)
+      throws IOException, SlackApiException {
+    say(context, event.getReaction() + " in " + event.getItem().getChannel());
   }
 
   private static void say(Context context, String text) throws IOException, SlackApiException {
