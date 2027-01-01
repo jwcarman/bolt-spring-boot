@@ -23,6 +23,7 @@ import java.util.Map;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.jwcarman.slack.bolt.annotation.BlockAction;
 import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.SlackController;
@@ -31,6 +32,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.context.annotation.Import;
 
 import com.slack.api.bolt.context.builtin.ActionContext;
@@ -40,6 +43,7 @@ import com.slack.api.methods.SlackApiException;
 /** An application with workflow functions, over HTTP. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 @AutoConfigureMockSlack
+@ExtendWith(OutputCaptureExtension.class)
 @SpringBootTest(
     classes = FunctionIT.Application.class,
     webEnvironment = WebEnvironment.RANDOM_PORT,
@@ -91,12 +95,23 @@ class FunctionIT {
   }
 
   @Test
-  void a_function_fails_with_an_exception() {
+  void a_function_fails_with_an_exception(CapturedOutput output) {
     sender.runFunction("create-ticket", "{\"title\": \"\", \"priority\": 2}", "ticket_id");
 
     assertThat(slack.awaitCall("functions.completeError").parameter("error"))
         .startsWith("Something went wrong");
     assertThat(slack.calls("functions.completeSuccess")).isEmpty();
+    assertThat(output).contains("IllegalArgumentException: A ticket needs a title", "\tat ");
+  }
+
+  @Test
+  void a_failure_that_explains_itself_takes_one_line_in_the_log(CapturedOutput output) {
+    sender.runFunction("create-ticket", "{\"title\": \"TP\"}", "ticket_id");
+
+    var error = slack.awaitCall("functions.completeError").parameter("error");
+    assertThat(output)
+        .contains("The workflow function 'create-ticket' failed: " + error)
+        .doesNotContain("\tat ");
   }
 
   @Test

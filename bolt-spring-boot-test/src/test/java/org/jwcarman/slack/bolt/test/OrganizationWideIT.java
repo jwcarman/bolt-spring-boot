@@ -24,6 +24,7 @@ import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.annotation.BlockAction;
 import org.jwcarman.slack.bolt.annotation.Event;
+import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.GlobalShortcut;
 import org.jwcarman.slack.bolt.annotation.MessageShortcut;
 import org.jwcarman.slack.bolt.annotation.SlackController;
@@ -87,6 +88,11 @@ class OrganizationWideIT {
       log(context, team);
     }
 
+    @Function("where")
+    void step(@TeamId String team, Context context) throws IOException, SlackApiException {
+      log(context, team);
+    }
+
     private static void log(Context context, String team) throws IOException, SlackApiException {
       context.client().chatPostMessage(request -> request.channel("log").text("from " + team));
     }
@@ -109,5 +115,12 @@ class OrganizationWideIT {
     assertThat(slack.calls("chat.postMessage"))
         .hasSize(6)
         .allSatisfy(call -> assertThat(call.parameter("text")).isEqualTo("from T7"));
+  }
+
+  @Test
+  void a_workflow_step_only_has_its_organization() {
+    sender.inEnterprise("E1").inTeam("T7").runFunction("where", "{}");
+
+    assertThat(slack.awaitCall("chat.postMessage").parameter("text")).isEqualTo("from E1");
   }
 }

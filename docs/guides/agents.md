@@ -107,6 +107,16 @@ An answer does not end the `processing` status. Set `active` when the agent is d
 user sees it working for an hour, until Slack gives up on it. The status `suspended` means that the agent waits for the user, and
 `closed` that the session is over.
 
+Each new status also changes the question's message, and Slack reports that with a `message_changed` event. It needs a
+handler, even one that does nothing. Without one Bolt answers with an error, and Slack sends the event again:
+
+```java
+@Event(MessageChangedEvent.class)
+public void messageChanged(MessageChangedEvent changed) {
+  log.debug("Message {} changed", changed.getMessage().getTs());
+}
+```
+
 If your app gets the messages of channels as well, check `message.getChannelType()`, which is `im` here.
 
 ## The stop button
@@ -141,7 +151,7 @@ AppContext context = message.getAppContext();
 ```
 
 Its entities are in order of relevance, and it can be `null` or empty. The event itself needs a handler too, even if that
-does nothing, because Bolt answers Slack with an error when an event has none:
+does nothing, for the same reason:
 
 ```java
 @Event(AppContextChangedEvent.class)

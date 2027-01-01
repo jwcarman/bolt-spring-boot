@@ -28,27 +28,30 @@ The value of `@Function` is the function's callback ID in the
 [app's manifest](https://docs.slack.dev/reference/app-manifest), which declares the inputs and outputs:
 
 ```yaml
+_metadata:
+  major_version: 2
 functions:
   create-ticket:
     title: Create a ticket
     description: Creates a ticket for the support team
     input_parameters:
-      title:
-        type: string
-        title: Title
-        description: What the ticket is about
-        is_required: true
-      priority:
-        type: integer
-        title: Priority
-        description: 1 is the most urgent
-        is_required: true
+      properties:
+        title:
+          type: string
+          title: Title
+          description: What the ticket is about
+        priority:
+          type: integer
+          title: Priority
+          description: 1 is the most urgent
+      required: [title, priority]
     output_parameters:
-      ticket_id:
-        type: string
-        title: Ticket ID
-        description: The new ticket
-        is_required: true
+      properties:
+        ticket_id:
+          type: string
+          title: Ticket ID
+          description: The new ticket
+      required: [ticket_id]
 settings:
   org_deploy_enabled: true
   function_runtime: remote
@@ -57,9 +60,12 @@ settings:
       - function_executed
 ```
 
-Slack needs all three of those settings. Custom steps don't work in a workspace on Slack's free plan. For a
-paid workspace or a [developer sandbox](https://docs.slack.dev/tools/developer-sandboxes), reinstall the app after you
-change the manifest.
+Slack needs all three of those settings. A manifest of version 1 has the inputs and outputs without `properties`, and
+`is_required` in each of them instead of the list.
+
+Custom steps don't work in a workspace on Slack's free plan. In an Enterprise organization, and in a
+[developer sandbox](https://docs.slack.dev/tools/developer-sandboxes), which is one, install the app for the whole
+organization. Then an admin adds it to the workspaces that use it. Reinstall the app after you change the manifest.
 
 ## Inputs
 
@@ -87,8 +93,9 @@ objects.
 If an input's name is nothing like the Java name, say which one you mean with `@FunctionInput("ticket_ref")`, on a
 parameter or a component of a record.
 
-Everything that is not an input works as in [other event handlers](parameters.md): `@TeamId`, `@UserId`, the
-`EventContext` and the `FunctionExecutedEvent` itself.
+Everything that is not an input works as in [other event handlers](parameters.md), such as the `EventContext` and the
+`FunctionExecutedEvent` itself. When the app is installed for a whole organization, `@TeamId` is the
+organization's ID (`E...`), because Slack doesn't say which workspace runs the workflow.
 
 A parameter without a matching input fails the step, and the message lists the inputs there are. The application
 can't find that out when it starts, because it doesn't know the manifest.
@@ -104,15 +111,16 @@ the application stops, it waits for running methods, up to `spring.lifecycle.tim
 
 ## When it fails
 
-An exception fails the step. To give Slack a reason, for the people who use the workflow, throw a
-`FunctionFailedException`:
+An exception fails the step, and Slack sends the person who built the workflow a message about it. To give them a
+reason, throw a `FunctionFailedException`:
 
 ```java
 throw new FunctionFailedException("There is no project called " + project);
 ```
 
 For any other exception Slack only learns that something went wrong, because its message may hold details that are not
-meant for everyone. The application logs the exception in both cases.
+meant for everyone. The application logs every failure, and leaves out the stack trace of a `FunctionFailedException`
+without a cause.
 
 ## Steps that take a while
 

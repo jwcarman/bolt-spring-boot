@@ -30,6 +30,7 @@ import com.slack.api.methods.SlackApiException;
 import com.slack.api.model.AppContext;
 import com.slack.api.model.event.AgentSessionStoppedEvent;
 import com.slack.api.model.event.AppContextChangedEvent;
+import com.slack.api.model.event.MessageChangedEvent;
 import com.slack.api.model.event.MessageEvent;
 
 /** Each thread in the Messages tab is a session with the agent. */
@@ -97,6 +98,12 @@ public class AgentHandlers {
   @Event(AppContextChangedEvent.class)
   public void contextChanged(AppContextChangedEvent changed) {
     log.debug("{} is looking at {}", changed.getUser(), changed.getContext());
+  }
+
+  /** Slack reports each new status of the agent as a change of the message it answers. */
+  @Event(MessageChangedEvent.class)
+  public void messageChanged(MessageChangedEvent changed) {
+    log.debug("Message {} changed", changed.getMessage().getTs());
   }
 
   private void answer(MessageEvent message, Session session) {

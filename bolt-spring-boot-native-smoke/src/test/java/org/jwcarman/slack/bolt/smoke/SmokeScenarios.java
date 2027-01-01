@@ -136,8 +136,9 @@ abstract class SmokeScenarios {
         .runFunction(
             "place-order", "{\"item\": \"tea\", \"priority\": \"HIGH\"}", "order_id", "priority");
 
+    // Slack only names the organization for a workflow step
     assertThat(slack.awaitCall("functions.completeSuccess").parameter("outputs"))
-        .isEqualTo("{\"order_id\":\"T7-tea\",\"priority\":\"HIGH\"}");
+        .isEqualTo("{\"order_id\":\"E1-tea\",\"priority\":\"HIGH\"}");
   }
 
   @Test

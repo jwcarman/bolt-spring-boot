@@ -103,6 +103,8 @@ An `InstallationService` bean of your own takes precedence. Bolt has one for Ama
 `AmazonS3InstallationService`. If you write one, take care that it:
 
 - finds the bot of an organization-wide installation, where there is an enterprise ID but no team ID
+- finds it too when the enterprise ID is `null` and the team ID is the organization's (`E...`). That is what
+  Slack sends for [workflow steps](workflow-steps.md) and revoked tokens
 - keeps the workspace's bot when another user installs the app without bot scopes
 - really deletes in `deleteBot`, `deleteInstaller` and `deleteAll`
 - encrypts the tokens

@@ -181,8 +181,9 @@ public class JdbcInstallationService implements InstallationService {
    */
   @Override
   public void deleteAll(String enterpriseId, String teamId) {
+    var place = Place.of(enterpriseId, teamId);
     var keys = new ArrayList<BotKey>();
-    keys.add(key(enterpriseId, teamId));
+    keys.add(key(place.enterpriseId(), place.teamId()));
     if (enterpriseId != null && teamId != null) {
       keys.add(key(null, teamId));
     }
@@ -224,11 +225,8 @@ public class JdbcInstallationService implements InstallationService {
    * or deleting it affects the same row.
    */
   private static List<Place> places(String enterpriseId, String teamId) {
-    if (enterpriseId == null) {
-      return List.of(new Place(null, teamId));
-    }
-    if (teamId == null) {
-      return List.of(new Place(enterpriseId, null));
+    if (enterpriseId == null || teamId == null) {
+      return List.of(Place.of(enterpriseId, teamId));
     }
     return List.of(
         new Place(enterpriseId, null), new Place(enterpriseId, teamId), new Place(null, teamId));
@@ -297,7 +295,18 @@ public class JdbcInstallationService implements InstallationService {
     return id == null ? NONE : id;
   }
 
-  private record Place(String enterpriseId, String teamId) {}
+  private record Place(String enterpriseId, String teamId) {
+
+    /**
+     * For some events, such as those of workflow steps, Slack gives the organization's ID as the
+     * team's. It starts with an E, and a workspace's with a T.
+     */
+    private static Place of(String enterpriseId, String teamId) {
+      return enterpriseId == null && teamId != null && teamId.startsWith("E")
+          ? new Place(teamId, null)
+          : new Place(enterpriseId, teamId);
+    }
+  }
 
   private sealed interface Key {
     Object[] columns();
