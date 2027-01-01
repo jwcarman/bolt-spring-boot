@@ -42,7 +42,7 @@ It needs Java 25 or later, Spring Boot 4 and Bolt for Java 1.48 or later.
 <dependency>
     <groupId>org.jwcarman.slack</groupId>
     <artifactId>bolt-socket-spring-boot-starter</artifactId>
-    <version>0.4.0</version>
+    <version>0.5.0</version>
 </dependency>
 ```
 

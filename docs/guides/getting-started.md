@@ -21,7 +21,7 @@ in more detail.
     <dependency>
         <groupId>org.jwcarman.slack</groupId>
         <artifactId>bolt-http-spring-boot-starter</artifactId>
-        <version>0.4.0</version>
+        <version>0.5.0</version>
     </dependency>
     ```
 
@@ -31,16 +31,16 @@ in more detail.
     <dependency>
         <groupId>org.jwcarman.slack</groupId>
         <artifactId>bolt-socket-spring-boot-starter</artifactId>
-        <version>0.4.0</version>
+        <version>0.5.0</version>
     </dependency>
     ```
 
 === "Gradle"
 
     ```kotlin
-    implementation("org.jwcarman.slack:bolt-http-spring-boot-starter:0.4.0")
+    implementation("org.jwcarman.slack:bolt-http-spring-boot-starter:0.5.0")
     // or
-    implementation("org.jwcarman.slack:bolt-socket-spring-boot-starter:0.4.0")
+    implementation("org.jwcarman.slack:bolt-socket-spring-boot-starter:0.5.0")
     ```
 
 Up to 0.3.0 there was only HTTP, with `bolt-spring-boot-starter`.
@@ -61,7 +61,7 @@ version out everywhere else:
             <dependency>
                 <groupId>org.jwcarman.slack</groupId>
                 <artifactId>bolt-spring-boot-bom</artifactId>
-                <version>0.4.0</version>
+                <version>0.5.0</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -72,7 +72,7 @@ version out everywhere else:
 === "Gradle"
 
     ```kotlin
-    implementation(platform("org.jwcarman.slack:bolt-spring-boot-bom:0.4.0"))
+    implementation(platform("org.jwcarman.slack:bolt-spring-boot-bom:0.5.0"))
     ```
 
 It only sets the versions of this library's modules, not those of Bolt or Spring Boot.

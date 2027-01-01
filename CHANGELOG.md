@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
 ### Breaking changes
 
 Only for code that uses the classes of `bolt-spring-boot-core` and `bolt-spring-boot-autoconfigure` directly, for example
@@ -218,7 +220,8 @@ without Spring Boot:
 - Maven Central publishing via GitHub Actions
 - CI with SonarCloud analysis and JaCoCo coverage
 
-[Unreleased]: https://github.com/jwcarman/bolt-spring-boot/compare/0.4.0...HEAD
+[Unreleased]: https://github.com/jwcarman/bolt-spring-boot/compare/0.5.0...HEAD
+[0.5.0]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.5.0
 [0.4.0]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.4.0
 [0.3.0]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.3.0
 [0.2.2]: https://github.com/jwcarman/bolt-spring-boot/releases/tag/0.2.2
