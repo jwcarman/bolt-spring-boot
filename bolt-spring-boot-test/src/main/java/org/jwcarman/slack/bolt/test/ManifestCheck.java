@@ -15,326 +15,315 @@
  */
 package org.jwcarman.slack.bolt.test;
 
-import java.lang.annotation.Annotation;
-import java.lang.reflect.Method;
-import java.lang.reflect.RecordComponent;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.jwcarman.slack.bolt.annotation.AttachmentAction;
-import org.jwcarman.slack.bolt.annotation.BlockAction;
-import org.jwcarman.slack.bolt.annotation.BlockSuggestion;
-import org.jwcarman.slack.bolt.annotation.DialogCancellation;
-import org.jwcarman.slack.bolt.annotation.DialogSubmission;
-import org.jwcarman.slack.bolt.annotation.DialogSuggestion;
-import org.jwcarman.slack.bolt.annotation.Event;
 import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.GlobalShortcut;
-import org.jwcarman.slack.bolt.annotation.Message;
 import org.jwcarman.slack.bolt.annotation.MessageShortcut;
-import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
-import org.jwcarman.slack.bolt.annotation.ViewClosed;
-import org.jwcarman.slack.bolt.annotation.ViewSubmission;
-import org.jwcarman.slack.bolt.annotation.bind.FunctionInput;
-import org.jwcarman.slack.bolt.core.reflect.SlackName;
-import org.springframework.aop.framework.AopProxyUtils;
-import org.springframework.context.ApplicationContext;
-import org.springframework.core.MethodIntrospector;
-import org.springframework.core.MethodParameter;
-import org.springframework.core.annotation.AnnotatedMethod;
-import org.springframework.core.annotation.MergedAnnotation;
-import org.springframework.core.annotation.MergedAnnotations;
-import org.springframework.core.annotation.MergedAnnotations.SearchStrategy;
-import org.springframework.util.ReflectionUtils;
-import org.springframework.util.StringUtils;
+import org.jwcarman.slack.bolt.test.SlackHandlers.IdHandler;
 
-import com.slack.api.app_backend.events.payload.EventsApiPayload;
-import com.slack.api.bolt.context.builtin.EventContext;
+import com.google.gson.JsonObject;
 import com.slack.api.model.event.FunctionExecutedEvent;
 
-/** Compares a manifest with the annotated methods of an application. */
+/**
+ * Compares a manifest with the annotated methods of an application. It cannot know which of the two
+ * is right, so it describes the difference.
+ */
 final class ManifestCheck {
 
   /** Bolt handles these if the application turns on its handlers for revoked tokens. */
   private static final Set<String> HANDLED_BY_BOLT = Set.of("app_uninstalled", "tokens_revoked");
 
-  private static final List<Class<? extends Annotation>> INTERACTIONS =
-      List.of(
-          BlockAction.class,
-          BlockSuggestion.class,
-          ViewSubmission.class,
-          ViewClosed.class,
-          GlobalShortcut.class,
-          MessageShortcut.class,
-          DialogSubmission.class,
-          DialogSuggestion.class,
-          DialogCancellation.class,
-          AttachmentAction.class);
+  private static final String GLOBAL = "global";
 
-  /** What a function's parameter can be without an annotation, other than an input. */
-  private static final List<Class<?>> REQUESTS =
-      List.of(EventsApiPayload.class, EventContext.class, FunctionExecutedEvent.class);
+  private static final String MESSAGE_EVENTS =
+      "\"message.channels\", \"message.groups\", \"message.im\" or \"message.mpim\"";
 
-  private static final String BIND_PACKAGE = FunctionInput.class.getPackageName();
-  private static final String MESSAGE = "message";
+  /** Something that both the manifest and the application have. */
+  private record Kind(String name, String annotation, String section) {
 
-  /** A method and its annotation. */
-  private record Handler(Method method, MergedAnnotation<?> annotation) {
-
-    private String where() {
-      return method.getDeclaringClass().getSimpleName() + "." + method.getName();
+    private String plural() {
+      return Character.toUpperCase(name.charAt(0)) + name.substring(1) + "s";
     }
   }
 
-  /** A method that handles one ID, or the IDs that match a pattern. */
-  private record IdHandler(Method method, String where, String value, String pattern) {
-
-    private boolean handles(String id) {
-      return pattern.isEmpty() ? value.equals(id) : Pattern.matches(pattern, id);
-    }
-
-    private String describe() {
-      return pattern.isEmpty() ? value : "the pattern " + pattern;
-    }
+  /** Writes what the manifest would need for a handler. */
+  private interface ToJson {
+    String write(IdHandler handler);
   }
+
+  /** What only the code has: the method, and what the manifest would need for it. */
+  private record Unmatched(String id, String where, String json) {}
 
   private final SlackManifest manifest;
-  private final ApplicationContext context;
-  private final List<Class<?>> controllers = new ArrayList<>();
+  private final SlackHandlers handlers;
+  private final ManifestStarter starter;
   private final List<String> problems = new ArrayList<>();
 
-  ManifestCheck(SlackManifest manifest, ApplicationContext context) {
+  ManifestCheck(SlackManifest manifest, SlackHandlers handlers, ManifestStarter starter) {
     this.manifest = manifest;
-    this.context = context;
-    context
-        .getBeansWithAnnotation(SlackController.class)
-        .values()
-        .forEach(bean -> controllers.add(AopProxyUtils.ultimateTargetClass(bean)));
+    this.handlers = handlers;
+    this.starter = starter;
   }
 
   List<String> problems() {
-    checkIds("slash command", SlashCommand.class, manifest.commands());
-    checkIds("global shortcut", GlobalShortcut.class, manifest.shortcuts("global"));
-    checkIds("message shortcut", MessageShortcut.class, manifest.shortcuts(MESSAGE));
-    checkEvents();
-    checkFunctions();
+    compare(
+        new Kind("slash command", "@SlashCommand", "features.slash_commands"),
+        handlers.withIds(SlashCommand.class),
+        manifest.commands(),
+        handler -> ManifestStarter.write(starter.command(handler)));
+    compare(
+        new Kind("global shortcut", "@GlobalShortcut", "features.shortcuts"),
+        handlers.withIds(GlobalShortcut.class),
+        manifest.shortcuts(GLOBAL),
+        handler -> ManifestStarter.write(starter.shortcut(GLOBAL, handler)));
+    compare(
+        new Kind("message shortcut", "@MessageShortcut", "features.shortcuts"),
+        handlers.withIds(MessageShortcut.class),
+        manifest.shortcuts(SlackHandlers.MESSAGE),
+        handler -> ManifestStarter.write(starter.shortcut(SlackHandlers.MESSAGE, handler)));
+    compareEvents();
+    compareFunctions();
     checkInteractivity();
     checkSocketMode();
+    checkScopes();
     return List.copyOf(problems);
   }
 
-  private List<IdHandler> checkIds(
-      String what, Class<? extends Annotation> annotationType, Set<String> declared) {
-    var handlers = handlers(annotationType).stream().map(this::withId).toList();
-    for (var handler : handlers) {
-      if (declared.stream().noneMatch(handler::handles)) {
-        report("No %s in the manifest for %s (%s)", what, handler.describe(), handler.where());
-      }
+  private void compare(Kind kind, List<IdHandler> ofKind, Set<String> declared, ToJson json) {
+    var onlyInCode =
+        ofKind.stream()
+            .filter(handler -> declared.stream().noneMatch(handler::handles))
+            .map(handler -> new Unmatched(handler.id(), handler.where(), json.write(handler)))
+            .toList();
+    var onlyInManifest =
+        declared.stream()
+            .filter(id -> ofKind.stream().noneMatch(handler -> handler.handles(id)))
+            .toList();
+    describe(kind, onlyInCode, onlyInManifest);
+  }
+
+  private void describe(Kind kind, List<Unmatched> onlyInCode, Collection<String> undeclared) {
+    var onlyInManifest =
+        undeclared.stream().filter(id -> !manifest.isHandledElsewhere(id)).sorted().toList();
+    if (!onlyInCode.isEmpty() && !onlyInManifest.isEmpty()) {
+      reportBoth(
+          kind.plural() + " don't match:",
+          onlyInCode.stream()
+              .map(unmatched -> unmatched.id() + " (" + unmatched.where() + ")")
+              .toList(),
+          onlyInManifest);
+      return;
     }
-    for (var id : new TreeSet<>(declared)) {
-      if (handlers.stream().noneMatch(handler -> handler.handles(id))) {
-        reportUnhandled(what, id);
-      }
+    for (var unmatched : onlyInCode) {
+      report(
+          """
+          %s handles the %s %s, but the manifest doesn't declare it.
+            If the app should have it, add to %s:
+          %s
+            If not, remove the handler.""",
+          unmatched.where(),
+          kind.name(),
+          unmatched.id(),
+          kind.section(),
+          unmatched.json().indent(4).stripTrailing());
     }
-    return handlers;
-  }
-
-  private IdHandler withId(Handler handler) {
-    return new IdHandler(
-        handler.method(),
-        handler.where(),
-        resolve(handler.annotation().getString("value")),
-        resolve(handler.annotation().getString("pattern")));
-  }
-
-  private String resolve(String value) {
-    return context.getEnvironment().resolveRequiredPlaceholders(value);
-  }
-
-  private void checkEvents() {
-    var handled = new TreeMap<String, String>();
-    handlers(Event.class).forEach(handler -> handled.put(eventType(handler), handler.where()));
-    handlers(Message.class).forEach(handler -> handled.put(MESSAGE, handler.where()));
-    handlers(Function.class)
-        .forEach(handler -> handled.put(FunctionExecutedEvent.TYPE_NAME, handler.where()));
-
-    var subscribed = new TreeSet<>(manifest.events());
-    handled.forEach(
-        (type, where) -> {
-          if (subscribed.stream().map(ManifestCheck::typeOf).noneMatch(type::equals)) {
-            report(
-                "settings.event_subscriptions.bot_events needs %s (%s)",
-                MESSAGE.equals(type)
-                    ? "message.channels, message.groups, message.im or message.mpim"
-                    : type,
-                where);
-          }
-        });
-    for (var event : subscribed) {
-      if (!HANDLED_BY_BOLT.contains(event) && !handled.containsKey(typeOf(event))) {
-        reportUnhandled("event", event);
-      }
+    for (var id : onlyInManifest) {
+      report(
+          """
+          The manifest declares the %s %s, but nothing handles it.
+            Add a method with %s, or remove it from %s.""",
+          kind.name(), id, kind.annotation(), kind.section());
     }
   }
 
-  /** Bolt finds an event's type the same way. */
-  private static String eventType(Handler handler) {
-    var field = ReflectionUtils.findField(handler.annotation().getClass("value"), "TYPE_NAME");
-    return String.valueOf(ReflectionUtils.getField(Objects.requireNonNull(field), null));
+  private void reportBoth(String title, List<String> onlyInCode, List<String> onlyInManifest) {
+    report(
+        """
+        %s
+          only in the code:     %s
+          only in the manifest: %s""",
+        title,
+        String.join(", ", onlyInCode),
+        onlyInManifest.isEmpty() ? "nothing" : String.join(", ", onlyInManifest));
+  }
+
+  private void compareEvents() {
+    var handled = handlers.events();
+    var subscribed = manifest.events();
+    var types = subscribed.stream().map(ManifestCheck::typeOf).collect(Collectors.toSet());
+    var onlyInCode =
+        handled.entrySet().stream()
+            .filter(event -> !types.contains(event.getKey()))
+            .map(
+                event ->
+                    new Unmatched(
+                        event.getKey(),
+                        event.getValue(),
+                        SlackHandlers.MESSAGE.equals(event.getKey())
+                            ? MESSAGE_EVENTS
+                            : "\"" + event.getKey() + "\""))
+            .toList();
+    var onlyInManifest =
+        subscribed.stream()
+            .filter(event -> !HANDLED_BY_BOLT.contains(event))
+            .filter(event -> !isForFunctions(event))
+            .filter(event -> !handled.containsKey(typeOf(event)))
+            .toList();
+    describe(
+        new Kind("event", "@Event or @Message", "settings.event_subscriptions.bot_events"),
+        onlyInCode,
+        onlyInManifest);
+  }
+
+  /** The functions have a comparison of their own. */
+  private boolean isForFunctions(String event) {
+    return FunctionExecutedEvent.TYPE_NAME.equals(event)
+        && !(manifest.functions().isEmpty() && handlers.withIds(Function.class).isEmpty());
   }
 
   /** The manifest says where messages come from, such as {@code message.im}; the event does not. */
   private static String typeOf(String subscription) {
-    return subscription.startsWith(MESSAGE + ".") ? MESSAGE : subscription;
+    return subscription.startsWith(SlackHandlers.MESSAGE + ".")
+        ? SlackHandlers.MESSAGE
+        : subscription;
   }
 
-  private void checkFunctions() {
+  private void compareFunctions() {
     var functions = manifest.functions();
     functions.values().stream().flatMap(ManifestFunction::problems).forEach(problems::add);
-    var handlers = checkIds("function", Function.class, functions.keySet());
-    if (!handlers.isEmpty()) {
-      checkSetting("org_deploy_enabled", "true", "for functions");
-      checkSetting("function_runtime", "remote", "for functions");
-    }
+
+    var ofFunctions = handlers.withIds(Function.class);
+    compare(
+        new Kind("function", "@Function", "functions"),
+        ofFunctions,
+        functions.keySet(),
+        handler -> {
+          var function = new JsonObject();
+          function.add(ManifestStarter.idOf(handler), starter.function(handler));
+          return ManifestStarter.write(function);
+        });
+    ofFunctions.stream().findFirst().ifPresent(this::checkFunctionSettings);
     for (var function : functions.values()) {
-      for (var handler : handlers) {
-        if (handler.handles(function.id())) {
-          checkParameters(function, handler);
-        }
-      }
+      ofFunctions.stream()
+          .filter(handler -> handler.handles(function.id()))
+          .forEach(handler -> compareParameters(function, handler));
     }
   }
 
-  private void checkParameters(ManifestFunction function, IdHandler handler) {
-    var inputs = function.names(ManifestFunction.INPUTS);
-    inputsOf(handler.method())
-        .filter(input -> input.findIn(inputs).isEmpty())
-        .forEach(
-            input ->
-                report(
-                    "functions.%s has no input for %s (%s), only %s",
-                    function.id(), input, handler.where(), new TreeSet<>(inputs)));
+  private void checkFunctionSettings(IdHandler handler) {
+    var needs = handler.where() + " handles a function, which needs ";
+    if (!manifest.events().contains(FunctionExecutedEvent.TYPE_NAME)) {
+      problems.add(needs + "function_executed in settings.event_subscriptions.bot_events");
+    }
+    Map<String, String> settings =
+        new TreeMap<>(Map.of("org_deploy_enabled", "true", "function_runtime", "remote"));
+    settings.forEach(
+        (name, value) -> {
+          if (!value.equals(manifest.setting(name))) {
+            problems.add(needs + "settings." + name + " to be " + value);
+          }
+        });
+  }
 
+  private void compareParameters(ManifestFunction function, IdHandler handler) {
+    var signature = FunctionSignature.of(handler.method());
+    compareParameters("inputs", function, handler, signature.inputs(), Set.of());
     if (handler.method().getReturnType().isRecord()) {
-      var outputs = function.names(ManifestFunction.OUTPUTS);
-      var missing = new TreeSet<>(function.requiredOutputs());
-      for (var component : handler.method().getReturnType().getRecordComponents()) {
-        SlackName.of(component.getName())
-            .findIn(outputs)
-            .ifPresentOrElse(
-                missing::remove,
-                () ->
-                    report(
-                        "functions.%s has no output for %s (%s), only %s",
-                        function.id(),
-                        component.getName(),
-                        handler.where(),
-                        new TreeSet<>(outputs)));
-      }
-      missing.forEach(
-          output ->
-              report(
-                  "functions.%s requires the output %s, which %s does not return",
-                  function.id(), output, handler.where()));
+      compareParameters(
+          "outputs", function, handler, signature.outputs(), function.requiredOutputs());
     }
   }
 
-  private static Stream<SlackName> inputsOf(Method method) {
-    return Arrays.stream(new AnnotatedMethod(method).getMethodParameters())
-        .flatMap(ManifestCheck::inputsOf);
-  }
-
-  private static Stream<SlackName> inputsOf(MethodParameter parameter) {
-    var named = parameter.getParameterAnnotation(FunctionInput.class);
-    if (named != null) {
-      return Stream.of(exactly(named));
+  private void compareParameters(
+      String what,
+      ManifestFunction function,
+      IdHandler handler,
+      List<FunctionSignature.Parameter> parameters,
+      Set<String> required) {
+    var onlyInManifest =
+        new TreeSet<>(
+            function.names(
+                "inputs".equals(what) ? ManifestFunction.INPUTS : ManifestFunction.OUTPUTS));
+    var onlyInCode = new ArrayList<String>();
+    var declared = Set.copyOf(onlyInManifest);
+    for (var parameter : parameters) {
+      parameter
+          .name()
+          .findIn(declared)
+          .ifPresentOrElse(
+              onlyInManifest::remove, () -> onlyInCode.add(parameter.name().toString()));
     }
-    var type = parameter.getParameterType();
-    if (REQUESTS.stream().anyMatch(type::isAssignableFrom) || isOtherValue(parameter)) {
-      return Stream.empty();
+    if (!onlyInCode.isEmpty() || onlyInManifest.stream().anyMatch(required::contains)) {
+      reportBoth(
+          "The %s of the function %s don't match (%s):"
+              .formatted(what, function.id(), handler.where()),
+          onlyInCode.isEmpty() ? List.of("nothing") : onlyInCode,
+          onlyInManifest.stream()
+              .map(name -> required.contains(name) ? name + " (required)" : name)
+              .toList());
     }
-    return type.isRecord()
-        ? Arrays.stream(type.getRecordComponents()).map(ManifestCheck::inputOf)
-        : Stream.of(SlackName.of(parameter.getParameter().getName()));
-  }
-
-  private static SlackName inputOf(RecordComponent component) {
-    return Optional.ofNullable(component.getAnnotation(FunctionInput.class))
-        .map(ManifestCheck::exactly)
-        .orElseGet(() -> SlackName.of(component.getName()));
-  }
-
-  private static SlackName exactly(FunctionInput input) {
-    return new SlackName(input.value(), List.of(input.value()));
-  }
-
-  /** Whether an annotation such as {@code @UserId} asks for something that is not an input. */
-  private static boolean isOtherValue(MethodParameter parameter) {
-    return Arrays.stream(parameter.getParameterAnnotations())
-        .anyMatch(annotation -> BIND_PACKAGE.equals(annotation.annotationType().getPackageName()));
   }
 
   private void checkInteractivity() {
     if (!manifest.isInteractive()) {
-      INTERACTIONS.stream()
-          .flatMap(type -> handlers(type).stream())
-          .findFirst()
+      handlers
+          .interaction()
           .ifPresent(
-              handler ->
-                  report("settings.interactivity.is_enabled has to be true (%s)", handler.where()));
+              where ->
+                  report(
+                      "%s needs interactivity, but settings.interactivity.is_enabled is not true",
+                      where));
     }
   }
 
   private void checkSocketMode() {
-    var socketMode = StringUtils.hasText(context.getEnvironment().getProperty("slack.app-token"));
-    checkSetting(
-        "socket_mode_enabled",
-        String.valueOf(socketMode),
-        socketMode ? "with slack.app-token" : "without slack.app-token");
-  }
-
-  private void checkSetting(String name, String expected, String reason) {
-    if (!expected.equals(manifest.setting(name))) {
-      report("settings.%s has to be %s %s", name, expected, reason);
+    var enabled = "true".equals(manifest.setting("socket_mode_enabled"));
+    if (starter.usesSocketMode() && !enabled) {
+      report(
+          "slack.app-token is set, so the application uses Socket Mode,"
+              + " but settings.socket_mode_enabled is not true");
+    }
+    if (!starter.usesSocketMode() && enabled) {
+      report(
+          "slack.app-token is not set, so the application uses HTTP,"
+              + " but settings.socket_mode_enabled is true");
     }
   }
 
-  private List<Handler> handlers(Class<? extends Annotation> annotationType) {
-    return controllers.stream()
-        .map(controller -> annotated(controller, annotationType))
-        .flatMap(methods -> methods.entrySet().stream())
-        .map(entry -> new Handler(entry.getKey(), entry.getValue()))
-        .sorted(Comparator.comparing(Handler::where))
-        .toList();
+  private void checkScopes() {
+    checkEventScopes("bot");
+    checkEventScopes("user");
+    var commands =
+        Stream.of(
+                manifest.commands(),
+                manifest.shortcuts(GLOBAL),
+                manifest.shortcuts(SlackHandlers.MESSAGE))
+            .flatMap(Set::stream)
+            .findAny();
+    if (commands.isPresent() && !manifest.scopes("bot").contains("commands")) {
+      report("Slash commands and shortcuts need the scope commands in oauth_config.scopes.bot");
+    }
   }
 
-  private static Map<Method, MergedAnnotation<?>> annotated(
-      Class<?> controller, Class<? extends Annotation> annotationType) {
-    return MethodIntrospector.selectMethods(
-        controller,
-        (MethodIntrospector.MetadataLookup<MergedAnnotation<?>>)
-            method ->
-                Optional.of(
-                        MergedAnnotations.from(method, SearchStrategy.TYPE_HIERARCHY)
-                            .get(annotationType))
-                    .filter(MergedAnnotation::isPresent)
-                    .orElse(null));
-  }
-
-  private void reportUnhandled(String what, String id) {
-    if (!manifest.isHandledElsewhere(id)) {
-      report("No handler for the %s %s", what, id);
+  private void checkEventScopes(String who) {
+    var scopes = manifest.scopes(who);
+    for (var event : manifest.events(who)) {
+      var needed = SlackScopes.ofEvent(event);
+      if (!needed.isEmpty() && needed.stream().noneMatch(scopes::contains)) {
+        report(
+            "The event %s needs the scope %s in oauth_config.scopes.%s",
+            event, String.join(" or ", needed), who);
+      }
     }
   }
 

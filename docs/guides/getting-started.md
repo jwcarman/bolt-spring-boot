@@ -164,6 +164,9 @@ public class MySlackHandlers {
 Start the application and run `/hello` in Slack. Next: [Handlers](handlers.md) lists what a method
 can handle and return, and [Parameters](parameters.md) what it can ask for.
 
+The manifest has to declare each command, event and shortcut that you add. [A test](testing.md#the-manifest) can write
+the manifest for you, and tell you when the two differ.
+
 ## Run an example
 
 Each example app comes with a Slack app manifest:

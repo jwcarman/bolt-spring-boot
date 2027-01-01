@@ -19,12 +19,14 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -45,18 +47,23 @@ import com.google.gson.JsonParser;
  * }
  * }</pre>
  *
- * <p>It compares the slash commands, shortcuts, events and workflow functions, with the names of
- * the functions' inputs and outputs, and the settings that these, interactivity and Socket Mode
- * need. It does not look at the scopes or the types of inputs and outputs.
+ * <p>Without the file, the test writes one from the handlers, and fails until every placeholder in
+ * it is replaced. It never changes a file that exists.
+ *
+ * <p>The test compares the slash commands, shortcuts, events and workflow functions, with the names
+ * of the functions' inputs and outputs. It checks the settings and scopes that these need, and the
+ * fields that Slack requires. It does not look at the types of inputs and outputs.
  */
 public final class SlackManifest {
 
   private static final String SETTINGS = "settings";
 
+  private final Path file;
   private final JsonObject json;
   private final Set<String> handledElsewhere;
 
-  private SlackManifest(JsonObject json, Set<String> handledElsewhere) {
+  private SlackManifest(Path file, JsonObject json, Set<String> handledElsewhere) {
+    this.file = file;
     this.json = json;
     this.handledElsewhere = handledElsewhere;
   }
@@ -64,12 +71,15 @@ public final class SlackManifest {
   /**
    * Reads a manifest.
    *
-   * @param file the manifest as JSON. A relative path starts at the directory of the module under
-   *     test.
+   * @param file the manifest as JSON, which {@link #problems} writes if it does not exist. A
+   *     relative path starts at the directory of the module under test.
    * @return the manifest
-   * @throws UncheckedIOException if the file cannot be read
+   * @throws UncheckedIOException if the file exists and cannot be read
    */
   public static SlackManifest read(Path file) {
+    if (Files.notExists(file)) {
+      return new SlackManifest(file, new JsonObject(), Set.of());
+    }
     try {
       return parse(Files.readString(file));
     } catch (IOException e) {
@@ -84,7 +94,7 @@ public final class SlackManifest {
    * @return the manifest
    */
   public static SlackManifest parse(String json) {
-    return new SlackManifest(JsonParser.parseString(json).getAsJsonObject(), Set.of());
+    return new SlackManifest(null, JsonParser.parseString(json).getAsJsonObject(), Set.of());
   }
 
   /**
@@ -96,18 +106,46 @@ public final class SlackManifest {
    * @return the same manifest, without a problem for these. They replace any named before.
    */
   public SlackManifest handledElsewhere(String... ids) {
-    return new SlackManifest(json, Set.of(ids));
+    return new SlackManifest(file, json, Set.of(ids));
   }
 
   /**
    * Compares the manifest with the methods that handle requests in the application's {@code
-   * SlackController} beans.
+   * SlackController} beans. If its file did not exist, writes one for these methods.
    *
    * @param context the application
    * @return a description of everything that does not match, or an empty list
+   * @throws UncheckedIOException if the file cannot be written
    */
   public List<String> problems(ApplicationContext context) {
-    return new ManifestCheck(this, context).problems();
+    var handlers = new SlackHandlers(context);
+    var starter = new ManifestStarter(handlers, context.getEnvironment());
+    if (file != null) {
+      return List.of(write(starter.manifest()));
+    }
+    var todos = ManifestFields.todos(json);
+    if (!todos.isEmpty()) {
+      return List.of("Replace every TODO in the manifest:" + lines(todos));
+    }
+    return Stream.concat(
+            ManifestFields.missing(json).stream(),
+            new ManifestCheck(this, handlers, starter).problems().stream())
+        .toList();
+  }
+
+  private String write(JsonObject manifest) {
+    try {
+      Files.writeString(
+          file, ManifestStarter.write(manifest) + "\n", StandardOpenOption.CREATE_NEW);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+    return "%s did not exist. It now has a manifest for the handlers. Check it, replace every TODO and run the test again:%s"
+        .formatted(file.toAbsolutePath(), lines(ManifestFields.todos(manifest)));
+  }
+
+  private static String lines(List<String> paths) {
+    return paths.stream().map(path -> "\n  " + path).collect(Collectors.joining());
   }
 
   boolean isHandledElsewhere(String id) {
@@ -129,10 +167,24 @@ public final class SlackManifest {
   }
 
   Set<String> events() {
-    return Stream.of("bot_events", "user_events")
-        .flatMap(list -> elements(SETTINGS, "event_subscriptions", list))
-        .map(JsonElement::getAsString)
+    return Stream.of("bot", "user")
+        .flatMap(who -> events(who).stream())
         .collect(Collectors.toSet());
+  }
+
+  /** The events that the app gets as a bot, or for a user who installed it. */
+  Set<String> events(String who) {
+    return names(SETTINGS, "event_subscriptions", who + "_events");
+  }
+
+  Set<String> scopes(String who) {
+    return names("oauth_config", "scopes", who);
+  }
+
+  private Set<String> names(String... path) {
+    return elements(path)
+        .map(JsonElement::getAsString)
+        .collect(Collectors.toCollection(TreeSet::new));
   }
 
   /** The functions by callback ID. */
