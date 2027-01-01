@@ -47,8 +47,10 @@ import org.jwcarman.slack.bolt.annotation.Event;
 import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.annotation.SlashCommand;
+import org.jwcarman.slack.bolt.annotation.bind.ChannelId;
 import org.jwcarman.slack.bolt.annotation.bind.FunctionInput;
 import org.jwcarman.slack.bolt.annotation.bind.TeamId;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
 import org.jwcarman.slack.bolt.core.FunctionFailedException;
 import org.jwcarman.slack.bolt.core.method.MethodBindingFactory;
 import org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactory;
@@ -137,6 +139,16 @@ class FunctionHandlersTest {
       RECEIVED.addAll(List.of(title, priority, email, dueDate, startTime, sentAt, several, count));
     }
 
+    @Function("lists")
+    void lists(
+        List<LocalDate> days,
+        Set<LocalTime> times,
+        List<Instant> instants,
+        @FunctionInput("several") List<String> texts,
+        @FunctionInput("several") String joined) {
+      RECEIVED.addAll(List.of(days, times, instants, texts, joined));
+    }
+
     public record Email(String value) {}
 
     @Function("converted")
@@ -182,7 +194,6 @@ class FunctionHandlersTest {
               new Order("Printer", Priority.HIGH, "a@b.c", LocalDate.of(2026, 12, 31)),
               "T1",
               "Fx1");
-      assertThat(calls).isEmpty();
     }
 
     @Test
@@ -199,6 +210,19 @@ class FunctionHandlersTest {
               Instant.ofEpochSecond(1767225600),
               Set.of(Priority.LOW, Priority.HIGH),
               3);
+    }
+
+    @Test
+    void can_be_a_list() throws Exception {
+      run(Inputs.class, "lists");
+
+      assertThat(RECEIVED)
+          .containsExactly(
+              List.of(LocalDate.of(2026, 12, 31), LocalDate.of(2027, 1, 1)),
+              Set.of(LocalTime.of(8, 30)),
+              List.of(Instant.ofEpochSecond(1767225600)),
+              List.of("LOW", "HIGH"),
+              "LOW,HIGH");
     }
 
     @Test
@@ -279,6 +303,16 @@ class FunctionHandlersTest {
       return null;
     }
 
+    @Function("void")
+    void returnsNothing() {
+      RECEIVED.add("called");
+    }
+
+    @Function(value = "later", completesLater = true)
+    void later() {
+      RECEIVED.add("called");
+    }
+
     @Function("misspelled")
     Misspelled misspelled() {
       return new Misspelled("T-1");
@@ -294,7 +328,8 @@ class FunctionHandlersTest {
         value = {
           "record | {\"ticket_id\":\"T-1\",\"priority\":\"HIGH\",\"created_at\":1767225600,\"is_new\":true}",
           "map | {\"ids\":[1,\"2026-12-31\",{\"LOW\":2.5}]}",
-          "nothing | {}"
+          "nothing | {}",
+          "void | {}"
         })
     void completes_the_step(String callbackId, String outputs) throws Exception {
       run(Outputs.class, callbackId);
@@ -305,6 +340,14 @@ class FunctionHandlersTest {
                   "method", "functions.completeSuccess",
                   "function_execution_id", "Fx1",
                   "outputs", outputs));
+    }
+
+    @Test
+    void is_not_there_yet_when_the_step_completes_later() throws Exception {
+      run(Outputs.class, "later");
+
+      assertThat(RECEIVED).containsExactly("called");
+      assertThat(calls).isEmpty();
     }
 
     @Test
@@ -358,6 +401,11 @@ class FunctionHandlersTest {
       throw new FileNotFoundException("io");
     }
 
+    @Function("error")
+    void error() {
+      throw new NoClassDefFoundError("error");
+    }
+
     @Function("explained")
     void explained() {
       throw new FunctionFailedException("There is no such project", new IOException("secret"));
@@ -373,6 +421,7 @@ class FunctionHandlersTest {
         value = {
           "checked | Something went wrong. The application's log has the details.",
           "io | Something went wrong. The application's log has the details.",
+          "error | Something went wrong. The application's log has the details.",
           "explained | There is no such project"
         })
     void fails_the_step(String callbackId, String error) throws Exception {
@@ -427,6 +476,30 @@ class FunctionHandlersTest {
   }
 
   @SlackController
+  static class OutputsLater {
+    @Function(value = "later", completesLater = true)
+    Map<String, Object> later() {
+      return Map.of();
+    }
+  }
+
+  @SlackController
+  static class UserOfAStep {
+    @Function("user")
+    void step(@UserId String user) {
+      RECEIVED.add(user);
+    }
+  }
+
+  @SlackController
+  static class ChannelOfAStep {
+    @Event(FunctionExecutedEvent.class)
+    void step(@ChannelId String channel) {
+      RECEIVED.add(channel);
+    }
+  }
+
+  @SlackController
   static class ObjectInput {
     @Function("object")
     void object(@FunctionInput("x") EventRequest request) {
@@ -473,6 +546,9 @@ class FunctionHandlersTest {
   @ParameterizedTest
   @CsvSource({
     "TextOutput, returns its outputs as a record or a Map",
+    "OutputsLater, its @Function completes later",
+    "UserOfAStep, Slack does not send it to a workflow function",
+    "ChannelOfAStep, Slack does not send it to a workflow function",
     "ObjectInput, a type Spring can convert an input to",
     "InputOfACommand, @FunctionInput",
     "WithEvent, @Event(FunctionExecutedEvent.class)"
@@ -494,7 +570,8 @@ class FunctionHandlersTest {
           {"name":"is_new"},{"name":"note"}]},
         "inputs":{"title":"Printer","priority":"HIGH","e-mail address":"a@b.c",
           "due_date":"2026-12-31","start_time":"08:30","sent_at":1767225600,
-          "several":["LOW","HIGH"],"count":3,"object":{"a":1}},
+          "several":["LOW","HIGH"],"days":["2026-12-31","2027-01-01"],"times":["08:30"],
+          "instants":[1767225600],"count":3,"object":{"a":1}},
         "function_execution_id":"Fx1"}"""
             .formatted(callbackId));
   }

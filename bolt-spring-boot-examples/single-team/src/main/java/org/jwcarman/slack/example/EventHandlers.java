@@ -43,11 +43,11 @@ public class EventHandlers {
   }
 
   /**
-   * Catch-all handler for message events that don't match a @Message pattern. Required because
-   * subscribing to message.channels delivers all messages, and Bolt warns if there's no handler.
+   * Gets the messages that don't match a @Message pattern. Without it they would be acknowledged
+   * and ignored.
    */
   @Event(MessageEvent.class)
   public void onMessage() {
-    // Intentionally empty — the @Message("(?i)hello") handler catches matching messages
+    // a place for your own code
   }
 }

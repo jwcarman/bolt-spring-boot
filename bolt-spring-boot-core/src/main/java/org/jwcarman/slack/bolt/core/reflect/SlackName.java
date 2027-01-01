@@ -26,8 +26,9 @@ import java.util.Set;
  *
  * @param value the name as written
  * @param spellings the IDs to look for, the best first
+ * @param ignoresCase whether an ID that only differs in case will do if there is none of these
  */
-public record SlackName(String value, List<String> spellings) {
+public record SlackName(String value, List<String> spellings, boolean ignoresCase) {
 
   /**
    * Works out the spellings of a name.
@@ -36,7 +37,17 @@ public record SlackName(String value, List<String> spellings) {
    * @return the name
    */
   public static SlackName of(String value) {
-    return new SlackName(value, List.of(value, separated(value, "-"), separated(value, "_")));
+    return new SlackName(value, List.of(value, separated(value, "-"), separated(value, "_")), true);
+  }
+
+  /**
+   * A name that stands for one ID only, such as the value of an annotation.
+   *
+   * @param id the ID
+   * @return the name
+   */
+  public static SlackName exactly(String id) {
+    return new SlackName(id, List.of(id), false);
   }
 
   private static String separated(String name, String separator) {
@@ -53,7 +64,7 @@ public record SlackName(String value, List<String> spellings) {
     return spellings.stream()
         .filter(ids::contains)
         .findFirst()
-        .or(() -> ids.stream().filter(value::equalsIgnoreCase).findFirst());
+        .or(() -> ids.stream().filter(id -> ignoresCase && value.equalsIgnoreCase(id)).findFirst());
   }
 
   @Override

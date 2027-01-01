@@ -27,12 +27,13 @@ import java.lang.annotation.Target;
  *
  * <p>The method's parameters are the function's inputs, by name. A record gets all of them. The
  * method may also take the {@code FunctionExecutedEvent}, its {@code EventsApiPayload}, the {@code
- * EventContext} and parameters annotated from the {@code bind} package.
+ * EventContext} and parameters annotated from the {@code bind} package, except for the user and the
+ * channel, which Slack does not send.
  *
  * <p>Slack gets its acknowledgement at once, and the method runs in the background. The record or
- * {@code Map} that it returns has the function's outputs and completes the step. A {@code void}
- * method completes the step itself, now or later, with {@code EventContext.complete}. An exception
- * fails the step. Slack only gets the message of a {@code FunctionFailedException}.
+ * {@code Map} that it returns has the function's outputs. The step is complete when the method
+ * returns, unless it {@linkplain #completesLater() completes later}. An exception fails the step.
+ * Slack only gets the message of a {@code FunctionFailedException}.
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
@@ -56,4 +57,13 @@ public @interface Function {
    * @return the regular expression
    */
   String pattern() default "";
+
+  /**
+   * Whether the step goes on after the method returns, for example until someone clicks a button.
+   * The application then has to end it with {@code complete} or {@code fail} of the {@code
+   * Context}, or the workflow waits forever. The method returns {@code void}.
+   *
+   * @return whether the application completes the step itself
+   */
+  boolean completesLater() default false;
 }

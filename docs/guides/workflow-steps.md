@@ -76,7 +76,7 @@ A parameter gets the input with its name: as written, in kebab case, in snake ca
 public record NewTicket(String title, int priority, LocalDate dueDate) {}
 
 @Function("create-ticket")
-public CreatedTicket createTicket(NewTicket ticket, @UserId String userId) { ... }
+public CreatedTicket createTicket(NewTicket ticket) { ... }
 ```
 
 | Type in the manifest | Type in Java |
@@ -94,7 +94,9 @@ If an input's name is nothing like the Java name, say which one you mean with `@
 parameter or a component of a record.
 
 Everything that is not an input works as in [other event handlers](parameters.md), such as the `EventContext` and the
-`FunctionExecutedEvent` itself. When the app is installed for a whole organization, `@TeamId` is the
+`FunctionExecutedEvent` itself. Only `@UserId` and `@ChannelId` stop the application from starting, because Slack
+doesn't say who runs a workflow, or where. Declare inputs of the types `slack#/types/user_id` and
+`slack#/types/channel_id` instead, and whoever builds the workflow fills them in. When the app is installed for a whole organization, `@TeamId` is the
 organization's ID (`E...`), because Slack doesn't say which workspace runs the workflow.
 
 A parameter without a matching input fails the step, and the message lists the inputs there are. The application
@@ -105,7 +107,7 @@ can't find that out when it starts, because it doesn't know the manifest, but
 
 Return a record, or a `Map` with the names as in the manifest. A record's components find their outputs like the
 parameters find their inputs. An enum is sent as its name, an `Instant` as a timestamp, a list as an array, and any
-other object as its `toString()`. An output that is `null` is left out.
+other object as its `toString()`. An output that is `null` is left out. A step without outputs returns `void`.
 
 The method runs in the background, so it may take longer than the three seconds Slack gives other handlers. When
 the application stops, it waits for running methods, up to `spring.lifecycle.timeout-per-shutdown-phase` (30 seconds).
@@ -125,11 +127,11 @@ without a cause.
 
 ## Steps that take a while
 
-A step may wait for someone. Return `void`, and the step goes on until your application completes it. Here a
-button does:
+A step ends when its method returns. If it has to wait for someone, set `completesLater`, and it goes on until your
+application completes it. Here a button does:
 
 ```java
-@Function("ask-approval")
+@Function(value = "ask-approval", completesLater = true)
 public void askApproval(String approver, String document, EventContext ctx) throws Exception {
   ctx.client().chatPostMessage(message -> message
       .channel(approver)
@@ -149,7 +151,7 @@ public void approve(@UserId String userId, ActionContext ctx) throws Exception {
 `ctx.complete` and `ctx.fail` belong to the step whose message or modal the click comes from. To finish a step from
 elsewhere, keep `ctx.getFunctionExecutionId()` and call the Web API's `functions.completeSuccess` with it.
 
-A `void` method that neither completes nor fails its step leaves the workflow waiting.
+A step that nobody completes or fails leaves the workflow waiting.
 
 ## Testing
 

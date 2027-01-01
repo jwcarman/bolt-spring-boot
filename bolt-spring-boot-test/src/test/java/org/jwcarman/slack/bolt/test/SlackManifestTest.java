@@ -158,8 +158,8 @@ class SlackManifestTest {
                 If the app should have it, add to features.slash_commands:
                   {
                     "command": "/ticket",
-                    "url": "https://TODO/slack/events",
-                    "description": "TODO"
+                    "url": "https://<TODO>/slack/events",
+                    "description": "<TODO>"
                   }
                 If not, remove the handler.""",
               """
@@ -169,7 +169,7 @@ class SlackManifestTest {
                     "name": "Open ticket",
                     "type": "global",
                     "callback_id": "open-ticket",
-                    "description": "TODO"
+                    "description": "<TODO>"
                   }
                 If not, remove the handler.""",
               """
@@ -179,7 +179,7 @@ class SlackManifestTest {
                     "name": "Quote",
                     "type": "message",
                     "callback_id": "quote",
-                    "description": "TODO"
+                    "description": "<TODO>"
                   }
                 If not, remove the handler.""");
     }
@@ -316,6 +316,16 @@ class SlackManifestTest {
           .isEmpty();
     }
 
+    @Test
+    void of_users_have_a_list_of_their_own() {
+      assertThat(problems(subscribedTo("user", "app_mention", "app_mentions:read")))
+          .containsExactly(
+              """
+              The manifest declares the event app_mention, but nothing handles it.
+                Add a method with @Event or @Message, or remove it from \
+              settings.event_subscriptions.user_events.""");
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"app_uninstalled", "tokens_revoked"})
     void that_bolt_handles_need_no_handler(String event) {
@@ -365,6 +375,30 @@ class SlackManifestTest {
     @Function("create-ticket")
     Created create(String title, @FunctionInput("prio") int priority) {
       return new Created(title);
+    }
+  }
+
+  @SlackController
+  static class MiscasedStep {
+    @Function("create-ticket")
+    Created create(@FunctionInput("Title") String title) {
+      return new Created(title);
+    }
+  }
+
+  @SlackController
+  static class VoidStep {
+    @Function("create-ticket")
+    void create(String title) {
+      // only its signature counts
+    }
+  }
+
+  @SlackController
+  static class LaterStep {
+    @Function(value = "create-ticket", completesLater = true)
+    void create(String title) {
+      // only its signature counts
     }
   }
 
@@ -488,6 +522,40 @@ class SlackManifestTest {
     }
 
     @Test
+    void do_not_mention_the_second_version_to_a_manifest_that_has_it() {
+      var manifest = manifest(SETTINGS + ", \"_metadata\": {\"major_version\": 2}");
+
+      assertThat(problems(manifest, ParameterStep.class))
+          .singleElement()
+          .asString()
+          .contains("add to functions:")
+          .doesNotContain("major_version");
+    }
+
+    @Test
+    void take_the_name_in_an_annotation_as_it_is() {
+      assertThat(problems(second(INPUTS, OUTPUTS, "\"ticket_id\""), MiscasedStep.class))
+          .containsExactly(
+              """
+              The inputs of the function create-ticket don't match (MiscasedStep.create):
+                only in the code:     Title
+                only in the manifest: prio, title""");
+    }
+
+    @Test
+    void have_to_complete_with_the_required_outputs() {
+      var manifest = second(INPUTS, OUTPUTS, "\"ticket_id\"");
+
+      assertThat(problems(manifest, VoidStep.class))
+          .containsExactly(
+              """
+              The outputs of the function create-ticket don't match (VoidStep.create):
+                only in the code:     nothing
+                only in the manifest: ticket_id (required)""");
+      assertThat(problems(manifest, LaterStep.class)).isEmpty();
+    }
+
+    @Test
     void may_ignore_an_input_and_an_optional_output() {
       var unused = ", \"unused\": {\"type\": \"string\"}";
 
@@ -517,7 +585,7 @@ class SlackManifestTest {
                   {
                     "create-ticket": {
                       "title": "Create ticket",
-                      "description": "TODO",
+                      "description": "<TODO>",
                       "input_parameters": {
                         "properties": {
                           "title": {
@@ -550,6 +618,7 @@ class SlackManifestTest {
                       }
                     }
                   }
+                  (the format of _metadata.major_version 2)
                 If not, remove the handler.""",
               "ParameterStep.create handles a function, which needs function_executed in"
                   + " settings.event_subscriptions.bot_events",
@@ -665,15 +734,15 @@ class SlackManifestTest {
     void must_not_be_left_to_do() {
       var manifest =
           """
-          {"display_information": {"name": "TODO list"},
+          {"display_information": {"name": "TODO"},
            "features": {"slash_commands": [
-             {"command": "/todo", "description": "TODO", "url": "https://TODO/slack/events"}]},
-           "settings": {"event_subscriptions": {"bot_events": ["TODO: one of them"]}}}""";
+             {"command": "/todo", "description": "<TODO>", "usage_hint": "TODO: buy milk", "url": "https://<TODO>/slack/events"}]},
+           "settings": {"event_subscriptions": {"bot_events": ["<TODO: one of them>"]}}}""";
 
       assertThat(problems(manifest))
           .containsExactly(
               """
-              Replace every TODO in the manifest:
+              Replace every <TODO> in the manifest:
                 features.slash_commands[0].description
                 features.slash_commands[0].url
                 settings.event_subscriptions.bot_events[0]""");
@@ -755,7 +824,7 @@ class SlackManifestTest {
               file.toAbsolutePath()
                   + """
                    did not exist. It now has a manifest for the handlers. Check it, replace every \
-                  TODO and run the test again:
+                  <TODO> and run the test again:
                     features.shortcuts[0].description
                     features.shortcuts[1].description
                     features.slash_commands[0].url
@@ -786,30 +855,30 @@ class SlackManifestTest {
                       "name": "Open ticket",
                       "type": "global",
                       "callback_id": "open-ticket",
-                      "description": "TODO"
+                      "description": "<TODO>"
                     },
                     {
                       "name": "Quote",
                       "type": "message",
                       "callback_id": "quote",
-                      "description": "TODO"
+                      "description": "<TODO>"
                     }
                   ],
                   "slash_commands": [
                     {
                       "command": "/ticket",
-                      "url": "https://TODO/events",
-                      "description": "TODO"
+                      "url": "https://<TODO>/events",
+                      "description": "<TODO>"
                     }
                   ]
                 },
                 "oauth_config": {
                   "redirect_urls": [
-                    "https://TODO/slack/oauth_redirect"
+                    "https://<TODO>/slack/oauth_redirect"
                   ],
                   "scopes": {
                     "bot": [
-                      "TODO: channels:history, groups:history, im:history or mpim:history",
+                      "<TODO: channels:history, groups:history, im:history or mpim:history>",
                       "app_mentions:read",
                       "commands"
                     ]
@@ -817,15 +886,15 @@ class SlackManifestTest {
                 },
                 "settings": {
                   "event_subscriptions": {
-                    "request_url": "https://TODO/events",
+                    "request_url": "https://<TODO>/events",
                     "bot_events": [
                       "app_mention",
-                      "TODO: message.channels, message.groups, message.im or message.mpim"
+                      "<TODO: message.channels, message.groups, message.im or message.mpim>"
                     ]
                   },
                   "interactivity": {
                     "is_enabled": true,
-                    "request_url": "https://TODO/events"
+                    "request_url": "https://<TODO>/events"
                   },
                   "org_deploy_enabled": false,
                   "socket_mode_enabled": false,
@@ -855,10 +924,10 @@ class SlackManifestTest {
 
       var filledIn =
           Files.readString(file)
-              .replace("TODO: one that matches /admin-.*", "/admin-users")
-              .replaceAll("TODO: message.channels[^\"]*", "message.im")
-              .replaceAll("TODO: channels:history[^\"]*", "im:history")
-              .replace("TODO", "example");
+              .replace("<TODO: one that matches /admin-.*>", "/admin-users")
+              .replaceAll("<TODO: message.channels[^\"]*", "message.im")
+              .replaceAll("<TODO: channels:history[^\"]*", "im:history")
+              .replace("<TODO>", "example");
 
       assertThat(problems(SlackManifest.parse(filledIn), properties, controllers)).isEmpty();
     }
@@ -920,8 +989,8 @@ class SlackManifestTest {
           .asString()
           .contains(
               "\n  display_information.name",
-              "\n  functions.TODO: one that matches create-.*\n",
-              "create-.*.output_parameters.properties.TODO\n");
+              "\n  functions.<TODO: one that matches create-.*>\n",
+              "create-.*>.output_parameters.properties.<TODO>\n");
     }
 
     @ParameterizedTest
@@ -933,7 +1002,53 @@ class SlackManifestTest {
                   .getAsJsonObject("interactivity")
                   .get("message_menu_options_url")
                   .getAsString())
-          .isEqualTo("https://TODO/slack/events");
+          .isEqualTo("https://<TODO>/slack/events");
+    }
+
+    @SlackController
+    static class LongName {
+      @GlobalShortcut("open-a-ticket-for-the-printer")
+      void open() {
+        // only its annotation counts
+      }
+    }
+
+    @Test
+    void leaves_a_name_to_do_that_is_too_long_for_slack() throws Exception {
+      assertThat(
+              written(Map.of(), LongName.class)
+                  .getAsJsonObject("features")
+                  .getAsJsonArray("shortcuts")
+                  .get(0)
+                  .getAsJsonObject()
+                  .get("name")
+                  .getAsString())
+          .isEqualTo("<TODO: at most 24 characters>");
+    }
+
+    @Test
+    void has_the_context_path_in_its_urls() throws Exception {
+      var manifest =
+          written(
+              Map.of("server.servlet.context-path", "/app", "slack.client-id", "1.2"),
+              Mentions.class);
+
+      assertThat(manifest.toString())
+          .contains(
+              "\"https://<TODO>/app/slack/events\"", "\"https://<TODO>/app/slack/oauth_redirect\"");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "[]", "{"})
+    void differs_from_one_that_is_not_an_object(String json) throws Exception {
+      var file = Files.writeString(directory.resolve("manifest.json"), json);
+
+      assertThatThrownBy(() -> SlackManifest.read(file))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage(file.toAbsolutePath() + " is not a JSON object");
+      assertThatThrownBy(() -> SlackManifest.parse(json))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("The manifest is not a JSON object");
     }
 
     @Test

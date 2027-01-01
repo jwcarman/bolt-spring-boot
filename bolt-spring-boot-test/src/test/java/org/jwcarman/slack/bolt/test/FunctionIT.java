@@ -66,7 +66,7 @@ class FunctionIT {
       return new Ticket(title + "-" + priority);
     }
 
-    @Function("approve")
+    @Function(value = "approve", completesLater = true)
     void approve(String document, EventContext context) throws IOException, SlackApiException {
       context.client().chatPostMessage(message -> message.channel("C1").text(document));
     }

@@ -90,7 +90,7 @@ returns another status. If Slack should send an event again, throw an exception.
 
 With `slack.acknowledge-unhandled-events: false`, Bolt's own default, Slack gets status 404 for such an event, sends it up
 to three more times, and may pause a busy app's events if too many fail. Commands and interactions without a handler
-always get a 404.
+always get a 404. An `AppConfig` bean of your own decides this itself, with `allEventsApiAutoAckEnabled`.
 
 ## Return types
 

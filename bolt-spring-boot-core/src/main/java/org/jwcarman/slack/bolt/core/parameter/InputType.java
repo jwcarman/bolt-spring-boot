@@ -20,6 +20,7 @@ import java.lang.reflect.RecordComponent;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 import java.util.Set;
 
 import org.jwcarman.slack.bolt.core.reflect.Types;
@@ -94,9 +95,23 @@ record InputType(Class<?> target, TypeDescriptor descriptor, ConversionService c
 
   /** Any of these, from an input that is always text. */
   Object text(String text) {
-    if (Instant.class.equals(target)) {
-      return Instant.ofEpochSecond(Long.parseLong(text));
+    return text(text, target);
+  }
+
+  /** The same for each element of a list. */
+  List<Object> texts(List<String> texts) {
+    var element = descriptor.getElementTypeDescriptor();
+    var type = element == null ? String.class : element.getType();
+    return texts.stream().map(text -> text(text, type)).toList();
+  }
+
+  private static Object text(String text, Class<?> type) {
+    if (LocalDate.class.equals(type)) {
+      return LocalDate.parse(text);
     }
-    return LocalTime.class.equals(target) ? time(text) : date(text);
+    if (LocalTime.class.equals(type)) {
+      return LocalTime.parse(text);
+    }
+    return Instant.class.equals(type) ? Instant.ofEpochSecond(Long.parseLong(text)) : text;
   }
 }

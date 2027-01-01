@@ -18,6 +18,8 @@ package org.jwcarman.slack.bolt.core.method;
 import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.FutureTask;
 
 import org.jwcarman.slack.bolt.core.FunctionFailedException;
 import org.slf4j.Logger;
@@ -49,7 +51,7 @@ final class FunctionMethodBinding
    * Creates the binding.
    *
    * @param handler the method
-   * @param outputs reads the outputs, or {@code null} if the method completes the step itself
+   * @param outputs reads the outputs, or {@code null} if the application completes the step later
    * @param executor runs the method
    */
   FunctionMethodBinding(HandlerMethod<?> handler, FunctionOutputs outputs, Executor executor) {
@@ -64,21 +66,32 @@ final class FunctionMethodBinding
     return ctx.ack();
   }
 
+  /** A task also keeps an {@link Error}, which would otherwise leave the step unfinished. */
   private void run(EventsApiPayload<FunctionExecutedEvent> request, EventContext ctx) {
-    var event = request.getEvent();
-    try {
-      var returned = handler.call(request, ctx);
-      if (outputs != null) {
-        complete(ctx, outputs.of(returned, event));
-      }
-    } catch (Exception e) {
-      log(event.getFunction().getCallbackId(), e);
-      fail(ctx, message(e));
+    var step =
+        new FutureTask<Void>(
+            () -> {
+              callAndComplete(request, ctx);
+              return null;
+            });
+    step.run();
+    if (step.state() == Future.State.FAILED) {
+      var failure = step.exceptionNow();
+      log(request.getEvent().getFunction().getCallbackId(), failure);
+      fail(ctx, message(failure));
+    }
+  }
+
+  private void callAndComplete(EventsApiPayload<FunctionExecutedEvent> request, EventContext ctx)
+      throws Exception {
+    var returned = handler.call(request, ctx);
+    if (outputs != null) {
+      complete(ctx, outputs.of(returned, request.getEvent()));
     }
   }
 
   /** A failure that explains itself needs no stack trace, unless something else caused it. */
-  private static void log(String callbackId, Exception e) {
+  private static void log(String callbackId, Throwable e) {
     if (e instanceof FunctionFailedException && e.getCause() == null) {
       log.warn("The workflow function '{}' failed: {}", callbackId, e.getMessage());
     } else {
@@ -102,13 +115,13 @@ final class FunctionMethodBinding
       if (!answer.isOk()) {
         log.error("Slack was not told that the workflow function failed: {}", answer.getError());
       }
-    } catch (IOException | SlackApiException e) {
+    } catch (IOException | SlackApiException | RuntimeException e) {
       log.error("Slack was not told that the workflow function failed", e);
     }
   }
 
   /** Any other message may hold details that are not meant for the people in Slack. */
-  private static String message(Exception e) {
+  private static String message(Throwable e) {
     return e instanceof FunctionFailedException ? e.getMessage() : UNEXPECTED;
   }
 }

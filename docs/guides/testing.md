@@ -129,13 +129,14 @@ void the_manifest_matches_the_handlers() {
 #### Start with a manifest for your handlers
 
 If `manifest.json` doesn't exist, the test writes one and fails. It has the commands, shortcuts, events and functions
-that your handlers need, with their settings and scopes. Whatever the code doesn't say is a `TODO`, and the test
+that your handlers need, with their settings and scopes. Whatever the code doesn't say is a `<TODO>`, and the test
 fails until you have replaced them all:
 
 - descriptions
 - the host of the request URLs, over HTTP
 - where messages come from, for `@Message`
-- commands and IDs of handlers with a pattern, and the outputs of a function that returns a `Map`
+- commands and IDs of handlers with a pattern, and names of shortcuts that would be too long for Slack
+- the outputs of a function that returns a `Map` or completes later
 
 Check the rest too: an ID of a user or channel is a `String` in Java, so a function's input for it is a `string` rather
 than a `slack#/types/user_id`. The test can't see what you register with Bolt's `App` yourself, or what has no handler,

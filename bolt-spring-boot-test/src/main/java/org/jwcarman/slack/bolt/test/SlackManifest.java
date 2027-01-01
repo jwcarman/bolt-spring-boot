@@ -35,6 +35,7 @@ import org.springframework.context.ApplicationContext;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 /**
@@ -75,13 +76,14 @@ public final class SlackManifest {
    *     relative path starts at the directory of the module under test.
    * @return the manifest
    * @throws UncheckedIOException if the file exists and cannot be read
+   * @throws IllegalArgumentException if it is not a JSON object
    */
   public static SlackManifest read(Path file) {
     if (Files.notExists(file)) {
       return new SlackManifest(file, new JsonObject(), Set.of());
     }
     try {
-      return parse(Files.readString(file));
+      return parse(Files.readString(file), file.toAbsolutePath().toString());
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }
@@ -92,9 +94,18 @@ public final class SlackManifest {
    *
    * @param json the manifest as JSON
    * @return the manifest
+   * @throws IllegalArgumentException if it is not a JSON object
    */
   public static SlackManifest parse(String json) {
-    return new SlackManifest(null, JsonParser.parseString(json).getAsJsonObject(), Set.of());
+    return parse(json, "The manifest");
+  }
+
+  private static SlackManifest parse(String json, String source) {
+    try {
+      return new SlackManifest(null, JsonParser.parseString(json).getAsJsonObject(), Set.of());
+    } catch (JsonParseException | IllegalStateException e) {
+      throw new IllegalArgumentException(source + " is not a JSON object", e);
+    }
   }
 
   /**
@@ -125,7 +136,7 @@ public final class SlackManifest {
     }
     var todos = ManifestFields.todos(json);
     if (!todos.isEmpty()) {
-      return List.of("Replace every TODO in the manifest:" + lines(todos));
+      return List.of("Replace every <TODO> in the manifest:" + lines(todos));
     }
     return Stream.concat(
             ManifestFields.missing(json).stream(),
@@ -161,7 +172,7 @@ public final class SlackManifest {
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }
-    return "%s did not exist. It now has a manifest for the handlers. Check it, replace every TODO and run the test again:%s"
+    return "%s did not exist. It now has a manifest for the handlers. Check it, replace every <TODO> and run the test again:%s"
         .formatted(file.toAbsolutePath(), lines(ManifestFields.todos(manifest)));
   }
 
@@ -208,10 +219,15 @@ public final class SlackManifest {
         .collect(Collectors.toCollection(TreeSet::new));
   }
 
+  /** Slack takes a manifest that does not say its version for the first. */
+  boolean isOfFirstVersion() {
+    return "1"
+        .equals(
+            object("_metadata").flatMap(metadata -> text(metadata, "major_version")).orElse("1"));
+  }
+
   /** The functions by callback ID. */
   Map<String, ManifestFunction> functions() {
-    var version =
-        object("_metadata").flatMap(metadata -> text(metadata, "major_version")).orElse("1");
     var functions = new LinkedHashMap<String, ManifestFunction>();
     object("functions")
         .ifPresent(
@@ -223,7 +239,7 @@ public final class SlackManifest {
                             functions.put(
                                 id,
                                 new ManifestFunction(
-                                    id, function.getAsJsonObject(), "1".equals(version)))));
+                                    id, function.getAsJsonObject(), isOfFirstVersion()))));
     return functions;
   }
 

@@ -22,10 +22,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import org.jwcarman.slack.bolt.annotation.Function;
 import org.jwcarman.slack.bolt.annotation.bind.FunctionInput;
 import org.jwcarman.slack.bolt.core.reflect.SlackName;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.ResolvableType;
+import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.core.annotation.AnnotatedMethod;
 
 import com.slack.api.app_backend.events.payload.EventsApiPayload;
@@ -37,10 +39,11 @@ import com.slack.api.model.event.FunctionExecutedEvent;
  *
  * @param inputs the inputs
  * @param outputs the components of the record it returns
- * @param namesOutputsItself whether it returns a {@code Map}, whose keys nobody knows yet
+ * @param hasUnknownOutputs whether the outputs are the keys of a {@code Map} that it returns, or
+ *     those that the application completes the step with later
  */
 record FunctionSignature(
-    List<Parameter> inputs, List<Parameter> outputs, boolean namesOutputsItself) {
+    List<Parameter> inputs, List<Parameter> outputs, boolean hasUnknownOutputs) {
 
   /** An input or output. */
   record Parameter(SlackName name, ResolvableType type) {
@@ -55,7 +58,7 @@ record FunctionSignature(
     }
 
     private static Parameter named(FunctionInput annotation, ResolvableType type) {
-      return new Parameter(new SlackName(annotation.value(), List.of(annotation.value())), type);
+      return new Parameter(SlackName.exactly(annotation.value()), type);
     }
 
     private static ResolvableType typeOf(RecordComponent component) {
@@ -79,7 +82,10 @@ record FunctionSignature(
         returned.isRecord()
             ? Arrays.stream(returned.getRecordComponents()).map(Parameter::output).toList()
             : List.<Parameter>of();
-    return new FunctionSignature(inputs, outputs, Map.class.isAssignableFrom(returned));
+    var completesLater =
+        AnnotatedElementUtils.findMergedAnnotation(method, Function.class).completesLater();
+    return new FunctionSignature(
+        inputs, outputs, completesLater || Map.class.isAssignableFrom(returned));
   }
 
   private static Stream<Parameter> inputsOf(MethodParameter parameter) {

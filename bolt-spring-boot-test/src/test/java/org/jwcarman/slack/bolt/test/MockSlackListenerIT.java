@@ -25,6 +25,8 @@ import java.util.Map;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -118,9 +120,10 @@ class MockSlackListenerIT {
             only chat:write""");
   }
 
-  @Test
-  void a_call_for_a_user_needs_a_scope_for_users() {
-    assertThatThrownBy(() -> run(WithManifest.class, "xoxp-1", MockSlackListenerIT::postMessage))
+  @ParameterizedTest
+  @ValueSource(strings = {"xoxp-1", "xoxe.xoxp-1"})
+  void a_call_for_a_user_needs_a_scope_for_users(String token) {
+    assertThatThrownBy(() -> run(WithManifest.class, token, MockSlackListenerIT::postMessage))
         .isInstanceOf(AssertionError.class)
         .hasMessageEndingWith("but the manifest's oauth_config.scopes.user has none");
   }
