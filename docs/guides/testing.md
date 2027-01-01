@@ -126,18 +126,49 @@ void the_manifest_matches_the_handlers() {
 }
 ```
 
-The test lists everything that is wrong:
+#### Start with a manifest for your handlers
+
+If `manifest.json` doesn't exist, the test writes one and fails. It has the commands, shortcuts, events and functions
+that your handlers need, with their settings and scopes. Whatever the code doesn't say is a `TODO`, and the test
+fails until you have replaced them all:
+
+- descriptions
+- the host of the request URLs, over HTTP
+- where messages come from, for `@Message`
+- commands and IDs of handlers with a pattern, and the outputs of a function that returns a `Map`
+
+Check the rest too: an ID of a user or channel is a `String` in Java, so a function's input for it is a `string` rather
+than a `slack#/types/user_id`. And the test can't see what you register with Bolt's `App` yourself.
+
+The test never changes a manifest that exists.
+
+#### Keep the two in step
+
+After that, the test lists everything that differs. It can't know which side is right, so it shows both:
 
 ```text
-No slash command in the manifest for /tikcet (TicketHandlers.create)
-settings.event_subscriptions.bot_events needs app_mention (TicketHandlers.mention)
-functions.create-ticket has no input for titel (TicketFunctions.createTicket), only [priority, title]
-No handler for the global shortcut open-ticket
+Slash commands don't match:
+  only in the code:     /tikcet (TicketHandlers.create)
+  only in the manifest: /ticket
 ```
 
-It compares commands, shortcuts, events and functions, with the names of a function's inputs and outputs. It also checks
-the settings that functions, interactivity and Socket Mode need. It doesn't look at the scopes, or at the types of
-inputs and outputs, and it reads only JSON.
+If only the code has something, the message has the JSON for the manifest, in case it belongs there:
+
+```text
+TicketHandlers.mention handles the event app_mention, but the manifest doesn't declare it.
+  If the app should have it, add to settings.event_subscriptions.bot_events:
+    "app_mention"
+  If not, remove the handler.
+```
+
+The test compares commands, shortcuts, events and functions, with the names of a function's inputs and outputs. It also
+checks:
+
+- the settings that functions, interactivity and Socket Mode need
+- the scopes that events, commands and shortcuts need, but not those of the calls that your app makes
+- the fields that Slack requires, such as the description of a command
+
+It doesn't look at the types of inputs and outputs, and it reads only JSON.
 
 If the application registers a handler with Bolt's `App` itself, name what it handles:
 
