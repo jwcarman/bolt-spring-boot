@@ -125,24 +125,21 @@ class SlackPropertiesTest {
 
   @Test
   void a_credential_needs_its_variable() {
-    assertThat(List.of("app-token", "bot-token", "signing-secret", "client-id", "client-secret"))
-        .allSatisfy(
-            name -> {
-              var environment = new StandardEnvironment();
-              environment
-                  .getPropertySources()
-                  .addFirst(
-                      new MapPropertySource(
-                          "test", Map.of("slack." + name, "${NO_SUCH_VARIABLE}")));
-              var binder = Binder.get(environment);
+    for (var name :
+        List.of("app-token", "bot-token", "signing-secret", "client-id", "client-secret")) {
+      var environment = new StandardEnvironment();
+      environment
+          .getPropertySources()
+          .addFirst(new MapPropertySource("test", Map.of("slack." + name, "${NO_SUCH_VARIABLE}")));
+      var binder = Binder.get(environment);
 
-              assertThatThrownBy(() -> binder.bindOrCreate("slack", SlackProperties.class))
-                  .rootCause()
-                  .hasMessage(
-                      "slack.%s needs ${NO_SUCH_VARIABLE}, which is not set. Set it as an"
-                          + " environment variable or property.",
-                      name);
-            });
+      assertThatThrownBy(() -> binder.bindOrCreate("slack", SlackProperties.class))
+          .rootCause()
+          .hasMessage(
+              "slack.%s needs ${NO_SUCH_VARIABLE}, which is not set. Set it as an environment"
+                  + " variable or property.",
+              name);
+    }
   }
 
   @Test
