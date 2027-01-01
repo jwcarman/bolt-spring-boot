@@ -154,12 +154,7 @@ final class ManifestStarter {
   JsonObject shortcut(String type, IdHandler handler) {
     var id = idOf(handler);
     var shortcut = new JsonObject();
-    var name = title(id);
-    shortcut.addProperty(
-        "name",
-        name.length() > LONGEST_SHORTCUT_NAME
-            ? todo("at most " + LONGEST_SHORTCUT_NAME + " characters")
-            : name);
+    shortcut.addProperty("name", shortcutName(id));
     shortcut.addProperty("type", type);
     shortcut.addProperty("callback_id", id);
     shortcut.addProperty(DESCRIPTION, TODO);
@@ -325,7 +320,17 @@ final class ManifestStarter {
 
   /** {@code create-ticket} becomes {@code Create ticket}. */
   private static String title(String id) {
-    return isTodo(id) ? TODO : StringUtils.capitalize(id.replaceAll("[-_]+", " "));
+    return isTodo(id) ? TODO : StringUtils.capitalize(words(id));
+  }
+
+  private static String shortcutName(String id) {
+    return words(id).length() > LONGEST_SHORTCUT_NAME && !isTodo(id)
+        ? todo("at most " + LONGEST_SHORTCUT_NAME + " characters")
+        : title(id);
+  }
+
+  private static String words(String id) {
+    return id.replaceAll("[-_]+", " ");
   }
 
   private static void addUnlessEmpty(JsonObject object, String name, JsonArray value) {

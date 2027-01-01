@@ -71,7 +71,10 @@ final class FunctionMethodBinding
     var step =
         new FutureTask<Void>(
             () -> {
-              callAndComplete(request, ctx);
+              var returned = handler.call(request, ctx);
+              if (outputs != null) {
+                complete(ctx, outputs.of(returned, request.getEvent()));
+              }
               return null;
             });
     step.run();
@@ -79,14 +82,6 @@ final class FunctionMethodBinding
       var failure = step.exceptionNow();
       log(request.getEvent().getFunction().getCallbackId(), failure);
       fail(ctx, message(failure));
-    }
-  }
-
-  private void callAndComplete(EventsApiPayload<FunctionExecutedEvent> request, EventContext ctx)
-      throws Exception {
-    var returned = handler.call(request, ctx);
-    if (outputs != null) {
-      complete(ctx, outputs.of(returned, request.getEvent()));
     }
   }
 

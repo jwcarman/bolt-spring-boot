@@ -228,14 +228,7 @@ public class ParameterBindingFactory {
       MethodParameter parameter, Requests requests) {
     for (var entry : REQUEST_VALUES.entrySet()) {
       if (parameter.hasParameterAnnotation(entry.getKey())) {
-        if (FunctionExecutedEvent.class.equals(requests.eventType())
-            && NOT_IN_FUNCTIONS.contains(entry.getKey())) {
-          throw new IllegalArgumentException(
-              String.format(
-                  "The @%s parameter of %s has no value: Slack does not send it to a workflow"
-                      + " function. Declare an input for it in the manifest.",
-                  entry.getKey().getSimpleName(), parameter.getMethod()));
-        }
+        requireSent(parameter, entry.getKey(), requests);
         // the text of a message depends on the event
         var source =
             MessageText.class.equals(entry.getKey()) && requests.eventType() != null
@@ -253,6 +246,18 @@ public class ParameterBindingFactory {
       }
     }
     return Optional.empty();
+  }
+
+  private static void requireSent(
+      MethodParameter parameter, Class<? extends Annotation> annotationType, Requests requests) {
+    if (FunctionExecutedEvent.class.equals(requests.eventType())
+        && NOT_IN_FUNCTIONS.contains(annotationType)) {
+      throw new IllegalArgumentException(
+          String.format(
+              "The @%s parameter of %s has no value: Slack does not send it to a workflow"
+                  + " function. Declare an input for it in the manifest.",
+              annotationType.getSimpleName(), parameter.getMethod()));
+    }
   }
 
   private static Optional<ParameterBinding> byType(MethodParameter parameter, Requests requests) {
