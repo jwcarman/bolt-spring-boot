@@ -66,7 +66,7 @@ bulla:
   keys:
     main:
       alg: LOCAL-HKDF-SHA256
-      kid: main-2027                # stored with every installation, never change it
+      kid: main-2027                # this key's ID. To change keys, add another key with its own ID
       secret: ${BULLA_LOCAL_KEY}    # from: openssl rand -base64 32
 ```
 
@@ -75,7 +75,8 @@ to install the app again. Bulla can also use a
 [key management service](https://jwcarman.org/bulla/backends/), such as AWS KMS. If the
 application already uses Bulla, the store uses the same keys.
 
-To [change the key](https://jwcarman.org/bulla/concepts/key-rotation/), add the new one, name it in
+You can [change the key](https://jwcarman.org/bulla/concepts/key-rotation/), but not by editing this one: what it has
+encrypted could no longer be read. Add the new key beside it with a `kid` of its own, name it in
 `bulla.seal.keys` and set the old one's `state` to `decrypt-only`. An installation moves to the new
 key when it is next saved, so keep the old key configured.
 

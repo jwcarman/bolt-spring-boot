@@ -40,10 +40,21 @@ calls to Slack, without a Slack workspace:
 </dependency>
 ```
 
-Put `@AutoConfigureMockSlack` on a `@SpringBootTest`. Over HTTP it needs a running server, and give the application a
+Put `@AutoConfigureMockSlack`, which is in that module, on a `@SpringBootTest`. Over HTTP it needs a running server, and give the application a
 signing secret and a bot token. Any values will do:
 
 ```java
+// needs org.jwcarman.slack:bolt-spring-boot-test in test scope
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.Test;
+import org.jwcarman.slack.bolt.test.AutoConfigureMockSlack;
+import org.jwcarman.slack.bolt.test.MockSlack;
+import org.jwcarman.slack.bolt.test.SlackSender;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+
 @AutoConfigureMockSlack
 @SpringBootTest(
     webEnvironment = WebEnvironment.RANDOM_PORT,

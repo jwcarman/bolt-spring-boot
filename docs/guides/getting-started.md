@@ -144,6 +144,13 @@ nothing. Every property is in [Configuration](configuration.md).
 ## Write a handler
 
 ```java
+import org.jwcarman.slack.bolt.annotation.BlockAction;
+import org.jwcarman.slack.bolt.annotation.SlackController;
+import org.jwcarman.slack.bolt.annotation.SlashCommand;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @SlackController
 public class MySlackHandlers {
 

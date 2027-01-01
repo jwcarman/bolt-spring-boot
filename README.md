@@ -24,6 +24,10 @@ Slack handlers as annotated methods that take only the values they need; the sta
 Bolt `App`, connects it to Slack, over HTTP or Socket Mode, and calls your methods.
 
 ```java
+import org.jwcarman.slack.bolt.annotation.SlackController;
+import org.jwcarman.slack.bolt.annotation.SlashCommand;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
+
 @SlackController
 public class GreetingHandlers {
 
