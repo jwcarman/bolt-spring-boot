@@ -37,6 +37,7 @@
         <module>oauth</module>
         <module>socket-mode</module>
         <module>agent</module>
+        <module>tickets</module>
     </modules>
 
     <properties>

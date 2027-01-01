@@ -179,3 +179,5 @@ Each example app comes with a Slack app manifest:
   that many workspaces install, over HTTP, with its installations in a database
 - [Agent](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/agent): answers in its
   Messages tab, with a stop button, in Socket Mode
+- [Tickets](https://github.com/jwcarman/bolt-spring-boot/tree/main/bolt-spring-boot-examples/tickets): a form, a
+  message with a button, and a manifest that a test keeps up to date, in Socket Mode

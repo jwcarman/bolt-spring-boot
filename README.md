@@ -70,10 +70,11 @@ many workspaces install.
 - [Configuration](https://jwcarman.org/bolt-spring-boot/guides/configuration/): every `slack.*` property
 - [Testing](https://jwcarman.org/bolt-spring-boot/guides/testing/): handlers as plain methods, and the whole app through Bolt
 
-Four runnable Slack apps come with a manifest for setup: [one in Socket
+Five runnable Slack apps come with a manifest for setup: [one in Socket
 Mode](bolt-spring-boot-examples/socket-mode), the quickest to try, [one over
 HTTP](bolt-spring-boot-examples/single-team), with most kinds of handlers, [one that many workspaces
-install](bolt-spring-boot-examples/oauth) through OAuth, and [an agent](bolt-spring-boot-examples/agent).
+install](bolt-spring-boot-examples/oauth) through OAuth, [an agent](bolt-spring-boot-examples/agent), and [one that
+opens support tickets](bolt-spring-boot-examples/tickets) from a form.
 
 ## Modules
 
