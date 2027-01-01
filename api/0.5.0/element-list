@@ -1,0 +1,11 @@
+org.jwcarman.slack.bolt.annotation
+org.jwcarman.slack.bolt.annotation.bind
+org.jwcarman.slack.bolt.autoconfigure
+org.jwcarman.slack.bolt.core
+org.jwcarman.slack.bolt.core.aot
+org.jwcarman.slack.bolt.core.method
+org.jwcarman.slack.bolt.core.parameter
+org.jwcarman.slack.bolt.core.reflect
+org.jwcarman.slack.bolt.core.registrar
+org.jwcarman.slack.bolt.jdbc
+org.jwcarman.slack.bolt.test
