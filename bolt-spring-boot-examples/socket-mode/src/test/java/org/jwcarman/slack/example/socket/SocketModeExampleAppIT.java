@@ -32,7 +32,7 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.context.ApplicationContext;
 
 /** The whole application, connected to a mock in place of Slack. It needs no port of its own. */
-@AutoConfigureMockSlack
+@AutoConfigureMockSlack(manifest = "manifest.json")
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 @SpringBootTest(
     webEnvironment = WebEnvironment.NONE,

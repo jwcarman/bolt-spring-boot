@@ -18,6 +18,7 @@ package org.jwcarman.slack.bolt.test;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
 
 import org.springframework.core.io.ClassPathResource;
@@ -29,11 +30,26 @@ final class SlackScopes {
 
   private static final Properties EVENTS = load("event-scopes.properties");
 
+  private static final Properties METHODS = load("method-scopes.properties");
+
   private SlackScopes() {}
 
   /** The scopes of which an event needs one. Empty if it needs none, or is not known. */
   static List<String> ofEvent(String event) {
-    return List.of(StringUtils.commaDelimitedListToStringArray(EVENTS.getProperty(event, "")));
+    return list(EVENTS, event);
+  }
+
+  /**
+   * The scopes of which a call needs one. Empty if it needs none, or is not known.
+   *
+   * @param who {@code bot} or {@code user}, whoever the token belongs to
+   */
+  static List<String> ofMethod(String who, String method) {
+    return list(METHODS, who + "." + method.toLowerCase(Locale.ROOT));
+  }
+
+  private static List<String> list(Properties scopes, String key) {
+    return List.of(StringUtils.commaDelimitedListToStringArray(scopes.getProperty(key, "")));
   }
 
   static Properties load(String file) {

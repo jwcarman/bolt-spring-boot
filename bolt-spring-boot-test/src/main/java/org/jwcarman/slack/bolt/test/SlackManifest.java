@@ -133,6 +133,27 @@ public final class SlackManifest {
         .toList();
   }
 
+  /** Describes every method that the application called without a scope for it. */
+  List<String> missingScopes(List<SlackApiCall> calls) {
+    return calls.stream().flatMap(call -> missingScope(call).stream()).distinct().toList();
+  }
+
+  private Optional<String> missingScope(SlackApiCall call) {
+    var who = call.isForUser() ? "user" : "bot";
+    var needed = SlackScopes.ofMethod(who, call.method());
+    var granted = scopes(who);
+    if (needed.isEmpty() || needed.stream().anyMatch(granted::contains)) {
+      return Optional.empty();
+    }
+    return Optional.of(
+        "The application called %s, which needs the scope %s, but the manifest's oauth_config.scopes.%s has %s"
+            .formatted(
+                call.method(),
+                String.join(" or ", needed),
+                who,
+                granted.isEmpty() ? "none" : "only " + String.join(", ", granted)));
+  }
+
   private String write(JsonObject manifest) {
     try {
       Files.writeString(

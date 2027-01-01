@@ -55,7 +55,9 @@ in use. The rules an agent needs:
   `bolt-spring-boot-test` in test scope and put `@AutoConfigureMockSlack` on a `@SpringBootTest` with
   `RANDOM_PORT`, or `NONE` in Socket Mode: `SlackSender` sends requests as Slack does, `MockSlack` records the calls to Slack.
   `SlackManifest.read(Path.of("manifest.json")).problems(context)` lists where the app's manifest and the handlers
-  differ, and writes a manifest with `TODO`s if the file does not exist (not in 0.4.0 or earlier).
+  differ, and writes a manifest with `TODO`s if the file does not exist.
+  `@AutoConfigureMockSlack(manifest = "manifest.json")` fails a test that calls Slack without a scope for it (neither is
+  in 0.4.0 or earlier).
 
 ## Setup
 

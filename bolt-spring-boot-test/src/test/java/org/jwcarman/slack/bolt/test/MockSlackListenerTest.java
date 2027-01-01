@@ -16,14 +16,17 @@
 package org.jwcarman.slack.bolt.test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.test.context.TestContextManager;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
-class MockSlackResetListenerTest {
+class MockSlackListenerTest {
 
   static class TestWithoutAContext {}
 
@@ -31,8 +34,20 @@ class MockSlackResetListenerTest {
   void does_not_start_an_application_that_a_test_has_not_started() {
     var testContext = new TestContextManager(TestWithoutAContext.class).getTestContext();
 
-    new MockSlackResetListener().beforeTestMethod(testContext);
+    new MockSlackListener().beforeTestMethod(testContext);
 
     assertThat(testContext.hasApplicationContext()).isFalse();
+  }
+
+  @AutoConfigureMockSlack(manifest = "manifest.json")
+  static class TestThatNeverStarted {}
+
+  @ParameterizedTest
+  @ValueSource(classes = {TestWithoutAContext.class, TestThatNeverStarted.class})
+  void checks_nothing_without_an_application(Class<?> testClass) {
+    var testContext = new TestContextManager(testClass).getTestContext();
+
+    assertThatCode(() -> new MockSlackListener().afterTestMethod(testContext))
+        .doesNotThrowAnyException();
   }
 }

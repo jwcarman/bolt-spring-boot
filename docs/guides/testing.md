@@ -138,7 +138,8 @@ fails until you have replaced them all:
 - commands and IDs of handlers with a pattern, and the outputs of a function that returns a `Map`
 
 Check the rest too: an ID of a user or channel is a `String` in Java, so a function's input for it is a `string` rather
-than a `slack#/types/user_id`. And the test can't see what you register with Bolt's `App` yourself.
+than a `slack#/types/user_id`. The test can't see what you register with Bolt's `App` yourself, or what has no handler,
+such as the tabs of the App Home and the `agent_view` of an [agent](agents.md).
 
 The test never changes a manifest that exists.
 
@@ -165,7 +166,8 @@ The test compares commands, shortcuts, events and functions, with the names of a
 checks:
 
 - the settings that functions, interactivity and Socket Mode need
-- the scopes that events, commands and shortcuts need, but not those of the calls that your app makes
+- the scopes that events, commands and shortcuts need. For those of your app's own calls, see
+  [below](#scopes-for-calls)
 - the fields that Slack requires, such as the description of a command
 
 It doesn't look at the types of inputs and outputs, and it reads only JSON.
@@ -175,6 +177,25 @@ If the application registers a handler with Bolt's `App` itself, name what it ha
 ```java
 SlackManifest.read(Path.of("manifest.json")).handledElsewhere("/legacy", "team_join")
 ```
+
+#### Scopes for calls
+
+A call to Slack without its scope fails only in Slack, with `missing_scope`. To find that in your tests, name the manifest
+where you use the mock:
+
+```java
+@AutoConfigureMockSlack(manifest = "manifest.json")
+```
+
+Each test of the class then fails if the application makes a call that the manifest has no scope for:
+
+```text
+The application called reactions.add, which needs the scope reactions:write, but the manifest's
+oauth_config.scopes.bot has only app_mentions:read, chat:write, commands
+```
+
+It only sees the calls that your tests cause. Where Slack documents several scopes for a method, one is enough here, but
+Slack may want a particular one: `conversations.history` needs `im:history` for a direct message.
 
 ### Calls to Slack
 
