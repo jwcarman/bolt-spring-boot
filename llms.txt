@@ -54,6 +54,8 @@ in use. The rules an agent needs:
 - Test handlers by calling them as plain methods. To test the application through Bolt, add
   `bolt-spring-boot-test` in test scope and put `@AutoConfigureMockSlack` on a `@SpringBootTest` with
   `RANDOM_PORT`, or `NONE` in Socket Mode: `SlackSender` sends requests as Slack does, `MockSlack` records the calls to Slack.
+  `SlackManifest.read(Path.of("manifest.json")).problems(context)` lists where the app's manifest and the handlers
+  differ (not in 0.4.0 or earlier).
 
 ## Setup
 

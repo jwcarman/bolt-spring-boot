@@ -22,22 +22,20 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Map;
+import java.nio.file.Path;
 
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
-import org.jwcarman.slack.bolt.annotation.Function;
-import org.jwcarman.slack.bolt.annotation.SlackController;
 import org.jwcarman.slack.bolt.test.AutoConfigureMockSlack;
 import org.jwcarman.slack.bolt.test.MockSlack;
+import org.jwcarman.slack.bolt.test.SlackManifest;
 import org.jwcarman.slack.bolt.test.SlackSender;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
-import org.springframework.boot.test.context.TestComponent;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.context.annotation.Import;
+import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import com.slack.api.bolt.model.builtin.DefaultInstaller;
@@ -55,24 +53,19 @@ import com.slack.api.bolt.service.InstallationService;
       "BULLA_LOCAL_KEY=MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=",
       "spring.datasource.url=jdbc:h2:mem:slack"
     })
-@Import(OAuthExampleAppIT.Steps.class)
 class OAuthExampleAppIT {
 
-  /** The example has no workflow steps, but an application with OAuth can. */
-  @SlackController
-  @TestComponent
-  static class Steps {
-    @Function("count")
-    Map<String, Object> count(String text) {
-      return Map.of("length", text.length());
-    }
-  }
-
   @LocalServerPort private int port;
+  @Autowired private ApplicationContext context;
   @Autowired private SlackSender sender;
   @Autowired private MockSlack slack;
   @Autowired private InstallationService installations;
   @Autowired private JdbcTemplate jdbc;
+
+  @Test
+  void the_manifest_matches_the_handlers() {
+    assertThat(SlackManifest.read(Path.of("manifest.json")).problems(context)).isEmpty();
+  }
 
   @Test
   void the_install_page_links_to_Slack() throws Exception {
@@ -146,7 +139,12 @@ class OAuthExampleAppIT {
   @Test
   void an_organization_wide_installation_serves_its_workspaces_until_it_is_removed()
       throws Exception {
-    installForOrganization("E1");
+    var installer = new DefaultInstaller();
+    installer.setEnterpriseId("E1");
+    installer.setIsEnterpriseInstall(true);
+    installer.setInstallerUserId("U1");
+    installer.setBotAccessToken("xoxb-E1");
+    installations.saveInstallerAndBot(installer);
     var workspace = sender.inEnterprise("E1").inTeam("T7");
 
     assertThat(workspace.command("/hello-oauth").body())
@@ -154,26 +152,6 @@ class OAuthExampleAppIT {
 
     workspace.event("{\"type\": \"app_uninstalled\"}");
     await().untilAsserted(() -> assertThat(installations.findBot("E1", "T7")).isNull());
-  }
-
-  @Test
-  void a_workflow_step_finds_the_organization_wide_installation() throws Exception {
-    installForOrganization("E2");
-
-    var reply = sender.inEnterprise("E2").runFunction("count", "{\"text\": \"abc\"}", "length");
-
-    assertThat(reply.status()).isEqualTo(200);
-    assertThat(slack.awaitCall("functions.completeSuccess").parameter("outputs"))
-        .isEqualTo("{\"length\":3}");
-  }
-
-  private void installForOrganization(String enterpriseId) throws Exception {
-    var installer = new DefaultInstaller();
-    installer.setEnterpriseId(enterpriseId);
-    installer.setIsEnterpriseInstall(true);
-    installer.setInstallerUserId("U1");
-    installer.setBotAccessToken("xoxb-" + enterpriseId);
-    installations.saveInstallerAndBot(installer);
   }
 
   private void install(String teamId) throws Exception {

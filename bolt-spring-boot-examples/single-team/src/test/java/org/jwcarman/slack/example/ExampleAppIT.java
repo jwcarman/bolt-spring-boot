@@ -17,18 +17,22 @@ package org.jwcarman.slack.example;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.nio.file.Path;
+
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.jwcarman.slack.bolt.test.AutoConfigureMockSlack;
 import org.jwcarman.slack.bolt.test.MockSlack;
+import org.jwcarman.slack.bolt.test.SlackManifest;
 import org.jwcarman.slack.bolt.test.SlackSender;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
+import org.springframework.context.ApplicationContext;
 
 /** The whole application over HTTP and through Bolt, with a mock in place of Slack. */
 @AutoConfigureMockSlack
@@ -39,8 +43,14 @@ import org.springframework.boot.test.system.OutputCaptureExtension;
     properties = {"SLACK_BOT_TOKEN=xoxb-test", "SLACK_SIGNING_SECRET=my-signing-secret"})
 class ExampleAppIT {
 
+  @Autowired private ApplicationContext context;
   @Autowired private SlackSender sender;
   @Autowired private MockSlack slack;
+
+  @Test
+  void the_manifest_matches_the_handlers() {
+    assertThat(SlackManifest.read(Path.of("manifest.json")).problems(context)).isEmpty();
+  }
 
   @Test
   void hello_greets_the_user() {

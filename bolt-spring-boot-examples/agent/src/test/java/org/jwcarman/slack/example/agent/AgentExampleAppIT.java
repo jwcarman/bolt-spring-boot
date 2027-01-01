@@ -18,15 +18,19 @@ package org.jwcarman.slack.example.agent;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
+import java.nio.file.Path;
+
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.slack.bolt.test.AutoConfigureMockSlack;
 import org.jwcarman.slack.bolt.test.MockSlack;
+import org.jwcarman.slack.bolt.test.SlackManifest;
 import org.jwcarman.slack.bolt.test.SlackSender;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.context.ApplicationContext;
 
 /** The whole agent, connected to a mock in place of Slack. */
 @AutoConfigureMockSlack
@@ -40,8 +44,14 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
     })
 class AgentExampleAppIT {
 
+  @Autowired private ApplicationContext context;
   @Autowired private SlackSender sender;
   @Autowired private MockSlack slack;
+
+  @Test
+  void the_manifest_matches_the_handlers() {
+    assertThat(SlackManifest.read(Path.of("manifest.json")).problems(context)).isEmpty();
+  }
 
   @Test
   void a_question_is_answered_in_a_thread() {
