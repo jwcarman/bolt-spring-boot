@@ -1,6 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/jwcarman/bolt-spring-boot",
+  "public_key": "pk_teuqTJ1f9Z3tSlPtgF1K9",
   "projectTitle": "bolt-spring-boot (Slack Bolt for Java as a Spring Boot starter)",
   "description": "bolt-spring-boot (org.jwcarman.slack) is a Spring Boot 4 starter for Slack's Bolt for Java, for Java 25 and later. Methods of @SlackController classes handle slash commands, events, actions, shortcuts and modals through annotations, and declare only the values they need as annotated parameters.",
   "folders": [
@@ -13,11 +14,12 @@
     "docs/overrides"
   ],
   "rules": [
-    "For HTTP add org.jwcarman.slack:bolt-http-spring-boot-starter and set slack.signing-secret; for Socket Mode add org.jwcarman.slack:bolt-socket-spring-boot-starter and set slack.app-token, without a web server or signing secret. Also set either slack.bot-token (one workspace) or slack.client-id and slack.client-secret (OAuth). Never define an App bean register Bolt servlets or start a SocketModeApp yourself.",
+    "For HTTP, add org.jwcarman.slack:bolt-http-spring-boot-starter and set slack.signing-secret. For Socket Mode, add org.jwcarman.slack:bolt-socket-spring-boot-starter and set slack.app-token; it needs no web server or signing secret.",
+    "Also set slack.bot-token for one workspace, or slack.client-id and slack.client-secret for OAuth. Never define an App bean, register Bolt servlets or start a SocketModeApp yourself.",
     "Put handlers on @SlackController classes and annotate each method with one handler annotation, such as @SlashCommand(\"/hello\"). To reach the App itself, declare a SlackAppCustomizer bean.",
     "@UserId, @TeamId and @ChannelId also work in @Event and @Message handlers; @UserName, @TriggerId and @ResponseUrl do not, and stop startup there. In slash commands use @UserId, since Slack deprecated the user name.",
     "Return void to acknowledge, String for a text response, Response for full control; any other type is acknowledged as JSON.",
     "@Function(\"callback-id\"), since 0.5.0, is a custom step of Slack's Workflow Builder: parameters are its inputs by name, the returned record or Map its outputs, an exception fails it.",
-    "In a @ViewSubmission handler, a record parameter gets all inputs of the modal and any other parameter without an annotation the input with its name; names match block IDs, then action IDs. Up to 0.4.0 this takes a record annotated with @Form. @Block(\"block-id\") reads a single block."
+    "In a @ViewSubmission handler, a record parameter gets all the modal's inputs; any other unannotated parameter gets the input with its name (block ID, then action ID). Up to 0.4.0, the record needs @Form. @Block(\"block-id\") reads a single block."
   ]
 }
