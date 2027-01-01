@@ -15,6 +15,8 @@
  */
 package org.jwcarman.slack.bolt.autoconfigure;
 
+import java.util.regex.Pattern;
+
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.util.StringUtils;
@@ -54,6 +56,30 @@ public record SlackProperties(
 
   /** Default path for the OAuth redirect URI callback. */
   public static final String DEFAULT_OAUTH_REDIRECT_URI_PATH = "/slack/oauth_redirect";
+
+  // Binding keeps a placeholder that it cannot resolve as the value
+  private static final Pattern PLACEHOLDER = Pattern.compile("\\$\\{[^{}]+}");
+
+  /** Checks that the credentials have their values. */
+  public SlackProperties {
+    requireResolved("slack.app-token", appToken);
+    requireResolved("slack.bot-token", botToken);
+    requireResolved("slack.signing-secret", signingSecret);
+    requireResolved("slack.client-id", clientId);
+    requireResolved("slack.client-secret", clientSecret);
+  }
+
+  private static void requireResolved(String property, String value) {
+    if (value == null) {
+      return;
+    }
+    var placeholder = PLACEHOLDER.matcher(value);
+    if (placeholder.find()) {
+      throw new IllegalArgumentException(
+          "%s needs %s, which is not set. Set it as an environment variable or property."
+              .formatted(property, placeholder.group()));
+    }
+  }
 
   /** Whether Slack's requests arrive through a WebSocket that the application opens. */
   boolean usesSocketMode() {

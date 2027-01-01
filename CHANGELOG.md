@@ -42,6 +42,9 @@ without Spring Boot:
 
 - Events that no handler matches are answered with status 200, as Slack asks, instead of 404, after which Slack
   sent them again. `slack.acknowledge-unhandled-events: false` brings the 404 back
+- An application with `slack.bot-token: ${SLACK_BOT_TOKEN}` doesn't start without that variable, and names it. Before,
+  it sent Slack the text `${SLACK_BOT_TOKEN}` as the token. In a native image, the same goes for the signing secret and the
+  other credentials
 - A `@Block` without a value stops the application from starting when the class was compiled without
   parameter names. Before, it failed when the modal was submitted
 
