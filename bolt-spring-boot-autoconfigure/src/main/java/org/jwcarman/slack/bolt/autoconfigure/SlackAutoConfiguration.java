@@ -169,6 +169,7 @@ public class SlackAutoConfiguration {
   private static AppConfig singleTeam(SlackProperties props) {
     log.info("Configuring Slack Bolt in single-team mode");
     return AppConfig.builder()
+        .allEventsApiAutoAckEnabled(props.acknowledgeUnhandledEvents())
         .signingSecret(props.signingSecret())
         .singleTeamBotToken(props.botToken())
         .clientId(null)
@@ -179,6 +180,7 @@ public class SlackAutoConfiguration {
   private static AppConfig oauth(SlackProperties props, String contextPath) {
     log.info("Configuring Slack Bolt in OAuth mode");
     return AppConfig.builder()
+        .allEventsApiAutoAckEnabled(props.acknowledgeUnhandledEvents())
         .clientId(props.clientId())
         .clientSecret(props.clientSecret())
         .signingSecret(props.signingSecret())

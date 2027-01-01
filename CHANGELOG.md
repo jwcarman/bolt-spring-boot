@@ -29,6 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Changed
 
+- Events that no handler matches are answered with status 200, as Slack asks, instead of 404, after which Slack
+  sent them again. `slack.acknowledge-unhandled-events: false` brings the 404 back
 - A `@Block` without a value stops the application from starting when the class was compiled without
   parameter names. Before, it failed when the modal was submitted
 

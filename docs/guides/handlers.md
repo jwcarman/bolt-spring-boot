@@ -82,6 +82,16 @@ two handlers match is an error, since neither is the better one.
 
 An `@Event(MessageEvent.class)` handler receives the messages that no pattern matches.
 
+## Events without a handler
+
+Slack sends an app every event it subscribes to, such as each message in its channels, and wants status 200 for all of
+them. So an event that no handler matches is acknowledged, and Bolt logs it at `DEBUG`. The same goes for a handler that
+returns another status. If Slack should send an event again, throw an exception.
+
+With `slack.acknowledge-unhandled-events: false`, Bolt's own default, Slack gets status 404 for such an event, sends it up
+to three more times, and may pause a busy app's events if too many fail. Commands and interactions without a handler
+always get a 404.
+
 ## Return types
 
 | Return type | What Slack gets |

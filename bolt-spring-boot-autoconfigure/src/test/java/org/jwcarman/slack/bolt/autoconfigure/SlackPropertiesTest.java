@@ -42,6 +42,7 @@ import org.springframework.test.context.TestPropertySource;
       "slack.oauth.scope=chat:write,commands",
       "slack.oauth.user-scope=identity.basic",
       "slack.events-path=/custom/events",
+      "slack.acknowledge-unhandled-events=false",
       "slack.oauth.install-path=/custom/install",
       "slack.oauth.redirect-uri-path=/custom/redirect",
       "slack.bot-token=xoxb-test-token",
@@ -65,6 +66,7 @@ class SlackPropertiesTest {
     assertThat(properties.oauth().scope()).isEqualTo("chat:write,commands");
     assertThat(properties.oauth().userScope()).isEqualTo("identity.basic");
     assertThat(properties.eventsPath()).isEqualTo("/custom/events");
+    assertThat(properties.acknowledgeUnhandledEvents()).isFalse();
     assertThat(properties.oauth().installPath()).isEqualTo("/custom/install");
     assertThat(properties.oauth().redirectUriPath()).isEqualTo("/custom/redirect");
     assertThat(properties.oauth().completionUrl()).isEqualTo("https://example.com/done");
@@ -81,6 +83,7 @@ class SlackPropertiesTest {
             .bindOrCreate("slack", SlackProperties.class);
 
     assertThat(defaults.eventsPath()).isEqualTo("/slack/events");
+    assertThat(defaults.acknowledgeUnhandledEvents()).isTrue();
     assertThat(defaults.socketMode().concurrency()).isEqualTo(10);
     assertThat(defaults.oauth().installPath()).isEqualTo("/slack/install");
     assertThat(defaults.oauth().redirectUriPath()).isEqualTo("/slack/oauth_redirect");

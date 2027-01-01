@@ -9,6 +9,7 @@ description: Every slack.* property, its default and when it applies.
 | `slack.app-token` | | Socket Mode, required | The app-level token, `xapp-...`. Setting it selects Socket Mode |
 | `slack.socket-mode.concurrency` | `10` | Socket Mode | How many requests to handle at the same time. Others wait, and Slack gives up on a request after three seconds |
 | `slack.events-path` | `/slack/events` | HTTP | Servlet path for events, commands and interactivity |
+| `slack.acknowledge-unhandled-events` | `true` | both | Answers with status 200 to [events that no handler matches](handlers.md#events-without-a-handler) |
 | `slack.bot-token` | | single-team | The bot token, `xoxb-...` |
 | `slack.client-id` | | OAuth | The app's client ID |
 | `slack.client-secret` | | OAuth | The app's client secret |

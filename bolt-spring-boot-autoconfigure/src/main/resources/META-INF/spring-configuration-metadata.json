@@ -58,6 +58,13 @@
       "defaultValue": "/slack/events"
     },
     {
+      "name": "slack.acknowledge-unhandled-events",
+      "type": "java.lang.Boolean",
+      "description": "Whether to answer with status 200 to events that no handler matches. Otherwise Slack gets status 404 and sends them again.",
+      "sourceType": "org.jwcarman.slack.bolt.autoconfigure.SlackProperties",
+      "defaultValue": true
+    },
+    {
       "name": "slack.oauth.cancellation-url",
       "type": "java.lang.String",
       "description": "URL to redirect to after a cancelled or failed installation (OAuth mode).",
