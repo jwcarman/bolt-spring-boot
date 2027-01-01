@@ -6,7 +6,7 @@ classPath:
 - {name: org.jwcarman.slack.bolt.annotation.DialogSubmission, hash: 1037274861, hierarchicalHash: 3dd38eed}
 - {name: org.jwcarman.slack.bolt.annotation.DialogSuggestion, hash: 842764005, hierarchicalHash: 323b8ee5}
 - {name: org.jwcarman.slack.bolt.annotation.Event, hash: 2017628542, hierarchicalHash: 7842917e}
-- {name: org.jwcarman.slack.bolt.annotation.Function, hash: 789547121, hierarchicalHash: 2f0f8871}
+- {name: org.jwcarman.slack.bolt.annotation.Function, hash: 1905233832, hierarchicalHash: 718f8fa8}
 - {name: org.jwcarman.slack.bolt.annotation.GlobalShortcut, hash: 735808843, hierarchicalHash: 2bdb8d4b}
 - {name: org.jwcarman.slack.bolt.annotation.Message, hash: 3421469737, hierarchicalHash: cbef7c29}
 - {name: org.jwcarman.slack.bolt.annotation.MessageShortcut, hash: 3641413173, hierarchicalHash: d90b8e35}
@@ -67,9 +67,10 @@ classPath:
   hash: 3354167054, hierarchicalHash: d965c81a}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackConfigurationMetadataTest, hash: 2993297909,
   hierarchicalHash: b26a19f5}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackFunctions, hash: 253912458, hierarchicalHash: f22658a}
-- {name: org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest, hash: 3234653253,
-  hierarchicalHash: c0cce445}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackFunctions, hash: 1124767017, hierarchicalHash: 430a9529}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackFunctions$1, hash: 4063027249, hierarchicalHash: 13537755a}
+- {name: org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest, hash: 1242002342,
+  hierarchicalHash: 4a0773a6}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties, hash: 2112153899, hierarchicalHash: 7de4e92b}
 - {name: org.jwcarman.slack.bolt.autoconfigure.SlackProperties$Oauth, hash: 3767683954,
   hierarchicalHash: 15e77349d}
@@ -143,16 +144,16 @@ classPath:
   hierarchicalHash: 887d8463}
 - {name: org.jwcarman.slack.bolt.core.method.AbstractMethodBinding, hash: 672336258,
   hierarchicalHash: '28130982'}
-- {name: org.jwcarman.slack.bolt.core.method.FunctionMethodBinding, hash: 248049259,
-  hierarchicalHash: ec8ee6b}
+- {name: org.jwcarman.slack.bolt.core.method.FunctionMethodBinding, hash: 1750279156,
+  hierarchicalHash: 685323f4}
 - {name: org.jwcarman.slack.bolt.core.method.FunctionOutputs, hash: 1535215906, hierarchicalHash: 5b818922}
 - {name: org.jwcarman.slack.bolt.core.method.FunctionOutputs$Output, hash: 2089521734,
   hierarchicalHash: d80d1b68}
 - {name: org.jwcarman.slack.bolt.core.method.HandlerMethod, hash: 2407037369, hierarchicalHash: 8f7879b9}
 - {name: org.jwcarman.slack.bolt.core.method.JsonMethodBinding, hash: 3573476599, hierarchicalHash: fd11f679}
 - {name: org.jwcarman.slack.bolt.core.method.MethodBinding, hash: 2692129915, hierarchicalHash: a076a47b}
-- {name: org.jwcarman.slack.bolt.core.method.MethodBindingFactory, hash: 550991948,
-  hierarchicalHash: 20d7784c}
+- {name: org.jwcarman.slack.bolt.core.method.MethodBindingFactory, hash: 2328932062,
+  hierarchicalHash: 8ad0aede}
 - {name: org.jwcarman.slack.bolt.core.method.ResponseMethodBinding, hash: 4113107514,
   hierarchicalHash: 11d3c13bc}
 - {name: org.jwcarman.slack.bolt.core.method.StringMethodBinding, hash: 1965950591,
@@ -172,23 +173,23 @@ classPath:
   hierarchicalHash: e6b88b25}
 - {name: org.jwcarman.slack.bolt.core.parameter.FormValueParameterBinding, hash: 1276719907,
   hierarchicalHash: 4c193323}
-- {name: org.jwcarman.slack.bolt.core.parameter.FunctionInputField, hash: 1803287472,
-  hierarchicalHash: 6b7bfbb0}
+- {name: org.jwcarman.slack.bolt.core.parameter.FunctionInputField, hash: 3822882505,
+  hierarchicalHash: e3dc8ec9}
 - {name: org.jwcarman.slack.bolt.core.parameter.FunctionInputResolver, hash: 619331166,
   hierarchicalHash: 24ea3e5e}
 - {name: org.jwcarman.slack.bolt.core.parameter.InputField, hash: 172027528, hierarchicalHash: a40ee88}
 - {name: org.jwcarman.slack.bolt.core.parameter.InputResolver, hash: 2914570383, hierarchicalHash: adb8d08f}
 - {name: org.jwcarman.slack.bolt.core.parameter.InputResolver$1, hash: 1899635977, hierarchicalHash: 11ef2f598}
-- {name: org.jwcarman.slack.bolt.core.parameter.InputType, hash: 2991950652, hierarchicalHash: b2558b3c}
+- {name: org.jwcarman.slack.bolt.core.parameter.InputType, hash: 4164367482, hierarchicalHash: f837347a}
 - {name: org.jwcarman.slack.bolt.core.parameter.MessageTextParameterBinding, hash: 2013673489,
   hierarchicalHash: fc97775c}
 - {name: org.jwcarman.slack.bolt.core.parameter.ModalInputResolver, hash: 1075911387,
   hierarchicalHash: 40211adb}
 - {name: org.jwcarman.slack.bolt.core.parameter.ParameterBinding, hash: 811099608, hierarchicalHash: 305865d8}
-- {name: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactory, hash: 3850853451,
-  hierarchicalHash: e5875c4b}
-- {name: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactory$Requests, hash: 1269378080,
-  hierarchicalHash: 13130886b}
+- {name: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactory, hash: 3964107861,
+  hierarchicalHash: ec477c55}
+- {name: org.jwcarman.slack.bolt.core.parameter.ParameterBindingFactory$Requests, hash: 1476668567,
+  hierarchicalHash: 1444ba8ec}
 - {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding, hash: 2224111435,
   hierarchicalHash: 84913f4b}
 - {name: org.jwcarman.slack.bolt.core.parameter.RequestValueBinding$Reader, hash: 2022264838,
@@ -205,23 +206,23 @@ classPath:
 - {name: org.jwcarman.slack.bolt.core.parameter.UserNameParameterBinding, hash: 2724195383,
   hierarchicalHash: 126f12b82}
 - {name: org.jwcarman.slack.bolt.core.reflect.Methods, hash: 2851409068, hierarchicalHash: a9f50cac}
-- {name: org.jwcarman.slack.bolt.core.reflect.SlackName, hash: 722826501, hierarchicalHash: 2b157505}
+- {name: org.jwcarman.slack.bolt.core.reflect.SlackName, hash: 4121480324, hierarchicalHash: f5a8cc84}
 - {name: org.jwcarman.slack.bolt.core.reflect.Types, hash: 3268744245, hierarchicalHash: c2d51435}
-- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer, hash: 1137325121,
-  hierarchicalHash: 43ca3441}
+- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer, hash: 455382111,
+  hierarchicalHash: 1b24945f}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Controller,
-  hash: 2363245336, hierarchicalHash: d0a67759}
-- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Id, hash: 3546641387,
-  hierarchicalHash: 1172fa82c}
+  hash: 3899147086, hierarchicalHash: 1038cd7ad}
+- {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Id, hash: 749630503,
+  hierarchicalHash: 47d30886}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$IdReader,
-  hash: 4105761693, hierarchicalHash: 1388327de}
+  hash: 4105761693, hierarchicalHash: 10fdd87fc}
 - {name: org.jwcarman.slack.bolt.core.registrar.AnnotationDrivenAppCustomizer$Registrar,
-  hash: 983576290, hierarchicalHash: 7e6a6323}
-- {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers, hash: 527603674, hierarchicalHash: 1f7297da}
-- {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers$PatternHandler, hash: 4132225210,
-  hierarchicalHash: 115bf5894}
+  hash: 2312645461, hierarchicalHash: a4fcbfb4}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers, hash: 3246202748, hierarchicalHash: c17d1f7c}
+- {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers$PatternHandler, hash: 3943350451,
+  hierarchicalHash: 1ac87e02f}
 - {name: org.jwcarman.slack.bolt.core.registrar.IdHandlers$RequestId, hash: 744329793,
-  hierarchicalHash: 4bd02a1b}
+  hierarchicalHash: eddab1bd}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService, hash: 1194714507, hierarchicalHash: 4735e58b}
 - {name: org.jwcarman.slack.bolt.jdbc.JdbcInstallationService$BotKey, hash: 1174532937,
   hierarchicalHash: 8d37d8d4}
@@ -789,21 +790,21 @@ files:
   classes:
   - name: org.jwcarman.slack.bolt.autoconfigure.SlackFunctions
     mutants:
-    - line: 50
+    - line: 56
       method: run
       methodDesc: (Ljava/lang/Runnable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [14]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest]
-    - line: 53
+    - line: 59
       method: lambda$run$0
       methodDesc: (Ljava/lang/Runnable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [4]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest]
-    - line: 66
+    - line: 72
       method: getPhase
       methodDesc: ()I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
@@ -816,19 +817,19 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
         org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 82
+    - line: 88
       method: lambda$stop$0
       methodDesc: (Ljava/lang/Runnable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [4]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest]/[method:stopping_waits_for_the_running_functions()]
+      killingTest: org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest]/[method:stopping_again_after_a_restart_still_waits()]
       killingTestClass: org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
         org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 83
+    - line: 89
       method: lambda$stop$0
       methodDesc: (Ljava/lang/Runnable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -838,7 +839,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
         org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 94
+    - line: 100
       method: isRunning
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -851,7 +852,7 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 94
+    - line: 100
       method: isRunning
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -864,11 +865,23 @@ files:
         org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest, org.jwcarman.slack.bolt.autoconfigure.SlackServletsIT,
         org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest, org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest,
         org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
-    - line: 106
+    - line: 115
       method: destroy
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [11]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
+        org.jwcarman.slack.bolt.autoconfigure.SlackFunctionsTest, org.jwcarman.slack.bolt.autoconfigure.SlackStartupTest,
+        org.jwcarman.slack.bolt.autoconfigure.SocketModeSelectionTest, org.jwcarman.slack.bolt.autoconfigure.ValidationTest]
+  - name: org.jwcarman.slack.bolt.autoconfigure.SlackFunctions$1
+    mutants:
+    - line: 47
+      method: onAdvance
+      methodDesc: (II)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [4]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.autoconfigure.JdbcInstallationAutoConfigurationTest,
         org.jwcarman.slack.bolt.autoconfigure.SlackAppIntegrationTest, org.jwcarman.slack.bolt.autoconfigure.SlackAutoConfigurationTest,
