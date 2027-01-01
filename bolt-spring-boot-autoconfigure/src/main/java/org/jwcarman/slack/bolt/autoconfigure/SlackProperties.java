@@ -29,6 +29,8 @@ import org.springframework.util.StringUtils;
  * @param clientId the app's client ID, which selects OAuth mode together with the client secret
  * @param clientSecret the app's client secret
  * @param eventsPath the servlet path for events, commands and interactivity, over HTTP
+ * @param acknowledgeUnhandledEvents whether Slack gets status 200 for an event that no handler
+ *     matches, as it asks for. Otherwise it gets 404 and sends the event again.
  * @param socketMode how the app handles requests, in Socket Mode
  * @param oauth how workspaces install the app, in OAuth mode
  */
@@ -40,6 +42,7 @@ public record SlackProperties(
     String clientId,
     String clientSecret,
     @DefaultValue(DEFAULT_EVENTS_PATH) String eventsPath,
+    @DefaultValue("true") boolean acknowledgeUnhandledEvents,
     @DefaultValue SocketMode socketMode,
     @DefaultValue Oauth oauth) {
 
