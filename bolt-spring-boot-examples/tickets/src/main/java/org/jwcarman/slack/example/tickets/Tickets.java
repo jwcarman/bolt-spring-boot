@@ -26,28 +26,28 @@ import org.springframework.stereotype.Service;
 @Service
 public class Tickets {
 
-  private final Map<String, Ticket> tickets = new LinkedHashMap<>();
+  private final Map<String, Ticket> byId = new LinkedHashMap<>();
 
   /** Opens a ticket, unless an unclaimed one has the same title. */
   public synchronized Optional<Ticket> open(String title, Ticket.Priority priority, String userId) {
-    if (tickets.values().stream()
+    if (byId.values().stream()
         .anyMatch(t -> t.claimedBy() == null && t.title().equalsIgnoreCase(title))) {
       return Optional.empty();
     }
     var ticket = new Ticket(UUID.randomUUID().toString(), title, priority, userId, null);
-    tickets.put(ticket.id(), ticket);
+    byId.put(ticket.id(), ticket);
     return Optional.of(ticket);
   }
 
   /** The ticket with whoever claimed it first, or empty if there is no such ticket. */
   public synchronized Optional<Ticket> claim(String id, String userId) {
     return Optional.ofNullable(
-        tickets.computeIfPresent(
+        byId.computeIfPresent(
             id, (key, ticket) -> ticket.claimedBy() == null ? ticket.claimedBy(userId) : ticket));
   }
 
   /** Forgets a ticket, so that one with its title can be opened again. */
   public synchronized void discard(Ticket ticket) {
-    tickets.remove(ticket.id());
+    byId.remove(ticket.id());
   }
 }
