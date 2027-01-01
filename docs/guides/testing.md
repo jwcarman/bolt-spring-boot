@@ -136,7 +136,7 @@ send from there with `sender.inTeam("T4")`.
 
 For an app installed for a whole Enterprise organization, save an installation with an enterprise ID,
 no team ID and the token `xoxb-E1`, and send with `sender.inEnterprise("E1")`. Slack's requests differ
-then: a click, for example, has no `team`. The sender follows what Slack sent to an app installed in a
+then: a click, for example, has no `team`, and a workflow step has the organization's ID as its team. The sender follows what Slack sent to an app installed in a
 real organization.
 
 The examples have such tests:

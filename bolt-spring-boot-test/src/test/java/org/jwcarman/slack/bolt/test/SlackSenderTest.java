@@ -209,6 +209,16 @@ class SlackSenderTest {
     assertThat(event.parameter("enterprise_id")).isNull();
   }
 
+  @Test
+  void a_workflow_step_of_an_organization_has_it_in_place_of_the_team() {
+    sender.inEnterprise("E1").runFunction("create-ticket", "{}");
+
+    var event = receiver.calls().getFirst();
+    assertThat(event.parameter("team_id")).isEqualTo("E1");
+    assertThat(event.parameter("enterprise_id")).isNull();
+    assertThat(event.parameter("authorizations")).isNull();
+  }
+
   private void assertInteraction(Function<SlackSender, SlackReply> send, String expected) {
     assertThat(send.apply(sender).status()).isEqualTo(200);
 

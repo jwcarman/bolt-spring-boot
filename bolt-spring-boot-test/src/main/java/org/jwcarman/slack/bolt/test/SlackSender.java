@@ -130,7 +130,9 @@ public final class SlackSender {
 
   /**
    * Sends as if the app were installed for a whole Enterprise organization, rather than for one
-   * workspace. Requests still come from the workspace, which belongs to the organization.
+   * workspace. Requests still come from the workspace, which belongs to the organization. Only the
+   * events of workflow steps and of the installation itself name the organization instead, as
+   * Slack's do.
    *
    * @param enterpriseId the organization's ID
    * @return a sender for that organization
@@ -357,12 +359,13 @@ public final class SlackSender {
     return transport.send(RequestType.EVENT, envelope);
   }
 
-  /** The two events about the installation itself come from the organization, not a workspace. */
+  /** Some events come from the organization, and do not say which workspace it is about. */
   private void addOrganization(JsonObject envelope, String eventType) {
     switch (eventType) {
       case "app_uninstalled" -> envelope.addProperty(ENTERPRISE_ID, sender.enterpriseId());
       // Slack really does put the organization's ID there
-      case "tokens_revoked" -> envelope.addProperty(TEAM_ID, sender.enterpriseId());
+      case "tokens_revoked", "function_executed" ->
+          envelope.addProperty(TEAM_ID, sender.enterpriseId());
       default -> {
         envelope.addProperty(TEAM_ID, sender.teamId());
         envelope.addProperty(ENTERPRISE_ID, sender.enterpriseId());

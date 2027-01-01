@@ -72,8 +72,17 @@ final class FunctionMethodBinding
         complete(ctx, outputs.of(returned, event));
       }
     } catch (Exception e) {
-      log.error("The workflow function '{}' failed", event.getFunction().getCallbackId(), e);
+      log(event.getFunction().getCallbackId(), e);
       fail(ctx, message(e));
+    }
+  }
+
+  /** A failure that explains itself needs no stack trace, unless something else caused it. */
+  private static void log(String callbackId, Exception e) {
+    if (e instanceof FunctionFailedException && e.getCause() == null) {
+      log.warn("The workflow function '{}' failed: {}", callbackId, e.getMessage());
+    } else {
+      log.error("The workflow function '{}' failed", callbackId, e);
     }
   }
 

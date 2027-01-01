@@ -102,6 +102,7 @@ abstract class JdbcInstallationServiceContract {
     @Test
     void is_null_when_there_is_none() {
       assertThat(service.findBot(null, "T1")).isNull();
+      assertThat(service.findBot(null, null)).isNull();
       assertThat(service.findInstaller("E1", "T1", "U1")).isNull();
     }
 
@@ -207,6 +208,18 @@ abstract class JdbcInstallationServiceContract {
 
       assertThat(service.findBot("E1", "T1").getBotAccessToken()).isEqualTo("xoxb-wide");
       assertThat(service.findBot("E1", null).getBotAccessToken()).isEqualTo("xoxb-wide");
+    }
+
+    @Test
+    void the_installation_is_found_when_slack_gives_the_organization_as_the_team() {
+      service.saveInstallerAndBot(installer("E1", null, "U1"));
+
+      assertThat(service.findBot(null, "E1")).isNotNull();
+      assertThat(service.findInstaller(null, "E1", "U1")).isNotNull();
+
+      service.deleteAll(null, "E1");
+      assertThat(service.findBot("E1", null)).isNull();
+      assertThat(service.findInstaller("E1", null, "U1")).isNull();
     }
 
     @Test

@@ -122,6 +122,19 @@ class AgentExampleAppIT {
     assertThat(reply.status()).isEqualTo(200);
   }
 
+  @Test
+  void the_change_of_its_own_status_is_acknowledged() {
+    var reply =
+        sender.event(
+            """
+            {"type": "message", "subtype": "message_changed", "channel": "D1", "channel_type": "im",
+             "hidden": true, "ts": "1.2",
+             "message": {"type": "message", "user": "U1", "text": "How are you?", "ts": "1.1",
+               "thread_ts": "1.1", "agent_session": {"status": "processing"}}}""");
+
+    assertThat(reply.status()).isEqualTo(200);
+  }
+
   private void ask(String question, String more) {
     sender.event(
         """

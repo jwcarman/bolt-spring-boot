@@ -27,6 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - A `@Block` without a value stops the application from starting when the class was compiled without
   parameter names. Before, it failed when the modal was submitted
 
+### Fixed
+
+- `bolt-spring-boot-jdbc` finds the installation of a whole organization when Slack gives the organization's ID as
+  the team's, as it does when it revokes tokens. Revoked tokens stayed in the database
+
 ## [0.4.0] - 2026-12-31
 
 ### Breaking changes
