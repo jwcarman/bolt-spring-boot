@@ -143,7 +143,7 @@ class SlackManifestTest {
 
       assertThat(
               problems(
-                  SlackManifest.parse(manifest).handledElsewhere("open-ticket", "quote"),
+                  SlackManifest.parse(manifest).ignoring("open-ticket", "quote"),
                   Map.of(),
                   Patterns.class))
           .isEmpty();
@@ -201,7 +201,7 @@ class SlackManifestTest {
 
     @Test
     void may_have_a_handler_that_no_annotation_shows() {
-      var manifest = SlackManifest.parse(MANIFEST).handledElsewhere("/ticket", "open-ticket");
+      var manifest = SlackManifest.parse(MANIFEST).ignoring("/ticket", "open-ticket");
 
       assertThat(problems(manifest, Map.of()))
           .singleElement()
@@ -312,7 +312,7 @@ class SlackManifestTest {
               The manifest declares the event message.im, but nothing handles it.
                 Add a method with @Event or @Message, or remove it from \
               settings.event_subscriptions.bot_events.""");
-      assertThat(problems(SlackManifest.parse(manifest).handledElsewhere("message.im"), Map.of()))
+      assertThat(problems(SlackManifest.parse(manifest).ignoring("message.im"), Map.of()))
           .isEmpty();
     }
 
@@ -719,7 +719,7 @@ class SlackManifestTest {
                    "features": {"bot_user": {"display_name": " "},
                                 "slash_commands": [{"command": "/ticket"}],
                                 "shortcuts": [{"type": "global", "callback_id": "open"}]}}""")
-              .handledElsewhere("/ticket", "open");
+              .ignoring("/ticket", "open");
 
       assertThat(problems(manifest, Map.of()))
           .containsExactly(

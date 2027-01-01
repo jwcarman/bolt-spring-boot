@@ -61,12 +61,12 @@ public final class SlackManifest {
 
   private final Path file;
   private final JsonObject json;
-  private final Set<String> handledElsewhere;
+  private final Set<String> ignored;
 
-  private SlackManifest(Path file, JsonObject json, Set<String> handledElsewhere) {
+  private SlackManifest(Path file, JsonObject json, Set<String> ignored) {
     this.file = file;
     this.json = json;
-    this.handledElsewhere = handledElsewhere;
+    this.ignored = ignored;
   }
 
   /**
@@ -109,14 +109,14 @@ public final class SlackManifest {
   }
 
   /**
-   * Names what the manifest declares and no annotated method handles, because the application
-   * registers a handler with Bolt's {@code App} itself.
+   * Names what the manifest may declare without an annotated method for it. The application handles
+   * it with Bolt's {@code App} itself, or not at all.
    *
    * @param ids slash commands, callback IDs, and events as the manifest has them, such as {@code
    *     message.im}
    * @return the same manifest, without a problem for these. They replace any named before.
    */
-  public SlackManifest handledElsewhere(String... ids) {
+  public SlackManifest ignoring(String... ids) {
     return new SlackManifest(file, json, Set.of(ids));
   }
 
@@ -180,8 +180,8 @@ public final class SlackManifest {
     return paths.stream().map(path -> "\n  " + path).collect(Collectors.joining());
   }
 
-  boolean isHandledElsewhere(String id) {
-    return handledElsewhere.contains(id);
+  boolean ignores(String id) {
+    return ignored.contains(id);
   }
 
   Set<String> commands() {
