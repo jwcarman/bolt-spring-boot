@@ -97,10 +97,13 @@ plugins:
           - index.md: what bolt-spring-boot is and its modules
           - guides/getting-started.md: HTTP or Socket Mode, the dependency, creating the Slack app, single-team and OAuth modes, a first handler
         Guides:
-          - guides/handlers.md: the thirteen handler annotations with their Bolt request and context types, return types, SlackAppCustomizer
+          - guides/handlers.md: the fourteen handler annotations with their Bolt request and context types, return types, SlackAppCustomizer
           - guides/parameters.md: which parameter annotation works with which handler, @Block records for modals, @ActionId, supported inputs
           - guides/configuration.md: every slack.* property with its default and mode
+          - guides/workflow-steps.md: custom steps for Workflow Builder with @Function
+          - guides/agents.md: an agent with ordinary @Event handlers, answering, the working status, the stop button
           - guides/testing.md: testing handlers as plain methods
+          - guides/deployment.md: Spring Security rules, context paths, storing OAuth installations, Socket Mode, native images
 
 extra_css:
   - stylesheets/jwcarman.css
