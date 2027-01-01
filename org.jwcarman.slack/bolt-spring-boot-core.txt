@@ -80,8 +80,8 @@ classPath:
   hierarchicalHash: a3a5a401}
 - {name: org.jwcarman.slack.bolt.core.method.AbstractMethodBindingTest$TestBean, hash: 1093456528,
   hierarchicalHash: e4d27691}
-- {name: org.jwcarman.slack.bolt.core.method.FunctionMethodBinding, hash: 3162085574,
-  hierarchicalHash: bc7998c6}
+- {name: org.jwcarman.slack.bolt.core.method.FunctionMethodBinding, hash: 248049259,
+  hierarchicalHash: ec8ee6b}
 - {name: org.jwcarman.slack.bolt.core.method.FunctionOutputs, hash: 1535215906, hierarchicalHash: 5b818922}
 - {name: org.jwcarman.slack.bolt.core.method.FunctionOutputs$Output, hash: 2089521734,
   hierarchicalHash: d80d1b68}
@@ -2091,17 +2091,37 @@ files:
         java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
+    - line: 75
+      method: run
+      methodDesc: (Lcom/slack/api/app_backend/events/payload/EventsApiPayload;Lcom/slack/api/bolt/context/builtin/EventContext;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [43]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
     - line: 76
       method: run
       methodDesc: (Lcom/slack/api/app_backend/events/payload/EventsApiPayload;Lcom/slack/api/bolt/context/builtin/EventContext;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [51]
+      indexes: [49]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]/[nested-class:An_exception]/[test-template:fails_the_step(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#2]
+      killingTest: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]/[nested-class:An_exception]/[test-template:is_only_logged_when_slack_cannot_be_told(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
-    - line: 84
+    - line: 82
+      method: log
+      methodDesc: (Ljava/lang/String;Ljava/lang/Exception;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
+    - line: 82
+      method: log
+      methodDesc: (Ljava/lang/String;Ljava/lang/Exception;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [8]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
+    - line: 93
       method: complete
       methodDesc: (Lcom/slack/api/bolt/context/builtin/EventContext;Ljava/util/Map;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2110,7 +2130,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]/[nested-class:The_returned_value]/[method:fails_the_step_when_slack_rejects_it()]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
-    - line: 84
+    - line: 93
       method: complete
       methodDesc: (Lcom/slack/api/bolt/context/builtin/EventContext;Ljava/util/Map;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2120,21 +2140,21 @@ files:
         java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
-    - line: 93
+    - line: 102
       method: fail
       methodDesc: (Lcom/slack/api/bolt/context/builtin/EventContext;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [11]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
-    - line: 93
+    - line: 102
       method: fail
       methodDesc: (Lcom/slack/api/bolt/context/builtin/EventContext;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [11]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
-    - line: 103
+    - line: 112
       method: message
       methodDesc: (Ljava/lang/Exception;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2144,7 +2164,7 @@ files:
         java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
-    - line: 103
+    - line: 112
       method: message
       methodDesc: (Ljava/lang/Exception;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2154,7 +2174,7 @@ files:
         java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest
       coveringTestClasses: [org.jwcarman.slack.bolt.core.registrar.FunctionHandlersTest]
-    - line: 103
+    - line: 112
       method: message
       methodDesc: (Ljava/lang/Exception;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
