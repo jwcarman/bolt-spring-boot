@@ -19,7 +19,7 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_bolt-spring-boot&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jwcarman_bolt-spring-boot)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_bolt-spring-boot&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jwcarman_bolt-spring-boot)
 
-A Spring Boot starter for Slack's [Bolt for Java](https://docs.slack.dev/tools/java-sdk-bolt/). Write
+A Spring Boot starter for Slack's [Bolt for Java](https://docs.slack.dev/tools/java-slack-sdk/). Write
 Slack handlers as annotated methods that take only the values they need; the starter configures the
 Bolt `App`, connects it to Slack, over HTTP or Socket Mode, and calls your methods.
 
