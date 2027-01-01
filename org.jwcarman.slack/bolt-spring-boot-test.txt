@@ -129,6 +129,14 @@ classPath:
   hierarchicalHash: d29601dd}
 - {name: org.jwcarman.slack.bolt.test.SocketModeIT$WithPreparedMock, hash: 2274752762,
   hierarchicalHash: 10813ed91}
+- {name: org.jwcarman.slack.bolt.test.UnhandledEventsIT, hash: 2716969238, hierarchicalHash: a1f1a916}
+- {name: org.jwcarman.slack.bolt.test.UnhandledEventsIT$Application, hash: 836828852,
+  hierarchicalHash: d3d2a7ca}
+- {name: org.jwcarman.slack.bolt.test.UnhandledEventsIT$By_default, hash: 931199119,
+  hierarchicalHash: d972a1a5}
+- {name: org.jwcarman.slack.bolt.test.UnhandledEventsIT$Handlers, hash: 274093782, hierarchicalHash: b247ffec}
+- {name: org.jwcarman.slack.bolt.test.UnhandledEventsIT$If_the_property_is_false, hash: 1919851663,
+  hierarchicalHash: 1146045a5}
 - {name: org.jwcarman.slack.bolt.test.package-info, hash: 1083384874, hierarchicalHash: 4093242a}
 files:
 - name: FunctionSignature.java
@@ -2980,7 +2988,8 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackEndpointTest,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 80
       method: url
       methodDesc: ()Ljava/lang/String;
@@ -2993,7 +3002,8 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackEndpointTest,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 90
       method: webSocketUrl
       methodDesc: ()Ljava/lang/String;
@@ -3180,7 +3190,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT]
+        org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 163
       method: reset
       methodDesc: ()V
@@ -3191,7 +3202,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT]
+        org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 169
       method: close
       methodDesc: ()V
@@ -3253,7 +3265,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 187
       method: lambda$transport$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport;Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -3262,7 +3274,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 187
       method: lambda$transport$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport;Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -3271,7 +3283,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 188
       method: lambda$transport$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport;Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -3282,7 +3294,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 193
       method: responseUrl
       methodDesc: ()Ljava/lang/String;
@@ -3292,7 +3304,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 203
       method: answer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)V
@@ -3302,7 +3314,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 208
       method: answer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)V
@@ -3313,7 +3326,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 209
       method: answer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)V
@@ -3326,7 +3339,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 210
       method: answer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)V
@@ -3339,7 +3352,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 215
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3352,7 +3365,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 215
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3365,7 +3378,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 217
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3385,7 +3398,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 219
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3398,7 +3411,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 220
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3423,7 +3436,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 223
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3435,7 +3448,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 224
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3455,7 +3468,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
-        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 231
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3466,7 +3480,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
-        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 231
       method: defaultAnswer
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3477,7 +3492,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SocketModeIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
-        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 236
       method: token
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)Ljava/lang/String;
@@ -3489,7 +3505,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 236
       method: token
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)Ljava/lang/String;
@@ -3501,7 +3518,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 236
       method: token
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)Ljava/lang/String;
@@ -3513,7 +3531,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 243
       method: parameters
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)Ljava/util/Map;
@@ -3525,7 +3544,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 243
       method: parameters
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)Ljava/util/Map;
@@ -3537,7 +3557,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 247
       method: parameters
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)Ljava/util/Map;
@@ -3559,7 +3580,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 248
       method: parameters
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)Ljava/util/Map;
@@ -3571,7 +3593,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 254
       method: parameters
       methodDesc: (Lcom/sun/net/httpserver/HttpExchange;)Ljava/util/Map;
@@ -3583,7 +3606,8 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.MockSlackListenerIT,
         org.jwcarman.slack.bolt.test.MockSlackTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 258
       method: text
       methodDesc: (Lcom/google/gson/JsonElement;)Ljava/lang/String;
@@ -3641,7 +3665,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 47
       method: mockSlackPostProcessor
       methodDesc: (Lorg/springframework/beans/factory/ObjectProvider;)Lorg/springframework/beans/factory/config/BeanPostProcessor;
@@ -3653,7 +3677,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 69
       method: slackSender
       methodDesc: (Lcom/slack/api/bolt/App;Lorg/jwcarman/slack/bolt/autoconfigure/SlackProperties;Lorg/springframework/core/env/Environment;Lorg/jwcarman/slack/bolt/test/MockSlack;)Lorg/jwcarman/slack/bolt/test/SlackSender;
@@ -3665,7 +3689,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
   - name: org.jwcarman.slack.bolt.test.MockSlackConfiguration$1
     mutants:
     - line: 50
@@ -3680,7 +3704,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 51
       method: postProcessAfterInitialization
       methodDesc: (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -3690,7 +3714,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 52
       method: postProcessAfterInitialization
       methodDesc: (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -3700,7 +3724,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 57
       method: postProcessAfterInitialization
       methodDesc: (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -3710,7 +3734,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 61
       method: callMock
       methodDesc: (Lcom/slack/api/Slack;)V
@@ -3722,7 +3746,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
 - name: MockSlackListener.java
   classes:
   - name: org.jwcarman.slack.bolt.test.MockSlackListener
@@ -3738,7 +3762,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackListenerTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 42
       method: afterTestMethod
       methodDesc: (Lorg/springframework/test/context/TestContext;)V
@@ -3750,7 +3774,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackListenerTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 42
       method: afterTestMethod
       methodDesc: (Lorg/springframework/test/context/TestContext;)V
@@ -3762,7 +3786,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackListenerTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 43
       method: afterTestMethod
       methodDesc: (Lorg/springframework/test/context/TestContext;)V
@@ -3828,7 +3852,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackListenerTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 60
       method: mockSlack
       methodDesc: (Lorg/springframework/test/context/TestContext;)Ljava/util/Optional;
@@ -3840,7 +3864,7 @@ files:
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackClientsIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackListenerTest,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
 - name: MockSocket.java
   classes:
   - name: org.jwcarman.slack.bolt.test.MockSocket
@@ -3856,7 +3880,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
         org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 67
       method: <init>
       methodDesc: (Ljava/time/Duration;)V
@@ -3868,7 +3892,7 @@ files:
         org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.MockSlackTest,
         org.jwcarman.slack.bolt.test.MockSocketTest, org.jwcarman.slack.bolt.test.OrganizationWideIT,
         org.jwcarman.slack.bolt.test.SlackEndpointTest, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 73
       method: port
       methodDesc: ()I
@@ -3932,7 +3956,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 84
       method: wasConnected
       methodDesc: ()Z
@@ -3941,7 +3965,7 @@ files:
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 90
       method: connected
       methodDesc: ()Lorg/java_websocket/WebSocket;
@@ -4386,7 +4410,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 50
       method: send
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -4396,7 +4421,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 54
       method: send
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackTransport$RequestType;Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -4416,7 +4442,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 65
       method: lambda$postForm$0
       methodDesc: (Ljava/util/Map$Entry;)Ljava/lang/String;
@@ -4426,7 +4453,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 70
       method: encode
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -4436,7 +4464,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 87
       method: post
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -4446,7 +4475,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
-        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 91
       method: post
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -4466,7 +4496,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackEndpointTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackEndpointTest,
-        org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 99
       method: uri
       methodDesc: ()Ljava/net/URI;
@@ -4477,7 +4507,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackEndpointTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackEndpointTest,
-        org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 105
       method: uri
       methodDesc: ()Ljava/net/URI;
@@ -4488,7 +4518,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackEndpointTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.MockSlackIT,
         org.jwcarman.slack.bolt.test.OrganizationWideIT, org.jwcarman.slack.bolt.test.SlackEndpointTest,
-        org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
 - name: SlackHandlers.java
   classes:
   - name: org.jwcarman.slack.bolt.test.SlackHandlers
@@ -5343,7 +5373,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 165
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5353,7 +5384,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 166
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5363,7 +5395,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_comes_from_the_default_user()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 167
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5373,7 +5406,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_command_in_an_organization()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 168
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5383,7 +5417,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_comes_from_the_default_user()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 169
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5393,7 +5428,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_comes_from_the_default_user()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 170
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5403,7 +5439,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_comes_from_the_default_user()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 171
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5413,7 +5450,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_comes_from_the_default_user()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 172
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5423,7 +5461,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_reply_to_the_response_URL_is_recorded()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 173
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5433,7 +5472,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_command_in_an_organization()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 173
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5443,7 +5483,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_command_without_a_handler_is_not_found()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 174
       method: command
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5471,7 +5512,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_command_in_an_organization()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 188
       method: message
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5480,7 +5522,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.MockSlackIT.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.MockSlackIT]/[method:a_message_reaches_its_handler()]
       killingTestClass: org.jwcarman.slack.bolt.test.MockSlackIT
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 199
       method: mention
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5490,7 +5532,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_mention_in_its_envelope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 215
       method: runFunction
       methodDesc: (Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5615,7 +5658,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:any_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.SlackSenderTest]
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 259
       method: clickButton
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5900,7 +5944,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 353
       method: event
       methodDesc: (Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5911,7 +5956,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 354
       method: event
       methodDesc: (Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5922,7 +5968,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 354
       method: event
       methodDesc: (Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5931,7 +5978,8 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 355
       method: event
       methodDesc: (Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5951,7 +5999,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.SlackSenderTest,
-        org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SocketModeIT, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 359
       method: event
       methodDesc: (Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -5962,7 +6010,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 364
       method: addOrganization
       methodDesc: (Lcom/google/gson/JsonObject;Ljava/lang/String;)V
@@ -6090,7 +6139,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 390
       method: organizationWide
       methodDesc: ()Z
@@ -6101,7 +6151,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 397
       method: interaction
       methodDesc: (Lcom/google/gson/JsonObject;)Lorg/jwcarman/slack/bolt/test/SlackReply;
@@ -6257,7 +6308,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_mention_in_its_envelope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 417
       method: textEvent
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lcom/google/gson/JsonObject;
@@ -6267,7 +6319,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_mention_in_its_envelope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 418
       method: textEvent
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lcom/google/gson/JsonObject;
@@ -6277,7 +6330,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_mention_in_its_envelope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 419
       method: textEvent
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lcom/google/gson/JsonObject;
@@ -6287,7 +6341,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_mention_in_its_envelope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 420
       method: textEvent
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lcom/google/gson/JsonObject;
@@ -6297,7 +6352,8 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackSenderTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackSenderTest]/[method:a_mention_in_its_envelope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 425
       method: payload
       methodDesc: (Ljava/lang/String;)Lcom/google/gson/JsonObject;
@@ -6308,7 +6364,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 426
       method: payload
       methodDesc: (Ljava/lang/String;)Lcom/google/gson/JsonObject;
@@ -6319,7 +6376,8 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.SocketModeIT,
+        org.jwcarman.slack.bolt.test.UnhandledEventsIT]
     - line: 431
       method: id
       methodDesc: (Ljava/lang/String;)Lcom/google/gson/JsonObject;
@@ -6352,7 +6410,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackSenderTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.FunctionIT, org.jwcarman.slack.bolt.test.FunctionSocketModeIT,
         org.jwcarman.slack.bolt.test.MockSlackIT, org.jwcarman.slack.bolt.test.OrganizationWideIT,
-        org.jwcarman.slack.bolt.test.SlackSenderTest]
+        org.jwcarman.slack.bolt.test.SlackSenderTest, org.jwcarman.slack.bolt.test.UnhandledEventsIT]
 - name: SlackTransport.java
   classes:
   - name: org.jwcarman.slack.bolt.test.SlackTransport$RequestType
