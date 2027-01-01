@@ -21,6 +21,10 @@ declare only the values each method needs. The starter configures the Bolt `App`
 to Slack, over HTTP or [Socket Mode](guides/getting-started.md), and calls your methods.
 
 ```java
+import org.jwcarman.slack.bolt.annotation.SlackController;
+import org.jwcarman.slack.bolt.annotation.SlashCommand;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
+
 @SlackController
 public class GreetingHandlers {
 

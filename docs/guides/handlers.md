@@ -6,6 +6,9 @@ description: The fourteen handler annotations, the Bolt types each can take, and
 `@SlackController` is a Spring `@Component`, so component scanning finds the class. At startup every
 annotated method on it is registered with the Bolt `App`.
 
+`@SlackController` and the annotations below are in the package `org.jwcarman.slack.bolt.annotation`. Those for
+[parameters](parameters.md), such as `@UserId`, are in `org.jwcarman.slack.bolt.annotation.bind`.
+
 ## Annotations
 
 | Annotation | Value | Request type | Context type |
@@ -81,6 +84,42 @@ two handlers match is an error, since neither is the better one.
 `.*hello.*` does. When several patterns match a message, only one handler runs.
 
 An `@Event(MessageEvent.class)` handler receives the messages that no pattern matches.
+
+## App Home
+
+To show something on the app's Home tab, publish a view when a user opens it:
+
+```java
+import static com.slack.api.model.block.Blocks.asBlocks;
+import static com.slack.api.model.block.Blocks.section;
+import static com.slack.api.model.block.composition.BlockCompositions.markdownText;
+import static com.slack.api.model.view.Views.view;
+
+import com.slack.api.bolt.context.builtin.EventContext;
+import com.slack.api.model.event.AppHomeOpenedEvent;
+import org.jwcarman.slack.bolt.annotation.Event;
+import org.jwcarman.slack.bolt.annotation.SlackController;
+
+@SlackController
+public class HomeHandlers {
+
+  @Event(AppHomeOpenedEvent.class)
+  public void onHomeOpened(AppHomeOpenedEvent opened, EventContext ctx) throws Exception {
+    if (!"home".equals(opened.getTab())) {
+      return;
+    }
+    ctx.client().viewsPublish(publish -> publish
+        .userId(opened.getUser())
+        .view(view(view -> view
+            .type("home")
+            .blocks(asBlocks(
+                section(section -> section.text(markdownText("Welcome, <@" + opened.getUser() + ">!"))))))));
+  }
+}
+```
+
+Turn on the **Home Tab** under **App Home** in the app's settings, and subscribe to the event `app_home_opened`. Slack
+sends it for the Messages tab too, so check `getTab()`.
 
 ## Events without a handler
 

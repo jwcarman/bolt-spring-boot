@@ -17,6 +17,8 @@
     "For HTTP, add org.jwcarman.slack:bolt-http-spring-boot-starter and set slack.signing-secret. For Socket Mode, add org.jwcarman.slack:bolt-socket-spring-boot-starter and set slack.app-token; it needs no web server or signing secret.",
     "Also set slack.bot-token for one workspace, or slack.client-id and slack.client-secret for OAuth. Never define an App bean, register Bolt servlets or start a SocketModeApp yourself.",
     "Put handlers on @SlackController classes and annotate each method with one handler annotation, such as @SlashCommand(\"/hello\"). To reach the App itself, declare a SlackAppCustomizer bean.",
+    "Import @SlackController and the handler annotations from org.jwcarman.slack.bolt.annotation, and the parameter annotations, such as @UserId and @CommandText, from org.jwcarman.slack.bolt.annotation.bind.",
+    "To test through Bolt without Slack, add org.jwcarman.slack:bolt-spring-boot-test in test scope. @AutoConfigureMockSlack, SlackSender, MockSlack and SlackManifest are in org.jwcarman.slack.bolt.test.",
     "@UserId, @TeamId and @ChannelId also work in @Event and @Message handlers; @UserName, @TriggerId and @ResponseUrl do not, and stop startup there. In slash commands use @UserId, since Slack deprecated the user name.",
     "Return void to acknowledge, String for a text response, Response for full control; any other type is acknowledged as JSON.",
     "@Function(\"callback-id\"), since 0.5.0, is a custom step of Slack's Workflow Builder: parameters are its inputs by name, the returned record or Map its outputs, an exception fails it.",

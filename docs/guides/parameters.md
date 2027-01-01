@@ -17,7 +17,12 @@ public Response greet(@UserId String userId, @CommandText String text, SlashComm
 }
 ```
 
-The annotations are in `org.jwcarman.slack.bolt.annotation.bind`.
+The annotations are in `org.jwcarman.slack.bolt.annotation.bind`:
+
+```java
+import org.jwcarman.slack.bolt.annotation.bind.CommandText;
+import org.jwcarman.slack.bolt.annotation.bind.UserId;
+```
 
 ## Which handler supports which
 
@@ -41,7 +46,24 @@ Slack has [deprecated](https://docs.slack.dev/interactivity/implementing-slash-c
 in slash commands and says not to rely on it. Use `@UserId`: in a message, `<@U123>` shows that user's
 name.
 
-Three more read one kind of request each:
+### The user's name in an event
+
+An event has the user's ID and not the name, so `@UserName` doesn't work with `@Event` and `@Message`. To mention the
+user in a message, `<@U123>` is enough. If you need the name itself, ask Slack for it, with the scope `users:read`:
+
+```java
+@Event(AppMentionEvent.class)
+public void onMention(@UserId String userId, EventContext ctx) throws Exception {
+  var response = ctx.client().usersInfo(request -> request.user(userId));
+  if (response.isOk()) {
+    ctx.say("Hello, " + response.getUser().getRealName() + "!");
+  }
+}
+```
+
+### Values of one kind of request
+
+Three more annotations read one kind of request each:
 
 | Annotation | Handler | Value |
 |---|---|---|
