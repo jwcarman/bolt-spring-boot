@@ -8,10 +8,10 @@ classPath:
 - {name: org.jwcarman.slack.bolt.test.FunctionSignature$Parameter, hash: 979539771,
   hierarchicalHash: '70470081'}
 - {name: org.jwcarman.slack.bolt.test.FunctionSocketModeIT, hash: 135105488, hierarchicalHash: ca2f1cbe}
-- {name: org.jwcarman.slack.bolt.test.ManifestCheck, hash: 341998017, hierarchicalHash: 146279c1}
-- {name: org.jwcarman.slack.bolt.test.ManifestCheck$Kind, hash: 3936629844, hierarchicalHash: ff06ae15}
-- {name: org.jwcarman.slack.bolt.test.ManifestCheck$ToJson, hash: 3133903422, hierarchicalHash: cf2e0bff}
-- {name: org.jwcarman.slack.bolt.test.ManifestCheck$Unmatched, hash: 2829295987, hierarchicalHash: bd061b34}
+- {name: org.jwcarman.slack.bolt.test.ManifestCheck, hash: 4136006996, hierarchicalHash: f6867554}
+- {name: org.jwcarman.slack.bolt.test.ManifestCheck$Kind, hash: 3936629844, hierarchicalHash: 1e12aa9a8}
+- {name: org.jwcarman.slack.bolt.test.ManifestCheck$ToJson, hash: 3133903422, hierarchicalHash: 1b1520792}
+- {name: org.jwcarman.slack.bolt.test.ManifestCheck$Unmatched, hash: 2829295987, hierarchicalHash: 19f2a16c7}
 - {name: org.jwcarman.slack.bolt.test.ManifestFields, hash: 3913938015, hierarchicalHash: e949f45f}
 - {name: org.jwcarman.slack.bolt.test.ManifestFields$Field, hash: 2085279888, hierarchicalHash: 16594ccef}
 - {name: org.jwcarman.slack.bolt.test.ManifestFunction, hash: 3340388950, hierarchicalHash: c71a4a56}
@@ -74,7 +74,7 @@ classPath:
 - {name: org.jwcarman.slack.bolt.test.SlackHandlers, hash: 3774683280, hierarchicalHash: e0fd1890}
 - {name: org.jwcarman.slack.bolt.test.SlackHandlers$Handler, hash: 1204686316, hierarchicalHash: 128cb267c}
 - {name: org.jwcarman.slack.bolt.test.SlackHandlers$IdHandler, hash: 3925515898, hierarchicalHash: 1caf7b70a}
-- {name: org.jwcarman.slack.bolt.test.SlackManifest, hash: 3361078723, hierarchicalHash: c855fdc3}
+- {name: org.jwcarman.slack.bolt.test.SlackManifest, hash: 927070901, hierarchicalHash: 3741fab5}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest, hash: 3943762127, hierarchicalHash: eb1108cf}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$A_missing_file, hash: 1679116909,
   hierarchicalHash: 14f26533c}
@@ -86,12 +86,12 @@ classPath:
   hierarchicalHash: 12a94cb54}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Buttons, hash: 2533731885, hierarchicalHash: 18216b6fc}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Changes, hash: 1901772176, hierarchicalHash: 15c6bc65f}
-- {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Commands_and_shortcuts, hash: 2361049516,
-  hierarchicalHash: 177cbca7b}
+- {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Commands_and_shortcuts, hash: 3118055053,
+  hierarchicalHash: 1a4eac75c}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Created, hash: 3047786366, hierarchicalHash: 1a0ba904d}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$DialogMenus, hash: 3107435313,
   hierarchicalHash: 1a448bc00}
-- {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Events, hash: 3522064057, hierarchicalHash: 1bcff7788}
+- {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Events, hash: 292580250, hierarchicalHash: fc817469}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Functions, hash: 722536304,
   hierarchicalHash: 11622103f}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Ids, hash: 470872365, hierarchicalHash: 10721f9fc}
@@ -117,8 +117,8 @@ classPath:
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Report, hash: 1032388621, hierarchicalHash: 1289a08dc}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$ReportStep, hash: 18887957,
   hierarchicalHash: ec313de4}
-- {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Required_fields, hash: 1027436855,
-  hierarchicalHash: 1284e7a06}
+- {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Required_fields, hash: 3849350680,
+  hierarchicalHash: 1d08176e7}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$Settings, hash: 667759482, hierarchicalHash: 112de3c49}
 - {name: org.jwcarman.slack.bolt.test.SlackManifestTest$VoidStep, hash: 4275358185,
   hierarchicalHash: 1e9e5d2b8}
@@ -563,7 +563,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:may_have_a_handler_that_no_annotation_shows()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 119
+    - line: 118
       method: lambda$describe$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -572,7 +572,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:may_have_a_handler_that_no_annotation_shows()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 119
+    - line: 118
       method: lambda$describe$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -581,34 +581,34 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:may_have_a_handler_that_no_annotation_shows()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 120
+    - line: 119
       method: describe
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestCheck$Kind;Ljava/util/List;Ljava/util/Collection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [17]
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:show_both_sides_where_either_can_be_wrong()]
+      killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
+      coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
+    - line: 119
+      method: describe
+      methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestCheck$Kind;Ljava/util/List;Ljava/util/Collection;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [18]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:show_both_sides_where_either_can_be_wrong()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
     - line: 120
-      method: describe
-      methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestCheck$Kind;Ljava/util/List;Ljava/util/Collection;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [20]
-      status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:show_both_sides_where_either_can_be_wrong()]
-      killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
-      coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 121
       method: describe
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestCheck$Kind;Ljava/util/List;Ljava/util/Collection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [43]
+      indexes: [41]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:show_both_sides_where_either_can_be_wrong()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 124
+    - line: 123
       method: lambda$describe$1
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestCheck$Unmatched;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -617,25 +617,25 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:show_both_sides_where_either_can_be_wrong()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 130
+    - line: 129
       method: describe
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestCheck$Kind;Ljava/util/List;Ljava/util/Collection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [108]
+      indexes: [106]
       status: KILLED
-      killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[method:may_be_only_in_the_code()]
+      killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 143
+    - line: 142
       method: describe
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestCheck$Kind;Ljava/util/List;Ljava/util/Collection;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [156]
+      indexes: [154]
       status: KILLED
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:may_have_a_handler_that_no_annotation_shows()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 152
+    - line: 151
       method: reportBoth
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -644,7 +644,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:show_both_sides_where_either_can_be_wrong()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 159
+    - line: 158
       method: reportBoth
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -653,7 +653,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 159
+    - line: 158
       method: reportBoth
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -662,7 +662,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:show_both_sides_where_either_can_be_wrong()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 168
+    - line: 167
       method: lambda$compareEvents$0
       methodDesc: (Ljava/util/Set;Ljava/util/Map$Entry;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -671,7 +671,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 168
+    - line: 167
       method: lambda$compareEvents$0
       methodDesc: (Ljava/util/Set;Ljava/util/Map$Entry;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -680,7 +680,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:of_messages_match_whatever_they_come_from(java.lang.Class)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 171
+    - line: 170
       method: lambda$compareEvents$1
       methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/slack/bolt/test/ManifestCheck$Unmatched;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -689,7 +689,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 174
+    - line: 173
       method: lambda$compareEvents$1
       methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/slack/bolt/test/ManifestCheck$Unmatched;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -698,7 +698,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 174
+    - line: 173
       method: lambda$compareEvents$1
       methodDesc: (Ljava/util/Map$Entry;)Lorg/jwcarman/slack/bolt/test/ManifestCheck$Unmatched;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -707,7 +707,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 180
+    - line: 179
       method: lambda$compareEvents$2
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -716,7 +716,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_all_be_missing_but_their_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 180
+    - line: 179
       method: lambda$compareEvents$2
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -725,7 +725,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:that_bolt_handles_need_no_handler(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 181
+    - line: 180
       method: lambda$compareEvents$3
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -734,7 +734,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_all_be_missing_but_their_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 181
+    - line: 180
       method: lambda$compareEvents$3
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -743,7 +743,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 182
+    - line: 181
       method: lambda$compareEvents$4
       methodDesc: (Ljava/util/Map;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -752,7 +752,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_all_be_missing_but_their_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 182
+    - line: 181
       method: lambda$compareEvents$4
       methodDesc: (Ljava/util/Map;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -761,7 +761,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:of_messages_match_whatever_they_come_from(java.lang.Class)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 185
+    - line: 184
       method: compareEvents
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -770,7 +770,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_all_be_missing_but_their_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 189
+    - line: 188
       method: compareEvents
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -779,7 +779,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[method:of_users_have_a_list_of_their_own()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 192
+    - line: 191
       method: lambda$compareEvents$5
       methodDesc: (Ljava/util/Set;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -788,7 +788,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[method:of_users_have_a_list_of_their_own()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 192
+    - line: 191
       method: lambda$compareEvents$5
       methodDesc: (Ljava/util/Set;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -797,7 +797,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_all_be_missing_but_their_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 197
+    - line: 196
       method: isForFunctions
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -806,7 +806,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 197
+    - line: 196
       method: isForFunctions
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -815,7 +815,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_all_be_missing_but_their_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 198
+    - line: 197
       method: isForFunctions
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -824,7 +824,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_all_be_missing_but_their_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 198
+    - line: 197
       method: isForFunctions
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -833,7 +833,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_missing_while_the_manifest_has_their_event()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 203
+    - line: 202
       method: typeOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -842,7 +842,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:of_messages_match_whatever_they_come_from(java.lang.Class)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 203
+    - line: 202
       method: typeOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -851,7 +851,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:match_by_type(java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 203
+    - line: 202
       method: typeOf
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -860,7 +860,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:of_messages_match_whatever_they_come_from(java.lang.Class)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 210
+    - line: 209
       method: compareFunctions
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -869,7 +869,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 213
+    - line: 212
       method: compareFunctions
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -878,7 +878,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 219
+    - line: 218
       method: lambda$compareFunctions$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -887,7 +887,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 220
+    - line: 219
       method: lambda$compareFunctions$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -896,7 +896,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 221
+    - line: 220
       method: lambda$compareFunctions$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -905,7 +905,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 221
+    - line: 220
       method: lambda$compareFunctions$0
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -914,7 +914,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:do_not_mention_the_second_version_to_a_manifest_that_has_it()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 223
+    - line: 222
       method: compareFunctions
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -923,7 +923,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 226
+    - line: 225
       method: lambda$compareFunctions$1
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -932,7 +932,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 226
+    - line: 225
       method: lambda$compareFunctions$1
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -941,7 +941,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:A_missing_file]/[test-template:matches_the_handlers_once_nothing_is_left_to_do(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 227
+    - line: 226
       method: compareFunctions
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -950,7 +950,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 227
+    - line: 226
       method: lambda$compareFunctions$2
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -959,7 +959,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 233
+    - line: 232
       method: checkFunctionSettings
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -968,7 +968,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 233
+    - line: 232
       method: checkFunctionSettings
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -977,7 +977,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 238
+    - line: 237
       method: checkFunctionSettings
       methodDesc: (Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -986,7 +986,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 240
+    - line: 239
       method: lambda$checkFunctionSettings$0
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -995,7 +995,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:may_be_only_in_the_code()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 240
+    - line: 239
       method: lambda$checkFunctionSettings$0
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1004,7 +1004,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 248
+    - line: 247
       method: compareParameters
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1013,7 +1013,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 249
+    - line: 248
       method: compareParameters
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1022,7 +1022,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:have_to_return_what_the_first_version_requires()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 249
+    - line: 248
       method: compareParameters
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1031,7 +1031,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[test-template:match_in_both_versions_of_the_manifest(java.lang.Class)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 250
+    - line: 249
       method: compareParameters
       methodDesc: (Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1040,7 +1040,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:have_to_return_what_the_first_version_requires()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 264
+    - line: 263
       method: compareParameters
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;Ljava/util/List;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1049,7 +1049,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[test-template:match_in_both_versions_of_the_manifest(java.lang.Class)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 264
+    - line: 263
       method: compareParameters
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;Ljava/util/List;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1058,7 +1058,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_the_second_version_for_its_format()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 271
+    - line: 270
       method: compareParameters
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;Ljava/util/List;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1067,7 +1067,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 274
+    - line: 273
       method: compareParameters
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;Ljava/util/List;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1076,7 +1076,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[test-template:match_in_both_versions_of_the_manifest(java.lang.Class)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 274
+    - line: 273
       method: compareParameters
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;Ljava/util/List;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1085,7 +1085,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:have_to_return_what_the_first_version_requires()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 275
+    - line: 274
       method: compareParameters
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;Ljava/util/List;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1094,7 +1094,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 278
+    - line: 277
       method: compareParameters
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;Ljava/util/List;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1103,7 +1103,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:have_to_return_what_the_first_version_requires()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 278
+    - line: 277
       method: compareParameters
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/slack/bolt/test/ManifestFunction;Lorg/jwcarman/slack/bolt/test/SlackHandlers$IdHandler;Ljava/util/List;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1112,7 +1112,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[method:need_a_title_a_description_and_both_kinds_of_parameters()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 280
+    - line: 279
       method: lambda$compareParameters$1
       methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1121,7 +1121,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[test-template:show_both_sides_of_the_names_that_do_not_match(java.lang.Class)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 280
+    - line: 279
       method: lambda$compareParameters$1
       methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1130,7 +1130,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[test-template:show_both_sides_of_the_names_that_do_not_match(java.lang.Class)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 280
+    - line: 279
       method: lambda$compareParameters$1
       methodDesc: (Ljava/util/Set;Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1139,7 +1139,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Functions]/[test-template:show_both_sides_of_the_names_that_do_not_match(java.lang.Class)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 286
+    - line: 285
       method: checkInteractivity
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1148,7 +1148,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Settings]/[test-template:have_to_turn_on_interactivity_for_a_button(java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 286
+    - line: 285
       method: checkInteractivity
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1157,7 +1157,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Settings]/[method:with_interactivity_suit_a_button()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 289
+    - line: 288
       method: checkInteractivity
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1166,7 +1166,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Settings]/[test-template:have_to_turn_on_interactivity_for_a_button(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 291
+    - line: 290
       method: lambda$checkInteractivity$0
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1175,7 +1175,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Settings]/[test-template:have_to_turn_on_interactivity_for_a_button(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 299
+    - line: 298
       method: checkSocketMode
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1185,7 +1185,7 @@ files:
         boolean, java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 299
+    - line: 298
       method: checkSocketMode
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1195,7 +1195,7 @@ files:
         boolean, java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 300
+    - line: 299
       method: checkSocketMode
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1205,7 +1205,7 @@ files:
         boolean, java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 304
+    - line: 303
       method: checkSocketMode
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1215,7 +1215,7 @@ files:
         boolean, java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 304
+    - line: 303
       method: checkSocketMode
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1225,7 +1225,7 @@ files:
         boolean, java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 305
+    - line: 304
       method: checkSocketMode
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1235,7 +1235,7 @@ files:
         boolean, java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 312
+    - line: 311
       method: checkScopes
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1244,7 +1244,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:need_a_scope(java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 313
+    - line: 312
       method: checkScopes
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1253,7 +1253,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:need_a_scope(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 321
+    - line: 320
       method: checkScopes
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1262,7 +1262,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:need_a_scope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 321
+    - line: 320
       method: checkScopes
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1271,7 +1271,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:need_a_scope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 322
+    - line: 321
       method: checkScopes
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1280,7 +1280,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Commands_and_shortcuts]/[method:need_a_scope()]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 330
+    - line: 329
       method: checkEventScopes
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1289,7 +1289,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:need_a_scope(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 330
+    - line: 329
       method: checkEventScopes
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1298,7 +1298,7 @@ files:
       killingTest: org.jwcarman.slack.bolt.test.SlackManifestTest.[engine:junit-jupiter]/[class:org.jwcarman.slack.bolt.test.SlackManifestTest]/[nested-class:Events]/[test-template:need_a_scope(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
-    - line: 331
+    - line: 330
       method: checkEventScopes
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -5017,7 +5017,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.MockSlackListenerIT, org.jwcarman.slack.bolt.test.SlackManifestTest]
     - line: 120
-      method: handledElsewhere
+      method: ignoring
       methodDesc: ([Ljava/lang/String;)Lorg/jwcarman/slack/bolt/test/SlackManifest;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [12]
@@ -5199,7 +5199,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
     - line: 184
-      method: isHandledElsewhere
+      method: ignores
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [7]
@@ -5208,7 +5208,7 @@ files:
       killingTestClass: org.jwcarman.slack.bolt.test.SlackManifestTest
       coveringTestClasses: [org.jwcarman.slack.bolt.test.SlackManifestTest]
     - line: 184
-      method: isHandledElsewhere
+      method: ignores
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [7]
