@@ -152,7 +152,7 @@ AppContext context = message.getAppContext();
 
 Its entities are in order of relevance, and it can be `null` or empty. The event itself says when the user opens
 something else. If you don't need that, [the test of your manifest](testing.md#the-manifest) still wants a handler, or
-`handledElsewhere("app_context_changed")`:
+`ignoring("app_context_changed")`:
 
 ```java
 @Event(AppContextChangedEvent.class)

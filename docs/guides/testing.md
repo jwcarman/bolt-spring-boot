@@ -173,10 +173,11 @@ checks:
 
 It doesn't look at the types of inputs and outputs, and it reads only JSON.
 
-If the application registers a handler with Bolt's `App` itself, name what it handles:
+The manifest may have something without an annotated method: the application registers its handler with Bolt's `App`
+itself, or doesn't need one. Name it, and the test ignores it:
 
 ```java
-SlackManifest.read(Path.of("manifest.json")).handledElsewhere("/legacy", "team_join")
+SlackManifest.read(Path.of("manifest.json")).ignoring("/legacy", "team_join")
 ```
 
 #### Scopes for calls

@@ -115,8 +115,7 @@ final class ManifestCheck {
   }
 
   private void describe(Kind kind, List<Unmatched> onlyInCode, Collection<String> undeclared) {
-    var onlyInManifest =
-        undeclared.stream().filter(id -> !manifest.isHandledElsewhere(id)).sorted().toList();
+    var onlyInManifest = undeclared.stream().filter(id -> !manifest.ignores(id)).sorted().toList();
     if (!onlyInCode.isEmpty() && !onlyInManifest.isEmpty()) {
       reportBoth(
           kind.plural() + " don't match:",
